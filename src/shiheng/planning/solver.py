@@ -273,7 +273,11 @@ def _solve(
         by_recipe[recipe_id].append(var)
     for recipe_id, vars_for_recipe in by_recipe.items():
         slot = catalog.recipe(recipe_id).slot
-        limit = (3 if slot == "staple" else 2) if days == 1 else total_slots
+        limit = (
+            (3 if slot == "staple" else 2)
+            if days == 1
+            else {"main": 4, "side": 6, "staple": 7}[slot]
+        )
         model.Add(sum(vars_for_recipe) <= limit)
 
     model.Minimize(total_cost_expr)

@@ -90,7 +90,7 @@ def run_g2_smoke(
         catalog = _catalog_for_variant(base, household_id, factor)
         household = catalog.household(household_id)
         try:
-            plan = plan_week(catalog, household_id, time_limit_s=5.0, workers=1)
+            plan = plan_week(catalog, household_id, time_limit_s=5.0, workers=8)
             report = verify_plan(catalog, plan)
             grocery = plan.grocery
             rows.append(

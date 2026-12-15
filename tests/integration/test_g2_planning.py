@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections import Counter
+
 from shiheng.catalog.models import Household, InventoryLot
 from shiheng.catalog.repository import Catalog
 from shiheng.planning.revisions import as_next_revision, diff_plans
@@ -53,6 +55,22 @@ def test_grocery_pack_rounding_is_consistent(catalog: Catalog) -> None:
         assert item.cost_cents == item.pack_count * item.pack_price_cents
         assert item.required_g <= item.stock_g + item.purchase_g + 1e-6
         assert item.waste_g >= 0
+
+
+def test_week_plan_respects_strict_diversity_caps(catalog: Catalog) -> None:
+    low_stock = _low_stock_catalog(catalog, "h1", 0.05)
+    plan = plan_week(low_stock, "h1", time_limit_s=4.0, workers=1)
+
+    by_slot: dict[str, list[str]] = {"main": [], "side": [], "staple": []}
+    for day in plan.days:
+        for item in day.items:
+            by_slot[item.slot].append(item.recipe_id)
+
+    assert len(by_slot["main"]) == 21
+    for slot, limit in (("main", 4), ("side", 6), ("staple", 7)):
+        counts = Counter(by_slot[slot])
+        assert counts, slot
+        assert max(counts.values()) <= limit
 
 
 def test_version_diff_and_next_revision(catalog: Catalog) -> None:

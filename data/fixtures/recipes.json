@@ -255,5 +255,152 @@
     "time_minutes": 8,
     "diet_tags": ["vegetarian", "western"],
     "tags": ["staple", "breakfast", "calcium"]
+  },
+  {
+    "id": "shrimp_egg",
+    "name": "虾仁炒蛋",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      { "food_id": "shrimp", "grams": 100 },
+      { "food_id": "egg", "grams": 100 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["虾仁解冻，鸡蛋打散。", "热锅下油，炒蛋至半凝固，加虾仁炒熟调味。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 15,
+    "diet_tags": ["omnivore", "chinese"],
+    "tags": ["main", "high_protein"]
+  },
+  {
+    "id": "fish_tofu",
+    "name": "三文鱼烧豆腐",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      { "food_id": "salmon", "grams": 100 },
+      { "food_id": "tofu", "grams": 100 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "soy_sauce", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["三文鱼切块，豆腐切块。", "热锅下油，煎鱼块和豆腐，加生抽小火烧 5 分钟。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 20,
+    "diet_tags": ["pescatarian", "chinese"],
+    "tags": ["main", "omega3"]
+  },
+  {
+    "id": "chicken_mushroom",
+    "name": "香菇鸡肉",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      { "food_id": "chicken_breast", "grams": 120 },
+      { "food_id": "mushroom", "grams": 80 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "soy_sauce", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["鸡胸切片，香菇切片。", "热锅下油，炒鸡肉至变色，加香菇和调味炒熟。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 20,
+    "diet_tags": ["omnivore", "chinese"],
+    "tags": ["main", "high_protein"]
+  },
+  {
+    "id": "tomato_tofu",
+    "name": "番茄烧豆腐",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      { "food_id": "tomato", "grams": 100 },
+      { "food_id": "tofu", "grams": 100 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["番茄切块，豆腐切块。", "热锅下油，炒番茄出汁，加豆腐和盐烧 5 分钟。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 15,
+    "diet_tags": ["vegetarian", "vegan", "chinese"],
+    "tags": ["side", "plant_protein"]
+  },
+  {
+    "id": "spinach_egg",
+    "name": "菠菜炒蛋",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      { "food_id": "spinach", "grams": 100 },
+      { "food_id": "egg", "grams": 80 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["菠菜焯水挤干，鸡蛋打散。", "热锅下油，炒蛋后加菠菜翻炒调味。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 10,
+    "diet_tags": ["vegetarian", "chinese"],
+    "tags": ["side", "iron"]
+  },
+  {
+    "id": "carrot_cabbage",
+    "name": "胡萝卜炒白菜",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      { "food_id": "carrot", "grams": 80 },
+      { "food_id": "cabbage", "grams": 120 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["胡萝卜切片，白菜切段。", "热锅下油，先炒胡萝卜，再下白菜炒软调味。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 12,
+    "diet_tags": ["vegetarian", "vegan", "chinese"],
+    "tags": ["side", "fiber"]
+  },
+  {
+    "id": "noodle_vegetable",
+    "name": "蔬菜汤面",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      { "food_id": "noodles", "grams": 100 },
+      { "food_id": "cabbage", "grams": 80 },
+      { "food_id": "carrot", "grams": 30 },
+      { "food_id": "oil", "grams": 2 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["蔬菜切丝，面条煮熟。", "热锅下油炒蔬菜，加水和面条煮 3 分钟调味。"],
+    "equipment": ["pot"],
+    "servings": 1,
+    "time_minutes": 15,
+    "diet_tags": ["vegetarian", "vegan", "chinese"],
+    "tags": ["staple", "quick"]
+  },
+  {
+    "id": "potato_rice",
+    "name": "土豆焖饭",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      { "food_id": "rice", "grams": 80 },
+      { "food_id": "potato", "grams": 100 },
+      { "food_id": "oil", "grams": 2 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["大米淘洗，土豆切丁。", "全部放入电饭煲，加水焖熟。"],
+    "equipment": ["rice_cooker"],
+    "servings": 1,
+    "time_minutes": 35,
+    "diet_tags": ["vegetarian", "vegan", "chinese"],
+    "tags": ["staple"]
   }
 ]

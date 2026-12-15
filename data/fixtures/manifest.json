@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "domain": "component_test",
   "source_type": "synthetic",
-  "description": "25 食物、13 菜谱、3 家庭、25 价格条目；用于 G1 严格库存与 G2 7 天采购测试",
+  "description": "25 食物、22 菜谱、3 家庭、25 价格条目；用于 G1 严格库存与 G2 7 天采购/多样性测试",
   "created_at": "2026-12-15T12:00:00+08:00",
   "created_by": "shiheng-g1",
   "generator": {
@@ -44,9 +44,9 @@
     {
       "path": "data/fixtures/recipes.json",
       "format": "json",
-      "rows": 13,
-      "bytes": 8439,
-      "sha256": "B7BC94AF80C84BE7277A0FADBA6F57486A9A1FED1E81696E95557B26B4AB7D2F",
+      "rows": 22,
+      "bytes": 13162,
+      "sha256": "A33A1528E5222CD37F0F0ECBCFB384C1DB626FB09FE7057AB9F9876293497E04",
       "schema_ref": "shiheng.catalog.models.Recipe",
       "split": "fixture",
       "contains_labels": false
@@ -72,7 +72,7 @@
       "contains_labels": false
     }
   ],
-  "row_count": 66,
+  "row_count": 75,
   "quality": {
     "missing_rate": 0.0,
     "duplicate_rate": 0.0,

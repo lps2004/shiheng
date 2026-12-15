@@ -2,14 +2,14 @@
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1 一天计划 + G2 七天采购计划已跑通；LLM、前端、B 食堂 28 天报告均未开始。**
+当前状态：**G1 一天计划 + G2 七天采购/重规划/FEFO/22 菜谱严格多样性已跑通；LLM、前端、B 食堂 28 天报告均未开始。**
 代码状态：`main` 分支；G1 首个提交 `3ca9c66`。
 
 ---
 
 ## 1. 当前能做什么
 
-- 加载 25 个食物、13 个菜谱、3 个家庭、25 条价格。
+- 加载 25 个食物、22 个菜谱、3 个家庭、25 条价格。
 - 按过敏原、饮食模式、厨具、时间做候选过滤。
 - G1：用 OR-Tools CP-SAT 生成 1 天计划（3 餐 × 主菜/配菜/主食），严格库存、不采购。
 - G2：生成 7 天计划，期初库存抵扣 + 按包装采购，输出采购清单。
@@ -61,16 +61,17 @@ cd C:\Users\lps\Desktop\项目\食衡\shiheng
 ### G2：7 天 × 10 个家庭场景
 
 - 10/10 通过；硬约束违规 0；全部在周预算 ×1.03 内。
-- 成本范围 ¥26.0–¥570.0；采购食材 3–13 个。
-- 求解耗时 5.0s（5s 上限；状态为 feasible，不是最优证明）。
+- 成本范围 ¥6.0–¥714.5；采购食材 1–16 个。
+- 求解耗时 5.02–5.07s（5s 上限 + 8 workers；状态为 feasible，不是最优证明）。
+- 严格多样性上限：主菜 ≤4、配菜 ≤6、主食 ≤7；低库存三家庭分别出现 18/17/15 个独特菜谱。
 - 10 个场景 = 3 个基础家庭 × 不同库存系数，不是 10 个独立家庭。
 
 ### 质量门禁
 
-- 测试：26 passed。
+- 测试：27 passed。
 - 覆盖率：总 83%；nutrition 100%、verifier 87%、solver 85%。
 - Ruff：all checks passed。
-- mypy：21 source files，no issues。
+- mypy：22 source files，no issues。
 - 数据：`data/fixtures/manifest.json`（synthetic，status=draft）。
 
 > 这些是 G1/G2 fixture 结果，不是简历数字。P95/成本/准确率要等 G6 的 200 家庭评测。
@@ -86,8 +87,8 @@ shiheng/
     planning/      # 候选过滤 + CP-SAT + 采购 + 版本 diff
     verifier/      # 独立校验 + 20 个种子错误 + grocery 校验
     evaluation/    # G1/G2 smoke 评测
-  data/fixtures/   # 25 食物/13 菜谱/3 家庭/25 价格 + manifest
-  tests/           # 26 个测试
+  data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
+  tests/           # 27 个测试
   eval/reports/    # G1/G2 CSV/JSON
 ```
 
@@ -103,18 +104,16 @@ shiheng/
 
 ## 6. 当前明确不做
 
-- 重规划（改预算/加过敏原/库存变化/冻结某天）。
 - 批次级“先到期先用”；目前 FEFO 是对计划总用量做批次分配，不是按天排程。
-- 有效多样性上限（13 个菜谱太少，7 天重复上限实际未形成约束）。
+- 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
 - LLM 抽取/提议/Critic/修复/RAG/解释。
 - 前端页面、FastAPI/DB、B 食堂 28 天报告、200 家庭正式评测。
 
 ## 7. 下一步
 
-1. G2-2 收尾：菜谱池/多样性。
-2. G3：FastAPI + Postgres/Alembic + LLM 接入边界。
-3. G4–G6：AI 决策点、RAG/解释、200 家庭正式评测。
-4. 先保持确定性内核，LLM 不允许绕过 Verifier。
+1. G3：FastAPI + Postgres/Alembic + LLM 接入边界。
+2. G4–G6：AI 决策点、RAG/解释、200 家庭正式评测。
+3. 先保持确定性内核，LLM 不允许绕过 Verifier。
 
 ## 8. 相关文档
 
