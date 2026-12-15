@@ -64,6 +64,17 @@ class HouseholdDetail(BaseModel):
     max_cook_minutes: int
 
 
+class RecipeSummary(BaseModel):
+    id: str
+    name: str
+    cuisine: str
+    slot: str
+    time_minutes: int
+    servings: int
+    equipment: list[str]
+    allergens: list[str]
+
+
 def summarize_plan(plan: Plan) -> PlanSummary:
     return PlanSummary(
         id=plan.id,

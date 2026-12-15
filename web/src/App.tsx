@@ -1,0 +1,136 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { api } from "./api";
+import AiRail from "./components/AiRail";
+import GroceryPanel from "./components/GroceryPanel";
+import HouseholdSidebar from "./components/HouseholdSidebar";
+import PlanBoard from "./components/PlanBoard";
+import SummaryStats from "./components/SummaryStats";
+import TopBar from "./components/TopBar";
+
+export default function App() {
+  const queryClient = useQueryClient();
+  const [householdId, setHouseholdId] = useState("h1");
+  const [planId, setPlanId] = useState<string | null>(null);
+
+  const households = useQuery({ queryKey: ["households"], queryFn: api.households });
+  const household = useQuery({
+    queryKey: ["household", householdId],
+    queryFn: () => api.household(householdId),
+  });
+  const recipes = useQuery({ queryKey: ["recipes"], queryFn: api.recipes });
+  const history = useQuery({
+    queryKey: ["history", householdId],
+    queryFn: () => api.history(householdId),
+  });
+  const plan = useQuery({
+    queryKey: ["plan", planId],
+    queryFn: () => api.plan(planId!),
+    enabled: Boolean(planId),
+  });
+
+  const generate = useMutation({
+    mutationFn: () => api.generate(householdId),
+    onSuccess: (data) => {
+      setPlanId(data.plan.id);
+      void queryClient.invalidateQueries({ queryKey: ["history", householdId] });
+    },
+  });
+
+  const selectHousehold = (id: string) => {
+    setHouseholdId(id);
+    setPlanId(null);
+  };
+
+  const selectPlan = (id: string) => {
+    setPlanId(id);
+  };
+
+  const handleImproved = (newPlanId: string) => {
+    setPlanId(newPlanId);
+    void queryClient.invalidateQueries({ queryKey: ["history", householdId] });
+  };
+
+  const currentPlan = plan.data?.plan ?? null;
+  const error =
+    generate.error?.message ??
+    plan.error?.message ??
+    households.error?.message ??
+    household.error?.message;
+
+  return (
+    <div className="app-shell">
+      <TopBar />
+      <main className="layout">
+        <HouseholdSidebar
+          households={households.data ?? []}
+          selectedId={householdId}
+          household={household.data}
+          history={history.data ?? []}
+          activePlanId={planId}
+          generating={generate.isPending}
+          onSelectHousehold={selectHousehold}
+          onSelectPlan={selectPlan}
+          onGenerate={() => generate.mutate()}
+        />
+
+        <section className="workspace">
+          <div className="panel">
+            <div className="workspace-header">
+              <div>
+                <h2>当前计划</h2>
+                <p className="workspace-title">
+                  {household.data?.name ?? "载入家庭"} · 七天 × 三餐
+                </p>
+                <p className="workspace-subtitle">
+                  主菜 / 配菜 / 主食 · 预算、库存、过敏原与营养窗口均为硬约束；成本为采购增量，库存抵扣不计入
+                </p>
+              </div>
+              <div className="chip-row" style={{ marginTop: 0 }}>
+                <span className="chip">
+                  {currentPlan ? (currentPlan.status === "optimal" ? "最优解" : "可行解") : "待生成"}
+                </span>
+                <span className="chip">
+                  {currentPlan ? `v${currentPlan.version}` : "—"}
+                </span>
+                {currentPlan ? <span className="chip">已通过 Verifier</span> : null}
+              </div>
+            </div>
+
+            {error ? <div className="inline-error">{error}</div> : null}
+
+            {!currentPlan ? (
+              <div className="empty-state">
+                <h3>先把“能不能吃”算清楚</h3>
+                <p>
+                  选择左侧家庭，生成本周计划。系统会先过滤过敏原与厨具，再用 CP-SAT
+                  求预算、库存、营养和份量，最后让独立校验器复算，未通过不会返回。
+                </p>
+                <button
+                  className="primary-button"
+                  onClick={() => generate.mutate()}
+                  disabled={generate.isPending}
+                >
+                  {generate.isPending ? "求解中…" : "生成本周计划"}
+                </button>
+              </div>
+            ) : (
+              <>
+                <SummaryStats plan={currentPlan} />
+                <PlanBoard plan={currentPlan} recipes={recipes.data ?? []} />
+              </>
+            )}
+          </div>
+
+          {currentPlan ? (
+            <div className="workspace">
+              <GroceryPanel grocery={currentPlan.grocery} />
+            </div>
+          ) : null}
+        </section>
+
+        <AiRail planId={currentPlan?.id ?? null} onImproved={handleImproved} />
+      </main>
+    </div>
+  );
+}

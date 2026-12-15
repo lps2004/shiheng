@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1 + G2 + G3 + G4）
+# 食衡 · shiheng（G1–G5）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环已跑通；前端、B 食堂 28 天报告、正式 AI 评测集未开始。**
-代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`，G3 提交 `bbbbc1a`；G4 提交见最新记录。
+当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器已跑通；B 食堂 28 天报告、200 家庭全量评测未开始。**
+代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`，G3 提交 `bbbbc1a`；G4 提交见最新记录；G5 前端改动待提交。
 
 ---
 
@@ -23,6 +23,7 @@
 - G3：FastAPI 同步 API；计划生成/读取/历史/重规划；PostgreSQL JSONB 持久化；Alembic 迁移；Docker Compose 部署。
 - G4：Ollama `qwen2.5:7b` 真实评审（Critic）、解释、改进提议；改进提议必须经 CP-SAT 重规划和独立 Verifier 才落库；每次 AI 调用写 `ai_runs` 轨迹。
 - AI 失败兜底：LLM 不可用/非法 JSON/数字不落地时返回规则兜底或模板解释，不返回违规计划；改进提议不可行时保留原计划。
+- G5：React 19 + TS + Vite 前端；家庭选择、7 天餐表、采购清单、AI 评审/解释/改进、版本历史、AI 运行轨迹；Nginx 生产容器反代 `/api`。
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -63,6 +64,18 @@ curl -X POST http://localhost:8001/api/v1/plans/<plan_id>/critique
 curl -X POST http://localhost:8001/api/v1/plans/<plan_id>/explanation
 curl -X POST http://localhost:8001/api/v1/plans/<plan_id>/improve
 curl http://localhost:8001/api/v1/plans/<plan_id>/ai-runs
+
+# G5 前端开发模式（5173，/api 代理到 8001）
+cd web
+npm install
+npm run dev
+npm test
+npm run build
+
+# G5 生产模式（Nginx，5174，/api 反代到 api:8000）
+cd ..
+docker compose up -d --build web
+# 打开 http://localhost:5174
 ```
 
 > 不要用当前 shell 里的 `python` 别名；用 `py -3.13` 或 `.venv\Scripts\python.exe`。
@@ -101,12 +114,12 @@ curl http://localhost:8001/api/v1/plans/<plan_id>/ai-runs
 
 ### 质量门禁
 
-- 测试：37 passed。
+- 测试：37 passed；前端 3 个测试文件 / 7 个用例通过。
 - 覆盖率：总 90%；nutrition 100%、verifier 87%、solver 94%、plan_repository 100%。
 - Ruff：all checks passed。
 - mypy：50 source files，no issues。
 - 数据：`data/fixtures/manifest.json`（synthetic，status=draft）。
-- 部署：`docker compose ps` 两个容器均为 healthy；Postgres 表 `plans`、`ai_runs`、`alembic_version` 已创建。
+- 部署：`docker compose ps` 三个容器；Postgres 表 `plans`、`ai_runs`、`alembic_version` 已创建；`shiheng-web-1` 在 5174 提供生产页面。
 
 > G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；简历数字必须注明缓存路径与模型。
 
@@ -124,11 +137,12 @@ shiheng/
     infrastructure/# SQLAlchemy 模型/DB/仓库适配器
     api/           # FastAPI 组合根/路由/错误映射
     ai/            # 契约/端口/Ollama/Fake/prompts/PlanInsightService
-    evaluation/    # G1/G2 smoke 评测
+    evaluation/    # G1/G2 smoke、G4 正式评测
   alembic/         # 0001 plans、0002 ai_runs 迁移
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
-  tests/           # 36 个测试（含 API/AI 集成）
-  eval/reports/    # G1/G2 CSV/JSON
+  tests/           # 37 个后端测试（含 API/AI 集成）
+  web/             # React 19 + TS + Vite 前端、Vitest、Nginx Dockerfile
+  eval/reports/    # G1/G2/G4 CSV/JSON
 ```
 
 ## 5. 关键约束
@@ -145,15 +159,17 @@ shiheng/
 
 - 批次级“先到期先用”；目前 FEFO 是对计划总用量做批次分配，不是按天排程。
 - 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
-- 正式 AI 评测集/P95/token 成本；当前只有单次手工验证。
+- 正式 AI 评测集/P95/token 成本已完成 G4-2（21 计划 ×3）；200 家庭全量尚未开始。
 - RAG 解释、意图理解、Guardrails、偏好学习等 P1 AI 能力。
-- 前端页面、B 食堂 28 天报告、200 家庭正式评测；认证/多租户。
+- B 食堂 28 天报告、200 家庭正式评测；认证/多租户。
 
 ## 7. 下一步
 
-1. G4-2：建立可复现 AI 评测集（≥60 条），测 P50/P95、token 成本、schema 合法率、数字落地率、fallback 率、改进可行率。
-2. G5–G6：React 前端、200 家庭正式评测、P95/成本压测。
-3. 先保持确定性内核，LLM 不允许绕过 Verifier；正式评测完成前不写 AI P95/成本简历数字。
+1. G6：200 家庭 ×3 正式评测、并发/冷启动、P95/P99。
+2. B 食堂 28 天报告与一致性校验。
+3. RAG（BGE-M3 + pgvector）、意图理解、Guardrails、偏好学习等 P1 AI 能力。
+4. 前端桌面 1280 截图验收与可访问性检查。
+5. 先保持确定性内核，LLM 不允许绕过 Verifier；简历数字必须注明口径。
 
 ## 8. 相关文档
 
@@ -166,4 +182,5 @@ shiheng/
 - G2 完成记录：`../docs/g2/G2-完成记录.md`
 - G3 完成记录：`../docs/g3/G3-完成记录.md`
 - G4 完成记录：`../docs/g4/G4-完成记录.md`
+- G5 完成记录：`../docs/g5/G5-完成记录.md`
 - ADR：`../docs/adr/`

@@ -68,6 +68,12 @@ def test_health_and_households(client: TestClient) -> None:
     assert detail.json()["weekly_budget_cny"] == 500.0
     assert len(detail.json()["members"]) == 2
 
+    recipes = client.get("/api/v1/recipes")
+    assert recipes.status_code == 200
+    assert len(recipes.json()) == 22
+    assert recipes.json()[0]["name"]
+    assert recipes.json()[0]["allergens"] == sorted(recipes.json()[0]["allergens"])
+
 
 def test_generate_plan_persists_and_is_fetchable(client: TestClient) -> None:
     response = client.post("/api/v1/plans", json={"household_id": "h1"})

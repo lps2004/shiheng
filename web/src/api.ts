@@ -1,0 +1,55 @@
+import type {
+  AIRun,
+  CritiqueResult,
+  ExplanationResult,
+  HouseholdDetail,
+  HouseholdSummary,
+  ImprovementResult,
+  Plan,
+  PlanSummary,
+  Recipe,
+} from "./types";
+
+const API_BASE = "/api/v1";
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`, {
+    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+    ...init,
+  });
+  if (!response.ok) {
+    let message = `请求失败（HTTP ${response.status}）`;
+    try {
+      const body = (await response.json()) as { detail?: string };
+      if (body.detail) message = body.detail;
+    } catch {
+      // keep the status message
+    }
+    throw new Error(message);
+  }
+  return (await response.json()) as T;
+}
+
+export const api = {
+  households: () => request<HouseholdSummary[]>("/households"),
+  household: (id: string) => request<HouseholdDetail>(`/households/${id}`),
+  recipes: () => request<Recipe[]>("/recipes"),
+  history: (householdId: string) =>
+    request<PlanSummary[]>(`/households/${householdId}/plans`),
+  plan: (planId: string) => request<{ plan: Plan; verified: true }>(`/plans/${planId}`),
+  generate: (householdId: string, timeLimitS = 3) =>
+    request<{ plan: Plan; verified: true }>("/plans", {
+      method: "POST",
+      body: JSON.stringify({ household_id: householdId, time_limit_s: timeLimitS }),
+    }),
+  critique: (planId: string) =>
+    request<CritiqueResult>(`/plans/${planId}/critique`, { method: "POST" }),
+  explain: (planId: string) =>
+    request<ExplanationResult>(`/plans/${planId}/explanation`, { method: "POST" }),
+  improve: (planId: string, timeLimitS = 5) =>
+    request<ImprovementResult>(`/plans/${planId}/improve`, {
+      method: "POST",
+      body: JSON.stringify({ time_limit_s: timeLimitS }),
+    }),
+  aiRuns: (planId: string) => request<AIRun[]>(`/plans/${planId}/ai-runs`),
+};
