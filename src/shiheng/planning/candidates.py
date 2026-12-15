@@ -42,6 +42,8 @@ def excluded_reasons(
     household: Household,
     catalog: Catalog,
     portion_units: float,
+    *,
+    require_inventory: bool = True,
 ) -> tuple[str, ...]:
     reasons: list[str] = []
     allergies = set().union(*(member.allergies for member in household.members))
@@ -61,14 +63,20 @@ def excluded_reasons(
         reasons.append(f"time:{recipe.time_minutes}>{household.max_cook_minutes}")
 
     available = household.available_grams(catalog.foods)
-    for food_id, required in _required_grams(recipe, portion_units).items():
-        if required > available.get(food_id, 0.0) + 1e-9:
-            reasons.append(f"inventory:{food_id}")
+    if require_inventory:
+        for food_id, required in _required_grams(recipe, portion_units).items():
+            if required > available.get(food_id, 0.0) + 1e-9:
+                reasons.append(f"inventory:{food_id}")
 
     return tuple(reasons)
 
 
-def build_candidate_set(catalog: Catalog, household: Household) -> CandidateSet:
+def build_candidate_set(
+    catalog: Catalog,
+    household: Household,
+    *,
+    require_inventory: bool = True,
+) -> CandidateSet:
     portion_units = household_portion_units(household)
     by_meal_slot: dict[str, tuple[str, ...]] = {}
     excluded: list[ExcludedRecipe] = []
@@ -79,7 +87,13 @@ def build_candidate_set(catalog: Catalog, household: Household) -> CandidateSet:
             for recipe in catalog.recipes.values():
                 if recipe.slot != slot:
                     continue
-                reasons = excluded_reasons(recipe, household, catalog, portion_units)
+                reasons = excluded_reasons(
+                    recipe,
+                    household,
+                    catalog,
+                    portion_units,
+                    require_inventory=require_inventory,
+                )
                 if reasons:
                     excluded.append(ExcludedRecipe(recipe_id=recipe.id, reasons=reasons))
                 else:

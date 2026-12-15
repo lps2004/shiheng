@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "domain": "component_test",
   "source_type": "synthetic",
-  "description": "25 食物、8 菜谱、3 家庭、25 价格条目；用于 G1 1 天计划与 Verifier 测试",
+  "description": "25 食物、13 菜谱、3 家庭、25 价格条目；用于 G1 严格库存与 G2 7 天采购测试",
   "created_at": "2026-12-15T12:00:00+08:00",
   "created_by": "shiheng-g1",
   "generator": {
@@ -44,9 +44,9 @@
     {
       "path": "data/fixtures/recipes.json",
       "format": "json",
-      "rows": 8,
-      "bytes": 5395,
-      "sha256": "1E3F0837FF9020EBB66C0B70016742CEEA7E6CE83AD4E5C08CA9E12C3C791D34",
+      "rows": 13,
+      "bytes": 8439,
+      "sha256": "B7BC94AF80C84BE7277A0FADBA6F57486A9A1FED1E81696E95557B26B4AB7D2F",
       "schema_ref": "shiheng.catalog.models.Recipe",
       "split": "fixture",
       "contains_labels": false
@@ -72,13 +72,13 @@
       "contains_labels": false
     }
   ],
-  "row_count": 61,
+  "row_count": 66,
   "quality": {
     "missing_rate": 0.0,
     "duplicate_rate": 0.0,
     "outlier_count": 0,
     "checks": ["Pydantic schema validation passed", "all recipe ingredients exist", "all foods have prices"]
   },
-  "notes": "G1 教学 fixture；营养/价格/库存均为合成近似，不能用于简历营养结论。",
+  "notes": "G1/G2 教学 fixture；营养/价格/库存均为合成近似，不能用于简历营养结论。",
   "status": "draft"
 }

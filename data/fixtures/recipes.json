@@ -162,5 +162,98 @@
     "time_minutes": 10,
     "diet_tags": ["vegetarian", "vegan", "chinese"],
     "tags": ["side", "iron"]
+  },
+  {
+    "id": "pork_cabbage",
+    "name": "白菜炒肉片",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      { "food_id": "pork_loin", "grams": 120 },
+      { "food_id": "cabbage", "grams": 150 },
+      { "food_id": "oil", "grams": 5 },
+      { "food_id": "soy_sauce", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["猪肉切薄片，白菜切段。", "热锅下油，先炒肉片至变色，再下白菜和调味炒熟。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 20,
+    "diet_tags": ["omnivore", "chinese"],
+    "tags": ["main", "high_protein"]
+  },
+  {
+    "id": "beef_tomato",
+    "name": "番茄牛肉",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      { "food_id": "beef", "grams": 120 },
+      { "food_id": "tomato", "grams": 150 },
+      { "food_id": "oil", "grams": 5 },
+      { "food_id": "soy_sauce", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["牛肉切片，番茄切块。", "热锅下油，炒牛肉至变色，加番茄和调味小火收汁。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 25,
+    "diet_tags": ["omnivore", "chinese"],
+    "tags": ["main", "iron"]
+  },
+  {
+    "id": "cabbage_mushroom",
+    "name": "香菇白菜",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      { "food_id": "cabbage", "grams": 150 },
+      { "food_id": "mushroom", "grams": 50 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["白菜切段，香菇切片。", "热锅下油，先炒香菇，再下白菜炒软，加盐调味。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 15,
+    "diet_tags": ["vegetarian", "vegan", "chinese"],
+    "tags": ["side", "fiber"]
+  },
+  {
+    "id": "egg_fried_rice",
+    "name": "鸡蛋炒饭",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      { "food_id": "rice", "grams": 120 },
+      { "food_id": "egg", "grams": 80 },
+      { "food_id": "carrot", "grams": 30 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["米饭提前煮好放凉，鸡蛋打散。", "热锅下油，炒蛋后加米饭、胡萝卜丁翻炒调味。"],
+    "equipment": ["wok", "rice_cooker"],
+    "servings": 1,
+    "time_minutes": 15,
+    "diet_tags": ["vegetarian", "chinese"],
+    "tags": ["staple", "quick"]
+  },
+  {
+    "id": "yogurt_apple_bowl",
+    "name": "酸奶苹果燕麦碗",
+    "cuisine": "western",
+    "slot": "staple",
+    "ingredients": [
+      { "food_id": "oats", "grams": 50 },
+      { "food_id": "yogurt", "grams": 150 },
+      { "food_id": "apple", "grams": 80 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["燕麦用少量热水泡软。", "加入酸奶和苹果丁拌匀。"],
+    "equipment": ["pot"],
+    "servings": 1,
+    "time_minutes": 8,
+    "diet_tags": ["vegetarian", "western"],
+    "tags": ["staple", "breakfast", "calcium"]
   }
 ]

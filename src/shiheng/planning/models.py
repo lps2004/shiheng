@@ -24,6 +24,66 @@ class PlanItem(BaseModel):
     cost_cents: int = Field(ge=0)
 
 
+class GroceryItem(BaseModel):
+    """One food line in a grocery list.
+
+    ``purchase_g`` is the actual retail amount bought: it is always a whole
+    number of packs. ``waste_g`` is pack-rounding surplus only; edible pantry
+    stock left after the week is not counted as waste.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    food_id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    category: str = Field(min_length=1)
+    required_g: float = Field(ge=0)
+    stock_g: float = Field(ge=0)
+    purchase_g: float = Field(ge=0)
+    pack_count: int = Field(ge=0)
+    pack_size_g: float = Field(gt=0)
+    pack_price_cents: int = Field(ge=0)
+    cost_cents: int = Field(ge=0)
+    waste_g: float = Field(ge=0)
+
+
+class GroceryList(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    items: tuple[GroceryItem, ...] = ()
+    total_cost_cents: int = Field(ge=0)
+    budget_cents: int = Field(ge=0)
+    within_budget: bool
+    currency: str = "CNY"
+
+    @property
+    def total_cost_cny(self) -> float:
+        return self.total_cost_cents / 100.0
+
+
+class PlanChange(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    day: int = Field(ge=1, le=28)
+    meal: MealType
+    slot: SlotType
+    old_recipe_id: str | None = None
+    new_recipe_id: str | None = None
+
+
+class PlanDiff(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    from_version: int = Field(ge=1)
+    to_version: int = Field(ge=1)
+    changes: tuple[PlanChange, ...] = ()
+    cost_delta_cents: int = 0
+
+    @property
+    def is_empty(self) -> bool:
+        return not self.changes and self.cost_delta_cents == 0
+
+
 class PlanDay(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -48,6 +108,9 @@ class Plan(BaseModel):
     solve_ms: int = Field(ge=0)
     solver: str = "ortools-cp-sat"
     solver_version: str = "fixture"
+    version: int = Field(default=1, ge=1)
+    parent_plan_id: str | None = None
+    grocery: GroceryList | None = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     @property

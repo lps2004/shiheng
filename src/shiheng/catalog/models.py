@@ -141,6 +141,13 @@ class PriceEntry(BaseModel):
     package_grams: float = Field(default=500, gt=0)
     supplier: str = "fixture"
 
+    @property
+    def pack_price_cents(self) -> int:
+        """Price of one retail pack, rounded to cents."""
+        return to_cents(
+            self.price_per_kg_cny * Decimal(str(self.package_grams / 1000.0))
+        )
+
 
 class InventoryLot(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -183,14 +190,29 @@ class Household(BaseModel):
     def daily_budget_cents(self) -> int:
         return to_cents(self.weekly_budget_cny / Decimal(7))
 
-    def available_grams(self, foods: dict[str, FoodItem]) -> dict[str, float]:
-        """Available grams per food from non-expired lots.
+    @property
+    def weekly_budget_cents(self) -> int:
+        return to_cents(self.weekly_budget_cny)
+
+    @property
+    def weekly_budget_with_tolerance_cents(self) -> int:
+        """Weekly budget plus the 3% planning tolerance from the requirements."""
+        return self.weekly_budget_cents * 103 // 100
+
+    def available_grams(
+        self,
+        foods: dict[str, FoodItem],
+        *,
+        min_shelf_life_days: int = 0,
+    ) -> dict[str, float]:
+        """Available grams per food from lots with enough remaining shelf life.
 
         G1 uses a strict inventory model: only what is already in stock can be
-        planned. Purchasing/grocery gaps move to G2.
+        planned. G2 passes ``min_shelf_life_days=1`` so lots that expire before
+        the first planned day do not enter the pool.
         """
         result: dict[str, float] = {food_id: 0.0 for food_id in foods}
         for lot in self.inventory:
-            if lot.expires_in_days >= 0:
+            if lot.expires_in_days >= min_shelf_life_days:
                 result[lot.food_id] = result.get(lot.food_id, 0.0) + lot.grams
         return result

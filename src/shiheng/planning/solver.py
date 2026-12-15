@@ -1,7 +1,12 @@
-"""CP-SAT one-day planner with deterministic fallbacks."""
+"""CP-SAT planner.
+
+G1: one day, strict pantry stock (no purchasing).
+G2: seven days, pantry stock + retail-pack purchasing, grocery list.
+"""
 
 from __future__ import annotations
 
+import math
 import time
 from collections import defaultdict
 from uuid import uuid4
@@ -15,6 +20,8 @@ from shiheng.planning.models import (
     MEALS,
     SLOTS,
     CandidateSet,
+    GroceryItem,
+    GroceryList,
     MealType,
     Plan,
     PlanDay,
@@ -32,7 +39,9 @@ def _cost_cents(catalog: Catalog, recipe_id: str, portion_units: float) -> int:
 def _diagnose_infeasible(
     catalog: Catalog,
     candidates: CandidateSet,
-    daily_budget_cents: int,
+    budget_cents: int,
+    *,
+    days: int,
 ) -> list[Violation]:
     violations: list[Violation] = []
     for key in candidates.empty_slots():
@@ -52,13 +61,13 @@ def _diagnose_infeasible(
                         _cost_cents(catalog, recipe_id, candidates.portion_units)
                         for recipe_id in ids
                     )
-        if min_cost > daily_budget_cents:
+        if min_cost * days > budget_cents:
             violations.append(
                 Violation(
                     code="BUDGET_TOO_LOW",
-                    message="minimum-cost combination exceeds daily budget",
-                    limit=float(daily_budget_cents),
-                    actual=float(min_cost),
+                    message="minimum-cost combination exceeds budget",
+                    limit=float(budget_cents),
+                    actual=float(min_cost * days),
                 )
             )
     if not violations:
@@ -71,94 +80,178 @@ def _diagnose_infeasible(
     return violations
 
 
-def plan_one_day(
+def _pack_upper_bound(
+    catalog: Catalog,
+    food_id: str,
+    portion_units: float,
+    stock_g: float,
+    total_slots: int,
+) -> int:
+    max_recipe_grams = 0.0
+    for recipe in catalog.recipes.values():
+        for ingredient in recipe.ingredients:
+            if ingredient.food_id == food_id:
+                max_recipe_grams = max(
+                    max_recipe_grams,
+                    ingredient.grams * portion_units / recipe.servings,
+                )
+    max_usage = max_recipe_grams * total_slots
+    if max_usage <= stock_g + 1e-9:
+        return 0
+    price = catalog.prices[food_id]
+    return math.ceil((max_usage - stock_g) / price.package_grams) + 1
+
+
+def _solve(
     catalog: Catalog,
     household_id: str,
     *,
-    time_limit_s: float = 10.0,
-    workers: int = 8,
+    days: int,
+    allow_purchase: bool,
+    time_limit_s: float,
+    workers: int,
 ) -> Plan:
     household = catalog.household(household_id)
-    candidates = build_candidate_set(catalog, household)
+    candidates = build_candidate_set(
+        catalog,
+        household,
+        require_inventory=not allow_purchase,
+    )
+    budget_cents = (
+        household.weekly_budget_with_tolerance_cents
+        if allow_purchase
+        else household.daily_budget_cents
+    )
     if candidates.empty_slots():
         raise InfeasibleError(
             "candidate set has empty slots",
-            _diagnose_infeasible(catalog, candidates, household.daily_budget_cents),
+            _diagnose_infeasible(
+                catalog,
+                candidates,
+                budget_cents,
+                days=days,
+            ),
         )
 
     model = cp_model.CpModel()
-    x: dict[tuple[MealType, SlotType, str], cp_model.IntVar] = {}
-    cost_terms: list[cp_model.LinearExpr] = []
+    x: dict[tuple[int, MealType, SlotType, str], cp_model.IntVar] = {}
+    item_cost_terms: list[cp_model.LinearExpr] = []
+    total_slots = days * len(MEALS) * len(SLOTS)
 
-    for meal in MEALS:
-        for slot in SLOTS:
-            ids = candidates.candidates(meal, slot)
-            if not ids:
-                raise InfeasibleError(
-                    f"no candidates for {meal}:{slot}",
-                    [Violation(code="NO_CANDIDATE", message=f"no candidate for {meal}:{slot}")],
-                )
-            vars_for_slot = []
-            for recipe_id in ids:
-                var = model.NewBoolVar(f"x_{meal}_{slot}_{recipe_id}")
-                x[(meal, slot, recipe_id)] = var
-                vars_for_slot.append(var)
-                cost_terms.append(
-                    var * _cost_cents(catalog, recipe_id, candidates.portion_units)
-                )
-            model.AddExactlyOne(vars_for_slot)
+    for day in range(1, days + 1):
+        for meal in MEALS:
+            for slot in SLOTS:
+                ids = candidates.candidates(meal, slot)
+                if not ids:
+                    raise InfeasibleError(
+                        f"no candidates for {meal}:{slot}",
+                        [
+                            Violation(
+                                code="NO_CANDIDATE",
+                                message=f"no candidate for {meal}:{slot}",
+                            )
+                        ],
+                    )
+                vars_for_slot = []
+                for recipe_id in ids:
+                    var = model.NewBoolVar(f"x_{day}_{meal}_{slot}_{recipe_id}")
+                    x[(day, meal, slot, recipe_id)] = var
+                    vars_for_slot.append(var)
+                    item_cost_terms.append(
+                        var * _cost_cents(catalog, recipe_id, candidates.portion_units)
+                    )
+                model.AddExactlyOne(vars_for_slot)
 
-    # Budget: one-day share of the weekly budget.
-    model.Add(sum(cost_terms) <= household.daily_budget_cents)
-
-    # Inventory: strict G1 model. Every ingredient must be covered by stock.
-    available = household.available_grams(catalog.foods)
+    # Food usage, expressed in grams x10 to keep CP-SAT integral.
     usage_by_food: dict[str, list[cp_model.LinearExpr]] = defaultdict(list)
-    for (_meal, _slot, recipe_id), var in x.items():
+    for (_day, _meal, _slot, recipe_id), var in x.items():
         recipe = catalog.recipe(recipe_id)
         factor = candidates.portion_units / recipe.servings
         for ingredient in recipe.ingredients:
             grams_x10 = round(ingredient.grams * factor * 10)
             usage_by_food[ingredient.food_id].append(var * grams_x10)
-    for food_id, usage_terms in usage_by_food.items():
-        model.Add(sum(usage_terms) <= round(available.get(food_id, 0.0) * 10))
 
-    # Nutrition: every member's daily totals must fit the target window.
+    stock = household.available_grams(
+        catalog.foods,
+        min_shelf_life_days=1 if allow_purchase else 0,
+    )
+
+    pack_vars: dict[str, cp_model.IntVar] = {}
+    total_cost_expr: cp_model.LinearExpr | int
+    if allow_purchase:
+        cost_terms: list[cp_model.LinearExpr] = []
+        for food_id, usage_terms in usage_by_food.items():
+            price = catalog.prices[food_id]
+            max_packs = _pack_upper_bound(
+                catalog,
+                food_id,
+                candidates.portion_units,
+                stock.get(food_id, 0.0),
+                total_slots,
+            )
+            packs = model.NewIntVar(0, max_packs, f"packs_{food_id}")
+            pack_vars[food_id] = packs
+            model.Add(
+                sum(usage_terms)
+                <= round(stock.get(food_id, 0.0) * 10)
+                + packs * round(price.package_grams * 10)
+            )
+            cost_terms.append(packs * price.pack_price_cents)
+        total_cost_expr = sum(cost_terms)
+        model.Add(total_cost_expr <= budget_cents)
+    else:
+        for food_id, usage_terms in usage_by_food.items():
+            model.Add(
+                sum(usage_terms) <= round(stock.get(food_id, 0.0) * 10)
+            )
+        total_cost_expr = sum(item_cost_terms)
+        model.Add(total_cost_expr <= budget_cents)
+
+    # Nutrition: every member, every day, every nutrient window.
     targets = targets_for_household(household)
-    for _member_id, member_target in targets.items():
-        target = member_target.target
-        factor = member_target.portion_factor
-        nutrients = {
-            "energy": ("energy_kcal", target.energy_min_kcal, target.energy_max_kcal),
-            "protein": ("protein_g", target.protein_min_g, None),
-            "fat": ("fat_g", target.fat_min_g, target.fat_max_g),
-            "carbs": ("carbs_g", target.carbs_min_g, target.carbs_max_g),
-            "sodium": ("sodium_mg", None, target.sodium_max_mg),
-            "calcium": ("calcium_mg", target.calcium_min_mg, None),
-            "iron": ("iron_mg", target.iron_min_mg, None),
-            "vitamin_c": ("vitamin_c_mg", target.vitamin_c_min_mg, None),
-        }
-        for _label, (attr, low, high) in nutrients.items():
-            nutrient_terms: list[cp_model.LinearExpr] = []
-            for (_meal, _slot, recipe_id), var in x.items():
-                snapshot = catalog.recipe_nutrients_per_serving(recipe_id)
-                value = getattr(snapshot, attr) * factor * NUTRIENT_SCALE
-                nutrient_terms.append(var * round(value))
-            if low is not None:
-                model.Add(sum(nutrient_terms) >= round(low * NUTRIENT_SCALE))
-            if high is not None:
-                model.Add(sum(nutrient_terms) <= round(high * NUTRIENT_SCALE))
+    for day in range(1, days + 1):
+        for _member_id, member_target in targets.items():
+            target = member_target.target
+            factor = member_target.portion_factor
+            nutrients = {
+                "energy": ("energy_kcal", target.energy_min_kcal, target.energy_max_kcal),
+                "protein": ("protein_g", target.protein_min_g, None),
+                "fat": ("fat_g", target.fat_min_g, target.fat_max_g),
+                "carbs": ("carbs_g", target.carbs_min_g, target.carbs_max_g),
+                "sodium": ("sodium_mg", None, target.sodium_max_mg),
+                "calcium": ("calcium_mg", target.calcium_min_mg, None),
+                "iron": ("iron_mg", target.iron_min_mg, None),
+                "vitamin_c": ("vitamin_c_mg", target.vitamin_c_min_mg, None),
+            }
+            for _label, (attr, low, high) in nutrients.items():
+                nutrient_terms: list[cp_model.LinearExpr] = []
+                for (_day, _meal, _slot, recipe_id), var in x.items():
+                    if _day != day:
+                        continue
+                    snapshot = catalog.recipe_nutrients_per_serving(recipe_id)
+                    value = getattr(snapshot, attr) * factor * NUTRIENT_SCALE
+                    nutrient_terms.append(var * round(value))
+                if low is not None:
+                    model.Add(
+                        sum(nutrient_terms)
+                        >= math.ceil((low + 0.1) * NUTRIENT_SCALE)
+                    )
+                if high is not None:
+                    model.Add(
+                        sum(nutrient_terms)
+                        <= math.floor((high - 0.1) * NUTRIENT_SCALE)
+                    )
 
-    # Variety: main/side at most twice; staple at most three times.
+    # Variety: weekly repeat caps. G1 keeps the tighter one-day caps.
     by_recipe: dict[str, list[cp_model.IntVar]] = defaultdict(list)
-    for (_meal, _slot, recipe_id), var in x.items():
+    for (_day, _meal, _slot, recipe_id), var in x.items():
         by_recipe[recipe_id].append(var)
     for recipe_id, vars_for_recipe in by_recipe.items():
         slot = catalog.recipe(recipe_id).slot
-        limit = 3 if slot == "staple" else 2
+        limit = (3 if slot == "staple" else 2) if days == 1 else total_slots
         model.Add(sum(vars_for_recipe) <= limit)
 
-    model.Minimize(sum(cost_terms))
+    model.Minimize(total_cost_expr)
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_s
@@ -170,34 +263,130 @@ def plan_one_day(
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         raise InfeasibleError(
             f"CP-SAT status: {solver.StatusName(status)}",
-            _diagnose_infeasible(catalog, candidates, household.daily_budget_cents),
+            _diagnose_infeasible(
+                catalog,
+                candidates,
+                budget_cents,
+                days=days,
+            ),
         )
 
-    items: list[PlanItem] = []
-    for meal in MEALS:
-        for slot in SLOTS:
-            for recipe_id in candidates.candidates(meal, slot):
-                if solver.Value(x[(meal, slot, recipe_id)]) == 1:
-                    items.append(
-                        PlanItem(
-                            meal=meal,
-                            slot=slot,
-                            recipe_id=recipe_id,
-                            servings=candidates.portion_units,
-                            cost_cents=_cost_cents(
-                                catalog, recipe_id, candidates.portion_units
-                            ),
+    plan_days: list[PlanDay] = []
+    for day in range(1, days + 1):
+        items: list[PlanItem] = []
+        for meal in MEALS:
+            for slot in SLOTS:
+                for recipe_id in candidates.candidates(meal, slot):
+                    if solver.Value(x[(day, meal, slot, recipe_id)]) == 1:
+                        items.append(
+                            PlanItem(
+                                meal=meal,
+                                slot=slot,
+                                recipe_id=recipe_id,
+                                servings=candidates.portion_units,
+                                cost_cents=_cost_cents(
+                                    catalog, recipe_id, candidates.portion_units
+                                ),
+                            )
                         )
-                    )
-                    break
+                        break
+        plan_days.append(PlanDay(day=day, items=items))
 
-    total_cost = sum(item.cost_cents for item in items)
+    grocery: GroceryList | None = None
+    if allow_purchase:
+        # Compute exact usage from the selected items. CP-SAT works in 0.1g
+        # units; the grocery list must match the verifier's floating-point
+        # recomputation, not the rounded model units.
+        used_exact: dict[str, float] = defaultdict(float)
+        for plan_day in plan_days:
+            for item in plan_day.items:
+                recipe = catalog.recipe(item.recipe_id)
+                factor = item.servings / recipe.servings
+                for ingredient in recipe.ingredients:
+                    used_exact[ingredient.food_id] += ingredient.grams * factor
+
+        grocery_items: list[GroceryItem] = []
+        for food_id, required_g in used_exact.items():
+            packs = solver.Value(pack_vars[food_id])
+            food = catalog.food(food_id)
+            price = catalog.prices[food_id]
+            purchase_g = packs * price.package_grams
+            stock_g = stock.get(food_id, 0.0)
+            grocery_items.append(
+                GroceryItem(
+                    food_id=food_id,
+                    name=food.name,
+                    category=food.category,
+                    required_g=round(required_g, 3),
+                    stock_g=round(stock_g, 3),
+                    purchase_g=round(purchase_g, 3),
+                    pack_count=packs,
+                    pack_size_g=price.package_grams,
+                    pack_price_cents=price.pack_price_cents,
+                    cost_cents=packs * price.pack_price_cents,
+                    waste_g=round(
+                        max(
+                            0.0,
+                            purchase_g - max(0.0, required_g - stock_g),
+                        ),
+                        3,
+                    ),
+                )
+            )
+        grocery_items.sort(key=lambda item: (item.category, item.name))
+        total_cost = sum(item.cost_cents for item in grocery_items)
+        grocery = GroceryList(
+            items=tuple(grocery_items),
+            total_cost_cents=total_cost,
+            budget_cents=household.weekly_budget_cents,
+            within_budget=total_cost <= budget_cents,
+        )
+    else:
+        total_cost = sum(item.cost_cents for day in plan_days for item in day.items)
+
     return Plan(
         id=f"plan-{household.id}-{uuid4().hex[:8]}",
         household_id=household.id,
-        days=[PlanDay(day=1, items=items)],
+        days=plan_days,
         status="optimal" if status == cp_model.OPTIMAL else "feasible",
         total_cost_cents=total_cost,
         solve_ms=solve_ms,
         solver_version=getattr(cp_model, "__version__", "ortools"),
+        grocery=grocery,
+    )
+
+
+def plan_one_day(
+    catalog: Catalog,
+    household_id: str,
+    *,
+    time_limit_s: float = 10.0,
+    workers: int = 8,
+) -> Plan:
+    """G1 behavior: one day, strict pantry stock, no purchase."""
+    return _solve(
+        catalog,
+        household_id,
+        days=1,
+        allow_purchase=False,
+        time_limit_s=time_limit_s,
+        workers=workers,
+    )
+
+
+def plan_week(
+    catalog: Catalog,
+    household_id: str,
+    *,
+    time_limit_s: float = 8.0,
+    workers: int = 1,
+) -> Plan:
+    """G2 behavior: seven days, pantry + retail-pack purchasing."""
+    return _solve(
+        catalog,
+        household_id,
+        days=7,
+        allow_purchase=True,
+        time_limit_s=time_limit_s,
+        workers=workers,
     )

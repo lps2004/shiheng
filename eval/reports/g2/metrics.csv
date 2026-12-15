@@ -1,0 +1,11 @@
+variant,household_id,stock_factor,status,passed,cost_cny,budget_cny,within_budget,solve_ms,days,item_count,grocery_items,purchased_items,waste_g,violation_codes
+h1-stock03,h1,0.03,feasible,True,194.0,500.0,True,5003,7,63,18,9,1826.1,
+h1-stock05,h1,0.05,feasible,True,152.5,500.0,True,5000,7,63,20,8,2811.6,
+h1-stock08,h1,0.08,feasible,True,100.0,500.0,True,5002,7,63,20,6,4323.0,
+h1-stock12,h1,0.12,feasible,True,26.0,500.0,True,5011,7,63,21,3,436.1,
+h2-stock03,h2,0.03,feasible,True,439.0,700.0,True,5001,7,63,20,13,5101.7,
+h2-stock05,h2,0.05,feasible,True,276.0,700.0,True,5000,7,63,20,10,1866.6,
+h2-stock08,h2,0.08,feasible,True,274.0,700.0,True,5001,7,63,20,9,4996.0,
+h3-stock03,h3,0.03,feasible,True,570.0,900.0,True,5001,7,63,12,10,5922.6,
+h3-stock05,h3,0.05,feasible,True,511.5,900.0,True,5001,7,63,14,9,5976.8,
+h3-stock08,h3,0.08,feasible,True,418.5,900.0,True,5001,7,63,14,8,1933.7,
