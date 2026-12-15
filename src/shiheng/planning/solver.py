@@ -339,7 +339,7 @@ def _solve(
             items=tuple(grocery_items),
             total_cost_cents=total_cost,
             budget_cents=household.weekly_budget_cents,
-            within_budget=total_cost <= budget_cents,
+            within_budget=total_cost <= household.weekly_budget_with_tolerance_cents,
         )
     else:
         total_cost = sum(item.cost_cents for day in plan_days for item in day.items)
