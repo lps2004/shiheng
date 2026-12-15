@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
 
-NUTRIENT_SCALE = 10
+NUTRIENT_SCALE = 100
 GRAMS_PER_KG = 1000
 KCAL_PER_GRAM_FAT = 9.0
 KCAL_PER_GRAM_PROTEIN = 4.0

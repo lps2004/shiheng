@@ -31,6 +31,13 @@ from shiheng.planning.models import (
 from shiheng.shared.errors import InfeasibleError, Violation
 from shiheng.shared.units import NUTRIENT_SCALE
 
+# CP-SAT works in 0.1 g units. The verifier recomputes from the persisted
+# recipe quantities and applies a 0.05 g rounding tolerance, so no global
+# purchase buffer is needed: buffering every ingredient by a fixed amount made
+# tight-budget households infeasible by forcing whole extra packs.
+GRAM_SCALE = 10
+PACK_ROUNDING_BUFFER_G = 0.0
+
 
 def _cost_cents(catalog: Catalog, recipe_id: str, portion_units: float) -> int:
     return catalog.recipe_cost_cents(recipe_id, portion_units)
@@ -189,14 +196,14 @@ def _solve(
                     )
                 model.Add(x[(day, item.meal, item.slot, item.recipe_id)] == 1)
 
-    # Food usage, expressed in grams x10 to keep CP-SAT integral.
+    # Food usage, expressed in 0.1 g units to keep CP-SAT integral.
     usage_by_food: dict[str, list[cp_model.LinearExpr]] = defaultdict(list)
     for (_day, _meal, _slot, recipe_id), var in x.items():
         recipe = catalog.recipe(recipe_id)
         factor = candidates.portion_units / recipe.servings
         for ingredient in recipe.ingredients:
-            grams_x10 = round(ingredient.grams * factor * 10)
-            usage_by_food[ingredient.food_id].append(var * grams_x10)
+            grams_scaled = round(ingredient.grams * factor * GRAM_SCALE)
+            usage_by_food[ingredient.food_id].append(var * grams_scaled)
 
     stock = household.available_grams(
         catalog.foods,
@@ -220,8 +227,9 @@ def _solve(
             pack_vars[food_id] = packs
             model.Add(
                 sum(usage_terms)
-                <= round(stock.get(food_id, 0.0) * 10)
-                + packs * round(price.package_grams * 10)
+                <= round(stock.get(food_id, 0.0) * GRAM_SCALE)
+                + packs * round(price.package_grams * GRAM_SCALE)
+                - round(PACK_ROUNDING_BUFFER_G * GRAM_SCALE)
             )
             cost_terms.append(packs * price.pack_price_cents)
         total_cost_expr = sum(cost_terms)
@@ -229,7 +237,7 @@ def _solve(
     else:
         for food_id, usage_terms in usage_by_food.items():
             model.Add(
-                sum(usage_terms) <= round(stock.get(food_id, 0.0) * 10)
+                sum(usage_terms) <= round(stock.get(food_id, 0.0) * GRAM_SCALE)
             )
         total_cost_expr = sum(item_cost_terms)
         model.Add(total_cost_expr <= budget_cents)
@@ -325,16 +333,18 @@ def _solve(
 
     grocery: GroceryList | None = None
     if allow_purchase:
-        # Compute exact usage from the selected items. CP-SAT works in 0.1g
-        # units; the grocery list must match the verifier's floating-point
-        # recomputation, not the rounded model units.
+        # Compute usage on the same 0.1 g grid the solver used for the pack
+        # constraint. Using unrounded floats here can make the verifier see a
+        # sub-gram purchase shortfall that the integer model already covered.
         used_exact: dict[str, float] = defaultdict(float)
         for plan_day in plan_days:
             for item in plan_day.items:
                 recipe = catalog.recipe(item.recipe_id)
                 factor = item.servings / recipe.servings
                 for ingredient in recipe.ingredients:
-                    used_exact[ingredient.food_id] += ingredient.grams * factor
+                    used_exact[ingredient.food_id] += (
+                        round(ingredient.grams * factor * GRAM_SCALE) / GRAM_SCALE
+                    )
 
         grocery_items: list[GroceryItem] = []
         for food_id, required_g in used_exact.items():

@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1–G5）
+# 食衡 · shiheng（G1–G6）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器已跑通；B 食堂 28 天报告、200 家庭全量评测未开始。**
-代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`，G3 提交 `bbbbc1a`；G4 提交见最新记录；G5 前端改动待提交。
+当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测均已完成；B 食堂 28 天报告未开始。**
+代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`，G3 提交 `bbbbc1a`，G4 提交见最新记录，G5 提交 `1c60fe1`；G6 改动待提交。
 
 ---
 
@@ -24,6 +24,7 @@
 - G4：Ollama `qwen2.5:7b` 真实评审（Critic）、解释、改进提议；改进提议必须经 CP-SAT 重规划和独立 Verifier 才落库；每次 AI 调用写 `ai_runs` 轨迹。
 - AI 失败兜底：LLM 不可用/非法 JSON/数字不落地时返回规则兜底或模板解释，不返回违规计划；改进提议不可行时保留原计划。
 - G5：React 19 + TS + Vite 前端；家庭选择、7 天餐表、采购清单、AI 评审/解释/改进、版本历史、AI 运行轨迹；Nginx 生产容器反代 `/api`。
+- G6：200 个固定 seed 合成家庭 ×3 轮 = 600 次；常规集 97.78%、边界集 55.33%、整体 87.17%；过敏原违规 0、预算内 100%；成功计划 P50 5.9s / P95 6.7s / P99 7.0s。
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -48,6 +49,12 @@ cd C:\Users\lps\Desktop\项目\食衡\shiheng
 
 # G2 smoke（10 场景 × 7 天，约 50 秒）
 .\.venv\Scripts\python.exe -m shiheng.evaluation.g2_smoke
+
+# G6 全量评测（200 户 ×3，约 15 分钟，4 进程）
+.\.venv\Scripts\python.exe -m shiheng.evaluation.g6_eval `
+  --count 200 --edge-count 50 --repeats 3 `
+  --time-limit 5 --solver-workers 8 --jobs 4 `
+  --out eval/reports/g6
 
 # G3 API（本地 SQLite，默认自动建表）
 .\.venv\Scripts\uvicorn.exe shiheng.api.main:app --reload --port 8000
@@ -92,9 +99,9 @@ docker compose up -d --build web
 
 ### G2：7 天 × 10 个家庭场景
 
-- 10/10 通过；硬约束违规 0；全部在周预算 ×1.03 内。
-- 成本范围 ¥6.0–¥714.5；采购食材 1–16 个。
-- 求解耗时 5.02–5.07s（5s 上限 + 8 workers；状态为 feasible，不是最优证明）。
+- 10/10 通过；硬约束违规 0；全部在周预算 ×1.03 内（当前 0.1g 求解精度、无全局采购缓冲的回归结果）。
+- 成本范围 ¥6.0–¥684.5；采购食材 1–15 个。
+- 求解耗时 4.94–5.04s（5s 上限 + 8 workers；状态为 feasible，不是最优证明）。
 - 严格多样性上限：主菜 ≤4、配菜 ≤6、主食 ≤7；低库存三家庭分别出现 18/17/15 个独特菜谱。
 - 10 个场景 = 3 个基础家庭 × 不同库存系数，不是 10 个独立家庭。
 
@@ -112,16 +119,33 @@ docker compose up -d --build web
 - 本地 Ollama 无按 token 账单；只报告 token，不写单次 ¥ 成本。
 - 若完整排除提议不可行，自动回退到单菜排除；单菜仍不可行则保留原计划并返回 `applied=false`。
 
+### G6：200 合成家庭 ×3 正式评测
+
+| 指标 | 总体 | 常规 test（150 户） | 边界 edge（50 户） |
+|---|---:|---:|---:|
+| 运行次数 | 600 | 450 | 150 |
+| 通过 | 523（87.17%） | 440（97.78%） | 83（55.33%） |
+| 过敏原违规 | 0 | 0 | 0 |
+| 预算内 | 100% | 100% | 100% |
+| 端到端 P50 | 5941 ms | 5966.5 ms | 5770 ms |
+| 端到端 P95 | 6684.9 ms | 6707.15 ms | 6522.1 ms |
+| 端到端 P99 | 7003 ms | 7009.71 ms | 6616.52 ms |
+
+- 数据：固定 seed `20261215`，150 test + 50 edge；合成家庭，不是真实用户数据；22 菜谱池；不注入 egg 过敏/pescatarian/vegetarian。
+- 失败：8 次硬约束不可行、69 次 5s 求解超时；0 次 Verifier 判违规、0 次返回违规计划。
+- 关键修复：`NUTRIENT_SCALE=100`；`GRAM_SCALE=10` + 不设全局采购缓冲；Solver 与 Verifier 统一按 0.1g 网格复算，解决 `GROCERY_PURCHASE_SHORT` 边界差。
+- 证据：`eval/reports/g6/summary.json`、`metrics.csv`、`manifest.json`；记录：`docs/g6/G6-完成记录.md`。
+
 ### 质量门禁
 
-- 测试：37 passed；前端 3 个测试文件 / 7 个用例通过。
+- 测试：40 passed；前端 3 个测试文件 / 7 个用例通过。
 - 覆盖率：总 90%；nutrition 100%、verifier 87%、solver 94%、plan_repository 100%。
 - Ruff：all checks passed。
-- mypy：50 source files，no issues。
+- mypy：52 source files，no issues。
 - 数据：`data/fixtures/manifest.json`（synthetic，status=draft）。
 - 部署：`docker compose ps` 三个容器；Postgres 表 `plans`、`ai_runs`、`alembic_version` 已创建；`shiheng-web-1` 在 5174 提供生产页面。
 
-> G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；简历数字必须注明缓存路径与模型。
+> G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；上述数字测于 G6 求解精度改动前，当前代码未重跑 G4。简历数字必须注明模型、缓存路径与版本。
 
 ## 4. 目录
 
@@ -137,12 +161,12 @@ shiheng/
     infrastructure/# SQLAlchemy 模型/DB/仓库适配器
     api/           # FastAPI 组合根/路由/错误映射
     ai/            # 契约/端口/Ollama/Fake/prompts/PlanInsightService
-    evaluation/    # G1/G2 smoke、G4 正式评测
+    evaluation/    # G1/G2 smoke、G4 正式评测、G6 200 家庭生成器/评测
   alembic/         # 0001 plans、0002 ai_runs 迁移
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
-  tests/           # 37 个后端测试（含 API/AI 集成）
+  tests/           # 40 个后端测试（含 API/AI/G6 生成器测试）
   web/             # React 19 + TS + Vite 前端、Vitest、Nginx Dockerfile
-  eval/reports/    # G1/G2/G4 CSV/JSON
+  eval/reports/    # G1/G2/G4/G6 CSV/JSON
 ```
 
 ## 5. 关键约束

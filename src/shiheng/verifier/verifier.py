@@ -24,6 +24,11 @@ from shiheng.planning.models import (
 )
 from shiheng.shared.errors import Violation
 
+# Must match the solver's 0.1 g integer grid. The verifier rounds each
+# ingredient contribution before summing so grocery coverage is checked on the
+# same arithmetic the pack constraint used.
+_GRAM_SCALE = 10
+
 
 class VerificationReport(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -85,7 +90,9 @@ def _used_grams(catalog: Catalog, items: list[PlanItem]) -> dict[str, float]:
         recipe = catalog.recipe(item.recipe_id)
         factor = item.servings / recipe.servings
         for ingredient in recipe.ingredients:
-            used[ingredient.food_id] += ingredient.grams * factor
+            used[ingredient.food_id] += (
+                round(ingredient.grams * factor * _GRAM_SCALE) / _GRAM_SCALE
+            )
     return dict(used)
 
 
@@ -182,7 +189,9 @@ def _check_grocery(
                 limit=purchased,
                 actual=item.purchase_g,
             )
-        if used_g > item.stock_g + item.purchase_g + 1e-6:
+        # Recipe quantities are solved on a 0.1 g grid; allow half a grid step
+        # for float recomputation. A real shortage (whole grams) still fails.
+        if used_g > item.stock_g + item.purchase_g + 0.05:
             _add(
                 violations,
                 "GROCERY_PURCHASE_SHORT",

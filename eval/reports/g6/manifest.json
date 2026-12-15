@@ -1,0 +1,6341 @@
+{
+  "synthetic": true,
+  "seed": 20261215,
+  "count": 200,
+  "edge_count": 50,
+  "repeats": 3,
+  "time_limit_s": 5.0,
+  "solver_workers": 8,
+  "jobs": 4,
+  "splits": {
+    "test": 150,
+    "edge": 50
+  },
+  "households": [
+    {
+      "id": "eval-001",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0836,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 560.64,
+      "members": 2,
+      "allergies": [
+        "milk"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-002",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0449,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 716.26,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-003",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1031.3,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-004",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.026,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 594.53,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-005",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-006",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0843,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1113.93,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-007",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 561.71,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-008",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0258,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-009",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0958,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1112.81,
+      "members": 6,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-010",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0507,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 433.02,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-011",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 859.1,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-012",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0376,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1068.17,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-013",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0905,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 583.74,
+      "members": 2,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-014",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 840.92,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-015",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0791,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 986.57,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-016",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-017",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0284,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 735.16,
+      "members": 4,
+      "allergies": [
+        "fish"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-018",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-019",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1115,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-020",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1125,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 874.38,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-021",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0821,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 939.08,
+      "members": 6,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-022",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0706,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 607.56,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-023",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-024",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.072,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-025",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0528,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-026",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.057,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 869.72,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-027",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1115.28,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-028",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0508,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 582.41,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-029",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0242,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 811.66,
+      "members": 4,
+      "allergies": [
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-030",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0613,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-031",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1093,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 516.99,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-032",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0839,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 795.41,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-033",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1043.78,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-034",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-035",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 847.66,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-036",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1069,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 940.82,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-037",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0434,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 608.61,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-038",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 785.56,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-039",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 962.06,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-040",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0484,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 595.39,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-041",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0259,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 747.23,
+      "members": 4,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-042",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0908,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-043",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0577,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 557.02,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-044",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1084,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-045",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 949.82,
+      "members": 6,
+      "allergies": [
+        "fish"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-046",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0316,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 577.87,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-047",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 839.02,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-048",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-049",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0553,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 523.61,
+      "members": 2,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-050",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0618,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 786.68,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-051",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.036,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1011.01,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-052",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0759,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 544.33,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-053",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0266,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 840.29,
+      "members": 4,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-054",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1004.88,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-055",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0612,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 520.66,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-056",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-057",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1081.37,
+      "members": 6,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-058",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 456.52,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-059",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-060",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0381,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1100.09,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-061",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 592.09,
+      "members": 2,
+      "allergies": [
+        "milk"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-062",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0321,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-063",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 936.38,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-064",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1186,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 537.54,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-065",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0755,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 764.66,
+      "members": 4,
+      "allergies": [
+        "fish"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-066",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0551,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1001.48,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-067",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 550.93,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-068",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 727.18,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-069",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0532,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1060.19,
+      "members": 6,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-070",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 572.73,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-071",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0857,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 730.28,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-072",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-073",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 579.55,
+      "members": 2,
+      "allergies": [
+        "fish"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-074",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1086,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 870.87,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-075",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-076",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 533.59,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-077",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0811,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 744.81,
+      "members": 4,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-078",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1110.43,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-079",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0712,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 551.27,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-080",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0774,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 797.8,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-081",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0558,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1117.32,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-082",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0507,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 545.29,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-083",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0874,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-084",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0771,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 999.83,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-085",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0825,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 569.62,
+      "members": 2,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-086",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 702.03,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-087",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0716,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 974.93,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-088",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0548,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 593.97,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-089",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0443,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 809.06,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-090",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0312,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1110.14,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-091",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1093,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 586.39,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-092",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-093",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0469,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1075.71,
+      "members": 6,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-094",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 549.49,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-095",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0836,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 738.19,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-096",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0777,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-097",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0573,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 609.47,
+      "members": 2,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-098",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.084,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 785.61,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-099",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-100",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0486,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 513.77,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-101",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0571,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-102",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0217,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-103",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0375,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 441.82,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-104",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 733.09,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-105",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0703,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-106",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 560.7,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-107",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 854.63,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-108",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1017.84,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-109",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [
+        "milk"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-110",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1071,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 800.89,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-111",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-112",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 534.59,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-113",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0438,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 722.41,
+      "members": 4,
+      "allergies": [
+        "fish"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-114",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-115",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-116",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 810.84,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-117",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1033.46,
+      "members": 6,
+      "allergies": [
+        "fish"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-118",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0562,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 607.4,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-119",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0745,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 752.51,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-120",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0569,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-121",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 612.57,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-122",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 871.63,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-123",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0247,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-124",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-125",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0626,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 744.2,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-126",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1065,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-127",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.105,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-128",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0771,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 852.24,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-129",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0435,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-130",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0582,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 512.99,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-131",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 850.41,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-132",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0776,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-133",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 533.1,
+      "members": 2,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-134",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0274,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 870.01,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-135",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-136",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1143,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 546.96,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-137",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0523,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-138",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 986.83,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-139",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0556,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-140",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 722.49,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-141",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 1022.32,
+      "members": 6,
+      "allergies": [
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-142",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 557.37,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-143",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0579,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 704.69,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-144",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0378,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-145",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0688,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 580.94,
+      "members": 2,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-146",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-147",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-148",
+      "split": "test",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0946,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 453.0,
+      "members": 2,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-149",
+      "split": "test",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1062,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-150",
+      "split": "test",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.1082,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 959.41,
+      "members": 6,
+      "allergies": [],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-151",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0824,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 455.98,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-152",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-153",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-154",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0362,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-155",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 664.85,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-156",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-157",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 449.1,
+      "members": 2,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-158",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0796,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-159",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-160",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1161,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 444.45,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-161",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-162",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-163",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 470.32,
+      "members": 2,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-164",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-165",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0452,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-166",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-167",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.099,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-168",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0994,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-169",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-170",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-171",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-172",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 459.81,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-173",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-174",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1178,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-175",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-176",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-177",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1086,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-178",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0727,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 442.64,
+      "members": 2,
+      "allergies": [
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-179",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.043,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-180",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-181",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0294,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 473.64,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "oven",
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-182",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-183",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-184",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 445.9,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-185",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-186",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-187",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0633,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-188",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-189",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-190",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 435.18,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-191",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1178,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "milk"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-192",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.0323,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-193",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 430.0,
+      "members": 2,
+      "allergies": [
+        "fish"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-194",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-195",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1026,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 25
+    },
+    {
+      "id": "eval-196",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 454.97,
+      "members": 2,
+      "allergies": [
+        "fish",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-197",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-198",
+      "split": "edge",
+      "template_id": "h3",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 930.0,
+      "members": 6,
+      "allergies": [
+        "fish",
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-199",
+      "split": "edge",
+      "template_id": "h1",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 471.63,
+      "members": 2,
+      "allergies": [
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    },
+    {
+      "id": "eval-200",
+      "split": "edge",
+      "template_id": "h2",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "budget_cny": 650.0,
+      "members": 4,
+      "allergies": [
+        "milk",
+        "shrimp"
+      ],
+      "equipment": [
+        "pot",
+        "rice_cooker",
+        "wok"
+      ],
+      "inventory_lots": 0
+    }
+  ]
+}

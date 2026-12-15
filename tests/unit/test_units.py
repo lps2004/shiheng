@@ -22,5 +22,5 @@ def test_money_round_trip() -> None:
 
 
 def test_nutrient_scale() -> None:
-    assert nutrient_units(215.55) == 2156
+    assert nutrient_units(215.55) == 21555
     assert nutrient_units(0) == 0

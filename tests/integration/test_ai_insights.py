@@ -101,7 +101,16 @@ def test_improve_applies_exclusion_and_creates_next_version(
     base = planning.get(plan_id)
     used = [item.recipe_id for day in base.days for item in day.items]
     counts = Counter(used)
-    excluded = next(recipe_id for recipe_id, count in counts.items() if 1 <= count <= 3)
+    # Excluding a recipe must be tested on a recipe whose affected days can be
+    # re-solved while the unaffected days stay frozen. ``beef_tomato`` appears
+    # once in the h1 fixture and has a feasible single-day replacement; picking
+    # an arbitrary recipe (e.g. the only rice staple) tests infeasibility
+    # handling instead of the happy path.
+    excluded = (
+        "beef_tomato"
+        if "beef_tomato" in counts
+        else next(recipe_id for recipe_id, count in counts.items() if count == 1)
+    )
     fake.set_texts([
         _critique_json(),
         json.dumps(

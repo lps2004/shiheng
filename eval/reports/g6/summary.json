@@ -1,0 +1,1778 @@
+{
+  "generated_at": "2026-12-16T01:20:51+0800",
+  "synthetic": true,
+  "seed": 20261215,
+  "count": 200,
+  "repeats": 3,
+  "time_limit_s": 5.0,
+  "overall": {
+    "runs": 600,
+    "passed": 523,
+    "failed": 77,
+    "success_rate": 0.8717,
+    "allergen_violations": 0,
+    "within_budget_rate": 1.0,
+    "cost_cny": {
+      "mean": 419.89,
+      "max": 953.5
+    },
+    "budget_ratio": {
+      "mean": 0.5568,
+      "max": 1.0204
+    },
+    "unique_recipes_mean": 15.7,
+    "solve_ms": {
+      "count": 523.0,
+      "mean": 4954.585,
+      "p50": 5024.0,
+      "p95": 5051.0,
+      "p99": 5078.9,
+      "max": 5094.0
+    },
+    "total_ms": {
+      "count": 523.0,
+      "mean": 5905.002,
+      "p50": 5941.0,
+      "p95": 6684.9,
+      "p99": 7003.0,
+      "max": 7233.0
+    },
+    "failure_categories": {
+      "hard_constraints_infeasible": 8,
+      "solver_unknown": 69
+    }
+  },
+  "by_split": {
+    "edge": {
+      "runs": 150,
+      "passed": 83,
+      "failed": 67,
+      "success_rate": 0.5533,
+      "allergen_violations": 0,
+      "within_budget_rate": 1.0,
+      "cost_cny": {
+        "mean": 469.66,
+        "max": 939.0
+      },
+      "budget_ratio": {
+        "mean": 0.7487,
+        "max": 1.0097
+      },
+      "unique_recipes_mean": 14.42,
+      "solve_ms": {
+        "count": 83.0,
+        "mean": 4896.325,
+        "p50": 5023.0,
+        "p95": 5048.0,
+        "p99": 5077.6,
+        "max": 5094.0
+      },
+      "total_ms": {
+        "count": 83.0,
+        "mean": 5692.855,
+        "p50": 5770.0,
+        "p95": 6522.1,
+        "p99": 6616.52,
+        "max": 6669.0
+      },
+      "failure_categories": {
+        "hard_constraints_infeasible": 8,
+        "solver_unknown": 59
+      }
+    },
+    "test": {
+      "runs": 450,
+      "passed": 440,
+      "failed": 10,
+      "success_rate": 0.9778,
+      "allergen_violations": 0,
+      "within_budget_rate": 1.0,
+      "cost_cny": {
+        "mean": 410.5,
+        "max": 953.5
+      },
+      "budget_ratio": {
+        "mean": 0.5205,
+        "max": 1.0204
+      },
+      "unique_recipes_mean": 15.95,
+      "solve_ms": {
+        "count": 440.0,
+        "mean": 4965.575,
+        "p50": 5024.0,
+        "p95": 5052.05,
+        "p99": 5078.05,
+        "max": 5093.0
+      },
+      "total_ms": {
+        "count": 440.0,
+        "mean": 5945.02,
+        "p50": 5966.5,
+        "p95": 6707.15,
+        "p99": 7009.71,
+        "max": 7233.0
+      },
+      "failure_categories": {
+        "solver_unknown": 10
+      }
+    }
+  },
+  "by_round": {
+    "round_1": {
+      "runs": 200,
+      "passed": 176,
+      "failed": 24,
+      "success_rate": 0.88,
+      "allergen_violations": 0,
+      "within_budget_rate": 1.0,
+      "cost_cny": {
+        "mean": 420.99,
+        "max": 939.0
+      },
+      "budget_ratio": {
+        "mean": 0.558,
+        "max": 1.014
+      },
+      "unique_recipes_mean": 15.74,
+      "solve_ms": {
+        "count": 176.0,
+        "mean": 4966.756,
+        "p50": 5026.0,
+        "p95": 5054.75,
+        "p99": 5075.75,
+        "max": 5091.0
+      },
+      "total_ms": {
+        "count": 176.0,
+        "mean": 5927.631,
+        "p50": 5945.5,
+        "p95": 6721.0,
+        "p99": 6930.25,
+        "max": 7051.0
+      },
+      "failure_categories": {
+        "hard_constraints_infeasible": 2,
+        "solver_unknown": 22
+      }
+    },
+    "round_2": {
+      "runs": 200,
+      "passed": 173,
+      "failed": 27,
+      "success_rate": 0.865,
+      "allergen_violations": 0,
+      "within_budget_rate": 1.0,
+      "cost_cny": {
+        "mean": 420.05,
+        "max": 949.0
+      },
+      "budget_ratio": {
+        "mean": 0.557,
+        "max": 1.0204
+      },
+      "unique_recipes_mean": 15.63,
+      "solve_ms": {
+        "count": 173.0,
+        "mean": 4959.179,
+        "p50": 5022.0,
+        "p95": 5048.4,
+        "p99": 5075.68,
+        "max": 5081.0
+      },
+      "total_ms": {
+        "count": 173.0,
+        "mean": 5886.873,
+        "p50": 5938.0,
+        "p95": 6596.8,
+        "p99": 6978.52,
+        "max": 7148.0
+      },
+      "failure_categories": {
+        "hard_constraints_infeasible": 2,
+        "solver_unknown": 25
+      }
+    },
+    "round_3": {
+      "runs": 200,
+      "passed": 174,
+      "failed": 26,
+      "success_rate": 0.87,
+      "allergen_violations": 0,
+      "within_budget_rate": 1.0,
+      "cost_cny": {
+        "mean": 418.61,
+        "max": 953.5
+      },
+      "budget_ratio": {
+        "mean": 0.5552,
+        "max": 1.0097
+      },
+      "unique_recipes_mean": 15.74,
+      "solve_ms": {
+        "count": 174.0,
+        "mean": 4937.707,
+        "p50": 5023.0,
+        "p95": 5048.0,
+        "p99": 5079.86,
+        "max": 5094.0
+      },
+      "total_ms": {
+        "count": 174.0,
+        "mean": 5900.138,
+        "p50": 5945.5,
+        "p95": 6699.2,
+        "p99": 7005.97,
+        "max": 7233.0
+      },
+      "failure_categories": {
+        "hard_constraints_infeasible": 4,
+        "solver_unknown": 22
+      }
+    }
+  },
+  "cold_vs_warm": {
+    "cold_total_ms": {
+      "count": 176.0,
+      "mean": 5927.631,
+      "p50": 5945.5,
+      "p95": 6721.0,
+      "p99": 6930.25,
+      "max": 7051.0
+    },
+    "warm_total_ms": {
+      "count": 347.0,
+      "mean": 5893.524,
+      "p50": 5939.0,
+      "p95": 6655.8,
+      "p99": 7003.0,
+      "max": 7233.0
+    }
+  },
+  "failures": [
+    {
+      "household_id": "eval-089",
+      "split": "test",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 6261,
+      "total_ms": 6261,
+      "cost_cents": 0,
+      "budget_cents": 80906,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h2",
+        "tight_budget": false,
+        "has_pantry": true,
+        "stock_factor": 0.0443,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 35,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        },
+        {
+          "age": 33,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 8,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 6,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        }
+      ]
+    },
+    {
+      "household_id": "eval-099",
+      "split": "test",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 6229,
+      "total_ms": 6229,
+      "cost_cents": 0,
+      "budget_cents": 93000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "test",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": false,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 65,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 62,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 40,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 38,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 10,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 7,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        }
+      ]
+    },
+    {
+      "household_id": "eval-152",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5791,
+      "total_ms": 5791,
+      "cost_cents": 0,
+      "budget_cents": 65000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 35,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        },
+        {
+          "age": 33,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        },
+        {
+          "age": 8,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 6,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-153",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 6686,
+      "total_ms": 6686,
+      "cost_cents": 0,
+      "budget_cents": 93000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 65,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        },
+        {
+          "age": 62,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        },
+        {
+          "age": 40,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "shrimp"
+          ]
+        },
+        {
+          "age": 38,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        },
+        {
+          "age": 10,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 7,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        }
+      ]
+    },
+    {
+      "household_id": "eval-155",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5739,
+      "total_ms": 5739,
+      "cost_cents": 0,
+      "budget_cents": 66485,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 35,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "shrimp"
+          ]
+        },
+        {
+          "age": 33,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        },
+        {
+          "age": 8,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 6,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        }
+      ]
+    },
+    {
+      "household_id": "eval-156",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 6157,
+      "total_ms": 6157,
+      "cost_cents": 0,
+      "budget_cents": 93000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 65,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        },
+        {
+          "age": 62,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "shrimp"
+          ]
+        },
+        {
+          "age": 40,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "shrimp"
+          ]
+        },
+        {
+          "age": 38,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 10,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        },
+        {
+          "age": 7,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-159",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 6103,
+      "total_ms": 6103,
+      "cost_cents": 0,
+      "budget_cents": 93000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 65,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "shrimp"
+          ]
+        },
+        {
+          "age": 62,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        },
+        {
+          "age": 40,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        },
+        {
+          "age": 38,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        },
+        {
+          "age": 10,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        },
+        {
+          "age": 7,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-160",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5388,
+      "total_ms": 5388,
+      "cost_cents": 0,
+      "budget_cents": 44445,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1161,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 30,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        },
+        {
+          "age": 30,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk",
+            "shrimp"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-161",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5798,
+      "total_ms": 5798,
+      "cost_cents": 0,
+      "budget_cents": 65000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 35,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "shrimp"
+          ]
+        },
+        {
+          "age": 33,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 8,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 6,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-162",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 6352,
+      "total_ms": 6352,
+      "cost_cents": 0,
+      "budget_cents": 93000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 65,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 62,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk",
+            "shrimp"
+          ]
+        },
+        {
+          "age": 40,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        },
+        {
+          "age": 38,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        },
+        {
+          "age": 10,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 7,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-167",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 3457,
+      "total_ms": 3457,
+      "cost_cents": 0,
+      "budget_cents": 65000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "hard_constraints_infeasible",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.099,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 35,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "shrimp"
+          ]
+        },
+        {
+          "age": 33,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        },
+        {
+          "age": 8,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "shrimp"
+          ]
+        },
+        {
+          "age": 6,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-169",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5398,
+      "total_ms": 5398,
+      "cost_cents": 0,
+      "budget_cents": 43000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "oven",
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 30,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "shrimp"
+          ]
+        },
+        {
+          "age": 30,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        }
+      ]
+    },
+    {
+      "household_id": "eval-170",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 4718,
+      "total_ms": 4718,
+      "cost_cents": 0,
+      "budget_cents": 65000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "hard_constraints_infeasible",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 35,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "shrimp"
+          ]
+        },
+        {
+          "age": 33,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        },
+        {
+          "age": 8,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 6,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-172",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5489,
+      "total_ms": 5489,
+      "cost_cents": 0,
+      "budget_cents": 45981,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 30,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "shrimp"
+          ]
+        },
+        {
+          "age": 30,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-173",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5932,
+      "total_ms": 5932,
+      "cost_cents": 0,
+      "budget_cents": 65000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 35,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        },
+        {
+          "age": 33,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        },
+        {
+          "age": 8,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        },
+        {
+          "age": 6,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-174",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 6144,
+      "total_ms": 6144,
+      "cost_cents": 0,
+      "budget_cents": 93000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": true,
+        "stock_factor": 0.1178,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 65,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "shrimp"
+          ]
+        },
+        {
+          "age": 62,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        },
+        {
+          "age": 40,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 38,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 10,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 7,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-176",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5910,
+      "total_ms": 5910,
+      "cost_cents": 0,
+      "budget_cents": 65000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 35,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 33,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        },
+        {
+          "age": 8,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 6,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk",
+            "shrimp"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-180",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 6282,
+      "total_ms": 6282,
+      "cost_cents": 0,
+      "budget_cents": 93000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h3",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 65,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 62,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk",
+            "shrimp"
+          ]
+        },
+        {
+          "age": 40,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 38,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 10,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "fish",
+            "milk"
+          ]
+        },
+        {
+          "age": 7,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": []
+        }
+      ]
+    },
+    {
+      "household_id": "eval-182",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5917,
+      "total_ms": 5917,
+      "cost_cents": 0,
+      "budget_cents": 65000,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h2",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 35,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 33,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "shrimp"
+          ]
+        },
+        {
+          "age": 8,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": []
+        },
+        {
+          "age": 6,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "eval-184",
+      "split": "edge",
+      "round": 1,
+      "status": "infeasible",
+      "passed": false,
+      "solver_status": "",
+      "solve_ms": 5459,
+      "total_ms": 5459,
+      "cost_cents": 0,
+      "budget_cents": 44590,
+      "cost_ratio": 0.0,
+      "within_budget": false,
+      "days": 0,
+      "item_count": 0,
+      "unique_recipes": 0,
+      "main_repeat_max": 0,
+      "side_repeat_max": 0,
+      "staple_repeat_max": 0,
+      "grocery_items": 0,
+      "purchased_items": 0,
+      "waste_g": 0.0,
+      "allergen_violations": 0,
+      "violation_codes": "HARD_CONSTRAINTS_INFEASIBLE",
+      "failure_category": "solver_unknown",
+      "profile": {
+        "synthetic": true,
+        "seed": 20261215,
+        "split": "edge",
+        "template_id": "h1",
+        "tight_budget": true,
+        "has_pantry": false,
+        "stock_factor": 0.0,
+        "has_allergy": true,
+        "diet": "omnivore",
+        "equipment": [
+          "pot",
+          "rice_cooker",
+          "wok"
+        ]
+      },
+      "members": [
+        {
+          "age": 30,
+          "sex": "male",
+          "diet": "omnivore",
+          "allergies": [
+            "milk",
+            "shrimp"
+          ]
+        },
+        {
+          "age": 30,
+          "sex": "female",
+          "diet": "omnivore",
+          "allergies": [
+            "fish"
+          ]
+        }
+      ]
+    }
+  ]
+}
