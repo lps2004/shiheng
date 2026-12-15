@@ -7,6 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from shiheng.catalog.models import InventoryUse
+
 MealType = Literal["breakfast", "lunch", "dinner"]
 SlotType = Literal["main", "side", "staple"]
 
@@ -39,6 +41,9 @@ class GroceryItem(BaseModel):
     category: str = Field(min_length=1)
     required_g: float = Field(ge=0)
     stock_g: float = Field(ge=0)
+    stock_used_g: float = Field(default=0, ge=0)
+    stock_left_g: float = Field(default=0, ge=0)
+    inventory_uses: tuple[InventoryUse, ...] = ()
     purchase_g: float = Field(ge=0)
     pack_count: int = Field(ge=0)
     pack_size_g: float = Field(gt=0)

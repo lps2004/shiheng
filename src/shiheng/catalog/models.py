@@ -158,6 +158,15 @@ class InventoryLot(BaseModel):
     note: str = ""
 
 
+class InventoryUse(BaseModel):
+    """One lot consumed by FEFO (first-expire, first-out) allocation."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    expires_in_days: int = Field(ge=0)
+    grams: float = Field(ge=0)
+
+
 class Member(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -216,3 +225,31 @@ class Household(BaseModel):
             if lot.expires_in_days >= min_shelf_life_days:
                 result[lot.food_id] = result.get(lot.food_id, 0.0) + lot.grams
         return result
+
+    def allocate_inventory(
+        self,
+        food_id: str,
+        grams: float,
+        *,
+        min_shelf_life_days: int = 1,
+    ) -> tuple[InventoryUse, ...]:
+        """Consume stock first-expire-first-out, up to ``grams``."""
+        if grams <= 0:
+            return ()
+        lots = sorted(
+            (
+                lot
+                for lot in self.inventory
+                if lot.food_id == food_id and lot.expires_in_days >= min_shelf_life_days
+            ),
+            key=lambda lot: lot.expires_in_days,
+        )
+        remaining = grams
+        uses: list[InventoryUse] = []
+        for lot in lots:
+            if remaining <= 1e-9:
+                break
+            take = min(lot.grams, remaining)
+            uses.append(InventoryUse(expires_in_days=lot.expires_in_days, grams=round(take, 3)))
+            remaining -= take
+        return tuple(uses)

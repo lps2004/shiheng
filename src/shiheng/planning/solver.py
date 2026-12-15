@@ -110,6 +110,7 @@ def _solve(
     allow_purchase: bool,
     time_limit_s: float,
     workers: int,
+    fixed_days: dict[int, PlanDay] | None = None,
 ) -> Plan:
     household = catalog.household(household_id)
     candidates = build_candidate_set(
@@ -161,6 +162,30 @@ def _solve(
                         var * _cost_cents(catalog, recipe_id, candidates.portion_units)
                     )
                 model.AddExactlyOne(vars_for_slot)
+
+    if fixed_days:
+        for day, plan_day in fixed_days.items():
+            if day < 1 or day > days:
+                raise InfeasibleError(
+                    f"fixed day {day} outside planning horizon",
+                    [Violation(code="FIXED_DAY_INVALID", message=f"day {day} outside 1..{days}")],
+                )
+            for item in plan_day.items:
+                ids = candidates.candidates(item.meal, item.slot)
+                if item.recipe_id not in ids:
+                    raise InfeasibleError(
+                        f"fixed day {day} has invalid recipe {item.recipe_id}",
+                        [
+                            Violation(
+                                code="FIXED_DAY_INVALID",
+                                message=(
+                                    f"day {day} {item.meal}:{item.slot} "
+                                    f"recipe {item.recipe_id} is not a candidate"
+                                ),
+                            )
+                        ],
+                    )
+                model.Add(x[(day, item.meal, item.slot, item.recipe_id)] == 1)
 
     # Food usage, expressed in grams x10 to keep CP-SAT integral.
     usage_by_food: dict[str, list[cp_model.LinearExpr]] = defaultdict(list)
@@ -312,6 +337,8 @@ def _solve(
             price = catalog.prices[food_id]
             purchase_g = packs * price.package_grams
             stock_g = stock.get(food_id, 0.0)
+            stock_used = min(stock_g, required_g)
+            stock_left = max(0.0, stock_g - stock_used)
             grocery_items.append(
                 GroceryItem(
                     food_id=food_id,
@@ -319,6 +346,13 @@ def _solve(
                     category=food.category,
                     required_g=round(required_g, 3),
                     stock_g=round(stock_g, 3),
+                    stock_used_g=round(stock_used, 3),
+                    stock_left_g=round(stock_left, 3),
+                    inventory_uses=household.allocate_inventory(
+                        food_id,
+                        stock_used,
+                        min_shelf_life_days=1,
+                    ),
                     purchase_g=round(purchase_g, 3),
                     pack_count=packs,
                     pack_size_g=price.package_grams,
@@ -380,6 +414,7 @@ def plan_week(
     *,
     time_limit_s: float = 8.0,
     workers: int = 1,
+    fixed_days: dict[int, PlanDay] | None = None,
 ) -> Plan:
     """G2 behavior: seven days, pantry + retail-pack purchasing."""
     return _solve(
@@ -389,4 +424,5 @@ def plan_week(
         allow_purchase=True,
         time_limit_s=time_limit_s,
         workers=workers,
+        fixed_days=fixed_days,
     )

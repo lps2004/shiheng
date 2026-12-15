@@ -191,6 +191,45 @@ def _check_grocery(
                 limit=item.stock_g + item.purchase_g,
                 actual=used_g,
             )
+        expected_stock_used = min(item.stock_g, item.required_g)
+        expected_stock_left = max(0.0, item.stock_g - expected_stock_used)
+        if abs(item.stock_used_g - expected_stock_used) > 0.01:
+            _add(
+                violations,
+                "STOCK_USE_MISMATCH",
+                f"stock used {item.stock_used_g:.1f}g != {expected_stock_used:.1f}g",
+                food_id=food_id,
+                limit=expected_stock_used,
+                actual=item.stock_used_g,
+            )
+        if abs(item.stock_left_g - expected_stock_left) > 0.01:
+            _add(
+                violations,
+                "STOCK_LEFT_MISMATCH",
+                f"stock left {item.stock_left_g:.1f}g != {expected_stock_left:.1f}g",
+                food_id=food_id,
+                limit=expected_stock_left,
+                actual=item.stock_left_g,
+            )
+        if item.inventory_uses:
+            use_sum = sum(use.grams for use in item.inventory_uses)
+            if abs(use_sum - item.stock_used_g) > 0.01:
+                _add(
+                    violations,
+                    "INVENTORY_USE_MISMATCH",
+                    f"lot uses {use_sum:.1f}g != stock used {item.stock_used_g:.1f}g",
+                    food_id=food_id,
+                    limit=item.stock_used_g,
+                    actual=use_sum,
+                )
+            expiries = [use.expires_in_days for use in item.inventory_uses]
+            if expiries != sorted(expiries):
+                _add(
+                    violations,
+                    "FEFO_ORDER",
+                    "inventory uses are not sorted by expiry",
+                    food_id=food_id,
+                )
         expected_cost = item.pack_count * item.pack_price_cents
         if item.cost_cents != expected_cost:
             _add(

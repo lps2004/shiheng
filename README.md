@@ -16,7 +16,9 @@
 - 硬约束：过敏原、预算、库存、每位成员的营养窗口、份量、餐次完整。
 - 独立 Verifier 复算过敏原/营养/预算/库存/成本/份量，并核对采购包装。
 - 20 个 G1 种子错误全部被 Verifier 捕获；G2 另有包装/成本/总额种子错误测试。
-- `plan_one_day`、`plan_week`、`diff_plans`、`as_next_revision`。
+- `plan_one_day`、`plan_week`、`replan_week`、`diff_plans`、`as_next_revision`。
+- 重规划：改预算、加过敏原、换库存、冻结某天。
+- FEFO：按到期日先到先用分配库存；采购清单记录 `stock_used_g/stock_left_g`。
 - 两个 smoke：G1 3 家庭 ×1 天；G2 10 个家庭场景 ×7 天。
 
 ## 2. 快速开始（Windows PowerShell）
@@ -65,8 +67,8 @@ cd C:\Users\lps\Desktop\项目\食衡\shiheng
 
 ### 质量门禁
 
-- 测试：22 passed。
-- 覆盖率：总 83%；nutrition 100%、verifier 89%、solver 85%。
+- 测试：25 passed。
+- 覆盖率：总 83%；nutrition 100%、verifier 87%、solver 85%。
 - Ruff：all checks passed。
 - mypy：21 source files，no issues。
 - 数据：`data/fixtures/manifest.json`（synthetic，status=draft）。
@@ -102,14 +104,14 @@ shiheng/
 ## 6. 当前明确不做
 
 - 重规划（改预算/加过敏原/库存变化/冻结某天）。
-- 批次级“先到期先用”；目前只排除过期批次。
+- 批次级“先到期先用”；目前 FEFO 是对计划总用量做批次分配，不是按天排程。
 - 有效多样性上限（13 个菜谱太少，7 天重复上限实际未形成约束）。
 - LLM 抽取/提议/Critic/修复/RAG/解释。
 - 前端页面、FastAPI/DB、B 食堂 28 天报告、200 家庭正式评测。
 
 ## 7. 下一步
 
-1. G2-2：重规划 + 临期优先 + 菜谱池/多样性。
+1. G2-2 收尾：菜谱池/多样性。
 2. G3：FastAPI + Postgres/Alembic + LLM 接入边界。
 3. G4–G6：AI 决策点、RAG/解释、200 家庭正式评测。
 4. 先保持确定性内核，LLM 不允许绕过 Verifier。
