@@ -67,7 +67,7 @@ cd C:\Users\lps\Desktop\项目\食衡\shiheng
 
 ### 质量门禁
 
-- 测试：25 passed。
+- 测试：26 passed。
 - 覆盖率：总 83%；nutrition 100%、verifier 87%、solver 85%。
 - Ruff：all checks passed。
 - mypy：21 source files，no issues。
@@ -87,7 +87,7 @@ shiheng/
     verifier/      # 独立校验 + 20 个种子错误 + grocery 校验
     evaluation/    # G1/G2 smoke 评测
   data/fixtures/   # 25 食物/13 菜谱/3 家庭/25 价格 + manifest
-  tests/           # 22 个测试
+  tests/           # 26 个测试
   eval/reports/    # G1/G2 CSV/JSON
 ```
 

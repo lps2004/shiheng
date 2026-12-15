@@ -78,6 +78,32 @@ def test_replan_add_allergy_excludes_recipe(base_week) -> None:
             assert "milk" not in low_stock.recipe_allergens(item.recipe_id)
 
 
+def test_replan_inventory_change(base_week) -> None:
+    low_stock, base = base_week
+    household = low_stock.household("h1")
+    new_inventory = [
+        InventoryLot(
+            food_id=lot.food_id,
+            grams=500.0,
+            expires_in_days=lot.expires_in_days,
+            note="replan fixture",
+        )
+        for lot in household.inventory
+    ]
+    replanned = replan_week(
+        low_stock,
+        base,
+        inventory=new_inventory,
+        time_limit_s=4.0,
+        workers=1,
+    )
+    report = verify_plan(low_stock, replanned)
+
+    assert report.passed, [violation.as_dict() for violation in report.violations]
+    assert replanned.version == 2
+    assert all(item.stock_g <= 500.0 for item in replanned.grocery.items)
+
+
 def test_fefo_inventory_allocation(catalog: Catalog) -> None:
     household = catalog.household("h1")
     uses = household.allocate_inventory("rice", 1500, min_shelf_life_days=1)
