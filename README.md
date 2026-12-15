@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1 + G2 + G3）
+# 食衡 · shiheng（G1 + G2 + G3 + G4）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署已跑通；LLM、前端、B 食堂 28 天报告均未开始。**
-代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`。
+当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环已跑通；前端、B 食堂 28 天报告、正式 AI 评测集未开始。**
+代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`，G3 提交 `bbbbc1a`；G4 提交见最新记录。
 
 ---
 
@@ -21,6 +21,8 @@
 - FEFO：按到期日先到先用分配库存；采购清单记录 `stock_used_g/stock_left_g`。
 - 两个 smoke：G1 3 家庭 ×1 天；G2 10 个家庭场景 ×7 天。
 - G3：FastAPI 同步 API；计划生成/读取/历史/重规划；PostgreSQL JSONB 持久化；Alembic 迁移；Docker Compose 部署。
+- G4：Ollama `qwen2.5:7b` 真实评审（Critic）、解释、改进提议；改进提议必须经 CP-SAT 重规划和独立 Verifier 才落库；每次 AI 调用写 `ai_runs` 轨迹。
+- AI 失败兜底：LLM 不可用/非法 JSON/数字不落地时返回规则兜底或模板解释，不返回违规计划；改进提议不可行时保留原计划。
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -52,6 +54,15 @@ cd C:\Users\lps\Desktop\项目\食衡\shiheng
 # G3 容器（Postgres 16 + API，迁移后启动）
 docker compose up -d --build
 curl http://localhost:8001/healthz
+
+# G4 真实 LLM：先启动 Ollama，并拉 qwen2.5:7b
+ollama serve
+ollama pull qwen2.5:7b
+# 容器通过 host.docker.internal:11434 访问宿主机 Ollama
+curl -X POST http://localhost:8001/api/v1/plans/<plan_id>/critique
+curl -X POST http://localhost:8001/api/v1/plans/<plan_id>/explanation
+curl -X POST http://localhost:8001/api/v1/plans/<plan_id>/improve
+curl http://localhost:8001/api/v1/plans/<plan_id>/ai-runs
 ```
 
 > 不要用当前 shell 里的 `python` 别名；用 `py -3.13` 或 `.venv\Scripts\python.exe`。
@@ -74,16 +85,28 @@ curl http://localhost:8001/healthz
 - 严格多样性上限：主菜 ≤4、配菜 ≤6、主食 ≤7；低库存三家庭分别出现 18/17/15 个独特菜谱。
 - 10 个场景 = 3 个基础家庭 × 不同库存系数，不是 10 个独立家庭。
 
+### G4：真实 Ollama 单次手工验证
+
+| 端点 | source | 延迟 | 结果 |
+|---|---|---:|---|
+| `POST /plans/{id}/critique` | llm | 3129 ms | 2 个问题，code=DIVERSITY/REPETITION |
+| `POST /plans/{id}/explanation` | llm | 1948 ms | 数字全部来自事实 |
+| `POST /plans/{id}/improve` | llm | 1209 ms | 排除 2 个菜谱，冻结 4 天，改动 22 个餐位 |
+
+- 模型：`qwen2.5:7b`，本机 Ollama，热身后单次；**不是 P95，也不是成本评测**。
+- `improve` 的 token：prompt 1418 / completion 26；结果写入 `ai_runs`。
+- 若完整排除提议不可行，自动回退到单菜排除；单菜仍不可行则保留原计划并返回 `applied=false`。
+
 ### 质量门禁
 
-- 测试：32 passed。
-- 覆盖率：总 86%；nutrition 100%、verifier 87%、solver 94%、plan_repository 100%。
+- 测试：36 passed。
+- 覆盖率：总 85%；nutrition 100%、verifier 87%、solver 94%、plan_repository 100%。
 - Ruff：all checks passed。
-- mypy：39 source files，no issues。
+- mypy：49 source files，no issues。
 - 数据：`data/fixtures/manifest.json`（synthetic，status=draft）。
-- 部署：`docker compose ps` 两个容器均为 healthy；Postgres `payload` 为 jsonb。
+- 部署：`docker compose ps` 两个容器均为 healthy；Postgres 表 `plans`、`ai_runs`、`alembic_version` 已创建。
 
-> 这些是 G1/G2/G3 fixture 结果，不是简历数字。P95/成本/准确率要等 G6 的 200 家庭评测。
+> 这些是 G1/G2/G3/G4 fixture 结果，不是简历数字。P95/成本/准确率要等 G4-2 与 G6 的正式评测。
 
 ## 4. 目录
 
@@ -98,17 +121,18 @@ shiheng/
     application/   # 用例层 + PlanRepository 端口
     infrastructure/# SQLAlchemy 模型/DB/仓库适配器
     api/           # FastAPI 组合根/路由/错误映射
+    ai/            # 契约/端口/Ollama/Fake/prompts/PlanInsightService
     evaluation/    # G1/G2 smoke 评测
-  alembic/         # 0001 plans 迁移
+  alembic/         # 0001 plans、0002 ai_runs 迁移
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
-  tests/           # 32 个测试（含 API 集成）
+  tests/           # 36 个测试（含 API/AI 集成）
   eval/reports/    # G1/G2 CSV/JSON
 ```
 
 ## 5. 关键约束
 
-- CP-SAT 是硬约束的唯一裁决者；LLM 还没接入，也不允许产营养数字。
-- 计划必须通过独立 `verifier` 才能返回。
+- CP-SAT 是硬约束的唯一裁决者；LLM 只提议/解释，不产营养数字。
+- 计划必须通过独立 `verifier` 才能返回；LLM 的改进提议也必须走 `replan` 并通过 Verifier。
 - G1：菜谱所需食材必须已在库存中；G2：允许按包装采购，但采购量必须是整数包。
 - G2 预算用周预算 ×1.03；G1 预算用日预算。
 - 份量用“家庭份量单位 = 成员份量系数之和”；每个成员按自己的系数取营养。
@@ -119,14 +143,15 @@ shiheng/
 
 - 批次级“先到期先用”；目前 FEFO 是对计划总用量做批次分配，不是按天排程。
 - 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
-- LLM 抽取/提议/Critic/修复/RAG/解释。
+- 正式 AI 评测集/P95/token 成本；当前只有单次手工验证。
+- RAG 解释、意图理解、Guardrails、偏好学习等 P1 AI 能力。
 - 前端页面、B 食堂 28 天报告、200 家庭正式评测；认证/多租户。
 
 ## 7. 下一步
 
-1. G4：LLM 提议/Critic/修复/解释；LLM 不允许绕过 CP-SAT/Verifier。
+1. G4-2：建立可复现 AI 评测集（≥60 条），测 P50/P95、token 成本、schema 合法率、数字落地率、fallback 率、改进可行率。
 2. G5–G6：React 前端、200 家庭正式评测、P95/成本压测。
-3. 先保持确定性内核，LLM 不允许绕过 Verifier。
+3. 先保持确定性内核，LLM 不允许绕过 Verifier；正式评测完成前不写 AI P95/成本简历数字。
 
 ## 8. 相关文档
 
@@ -138,4 +163,5 @@ shiheng/
 - G1 完成记录：`../docs/g1/G1-完成记录.md`
 - G2 完成记录：`../docs/g2/G2-完成记录.md`
 - G3 完成记录：`../docs/g3/G3-完成记录.md`
+- G4 完成记录：`../docs/g4/G4-完成记录.md`
 - ADR：`../docs/adr/`

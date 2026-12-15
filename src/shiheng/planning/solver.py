@@ -111,12 +111,14 @@ def _solve(
     time_limit_s: float,
     workers: int,
     fixed_days: dict[int, PlanDay] | None = None,
+    exclude_recipe_ids: frozenset[str] = frozenset(),
 ) -> Plan:
     household = catalog.household(household_id)
     candidates = build_candidate_set(
         catalog,
         household,
         require_inventory=not allow_purchase,
+        exclude_recipe_ids=exclude_recipe_ids,
     )
     budget_cents = (
         household.weekly_budget_with_tolerance_cents
@@ -400,6 +402,7 @@ def plan_one_day(
     *,
     time_limit_s: float = 10.0,
     workers: int = 8,
+    exclude_recipe_ids: frozenset[str] = frozenset(),
 ) -> Plan:
     """G1 behavior: one day, strict pantry stock, no purchase."""
     return _solve(
@@ -409,6 +412,7 @@ def plan_one_day(
         allow_purchase=False,
         time_limit_s=time_limit_s,
         workers=workers,
+        exclude_recipe_ids=exclude_recipe_ids,
     )
 
 
@@ -419,6 +423,7 @@ def plan_week(
     time_limit_s: float = 8.0,
     workers: int = 1,
     fixed_days: dict[int, PlanDay] | None = None,
+    exclude_recipe_ids: frozenset[str] = frozenset(),
 ) -> Plan:
     """G2 behavior: seven days, pantry + retail-pack purchasing."""
     return _solve(
@@ -429,4 +434,5 @@ def plan_week(
         time_limit_s=time_limit_s,
         workers=workers,
         fixed_days=fixed_days,
+        exclude_recipe_ids=exclude_recipe_ids,
     )

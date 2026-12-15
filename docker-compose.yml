@@ -22,6 +22,11 @@ services:
       SHIHENG_CATALOG_DIR: /app/data/fixtures
       SHIHENG_AUTO_CREATE_TABLES: "false"
       SHIHENG_SOLVER_WORKERS: "8"
+      SHIHENG_LLM_BASE_URL: http://host.docker.internal:11434/v1
+      SHIHENG_LLM_MODEL: qwen2.5:7b
+      SHIHENG_LLM_TIMEOUT_S: "120"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "8001:8000"
     depends_on:

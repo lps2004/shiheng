@@ -53,6 +53,11 @@ src = ["src", "tests"]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 ignore = ["E501"]
 
+[tool.ruff.lint.per-file-ignores]
+"src/shiheng/ai/prompts.py" = ["RUF001"]
+"src/shiheng/ai/service.py" = ["RUF001"]
+"tests/integration/test_ai_insights.py" = ["RUF001"]
+
 [tool.mypy]
 python_version = "3.13"
 strict = true

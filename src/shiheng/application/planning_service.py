@@ -57,6 +57,7 @@ class PlanningService:
         add_allergies: dict[str, frozenset[str]] | None = None,
         inventory: list[InventoryLot] | None = None,
         freeze_days: tuple[int, ...] = (),
+        exclude_recipe_ids: frozenset[str] = frozenset(),
         time_limit_s: float | None = None,
     ) -> Plan:
         base = self._repository.get(base_plan_id)
@@ -78,6 +79,7 @@ class PlanningService:
             add_allergies=add_allergies,
             inventory=inventory,
             freeze_days=freeze_days,
+            exclude_recipe_ids=exclude_recipe_ids,
             time_limit_s=limit,
             workers=self._solver_workers,
         )

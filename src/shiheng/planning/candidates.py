@@ -76,16 +76,25 @@ def build_candidate_set(
     household: Household,
     *,
     require_inventory: bool = True,
+    exclude_recipe_ids: frozenset[str] = frozenset(),
 ) -> CandidateSet:
     portion_units = household_portion_units(household)
     by_meal_slot: dict[str, tuple[str, ...]] = {}
     excluded: list[ExcludedRecipe] = []
+    seen_excluded: set[str] = set()
 
     for meal in MEALS:
         for slot in SLOTS:
             candidates: list[str] = []
             for recipe in catalog.recipes.values():
                 if recipe.slot != slot:
+                    continue
+                if recipe.id in exclude_recipe_ids:
+                    if recipe.id not in seen_excluded:
+                        excluded.append(
+                            ExcludedRecipe(recipe_id=recipe.id, reasons=("user_excluded",))
+                        )
+                        seen_excluded.add(recipe.id)
                     continue
                 reasons = excluded_reasons(
                     recipe,

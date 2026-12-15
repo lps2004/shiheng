@@ -38,6 +38,7 @@ def replan_week(
     freeze_days: tuple[int, ...] = (),
     time_limit_s: float = 5.0,
     workers: int = 1,
+    exclude_recipe_ids: frozenset[str] = frozenset(),
 ) -> Plan:
     """Re-solve a seven-day plan with one or more household changes.
 
@@ -78,5 +79,6 @@ def replan_week(
         time_limit_s=time_limit_s,
         workers=workers,
         fixed_days=fixed,
+        exclude_recipe_ids=exclude_recipe_ids,
     )
     return as_next_revision(base_plan, new_plan)

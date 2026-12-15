@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from fastapi import HTTPException, Request
 
+from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
 from shiheng.application.planning_service import PlanningService
 from shiheng.catalog.repository import Catalog
@@ -18,6 +19,7 @@ class ApiState:
     database: Database
     catalog: Catalog
     service: PlanningService
+    insights: PlanInsightService
 
 
 def get_state(request: Request) -> ApiState:
@@ -29,6 +31,10 @@ def get_state(request: Request) -> ApiState:
 
 def get_service(request: Request) -> PlanningService:
     return get_state(request).service
+
+
+def get_insights(request: Request) -> PlanInsightService:
+    return get_state(request).insights
 
 
 def get_catalog(request: Request) -> Catalog:

@@ -16,17 +16,24 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from shiheng.ai.ollama import OllamaChatClient
+from shiheng.ai.ports import LLMClient
+from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
 from shiheng.api.deps import ApiState
 from shiheng.api.errors import install_exception_handlers
-from shiheng.api.routers import catalog, health, plans
+from shiheng.api.routers import ai, catalog, health, plans
 from shiheng.application.planning_service import PlanningService
 from shiheng.catalog.repository import Catalog
+from shiheng.infrastructure.ai_run_repository import SqlAlchemyAIRunRepository
 from shiheng.infrastructure.db import Database
 from shiheng.infrastructure.plan_repository import SqlAlchemyPlanRepository
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    llm: LLMClient | None = None,
+) -> FastAPI:
     resolved = settings or Settings.from_env()
 
     @asynccontextmanager
@@ -35,17 +42,31 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if resolved.auto_create_tables:
             database.create_all()
         catalog = Catalog.from_dir(resolved.catalog_dir)
+        plan_repository = SqlAlchemyPlanRepository(database)
         service = PlanningService(
             catalog,
-            SqlAlchemyPlanRepository(database),
+            plan_repository,
             default_time_limit_s=resolved.default_time_limit_s,
             solver_workers=resolved.solver_workers,
+        )
+        llm_client = llm or OllamaChatClient(
+            base_url=resolved.llm_base_url,
+            model=resolved.llm_model,
+            timeout_s=resolved.llm_timeout_s,
+        )
+        insights = PlanInsightService(
+            catalog,
+            plan_repository,
+            SqlAlchemyAIRunRepository(database),
+            llm_client,
+            service,
         )
         app.state.api_state = ApiState(
             settings=resolved,
             database=database,
             catalog=catalog,
             service=service,
+            insights=insights,
         )
         try:
             yield
@@ -69,6 +90,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(catalog.router)
     app.include_router(plans.router)
+    app.include_router(ai.router)
     return app
 
 

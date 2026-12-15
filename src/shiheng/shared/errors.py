@@ -67,3 +67,15 @@ class VerificationFailedError(DomainError):
             details={"violations": [v.as_dict() for v in violations]},
         )
         self.violations: tuple[Violation, ...] = tuple(violations)
+
+
+class AIUnavailableError(DomainError):
+    """Raised when the configured LLM endpoint cannot be reached."""
+
+    code = "AI_UNAVAILABLE"
+
+
+class AIOutputInvalidError(DomainError):
+    """Raised when an LLM response cannot be parsed into the contract."""
+
+    code = "AI_OUTPUT_INVALID"

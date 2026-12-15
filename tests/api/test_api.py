@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import shutil
 import tempfile
 from pathlib import Path
@@ -7,6 +8,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from shiheng.ai.fake import FakeLLMClient
 from shiheng.api.config import Settings
 from shiheng.api.main import create_app
 
@@ -22,6 +24,31 @@ def client() -> TestClient:
     )
     try:
         with TestClient(create_app(settings)) as test_client:
+            yield test_client
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+@pytest.fixture()
+def ai_client() -> TestClient:
+    temp_dir = Path(tempfile.mkdtemp(prefix="shiheng-ai-api-", dir=Path("tests")))
+    settings = Settings(
+        database_url=f"sqlite:///{temp_dir / 'api.db'}",
+        auto_create_tables=True,
+        default_time_limit_s=3.0,
+        solver_workers=8,
+    )
+    critique = json.dumps(
+        {
+            "summary": "整体可执行。",
+            "issues": [],
+            "confidence": 0.7,
+        },
+        ensure_ascii=False,
+    )
+    fake = FakeLLMClient([critique])
+    try:
+        with TestClient(create_app(settings, llm=fake)) as test_client:
             yield test_client
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
@@ -121,3 +148,23 @@ def test_replan_validation_and_infeasible_paths(client: TestClient) -> None:
     )
     assert infeasible.status_code == 409
     assert infeasible.json()["error"]["code"] == "INFEASIBLE"
+
+
+def test_ai_critique_and_trace_endpoints(ai_client: TestClient) -> None:
+    base_response = ai_client.post(
+        "/api/v1/plans",
+        json={"household_id": "h1", "time_limit_s": 3.0},
+    )
+    assert base_response.status_code == 201, base_response.text
+    plan_id = base_response.json()["plan"]["id"]
+
+    critique = ai_client.post(f"/api/v1/plans/{plan_id}/critique")
+    assert critique.status_code == 200, critique.text
+    body = critique.json()
+    assert body["meta"]["source"] == "llm"
+    assert body["critique"]["summary"] == "整体可执行。"
+
+    runs = ai_client.get(f"/api/v1/plans/{plan_id}/ai-runs")
+    assert runs.status_code == 200
+    assert len(runs.json()) == 1
+    assert runs.json()[0]["kind"] == "critique"

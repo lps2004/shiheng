@@ -23,6 +23,9 @@ class Settings:
     auto_create_tables: bool = True
     default_time_limit_s: float = 5.0
     solver_workers: int = 8
+    llm_base_url: str = "http://localhost:11434/v1"
+    llm_model: str = "qwen2.5:7b"
+    llm_timeout_s: float = 90.0
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -34,4 +37,9 @@ class Settings:
             auto_create_tables=_env_bool("SHIHENG_AUTO_CREATE_TABLES", True),
             default_time_limit_s=float(os.getenv("SHIHENG_TIME_LIMIT_S", "5.0")),
             solver_workers=int(os.getenv("SHIHENG_SOLVER_WORKERS", "8")),
+            llm_base_url=os.getenv(
+                "SHIHENG_LLM_BASE_URL", "http://localhost:11434/v1"
+            ),
+            llm_model=os.getenv("SHIHENG_LLM_MODEL", "qwen2.5:7b"),
+            llm_timeout_s=float(os.getenv("SHIHENG_LLM_TIMEOUT_S", "90.0")),
         )
