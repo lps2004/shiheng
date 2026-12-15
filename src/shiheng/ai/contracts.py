@@ -50,6 +50,8 @@ class AIResultMeta(BaseModel):
     fallback_reason: str | None = None
     latency_ms: int = Field(ge=0)
     model: str
+    prompt_tokens: int | None = Field(default=None, ge=0)
+    completion_tokens: int | None = Field(default=None, ge=0)
 
 
 class CritiqueResult(BaseModel):

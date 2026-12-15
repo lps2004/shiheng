@@ -132,7 +132,13 @@ class PlanInsightService:
 
     def improve(self, plan_id: str, *, time_limit_s: float = 5.0) -> ImprovementResult:
         base = self._plan(plan_id)
-        critique, critique_response, critique_fallback = self._critique(base)
+        cached = self._cached_critique(plan_id)
+        critique_reused = cached is not None
+        if cached is None:
+            critique, critique_response, critique_fallback = self._critique(base)
+        else:
+            critique, critique_fallback = cached
+            critique_response = None
         prompt = build_improvement_prompt(self._catalog, base, critique)
         response: LLMResponse | None = None
         fallback_reason: str | None = critique_fallback
@@ -180,12 +186,16 @@ class PlanInsightService:
                         exclude_recipe_ids=frozenset(candidate_exclusions),
                         time_limit_s=time_limit_s,
                     )
-                except InfeasibleError:
+                except (InfeasibleError, VerificationFailedError) as exc:
                     attempts.append(
                         {
                             "excluded": candidate_exclusions,
                             "frozen_days": candidate_frozen,
-                            "result": "infeasible",
+                            "result": "rejected",
+                            "error": type(exc).__name__,
+                            "violations": [
+                                violation.as_dict() for violation in getattr(exc, "violations", ())
+                            ][:3],
                         }
                     )
                     continue
@@ -217,6 +227,7 @@ class PlanInsightService:
             response=response or critique_response,
             output={
                 "critique": critique.model_dump(mode="json"),
+                "critique_reused": critique_reused,
                 "proposal": proposal.model_dump(mode="json") if proposal else None,
                 "applied": applied,
                 "reason": reason,
@@ -239,6 +250,22 @@ class PlanInsightService:
     def list_runs(self, plan_id: str) -> list[AIRun]:
         self._plan(plan_id)
         return self._runs.list_by_plan(plan_id)
+
+    def _cached_critique(self, plan_id: str) -> tuple[Critique, str | None] | None:
+        """Reuse the latest valid critique for the same plan.
+
+        Improvement used to spend a second LLM round on a critique the caller had
+        just requested. Reusing it keeps the two decision points traceable while
+        cutting one model round from the maintenance path.
+        """
+        for run in self._runs.list_by_plan(plan_id):
+            if run.kind != "critique" or run.prompt_version != PROMPT_VERSION:
+                continue
+            try:
+                return Critique.model_validate(run.output), run.fallback_reason
+            except PydanticValidationError:
+                continue
+        return None
 
     def _plan(self, plan_id: str) -> Plan:
         plan = self._plans.get(plan_id)
@@ -342,4 +369,6 @@ class PlanInsightService:
             fallback_reason=run.fallback_reason,
             latency_ms=run.latency_ms,
             model=run.model,
+            prompt_tokens=run.prompt_tokens,
+            completion_tokens=run.completion_tokens,
         )

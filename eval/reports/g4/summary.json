@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-15T14:09:35.773589+00:00",
+  "cases": 21,
+  "rows": 189,
+  "cost_note": "local Ollama; electricity/hardware depreciation not counted; not a cloud API cost.",
+  "kinds": {
+    "critique": {
+      "count": 63,
+      "llm_count": 63,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "schema_valid_rate": 1.0,
+      "latency_ms_p50": 3960,
+      "latency_ms_p95": 6868,
+      "latency_ms_mean": 4172.3,
+      "llm_latency_ms_p50": 3884,
+      "llm_latency_ms_p95": 6847,
+      "prompt_tokens_total": 68508,
+      "completion_tokens_total": 14351,
+      "avg_issues": 4.76
+    },
+    "explanation": {
+      "count": 63,
+      "llm_count": 63,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "schema_valid_rate": 1.0,
+      "latency_ms_p50": 1533,
+      "latency_ms_p95": 2016,
+      "latency_ms_mean": 1578.1,
+      "llm_latency_ms_p50": 1459,
+      "llm_latency_ms_p95": 1953,
+      "prompt_tokens_total": 63720,
+      "completion_tokens_total": 5074,
+      "grounded_rate": 1.0
+    },
+    "improvement": {
+      "count": 63,
+      "llm_count": 62,
+      "fallback_count": 1,
+      "fallback_rate": 0.0159,
+      "schema_valid_rate": 0.9841,
+      "latency_ms_p50": 2414,
+      "latency_ms_p95": 5644,
+      "latency_ms_mean": 2872.9,
+      "llm_latency_ms_p50": 775,
+      "llm_latency_ms_p95": 1000,
+      "prompt_tokens_total": 87756,
+      "completion_tokens_total": 1908,
+      "applied_rate": 0.6667,
+      "avg_changed_items": 24.17
+    }
+  }
+}

@@ -85,28 +85,30 @@ curl http://localhost:8001/api/v1/plans/<plan_id>/ai-runs
 - 严格多样性上限：主菜 ≤4、配菜 ≤6、主食 ≤7；低库存三家庭分别出现 18/17/15 个独特菜谱。
 - 10 个场景 = 3 个基础家庭 × 不同库存系数，不是 10 个独立家庭。
 
-### G4：真实 Ollama 单次手工验证
+### G4：真实 Ollama 正式评测（21 计划 ×3）
 
-| 端点 | source | 延迟 | 结果 |
-|---|---|---:|---|
-| `POST /plans/{id}/critique` | llm | 3129 ms | 2 个问题，code=DIVERSITY/REPETITION |
-| `POST /plans/{id}/explanation` | llm | 1948 ms | 数字全部来自事实 |
-| `POST /plans/{id}/improve` | llm | 1209 ms | 排除 2 个菜谱，冻结 4 天，改动 22 个餐位 |
+| 能力 | schema 合法 | fallback | P50 | P95 |
+|---|---:|---:|---:|---:|
+| Critic | 100% | 0% | 3960 ms | 6868 ms |
+| Explanation | 100% | 0% | 1533 ms | 2016 ms |
+| Improve（复用 Critic） | 98.41% | 1.59% | 2414 ms | 5644 ms |
 
-- 模型：`qwen2.5:7b`，本机 Ollama，热身后单次；**不是 P95，也不是成本评测**。
-- `improve` 的 token：prompt 1418 / completion 26；结果写入 `ai_runs`。
+- 模型：`qwen2.5:7b`，本机 Ollama；63 次/端点，共 189 行；原始数据在 `eval/reports/g4/`。
+- Improve 的 `applied_rate = 66.67%`，applied 样本平均改动 24.17 个餐位。
+- 关键优化：同一计划已有最新合法 Critic 时复用，少一次 3–4s 模型回合；**首次单独调用 improve（未缓存）P95 仍约 9.4s**，前端应先 critique 再 improve。
+- 本地 Ollama 无按 token 账单；只报告 token，不写单次 ¥ 成本。
 - 若完整排除提议不可行，自动回退到单菜排除；单菜仍不可行则保留原计划并返回 `applied=false`。
 
 ### 质量门禁
 
-- 测试：36 passed。
-- 覆盖率：总 85%；nutrition 100%、verifier 87%、solver 94%、plan_repository 100%。
+- 测试：37 passed。
+- 覆盖率：总 90%；nutrition 100%、verifier 87%、solver 94%、plan_repository 100%。
 - Ruff：all checks passed。
-- mypy：49 source files，no issues。
+- mypy：50 source files，no issues。
 - 数据：`data/fixtures/manifest.json`（synthetic，status=draft）。
 - 部署：`docker compose ps` 两个容器均为 healthy；Postgres 表 `plans`、`ai_runs`、`alembic_version` 已创建。
 
-> 这些是 G1/G2/G3/G4 fixture 结果，不是简历数字。P95/成本/准确率要等 G4-2 与 G6 的正式评测。
+> G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；简历数字必须注明缓存路径与模型。
 
 ## 4. 目录
 

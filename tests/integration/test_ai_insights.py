@@ -121,3 +121,23 @@ def test_improve_applies_exclusion_and_creates_next_version(
 
     runs = insights.list_runs(plan_id)
     assert any(run.kind == "improvement" for run in runs)
+
+
+def test_improve_reuses_recent_critique(
+    stack: tuple[PlanInsightService, PlanningService, FakeLLMClient],
+) -> None:
+    insights, planning, fake = stack
+    plan_id = _base_plan(planning)
+    fake.set_texts([
+        _critique_json(),
+        json.dumps({"exclude_recipe_ids": [], "reason": "暂不排除"}, ensure_ascii=False),
+    ])
+
+    insights.critique(plan_id)
+    result = insights.improve(plan_id)
+
+    runs = insights.list_runs(plan_id)
+    assert sum(run.kind == "critique" for run in runs) == 1
+    improvement = next(run for run in runs if run.kind == "improvement")
+    assert improvement.output["critique_reused"] is True
+    assert result.applied is False

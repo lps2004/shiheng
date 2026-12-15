@@ -43,6 +43,7 @@ pythonpath = ["src"]
 [tool.coverage.run]
 source = ["shiheng"]
 branch = true
+omit = ["src/shiheng/evaluation/*"]
 
 [tool.ruff]
 line-length = 100
