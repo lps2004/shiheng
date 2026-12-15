@@ -1,0 +1,39 @@
+"""FastAPI dependencies bound to application state."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from fastapi import HTTPException, Request
+
+from shiheng.api.config import Settings
+from shiheng.application.planning_service import PlanningService
+from shiheng.catalog.repository import Catalog
+from shiheng.infrastructure.db import Database
+
+
+@dataclass(frozen=True)
+class ApiState:
+    settings: Settings
+    database: Database
+    catalog: Catalog
+    service: PlanningService
+
+
+def get_state(request: Request) -> ApiState:
+    state = getattr(request.app.state, "api_state", None)
+    if not isinstance(state, ApiState):
+        raise HTTPException(status_code=503, detail="application not initialized")
+    return state
+
+
+def get_service(request: Request) -> PlanningService:
+    return get_state(request).service
+
+
+def get_catalog(request: Request) -> Catalog:
+    return get_state(request).catalog
+
+
+def get_database(request: Request) -> Database:
+    return get_state(request).database

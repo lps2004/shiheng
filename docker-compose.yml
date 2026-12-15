@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shiheng
+      POSTGRES_USER: shiheng
+      POSTGRES_PASSWORD: shiheng
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shiheng -d shiheng"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    environment:
+      SHIHENG_DATABASE_URL: postgresql+psycopg://shiheng:shiheng@db:5432/shiheng
+      SHIHENG_CATALOG_DIR: /app/data/fixtures
+      SHIHENG_AUTO_CREATE_TABLES: "false"
+      SHIHENG_SOLVER_WORKERS: "8"
+    ports:
+      - "8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn shiheng.api.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:

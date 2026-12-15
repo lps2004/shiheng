@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1 + G2 确定性内核）
+# 食衡 · shiheng（G1 + G2 + G3）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1 一天计划 + G2 七天采购/重规划/FEFO/22 菜谱严格多样性已跑通；LLM、前端、B 食堂 28 天报告均未开始。**
-代码状态：`main` 分支；G1 首个提交 `3ca9c66`。
+当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署已跑通；LLM、前端、B 食堂 28 天报告均未开始。**
+代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`。
 
 ---
 
@@ -20,6 +20,7 @@
 - 重规划：改预算、加过敏原、换库存、冻结某天。
 - FEFO：按到期日先到先用分配库存；采购清单记录 `stock_used_g/stock_left_g`。
 - 两个 smoke：G1 3 家庭 ×1 天；G2 10 个家庭场景 ×7 天。
+- G3：FastAPI 同步 API；计划生成/读取/历史/重规划；PostgreSQL JSONB 持久化；Alembic 迁移；Docker Compose 部署。
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -27,7 +28,7 @@
 cd C:\Users\lps\Desktop\项目\食衡\shiheng
 
 # 已创建 .venv（Python 3.13.16）
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,api]"
 
 # 测试
 .\.venv\Scripts\python.exe -m pytest -q
@@ -44,6 +45,13 @@ cd C:\Users\lps\Desktop\项目\食衡\shiheng
 
 # G2 smoke（10 场景 × 7 天，约 50 秒）
 .\.venv\Scripts\python.exe -m shiheng.evaluation.g2_smoke
+
+# G3 API（本地 SQLite，默认自动建表）
+.\.venv\Scripts\uvicorn.exe shiheng.api.main:app --reload --port 8000
+
+# G3 容器（Postgres 16 + API，迁移后启动）
+docker compose up -d --build
+curl http://localhost:8001/healthz
 ```
 
 > 不要用当前 shell 里的 `python` 别名；用 `py -3.13` 或 `.venv\Scripts\python.exe`。
@@ -68,13 +76,14 @@ cd C:\Users\lps\Desktop\项目\食衡\shiheng
 
 ### 质量门禁
 
-- 测试：27 passed。
-- 覆盖率：总 83%；nutrition 100%、verifier 87%、solver 85%。
+- 测试：32 passed。
+- 覆盖率：总 86%；nutrition 100%、verifier 87%、solver 94%、plan_repository 100%。
 - Ruff：all checks passed。
-- mypy：22 source files，no issues。
+- mypy：39 source files，no issues。
 - 数据：`data/fixtures/manifest.json`（synthetic，status=draft）。
+- 部署：`docker compose ps` 两个容器均为 healthy；Postgres `payload` 为 jsonb。
 
-> 这些是 G1/G2 fixture 结果，不是简历数字。P95/成本/准确率要等 G6 的 200 家庭评测。
+> 这些是 G1/G2/G3 fixture 结果，不是简历数字。P95/成本/准确率要等 G6 的 200 家庭评测。
 
 ## 4. 目录
 
@@ -86,9 +95,13 @@ shiheng/
     nutrition/     # 营养计算 + 每人目标 + 份量系数
     planning/      # 候选过滤 + CP-SAT + 采购 + 版本 diff
     verifier/      # 独立校验 + 20 个种子错误 + grocery 校验
+    application/   # 用例层 + PlanRepository 端口
+    infrastructure/# SQLAlchemy 模型/DB/仓库适配器
+    api/           # FastAPI 组合根/路由/错误映射
     evaluation/    # G1/G2 smoke 评测
+  alembic/         # 0001 plans 迁移
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
-  tests/           # 27 个测试
+  tests/           # 32 个测试（含 API 集成）
   eval/reports/    # G1/G2 CSV/JSON
 ```
 
@@ -107,12 +120,12 @@ shiheng/
 - 批次级“先到期先用”；目前 FEFO 是对计划总用量做批次分配，不是按天排程。
 - 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
 - LLM 抽取/提议/Critic/修复/RAG/解释。
-- 前端页面、FastAPI/DB、B 食堂 28 天报告、200 家庭正式评测。
+- 前端页面、B 食堂 28 天报告、200 家庭正式评测；认证/多租户。
 
 ## 7. 下一步
 
-1. G3：FastAPI + Postgres/Alembic + LLM 接入边界。
-2. G4–G6：AI 决策点、RAG/解释、200 家庭正式评测。
+1. G4：LLM 提议/Critic/修复/解释；LLM 不允许绕过 CP-SAT/Verifier。
+2. G5–G6：React 前端、200 家庭正式评测、P95/成本压测。
 3. 先保持确定性内核，LLM 不允许绕过 Verifier。
 
 ## 8. 相关文档
@@ -124,4 +137,5 @@ shiheng/
 - G0：`../docs/g0/`
 - G1 完成记录：`../docs/g1/G1-完成记录.md`
 - G2 完成记录：`../docs/g2/G2-完成记录.md`
+- G3 完成记录：`../docs/g3/G3-完成记录.md`
 - ADR：`../docs/adr/`

@@ -54,3 +54,16 @@ class InfeasibleError(DomainError):
     def __init__(self, message: str, violations: list[Violation] | tuple[Violation, ...] = ()) -> None:
         super().__init__(message, details={"violations": [v.as_dict() for v in violations]})
         self.violations: tuple[Violation, ...] = tuple(violations)
+
+
+class VerificationFailedError(DomainError):
+    """Raised when a candidate plan fails the independent verifier."""
+
+    code = "VERIFICATION_FAILED"
+
+    def __init__(self, violations: list[Violation] | tuple[Violation, ...]) -> None:
+        super().__init__(
+            "plan failed independent verification",
+            details={"violations": [v.as_dict() for v in violations]},
+        )
+        self.violations: tuple[Violation, ...] = tuple(violations)
