@@ -1,0 +1,166 @@
+[
+  {
+    "id": "rice_bowl",
+    "name": "胡萝卜米饭",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      { "food_id": "rice", "grams": 100 },
+      { "food_id": "carrot", "grams": 30 },
+      { "food_id": "oil", "grams": 2 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["大米淘洗后加水入电饭煲煮熟。", "胡萝卜切小丁，饭熟前 10 分钟拌入。"],
+    "equipment": ["rice_cooker"],
+    "servings": 1,
+    "time_minutes": 35,
+    "diet_tags": ["vegetarian", "vegan", "chinese"],
+    "tags": ["staple"]
+  },
+  {
+    "id": "tomato_egg",
+    "name": "番茄炒蛋",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      { "food_id": "tomato", "grams": 150 },
+      { "food_id": "egg", "grams": 100 },
+      { "food_id": "oil", "grams": 5 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["鸡蛋打散，番茄切块。", "热锅下油，炒蛋至凝固盛出；炒番茄后回锅调味。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 15,
+    "diet_tags": ["vegetarian", "chinese"],
+    "tags": ["main", "quick"]
+  },
+  {
+    "id": "chicken_broccoli",
+    "name": "西兰花鸡胸",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      { "food_id": "chicken_breast", "grams": 150 },
+      { "food_id": "broccoli", "grams": 100 },
+      { "food_id": "oil", "grams": 5 },
+      { "food_id": "soy_sauce", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["鸡胸切片，用少量生抽腌 10 分钟；西兰花焯水。", "热锅下油，炒鸡胸至熟，加入西兰花和剩余调味。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 25,
+    "diet_tags": ["omnivore", "chinese"],
+    "tags": ["main", "high_protein"]
+  },
+  {
+    "id": "tofu_mushroom",
+    "name": "香菇烧豆腐",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      { "food_id": "tofu", "grams": 150 },
+      { "food_id": "mushroom", "grams": 50 },
+      { "food_id": "soy_sauce", "grams": 3 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["豆腐切块，香菇切片。", "热锅下油，煎豆腐至微黄，加香菇、生抽和小火烧 5 分钟。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 20,
+    "diet_tags": ["vegetarian", "vegan", "chinese"],
+    "tags": ["side", "plant_protein"]
+  },
+  {
+    "id": "tofu_broccoli",
+    "name": "西兰花烧豆腐",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      { "food_id": "tofu", "grams": 200 },
+      { "food_id": "broccoli", "grams": 100 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["豆腐切块，西兰花切小朵。", "热锅下油，煎豆腐至微黄，加西兰花和盐烧 5 分钟。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 20,
+    "diet_tags": ["vegetarian", "vegan", "chinese"],
+    "tags": ["main", "plant_protein", "calcium"]
+  },
+  {
+    "id": "salmon_sweet_potato",
+    "name": "烤三文鱼配红薯",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      { "food_id": "salmon", "grams": 150 },
+      { "food_id": "sweet_potato", "grams": 200 },
+      { "food_id": "oil", "grams": 5 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["红薯切块，拌油和盐，200°C 烤 20 分钟。", "三文鱼调味，烤最后 12 分钟至熟。"],
+    "equipment": ["oven"],
+    "servings": 1,
+    "time_minutes": 35,
+    "diet_tags": ["pescatarian", "western"],
+    "tags": ["main", "omega3"]
+  },
+  {
+    "id": "oat_milk_bowl",
+    "name": "牛奶燕麦香蕉碗",
+    "cuisine": "western",
+    "slot": "staple",
+    "ingredients": [
+      { "food_id": "oats", "grams": 60 },
+      { "food_id": "milk", "grams": 200 },
+      { "food_id": "banana", "grams": 50 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["燕麦加牛奶小火煮 5 分钟。", "香蕉切片铺面，少许盐提味。"],
+    "equipment": ["pot"],
+    "servings": 1,
+    "time_minutes": 10,
+    "diet_tags": ["vegetarian", "western"],
+    "tags": ["staple", "breakfast"]
+  },
+  {
+    "id": "broccoli_carrot",
+    "name": "清炒西兰花胡萝卜",
+    "cuisine": "western",
+    "slot": "side",
+    "ingredients": [
+      { "food_id": "broccoli", "grams": 150 },
+      { "food_id": "carrot", "grams": 50 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["西兰花切小朵，胡萝卜切片。", "热锅下油，翻炒 5 分钟，加盐调味。"],
+    "equipment": ["wok"],
+    "servings": 1,
+    "time_minutes": 10,
+    "diet_tags": ["vegetarian", "vegan", "western"],
+    "tags": ["side", "fiber"]
+  },
+  {
+    "id": "spinach_tofu",
+    "name": "菠菜拌豆腐",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      { "food_id": "spinach", "grams": 150 },
+      { "food_id": "tofu", "grams": 80 },
+      { "food_id": "oil", "grams": 3 },
+      { "food_id": "salt", "grams": 0.2 }
+    ],
+    "steps": ["菠菜焯水挤干，豆腐切小块。", "拌入少量油和盐，拌匀即可。"],
+    "equipment": ["pot"],
+    "servings": 1,
+    "time_minutes": 10,
+    "diet_tags": ["vegetarian", "vegan", "chinese"],
+    "tags": ["side", "iron"]
+  }
+]

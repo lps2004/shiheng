@@ -1,0 +1,4 @@
+household_id,day,status,passed,cost_cny,solve_ms,item_count,plan_id,violation_codes,recipe_ids
+h1,1,optimal,True,38.64,12,9,plan-h1-3c27a83f,,tomato_egg|spinach_tofu|rice_bowl|tofu_broccoli|broccoli_carrot|rice_bowl|tomato_egg|broccoli_carrot|rice_bowl
+h2,1,optimal,True,57.36,24,9,plan-h2-8f3b5c3b,,tomato_egg|spinach_tofu|rice_bowl|tofu_broccoli|broccoli_carrot|rice_bowl|tomato_egg|broccoli_carrot|rice_bowl
+h3,1,optimal,True,88.02,20,9,plan-h3-21b1ef36,,tomato_egg|spinach_tofu|rice_bowl|tofu_broccoli|broccoli_carrot|rice_bowl|tomato_egg|broccoli_carrot|rice_bowl

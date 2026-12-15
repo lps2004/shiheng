@@ -1,0 +1,43 @@
+{
+  "households": 3,
+  "passed": 3,
+  "failed": 0,
+  "rows": [
+    {
+      "household_id": "h1",
+      "day": 1,
+      "status": "optimal",
+      "passed": true,
+      "cost_cny": 38.64,
+      "solve_ms": 12,
+      "item_count": 9,
+      "plan_id": "plan-h1-3c27a83f",
+      "violation_codes": "",
+      "recipe_ids": "tomato_egg|spinach_tofu|rice_bowl|tofu_broccoli|broccoli_carrot|rice_bowl|tomato_egg|broccoli_carrot|rice_bowl"
+    },
+    {
+      "household_id": "h2",
+      "day": 1,
+      "status": "optimal",
+      "passed": true,
+      "cost_cny": 57.36,
+      "solve_ms": 24,
+      "item_count": 9,
+      "plan_id": "plan-h2-8f3b5c3b",
+      "violation_codes": "",
+      "recipe_ids": "tomato_egg|spinach_tofu|rice_bowl|tofu_broccoli|broccoli_carrot|rice_bowl|tomato_egg|broccoli_carrot|rice_bowl"
+    },
+    {
+      "household_id": "h3",
+      "day": 1,
+      "status": "optimal",
+      "passed": true,
+      "cost_cny": 88.02,
+      "solve_ms": 20,
+      "item_count": 9,
+      "plan_id": "plan-h3-21b1ef36",
+      "violation_codes": "",
+      "recipe_ids": "tomato_egg|spinach_tofu|rice_bowl|tofu_broccoli|broccoli_carrot|rice_bowl|tomato_egg|broccoli_carrot|rice_bowl"
+    }
+  ]
+}

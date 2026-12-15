@@ -1,0 +1,477 @@
+[
+  {
+    "id": "rice",
+    "name": "大米",
+    "category": "grain",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 346,
+      "protein_g": 7.4,
+      "fat_g": 0.8,
+      "carbs_g": 77.9,
+      "sodium_mg": 2,
+      "calcium_mg": 13,
+      "iron_mg": 2.3,
+      "vitamin_c_mg": 0
+    },
+    "allergens": [],
+    "source_id": "fixture-cn-2026",
+    "tags": ["staple", "chinese"]
+  },
+  {
+    "id": "noodles",
+    "name": "面条",
+    "category": "grain",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 284,
+      "protein_g": 8.3,
+      "fat_g": 0.7,
+      "carbs_g": 61.5,
+      "sodium_mg": 200,
+      "calcium_mg": 13,
+      "iron_mg": 2.3,
+      "vitamin_c_mg": 0
+    },
+    "allergens": ["gluten"],
+    "source_id": "fixture-cn-2026",
+    "tags": ["staple", "chinese"]
+  },
+  {
+    "id": "oats",
+    "name": "燕麦",
+    "category": "grain",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 389,
+      "protein_g": 16.9,
+      "fat_g": 6.9,
+      "carbs_g": 66.3,
+      "sodium_mg": 2,
+      "calcium_mg": 54,
+      "iron_mg": 4.7,
+      "vitamin_c_mg": 0
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["staple", "western"]
+  },
+  {
+    "id": "potato",
+    "name": "土豆",
+    "category": "vegetable",
+    "edible_portion": 0.94,
+    "nutrients": {
+      "energy_kcal": 77,
+      "protein_g": 2.0,
+      "fat_g": 0.1,
+      "carbs_g": 17.5,
+      "sodium_mg": 6,
+      "calcium_mg": 12,
+      "iron_mg": 0.8,
+      "vitamin_c_mg": 19.7
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["vegetable"]
+  },
+  {
+    "id": "sweet_potato",
+    "name": "红薯",
+    "category": "vegetable",
+    "edible_portion": 0.9,
+    "nutrients": {
+      "energy_kcal": 86,
+      "protein_g": 1.6,
+      "fat_g": 0.1,
+      "carbs_g": 20.1,
+      "sodium_mg": 55,
+      "calcium_mg": 30,
+      "iron_mg": 0.6,
+      "vitamin_c_mg": 2.4
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["vegetable"]
+  },
+  {
+    "id": "tofu",
+    "name": "北豆腐",
+    "category": "protein",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 76,
+      "protein_g": 8.1,
+      "fat_g": 4.8,
+      "carbs_g": 1.9,
+      "sodium_mg": 7,
+      "calcium_mg": 350,
+      "iron_mg": 5.4,
+      "vitamin_c_mg": 0
+    },
+    "allergens": ["soy"],
+    "source_id": "fixture-cn-2026",
+    "tags": ["protein", "vegetarian", "chinese"]
+  },
+  {
+    "id": "egg",
+    "name": "鸡蛋",
+    "category": "protein",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 143,
+      "protein_g": 12.6,
+      "fat_g": 9.5,
+      "carbs_g": 0.7,
+      "sodium_mg": 142,
+      "calcium_mg": 56,
+      "iron_mg": 1.8,
+      "vitamin_c_mg": 0
+    },
+    "allergens": ["egg"],
+    "source_id": "fixture-usda-2026",
+    "tags": ["protein", "vegetarian", "chinese"]
+  },
+  {
+    "id": "chicken_breast",
+    "name": "鸡胸肉",
+    "category": "protein",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 165,
+      "protein_g": 31.0,
+      "fat_g": 3.6,
+      "carbs_g": 0.0,
+      "sodium_mg": 74,
+      "calcium_mg": 15,
+      "iron_mg": 1.0,
+      "vitamin_c_mg": 0
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["protein", "meat"]
+  },
+  {
+    "id": "pork_loin",
+    "name": "猪里脊",
+    "category": "protein",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 242,
+      "protein_g": 27.0,
+      "fat_g": 14.0,
+      "carbs_g": 0.0,
+      "sodium_mg": 62,
+      "calcium_mg": 18,
+      "iron_mg": 0.9,
+      "vitamin_c_mg": 0
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["protein", "meat"]
+  },
+  {
+    "id": "beef",
+    "name": "牛里脊",
+    "category": "protein",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 250,
+      "protein_g": 26.0,
+      "fat_g": 15.0,
+      "carbs_g": 0.0,
+      "sodium_mg": 72,
+      "calcium_mg": 18,
+      "iron_mg": 2.6,
+      "vitamin_c_mg": 0
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["protein", "meat"]
+  },
+  {
+    "id": "shrimp",
+    "name": "虾仁",
+    "category": "protein",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 99,
+      "protein_g": 24.0,
+      "fat_g": 0.3,
+      "carbs_g": 0.2,
+      "sodium_mg": 111,
+      "calcium_mg": 70,
+      "iron_mg": 0.5,
+      "vitamin_c_mg": 0
+    },
+    "allergens": ["shrimp"],
+    "source_id": "fixture-usda-2026",
+    "tags": ["protein", "seafood"]
+  },
+  {
+    "id": "salmon",
+    "name": "三文鱼",
+    "category": "protein",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 208,
+      "protein_g": 20.0,
+      "fat_g": 13.0,
+      "carbs_g": 0.0,
+      "sodium_mg": 59,
+      "calcium_mg": 9,
+      "iron_mg": 0.3,
+      "vitamin_c_mg": 0
+    },
+    "allergens": ["fish"],
+    "source_id": "fixture-usda-2026",
+    "tags": ["protein", "seafood"]
+  },
+  {
+    "id": "broccoli",
+    "name": "西兰花",
+    "category": "vegetable",
+    "edible_portion": 0.9,
+    "nutrients": {
+      "energy_kcal": 34,
+      "protein_g": 2.8,
+      "fat_g": 0.4,
+      "carbs_g": 6.6,
+      "sodium_mg": 33,
+      "calcium_mg": 47,
+      "iron_mg": 0.7,
+      "vitamin_c_mg": 89.2
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["vegetable"]
+  },
+  {
+    "id": "spinach",
+    "name": "菠菜",
+    "category": "vegetable",
+    "edible_portion": 0.9,
+    "nutrients": {
+      "energy_kcal": 23,
+      "protein_g": 2.9,
+      "fat_g": 0.4,
+      "carbs_g": 3.6,
+      "sodium_mg": 79,
+      "calcium_mg": 99,
+      "iron_mg": 2.7,
+      "vitamin_c_mg": 28.1
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["vegetable"]
+  },
+  {
+    "id": "tomato",
+    "name": "番茄",
+    "category": "vegetable",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 18,
+      "protein_g": 0.9,
+      "fat_g": 0.2,
+      "carbs_g": 3.9,
+      "sodium_mg": 5,
+      "calcium_mg": 10,
+      "iron_mg": 0.3,
+      "vitamin_c_mg": 13.7
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["vegetable"]
+  },
+  {
+    "id": "carrot",
+    "name": "胡萝卜",
+    "category": "vegetable",
+    "edible_portion": 0.9,
+    "nutrients": {
+      "energy_kcal": 41,
+      "protein_g": 0.9,
+      "fat_g": 0.2,
+      "carbs_g": 9.6,
+      "sodium_mg": 69,
+      "calcium_mg": 33,
+      "iron_mg": 0.3,
+      "vitamin_c_mg": 5.9
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["vegetable"]
+  },
+  {
+    "id": "mushroom",
+    "name": "香菇",
+    "category": "vegetable",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 22,
+      "protein_g": 3.1,
+      "fat_g": 0.3,
+      "carbs_g": 3.3,
+      "sodium_mg": 5,
+      "calcium_mg": 3,
+      "iron_mg": 0.5,
+      "vitamin_c_mg": 2.1
+    },
+    "allergens": [],
+    "source_id": "fixture-cn-2026",
+    "tags": ["vegetable", "chinese"]
+  },
+  {
+    "id": "cabbage",
+    "name": "圆白菜",
+    "category": "vegetable",
+    "edible_portion": 0.9,
+    "nutrients": {
+      "energy_kcal": 25,
+      "protein_g": 1.3,
+      "fat_g": 0.1,
+      "carbs_g": 5.8,
+      "sodium_mg": 18,
+      "calcium_mg": 40,
+      "iron_mg": 0.5,
+      "vitamin_c_mg": 36.6
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["vegetable"]
+  },
+  {
+    "id": "apple",
+    "name": "苹果",
+    "category": "fruit",
+    "edible_portion": 0.9,
+    "nutrients": {
+      "energy_kcal": 52,
+      "protein_g": 0.3,
+      "fat_g": 0.2,
+      "carbs_g": 13.8,
+      "sodium_mg": 1,
+      "calcium_mg": 6,
+      "iron_mg": 0.1,
+      "vitamin_c_mg": 4.6
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["fruit"]
+  },
+  {
+    "id": "banana",
+    "name": "香蕉",
+    "category": "fruit",
+    "edible_portion": 0.7,
+    "nutrients": {
+      "energy_kcal": 89,
+      "protein_g": 1.1,
+      "fat_g": 0.3,
+      "carbs_g": 22.8,
+      "sodium_mg": 1,
+      "calcium_mg": 5,
+      "iron_mg": 0.3,
+      "vitamin_c_mg": 8.7
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["fruit"]
+  },
+  {
+    "id": "milk",
+    "name": "牛奶",
+    "category": "dairy",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 61,
+      "protein_g": 3.2,
+      "fat_g": 3.3,
+      "carbs_g": 4.8,
+      "sodium_mg": 43,
+      "calcium_mg": 113,
+      "iron_mg": 0.0,
+      "vitamin_c_mg": 0
+    },
+    "allergens": ["milk"],
+    "source_id": "fixture-usda-2026",
+    "tags": ["dairy", "vegetarian"]
+  },
+  {
+    "id": "yogurt",
+    "name": "原味酸奶",
+    "category": "dairy",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 59,
+      "protein_g": 10.0,
+      "fat_g": 0.4,
+      "carbs_g": 3.6,
+      "sodium_mg": 36,
+      "calcium_mg": 110,
+      "iron_mg": 0.1,
+      "vitamin_c_mg": 0
+    },
+    "allergens": ["milk"],
+    "source_id": "fixture-usda-2026",
+    "tags": ["dairy", "vegetarian"]
+  },
+  {
+    "id": "oil",
+    "name": "植物油",
+    "category": "fat",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 884,
+      "protein_g": 0.0,
+      "fat_g": 100.0,
+      "carbs_g": 0.0,
+      "sodium_mg": 0,
+      "calcium_mg": 0,
+      "iron_mg": 0.0,
+      "vitamin_c_mg": 0
+    },
+    "allergens": [],
+    "source_id": "fixture-usda-2026",
+    "tags": ["fat"]
+  },
+  {
+    "id": "soy_sauce",
+    "name": "生抽",
+    "category": "condiment",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 53,
+      "protein_g": 8.1,
+      "fat_g": 0.6,
+      "carbs_g": 4.9,
+      "sodium_mg": 5757,
+      "calcium_mg": 33,
+      "iron_mg": 1.8,
+      "vitamin_c_mg": 0
+    },
+    "allergens": ["soy"],
+    "source_id": "fixture-cn-2026",
+    "tags": ["condiment", "chinese"]
+  },
+  {
+    "id": "salt",
+    "name": "食盐",
+    "category": "condiment",
+    "edible_portion": 1.0,
+    "nutrients": {
+      "energy_kcal": 0,
+      "protein_g": 0.0,
+      "fat_g": 0.0,
+      "carbs_g": 0.0,
+      "sodium_mg": 38758,
+      "calcium_mg": 24,
+      "iron_mg": 0.3,
+      "vitamin_c_mg": 0
+    },
+    "allergens": [],
+    "source_id": "fixture-cn-2026",
+    "tags": ["condiment"]
+  }
+]
