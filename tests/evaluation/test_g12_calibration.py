@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from shiheng.evaluation.g12_calibrate import (
+    ASSISTANT_PROXY_RATER_PREFIX,
     DIMENSIONS,
     SIMULATED_RATER_PREFIX,
     bootstrap_ci,
@@ -227,6 +228,145 @@ def test_calibrate_cli_simulated_kind_writes_labeled_report(
     report = json.loads(out.read_text(encoding="utf-8"))
     assert report["status"] == "simulated_ai_ratings"
     assert report["overall"]["passed"] is None
+    assert report["is_real_human_calibration"] is False
+    assert report["n_samples"] == 5
+    assert capsys.readouterr().out.startswith("{")
+
+
+def test_compute_calibration_assistant_proxy_never_passed() -> None:
+    judge_scores: dict[tuple[str, str], int] = {}
+    proxy_ratings: list[dict[str, object]] = []
+    for index in range(1, 6):
+        sample_id = f"judge-{index:03d}"
+        for dimension in DIMENSIONS:
+            judge_scores[(sample_id, dimension)] = 3 + index % 3
+        proxy_ratings.append(
+            {
+                "sample_id": sample_id,
+                "rater_id": f"{ASSISTANT_PROXY_RATER_PREFIX}1",
+                "scores": {dimension: judge_scores[(sample_id, dimension)] for dimension in DIMENSIONS},
+                "note": "[AI assistant proxy; NOT a real human rating]",
+            }
+        )
+    report = compute_calibration(
+        judge_scores,
+        proxy_ratings,
+        {"p1-judge-rubric-v1"},
+        ratings_kind="assistant_proxy",
+    )
+    assert report["status"] == "assistant_proxy_ratings"
+    assert report["ratings_kind"] == "assistant_proxy_ai"
+    assert report["is_real_human_calibration"] is False
+    assert report["overall"]["spearman"] == pytest.approx(1.0)
+    assert report["overall"]["passed"] is None
+    assert report["overall"]["proxy_above_threshold"] is True
+    assert "simulated_above_threshold" not in report["overall"]
+    assert report["by_dimension"]["clarity"]["passed"] is None
+    assert any("不是真实人工评分" in note for note in report["notes"])
+
+
+def test_calibrate_cli_rejects_proxy_ids_under_human_kind(
+    work_dir: Path,
+) -> None:
+    judge_csv = work_dir / "ai_judge.csv"
+    with judge_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=["sample_id", "dimension", "score", "rubric_version"]
+        )
+        writer.writeheader()
+        for index in range(1, 4):
+            for dimension in DIMENSIONS:
+                writer.writerow(
+                    {
+                        "sample_id": f"judge-{index:03d}",
+                        "dimension": dimension,
+                        "score": 4,
+                        "rubric_version": "p1-judge-rubric-v1",
+                    }
+                )
+    ratings_csv = work_dir / "assistant_proxy_ratings.csv"
+    with ratings_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["sample_id", "rater_id", *DIMENSIONS, "note"])
+        writer.writeheader()
+        for index in range(1, 4):
+            writer.writerow(
+                {
+                    "sample_id": f"judge-{index:03d}",
+                    "rater_id": f"{ASSISTANT_PROXY_RATER_PREFIX}1",
+                    **{dimension: 4 for dimension in DIMENSIONS},
+                    "note": "[AI assistant proxy; NOT a real human rating]",
+                }
+            )
+    out = work_dir / "judge_calibration.json"
+    with pytest.raises(SystemExit, match="assistant proxy rater ids"):
+        main(
+            [
+                "--judge-csv",
+                str(judge_csv),
+                "--ratings",
+                str(ratings_csv),
+                "--out",
+                str(out),
+            ]
+        )
+    assert not out.exists()
+
+
+def test_calibrate_cli_assistant_proxy_kind_writes_labeled_report(
+    work_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    judge_csv = work_dir / "ai_judge.csv"
+    with judge_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=["sample_id", "dimension", "score", "rubric_version"]
+        )
+        writer.writeheader()
+        for index in range(1, 6):
+            score = 3 + index % 3
+            for dimension in DIMENSIONS:
+                writer.writerow(
+                    {
+                        "sample_id": f"judge-{index:03d}",
+                        "dimension": dimension,
+                        "score": score,
+                        "rubric_version": "p1-judge-rubric-v1",
+                    }
+                )
+    ratings_csv = work_dir / "assistant_proxy_ratings.csv"
+    with ratings_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["sample_id", "rater_id", *DIMENSIONS, "note"])
+        writer.writeheader()
+        for index in range(1, 6):
+            score = 3 + index % 3
+            writer.writerow(
+                {
+                    "sample_id": f"judge-{index:03d}",
+                    "rater_id": f"{ASSISTANT_PROXY_RATER_PREFIX}1",
+                    **{dimension: score for dimension in DIMENSIONS},
+                    "note": "[AI assistant proxy; NOT a real human rating]",
+                }
+            )
+    out = work_dir / "judge_calibration_assistant_proxy.json"
+    assert (
+        main(
+            [
+                "--judge-csv",
+                str(judge_csv),
+                "--ratings",
+                str(ratings_csv),
+                "--ratings-kind",
+                "assistant_proxy",
+                "--out",
+                str(out),
+            ]
+        )
+        == 0
+    )
+    report = json.loads(out.read_text(encoding="utf-8"))
+    assert report["status"] == "assistant_proxy_ratings"
+    assert report["ratings_kind"] == "assistant_proxy_ai"
+    assert report["overall"]["passed"] is None
+    assert report["overall"]["proxy_above_threshold"] is True
     assert report["is_real_human_calibration"] is False
     assert report["n_samples"] == 5
     assert capsys.readouterr().out.startswith("{")

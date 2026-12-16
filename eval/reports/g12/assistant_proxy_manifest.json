@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-16T10:51:39.443389+00:00",
+  "ratings_kind": "assistant_proxy_ai",
+  "is_real_human_rating": false,
+  "rater_id": "assistant-proxy-rater-1",
+  "label": "AI 助手代理评分（应要求临时暂代，非真实人工）",
+  "rubric_version": "p1-judge-rubric-v1",
+  "source_answers": "eval/reports/g12/full_answers.jsonl",
+  "source_variant": "full",
+  "sample_count": 50,
+  "ratings_written": 50,
+  "ratings_file": "eval/reports/g12/assistant_proxy_ratings.csv",
+  "ratings_sha256": "F5B9A43BFCC5F7EE77F76F2960DA04BF07C24DFF0235B6E3B6EE24967D83759E",
+  "note_prefix": "[AI assistant proxy; NOT a real human rating]",
+  "mean_scores": {
+    "clarity": 4.64,
+    "actionability": 4.28,
+    "evidence_support": 4.88,
+    "conciseness": 4.12,
+    "no_hallucination": 4.92
+  },
+  "overall_mean": 4.568,
+  "notes": [
+    "评分由 AI 助手按 p1-judge-rubric-v1 五维 1-5 分 rubric 对 50 份 full 回答逐条给出，应要求临时暂代真实人工评分。",
+    "这不是真实人工评分，也不是独立第三方评审；主 Agent 直接评分，未调用外部评审模型或人工评分者。",
+    "运行时只能配合 --ratings-kind assistant_proxy 使用，报告 status=assistant_proxy_ratings、is_real_human_calibration=false 且 passed=null。",
+    "不得把 assistant_proxy_ratings.csv 改名为 human_ratings.csv，不得据此宣称 Judge-人工相关性 >=0.70。",
+    "真实人工校准保持 judge_calibration.json = awaiting_human_ratings，直到真实评分者填写 human_ratings.csv。"
+  ]
+}

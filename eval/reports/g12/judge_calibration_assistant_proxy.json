@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-12-16T10:51:39.443389+00:00",
+  "status": "assistant_proxy_ratings",
+  "ratings_kind": "assistant_proxy_ai",
+  "is_real_human_calibration": false,
+  "rubric_version": [
+    "p1-judge-rubric-v1"
+  ],
+  "n_samples": 50,
+  "n_raters": 1,
+  "rater_ids": [
+    "assistant-proxy-rater-1"
+  ],
+  "threshold": 0.7,
+  "bootstrap": {
+    "method": "paired percentile bootstrap",
+    "resamples": 2000,
+    "seed": 20261216
+  },
+  "overall": {
+    "spearman": 0.5348,
+    "ci95": [
+      0.2909,
+      0.7322
+    ],
+    "threshold": 0.7,
+    "passed": null,
+    "proxy_above_threshold": false
+  },
+  "by_dimension": {
+    "clarity": {
+      "spearman": 0.4079,
+      "ci95": [
+        0.1939,
+        0.5928
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "proxy_above_threshold": false
+    },
+    "actionability": {
+      "spearman": 0.557,
+      "ci95": [
+        0.3357,
+        0.7536
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "proxy_above_threshold": false
+    },
+    "evidence_support": {
+      "spearman": 0.3868,
+      "ci95": [
+        0.0586,
+        0.6314
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "proxy_above_threshold": false
+    },
+    "conciseness": {
+      "spearman": 0.5675,
+      "ci95": [
+        0.3546,
+        0.749
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "proxy_above_threshold": false
+    },
+    "no_hallucination": {
+      "spearman": 0.2552,
+      "ci95": [
+        -0.0935,
+        0.4975
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "proxy_above_threshold": false
+    }
+  },
+  "disagreement_samples": [
+    {
+      "sample_id": "judge-014",
+      "judge_mean": 3.0,
+      "proxy_mean": 5.0,
+      "difference": 2.0,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-038",
+      "judge_mean": 3.0,
+      "proxy_mean": 5.0,
+      "difference": 2.0,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-030",
+      "judge_mean": 3.0,
+      "proxy_mean": 4.8,
+      "difference": 1.8,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-031",
+      "judge_mean": 3.0,
+      "proxy_mean": 4.8,
+      "difference": 1.8,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-029",
+      "judge_mean": 3.0,
+      "proxy_mean": 4.6,
+      "difference": 1.6,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-032",
+      "judge_mean": 3.0,
+      "proxy_mean": 4.6,
+      "difference": 1.6,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-042",
+      "judge_mean": 3.4,
+      "proxy_mean": 4.8,
+      "difference": 1.4,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-044",
+      "judge_mean": 3.0,
+      "proxy_mean": 4.4,
+      "difference": 1.4,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-049",
+      "judge_mean": 3.0,
+      "proxy_mean": 4.4,
+      "difference": 1.4,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-002",
+      "judge_mean": 3.0,
+      "proxy_mean": 4.2,
+      "difference": 1.2,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    },
+    {
+      "sample_id": "judge-048",
+      "judge_mean": 3.4,
+      "proxy_mean": 4.6,
+      "difference": 1.2,
+      "review_note": "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+    }
+  ],
+  "notes": [
+    "警告：评分由 AI 助手应要求临时充当评分者生成（assistant_proxy），不是真实人工评分；本报告仅作代理参考，passed=null，不得据此宣称 Judge-人工相关性 ≥0.70。",
+    "只评文本质量，不评营养/安全真值。",
+    "overall = 每个样本五个维度均值的 Spearman；by_dimension = 单维度 Judge 分与 AI 助手代理均值（跨评分者）的 Spearman。",
+    "分歧 >1 分的样本列在 disagreement_samples，仅列示供参考，不得当作人工复核结论。"
+  ]
+}

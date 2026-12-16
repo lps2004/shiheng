@@ -10,6 +10,12 @@ AI-simulated ratings (``simulated_ratings.csv`` produced by
 That mode writes ``status=simulated_ai_ratings`` and keeps ``passed`` null; it
 only validates the calibration plumbing and is not a human calibration claim.
 
+AI-assistant proxy ratings (``assistant_proxy_ratings.csv`` requested by the
+user as a temporary stand-in for human raters) may only be passed with
+``--ratings-kind assistant_proxy``. That mode writes
+``status=assistant_proxy_ratings`` and keeps ``passed`` null; it is a labelled
+proxy reference, not a real human calibration claim.
+
 Usage:
     python -m shiheng.evaluation.g12_calibrate \
         --judge-csv eval/reports/g12/ai_judge.csv \
@@ -40,6 +46,7 @@ THRESHOLD = 0.70
 BOOTSTRAP_RESAMPLES = 2000
 BOOTSTRAP_SEED = 20261216
 SIMULATED_RATER_PREFIX = "sim-ai-rater-"
+ASSISTANT_PROXY_RATER_PREFIX = "assistant-proxy-rater-"
 
 
 def _rank(values: list[float]) -> list[float]:
@@ -173,7 +180,7 @@ def _metric_payload(
     spearman_value: float | None,
     ci: list[float] | None,
     *,
-    simulated: bool = False,
+    non_human_kind: str | None = None,
 ) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "spearman": round(spearman_value, 4) if spearman_value is not None else None,
@@ -181,22 +188,30 @@ def _metric_payload(
         "threshold": THRESHOLD,
         "passed": (
             None
-            if simulated or spearman_value is None
+            if non_human_kind is not None or spearman_value is None
             else bool(spearman_value >= THRESHOLD)
         ),
     }
-    if simulated:
+    if non_human_kind == "simulated":
         payload["simulated_above_threshold"] = (
+            bool(spearman_value >= THRESHOLD) if spearman_value is not None else None
+        )
+    elif non_human_kind == "assistant_proxy":
+        payload["proxy_above_threshold"] = (
             bool(spearman_value >= THRESHOLD) if spearman_value is not None else None
         )
     return payload
 
 
 def _source_meta(ratings_kind: str) -> dict[str, Any]:
-    is_simulated = ratings_kind == "simulated"
+    ratings_label = {
+        "human": "human",
+        "simulated": "simulated_ai",
+        "assistant_proxy": "assistant_proxy_ai",
+    }[ratings_kind]
     return {
-        "ratings_kind": "simulated_ai" if is_simulated else "human",
-        "is_real_human_calibration": not is_simulated,
+        "ratings_kind": ratings_label,
+        "is_real_human_calibration": ratings_kind == "human",
     }
 
 
@@ -207,7 +222,7 @@ def _empty_report(
     status: str,
     note: str,
 ) -> dict[str, Any]:
-    simulated = ratings_kind == "simulated"
+    non_human_kind = None if ratings_kind == "human" else ratings_kind
     return {
         "generated_at": datetime.now(UTC).isoformat(),
         "status": status,
@@ -215,9 +230,9 @@ def _empty_report(
         "rubric_version": sorted(rubric_versions),
         "n_samples": 0,
         "n_raters": 0,
-        "overall": _metric_payload(None, None, simulated=simulated),
+        "overall": _metric_payload(None, None, non_human_kind=non_human_kind),
         "by_dimension": {
-            dimension: _metric_payload(None, None, simulated=simulated)
+            dimension: _metric_payload(None, None, non_human_kind=non_human_kind)
             for dimension in DIMENSIONS
         },
         "disagreement_samples": [],
@@ -232,16 +247,31 @@ def compute_calibration(
     *,
     ratings_kind: str = "human",
 ) -> dict[str, Any]:
-    simulated = ratings_kind == "simulated"
-    if ratings_kind not in {"human", "simulated"}:
+    if ratings_kind not in {"human", "simulated", "assistant_proxy"}:
         raise ValueError(f"unknown ratings_kind: {ratings_kind!r}")
+    non_human_kind = None if ratings_kind == "human" else ratings_kind
+    if ratings_kind == "assistant_proxy" and any(
+        not str(rating["rater_id"]).startswith(ASSISTANT_PROXY_RATER_PREFIX)
+        for rating in human_ratings
+    ):
+        raise ValueError(
+            "assistant_proxy calibration requires rater ids starting with "
+            f"{ASSISTANT_PROXY_RATER_PREFIX!r}"
+        )
     if not human_ratings:
-        if simulated:
+        if ratings_kind == "simulated":
             return _empty_report(
                 rubric_versions=rubric_versions,
                 ratings_kind=ratings_kind,
                 status="awaiting_simulated_ratings",
                 note="未提供 AI 模拟评分，未计算 Spearman。",
+            )
+        if ratings_kind == "assistant_proxy":
+            return _empty_report(
+                rubric_versions=rubric_versions,
+                ratings_kind=ratings_kind,
+                status="awaiting_assistant_proxy_ratings",
+                note="未提供 AI 助手代理评分，未计算 Spearman。",
             )
         return {
             "generated_at": datetime.now(UTC).isoformat(),
@@ -282,9 +312,9 @@ def compute_calibration(
             "n_samples": n_samples,
             "n_raters": n_raters,
             "rater_ids": rater_ids,
-            "overall": _metric_payload(None, None, simulated=simulated),
+            "overall": _metric_payload(None, None, non_human_kind=non_human_kind),
             "by_dimension": {
-                dimension: _metric_payload(None, None, simulated=simulated)
+                dimension: _metric_payload(None, None, non_human_kind=non_human_kind)
                 for dimension in DIMENSIONS
             },
             "disagreement_samples": [],
@@ -315,13 +345,22 @@ def compute_calibration(
         human_overall.append(human_mean)
         difference = abs(judge_mean - human_mean)
         if difference > 1.0:
+            rater_mean_key = (
+                "proxy_mean" if ratings_kind == "assistant_proxy" else "human_mean"
+            )
+            if ratings_kind == "assistant_proxy":
+                review_note = "需复核：Judge 与 AI 助手代理均值分歧 > 1 分（非人工结论）"
+            elif ratings_kind == "simulated":
+                review_note = "需人工复核：Judge 与人工均值分歧 > 1 分"
+            else:
+                review_note = "需人工复核：Judge 与人工均值分歧 > 1 分"
             disagreement_samples.append(
                 {
                     "sample_id": sample_id,
                     "judge_mean": round(judge_mean, 2),
-                    "human_mean": round(human_mean, 2),
+                    rater_mean_key: round(human_mean, 2),
                     "difference": round(difference, 2),
-                    "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分",
+                    "review_note": review_note,
                 }
             )
     disagreement_samples.sort(key=lambda item: (-float(item["difference"]), str(item["sample_id"])))
@@ -330,26 +369,49 @@ def compute_calibration(
     for dimension in DIMENSIONS:
         value = spearman(judge_by_dim[dimension], human_by_dim[dimension])
         ci = bootstrap_ci(judge_by_dim[dimension], human_by_dim[dimension])
-        by_dimension[dimension] = _metric_payload(value, ci, simulated=simulated)
+        by_dimension[dimension] = _metric_payload(
+            value, ci, non_human_kind=non_human_kind
+        )
     overall_value = spearman(judge_overall, human_overall)
     overall_ci = bootstrap_ci(judge_overall, human_overall)
+    rater_label = (
+        "模拟评审均值"
+        if ratings_kind == "simulated"
+        else " AI 助手代理均值"
+        if ratings_kind == "assistant_proxy"
+        else "人工均值"
+    )
     notes = [
         "只评文本质量，不评营养/安全真值。",
-        "overall = 每个样本五个维度均值的 Spearman；by_dimension = 单维度 Judge 分与"
-        + ("模拟评审均值" if simulated else "人工均值")
-        + "（跨评分者）的 Spearman。",
+        f"overall = 每个样本五个维度均值的 Spearman；by_dimension = 单维度 Judge 分与{rater_label}（跨评分者）的 Spearman。",
         "分歧 >1 分的样本列在 disagreement_samples，"
-        + ("仅列示供参考，不得当作人工复核结论。" if simulated else "需人工复核并记录原因。"),
+        + (
+            "仅列示供参考，不得当作人工复核结论。"
+            if ratings_kind != "human"
+            else "需人工复核并记录原因。"
+        ),
     ]
-    if simulated:
+    if ratings_kind == "simulated":
         notes.insert(
             0,
             "警告：评分由 AI 模拟评审角色生成，不是真实人工评分；本报告仅验证校准工具链，"
             "passed=null，不得据此宣称 Judge-人工相关性 ≥0.70。",
         )
+    elif ratings_kind == "assistant_proxy":
+        notes.insert(
+            0,
+            "警告：评分由 AI 助手应要求临时充当评分者生成（assistant_proxy），不是真实人工评分；"
+            "本报告仅作代理参考，passed=null，不得据此宣称 Judge-人工相关性 ≥0.70。",
+        )
     return {
         "generated_at": datetime.now(UTC).isoformat(),
-        "status": "simulated_ai_ratings" if simulated else "calibrated",
+        "status": (
+            "calibrated"
+            if ratings_kind == "human"
+            else "simulated_ai_ratings"
+            if ratings_kind == "simulated"
+            else "assistant_proxy_ratings"
+        ),
         **_source_meta(ratings_kind),
         "rubric_version": sorted(rubric_versions),
         "n_samples": n_samples,
@@ -361,7 +423,9 @@ def compute_calibration(
             "resamples": BOOTSTRAP_RESAMPLES,
             "seed": BOOTSTRAP_SEED,
         },
-        "overall": _metric_payload(overall_value, overall_ci, simulated=simulated),
+        "overall": _metric_payload(
+            overall_value, overall_ci, non_human_kind=non_human_kind
+        ),
         "by_dimension": by_dimension,
         "disagreement_samples": disagreement_samples,
         "notes": notes,
@@ -383,9 +447,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--ratings-kind",
-        choices=("human", "simulated"),
+        choices=("human", "simulated", "assistant_proxy"),
         default="human",
-        help="human=真实评分者；simulated=AI 模拟评分（passed 恒为 null，仅验证工具链）",
+        help=(
+            "human=真实评分者；simulated=AI 模拟评分；"
+            "assistant_proxy=AI 助手代理评分（后两者 passed 恒为 null，非真实人工校准）"
+        ),
     )
     args = parser.parse_args(argv)
 
@@ -402,6 +469,14 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(
             "simulated AI rater ids found but --ratings-kind is human; "
             "pass --ratings-kind simulated (never treat simulated ratings as human calibration)"
+        )
+    if args.ratings_kind == "human" and any(
+        str(rating["rater_id"]).startswith(ASSISTANT_PROXY_RATER_PREFIX)
+        for rating in human_ratings
+    ):
+        raise SystemExit(
+            "AI assistant proxy rater ids found but --ratings-kind is human; "
+            "pass --ratings-kind assistant_proxy (never treat proxy ratings as human calibration)"
         )
     report = compute_calibration(
         judge_scores,
