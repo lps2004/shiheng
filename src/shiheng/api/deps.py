@@ -15,6 +15,7 @@ from shiheng.application.canteen_report_service import (
     CanteenReportService,
     CanteenTaskManager,
 )
+from shiheng.application.plan_export import PlanExportService
 from shiheng.application.planning_service import PlanningService
 from shiheng.application.share_service import PlanShareService
 from shiheng.canteen.catalog import CanteenCatalog
@@ -32,6 +33,7 @@ class ApiState:
     intake: IntakeService
     preference: PreferenceService
     share: PlanShareService
+    export: PlanExportService
     canteen_catalog: CanteenCatalog
     canteen_service: CanteenReportService
     canteen_tasks: CanteenTaskManager
@@ -63,6 +65,10 @@ def get_preference(request: Request) -> PreferenceService:
 
 def get_share(request: Request) -> PlanShareService:
     return get_state(request).share
+
+
+def get_export(request: Request) -> PlanExportService:
+    return get_state(request).export
 
 
 def get_rag(request: Request) -> RagService:

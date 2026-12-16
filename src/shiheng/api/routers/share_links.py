@@ -6,7 +6,10 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Response, status
 
-from shiheng.api.deps import get_share
+from shiheng.api.deps import get_export, get_share
+from shiheng.api.pdf_response import export_response
+from shiheng.application.export_contracts import PDF_MEDIA_TYPE
+from shiheng.application.plan_export import PlanExportService
 from shiheng.application.share_contracts import (
     SharedPlanView,
     ShareLinkCreated,
@@ -86,3 +89,20 @@ def read_shared_plan(
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Robots-Tag"] = "noindex, nofollow"
     return view
+
+
+@router.get(
+    "/shared/plans/{token}/export.pdf",
+    response_class=Response,
+    responses={
+        200: {
+            "content": {PDF_MEDIA_TYPE: {}},
+            "description": "A4 printable plan PDF (public whitelist view)",
+        }
+    },
+)
+def export_shared_plan_pdf(
+    token: str,
+    export: Annotated[PlanExportService, Depends(get_export)],
+) -> Response:
+    return export_response(export.export_shared_plan(token), public=True)

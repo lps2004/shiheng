@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Response, status
 
-from shiheng.api.deps import get_service
+from shiheng.api.deps import get_export, get_service
+from shiheng.api.pdf_response import export_response
 from shiheng.api.schemas import (
     GeneratePlanRequest,
     PlanEnvelope,
@@ -14,6 +15,8 @@ from shiheng.api.schemas import (
     ReplanRequest,
     summarize_plan,
 )
+from shiheng.application.export_contracts import PDF_MEDIA_TYPE
+from shiheng.application.plan_export import PlanExportService
 from shiheng.application.planning_service import PlanningService
 
 router = APIRouter(prefix="/api/v1", tags=["plans"])
@@ -38,6 +41,23 @@ def get_plan(
     service: Annotated[PlanningService, Depends(get_service)],
 ) -> PlanEnvelope:
     return PlanEnvelope(plan=service.get(plan_id))
+
+
+@router.get(
+    "/plans/{plan_id}/export.pdf",
+    response_class=Response,
+    responses={
+        200: {
+            "content": {PDF_MEDIA_TYPE: {}},
+            "description": "A4 printable plan PDF (owner view)",
+        }
+    },
+)
+def export_plan_pdf(
+    plan_id: str,
+    export: Annotated[PlanExportService, Depends(get_export)],
+) -> Response:
+    return export_response(export.export_plan(plan_id), public=False)
 
 
 @router.get("/households/{household_id}/plans", response_model=list[PlanSummary])

@@ -47,6 +47,7 @@ from shiheng.application.canteen_report_service import (
     CanteenReportService,
     CanteenTaskManager,
 )
+from shiheng.application.plan_export import PlanExportService
 from shiheng.application.planning_service import PlanningService
 from shiheng.application.share_service import PlanShareService
 from shiheng.canteen.catalog import load_canteen_catalog
@@ -101,6 +102,7 @@ def create_app(
             plan_repository,
             SqlAlchemyShareLinkRepository(database),
         )
+        export_service = PlanExportService(catalog, service, share_service)
         llm_client = llm or OllamaChatClient(
             base_url=resolved.llm_base_url,
             model=resolved.llm_model,
@@ -164,6 +166,7 @@ def create_app(
             intake=intake_service,
             preference=preference_service,
             share=share_service,
+            export=export_service,
             canteen_catalog=canteen_catalog,
             canteen_service=canteen_service,
             canteen_tasks=canteen_tasks,

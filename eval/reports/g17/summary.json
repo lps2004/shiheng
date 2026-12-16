@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-16T12:32:46.265448+00:00",
+  "eval_version": "p1-plan-pdf-eval-v1",
+  "fixture": "built-in catalog (22 recipes, 3 households), temporary SQLite, real FastAPI app + pypdf text extraction; h1 household plan",
+  "metrics": {
+    "scenarios_total": 10,
+    "scenarios_passed": 10,
+    "all_passed": true,
+    "pdf_media_type": "application/pdf",
+    "owner_pdf_pages": 3,
+    "shared_pdf_pages": 3,
+    "owner_recipe_names_found": 18,
+    "owner_grocery_items_found": 23,
+    "shared_forbidden_hits": 0,
+    "rejected_unknown_owner_status": 404,
+    "rejected_share_status": 404
+  },
+  "limitations": [
+    "Synthetic fixture probe (built-in 22 recipes / 3 households, one h1 plan); not real-user sharing analytics.",
+    "PDF verification is structural/text extraction via pypdf (A4, pages, headers, metadata, text fields); no visual rendering/print raster check, physical printer test, PDF/A archival or accessibility tagging was performed.",
+    "Chinese text uses ReportLab built-in STSong-Light CID font (not embedded); rendering depends on viewer CJK font support and was not verified in external desktop/print viewers.",
+    "Owner PDF intentionally includes household name and weekly budget for the owner-side export; public token PDF renders only the G15 SharedPlanView whitelist and was checked against fixture PII marker strings and raw secret bytes.",
+    "No account/authentication system exists: owner route follows plan_id resource scope; public token remains in URL path, and production access-log redaction/reverse proxy was not verified.",
+    "No frontend download button/browser print CSS was added; FR-C-13 canteen menu/cost/nutrition PDF export is still pending."
+  ]
+}

@@ -1,0 +1,11 @@
+scenario,expected,observed,passed,detail
+owner_pdf_contract_a4_headers_metadata,"200 PDF, safe filename/headers, >=2 A4 pages, title/author/subject",status=200; headers_ok=True; pages=3; a4_pages=3; title=食衡 家庭周计划 v1,True,
+owner_pdf_content_completeness,household/budget/plan/version/status/7 days/all recipes/grocery/totals/notes,day_labels=7/7; recipes=18/18; grocery=23/23; missing_required=[],True,
+owner_pdf_read_only_and_reproducible_text,re-export page text identical; plans/share row counts unchanged,"same_text=True; before=(1, 0); after=(1, 0)",True,
+owner_pdf_unknown_plan_returns_json_404,"unknown plan -> 404 JSON, not a PDF",status=404; content_type=application/json; error_code=NOT_FOUND; message=unknown plan: plan_missing,True,
+replan_v2_pdf_filename_and_parent,replanned plan exports as v2 with parent plan reference,"status=200; disposition=attachment; filename=""shiheng-plan-plan-h1-6f4c275e-v2.pdf""; has_v2=True; has_parent=True",True,
+openapi_lists_pdf_routes_and_existing_route_intact,both export paths in OpenAPI; GET plan detail still 200,openapi=200; owner_path=True; shared_path=True; plan_detail=200,True,
+shared_pdf_contract_static_filename_headers_a4,"200 PDF, static filename, public no-store/no-referrer headers, A4 pages",status=200; headers_ok=True; pages=3; a4_pages=3; title=食衡 共享家庭周计划 v1,True,
+shared_pdf_public_projection_no_private_fields,public recipes/grocery/expiry present; 0 private markers/raw secrets,content_ok=True; forbidden_text_hits=[]; raw_secret_hits=[],True,
+shared_pdf_revoked_and_unknown_uniform_404,revoked and unknown tokens return identical 404 JSON bodies,revoked_status=404; unknown_status=404; body_equal=True; error_code=NOT_FOUND; message=share link unavailable,True,
+shared_pdf_expired_token_uniform_404,active exports; at exact expiry and unknown token raise same NotFoundError,active_ok=True; expiry_raised=True; unknown_raised=True; messages_equal=True; message=share link unavailable,True,

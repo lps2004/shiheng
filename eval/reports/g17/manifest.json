@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-16T12:32:46.266936+00:00",
+  "eval_version": "p1-plan-pdf-eval-v1",
+  "command": "python -m shiheng.evaluation.g17_pdf_eval --out-dir eval/reports/g17",
+  "files": {
+    "summary.json": {
+      "sha256": "d6e1e3df4dcff859244a49d7478180b8311f2396a90a95f620adf24731768317",
+      "bytes": 1743
+    },
+    "scenarios.csv": {
+      "sha256": "2fc8fdba9f70f94ad33b8f6ba47572741ae1f6d03773b62db7aa4cd67188018f",
+      "bytes": 2004
+    }
+  },
+  "notes": [
+    "Deterministic local fixture probe: no LLM calls; embedder is HashingEmbeddingClient.",
+    "Parses returned PDFs with pypdf; fixture plan ids are random per run, so report hashes change on re-run.",
+    "summary.json and scenarios.csv are the evidence; manifest records their hashes."
+  ]
+}

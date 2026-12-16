@@ -19,6 +19,7 @@ dev = [
   "hypothesis>=6.115",
   "ruff>=0.6",
   "mypy>=1.11",
+  "pypdf>=5,<7",
 ]
 api = [
   "fastapi>=0.115",
@@ -28,6 +29,7 @@ api = [
   "psycopg[binary]>=3.2",
   "httpx>=0.27",
   "mcp>=1.30,<2",
+  "reportlab>=4.2,<5",
 ]
 
 [project.scripts]
@@ -81,6 +83,11 @@ ignore = ["E501"]
 "src/shiheng/evaluation/g13_stability.py" = ["RUF001"]
 "src/shiheng/ai/tools/server.py" = ["RUF001"]
 "src/shiheng/evaluation/g16_mcp_eval.py" = ["RUF001"]
+"src/shiheng/application/plan_pdf.py" = ["RUF001"]
+"src/shiheng/evaluation/g17_pdf_eval.py" = ["RUF001"]
+"tests/unit/test_plan_pdf.py" = ["RUF001"]
+"tests/integration/test_plan_pdf_export.py" = ["RUF001"]
+"tests/api/test_pdf_export_api.py" = ["RUF001"]
 "tests/integration/test_mcp_tools.py" = ["RUF001"]
 "tests/integration/test_rag.py" = ["RUF001"]
 "tests/integration/test_judge.py" = ["RUF001"]
@@ -98,6 +105,10 @@ plugins = []
 
 [[tool.mypy.overrides]]
 module = ["ortools.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["reportlab.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
