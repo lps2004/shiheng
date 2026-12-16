@@ -115,6 +115,7 @@ class Plan(BaseModel):
     solver_version: str = "fixture"
     version: int = Field(default=1, ge=1)
     parent_plan_id: str | None = None
+    preference_revision: int | None = Field(default=None, ge=1)
     grocery: GroceryList | None = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 

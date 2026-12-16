@@ -25,6 +25,10 @@ class Settings:
     auto_create_tables: bool = True
     default_time_limit_s: float = 5.0
     solver_workers: int = 8
+    preference_like_weight: float = 1.0
+    preference_dislike_weight: float = -1.0
+    preference_too_troublesome_weight: float = -0.5
+    preference_unit_cents: int = 50
     llm_base_url: str = "http://localhost:11434/v1"
     llm_model: str = "qwen2.5:7b"
     llm_timeout_s: float = 90.0
@@ -49,6 +53,14 @@ class Settings:
             auto_create_tables=_env_bool("SHIHENG_AUTO_CREATE_TABLES", True),
             default_time_limit_s=float(os.getenv("SHIHENG_TIME_LIMIT_S", "5.0")),
             solver_workers=int(os.getenv("SHIHENG_SOLVER_WORKERS", "8")),
+            preference_like_weight=float(os.getenv("SHIHENG_PREF_LIKE_WEIGHT", "1.0")),
+            preference_dislike_weight=float(
+                os.getenv("SHIHENG_PREF_DISLIKE_WEIGHT", "-1.0")
+            ),
+            preference_too_troublesome_weight=float(
+                os.getenv("SHIHENG_PREF_TOO_TROUBLESOME_WEIGHT", "-0.5")
+            ),
+            preference_unit_cents=int(os.getenv("SHIHENG_PREFERENCE_UNIT_CENTS", "50")),
             llm_base_url=llm_base_url,
             llm_model=os.getenv("SHIHENG_LLM_MODEL", "qwen2.5:7b"),
             llm_timeout_s=float(os.getenv("SHIHENG_LLM_TIMEOUT_S", "90.0")),

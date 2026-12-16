@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Protocol
 
 from shiheng.ai.contracts import AIRun
+from shiheng.ai.preference_contracts import FeedbackEvent, PreferenceProfile
 from shiheng.ai.retrieval_contracts import GuidelineChunk
 from shiheng.catalog.models import Household
 from shiheng.planning.models import Plan
@@ -34,6 +35,31 @@ class HouseholdRepository(Protocol):
     def add(self, household: Household, *, base_household_id: str) -> None: ...
 
     def list_all(self) -> list[Household]: ...
+
+
+class PreferenceRepository(Protocol):
+    """Persistence port for explicit feedback events and derived profiles."""
+
+    def append_feedback(self, event: FeedbackEvent, profile: PreferenceProfile) -> None: ...
+
+    def list_events(self, household_id: str) -> list[FeedbackEvent]: ...
+
+    def delete_feedback(
+        self,
+        household_id: str,
+        event_id: str,
+        profile: PreferenceProfile,
+    ) -> bool: ...
+
+    def clear_household(self, household_id: str) -> None: ...
+
+    def get_profile(self, household_id: str) -> PreferenceProfile | None: ...
+
+
+class PreferenceProfileProvider(Protocol):
+    """Read-only port consumed by planning to apply soft preference weights."""
+
+    def profile_for_household(self, household_id: str) -> PreferenceProfile: ...
 
 
 class GuidelineRepository(Protocol):

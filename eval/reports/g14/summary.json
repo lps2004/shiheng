@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-16T11:10:21.263398+00:00",
+  "eval_version": "p1-pref-eval-v1",
+  "catalog": "built-in fixture: 22 recipes / 3 households",
+  "households": [
+    "h1",
+    "h2",
+    "h3"
+  ],
+  "signal_weights": {
+    "like": 1.0,
+    "dislike": -1.0,
+    "too_troublesome": -0.5
+  },
+  "preference_unit_cents": 50,
+  "solver": {
+    "time_limit_s": 4.0,
+    "workers": 1
+  },
+  "baselines": [
+    {
+      "household_id": "h1",
+      "baseline_total_cost_cents": 0,
+      "baseline_distinct_recipes": 16,
+      "baseline_preference_revision": null,
+      "baseline_verified": true,
+      "baseline_budget_ok": true,
+      "top_recipe": "yogurt_apple_bowl",
+      "top_recipe_count": 7,
+      "liked_probe_recipe": "beef_tomato"
+    },
+    {
+      "household_id": "h2",
+      "baseline_total_cost_cents": 0,
+      "baseline_distinct_recipes": 17,
+      "baseline_preference_revision": null,
+      "baseline_verified": true,
+      "baseline_budget_ok": true,
+      "top_recipe": "potato_rice",
+      "top_recipe_count": 7,
+      "liked_probe_recipe": "beef_tomato"
+    },
+    {
+      "household_id": "h3",
+      "baseline_total_cost_cents": 0,
+      "baseline_distinct_recipes": 14,
+      "baseline_preference_revision": null,
+      "baseline_verified": true,
+      "baseline_budget_ok": true,
+      "top_recipe": "noodle_vegetable",
+      "top_recipe_count": 7,
+      "liked_probe_recipe": "beef_tomato"
+    }
+  ],
+  "aggregate": {
+    "baseline_verified_all": true,
+    "baseline_preference_revision_none_all": true,
+    "all_followup_plans_verified": true,
+    "all_followup_budgets_respected": true,
+    "revision_matches_all": true,
+    "dislike_top_reduced_count": 2,
+    "dislike_top_unchanged_count": 1,
+    "too_troublesome_top_reduced_count": 2,
+    "like_absent_added_count": 3,
+    "clear_profile_reset_and_detached_all": true
+  },
+  "limitations": [
+    "Fixture catalog and synthetic single-signal probes only; not real household logs or a user study.",
+    "With all fixture ingredients in stock the solver's baseline cost is 0, so preference weights decide among cost-tied feasible plans.",
+    "A dislike/too_troublesome probe may leave the target count unchanged when hard constraints leave no substitute, or when the solver reaches its time limit with a feasible-but-not-proven-optimal plan (h3 probes report solver_status=feasible); preferences are soft and never override verifier constraints.",
+    "Default 50-cent preference unit is a configurable product parameter, not a calibrated willingness-to-pay estimate."
+  ]
+}

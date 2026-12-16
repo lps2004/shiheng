@@ -6,6 +6,7 @@ the same hard-constraint kernel, then attaches version metadata.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from decimal import Decimal
 
 from shiheng.catalog.models import Household, InventoryLot, Member
@@ -39,6 +40,8 @@ def replan_week(
     time_limit_s: float = 5.0,
     workers: int = 1,
     exclude_recipe_ids: frozenset[str] = frozenset(),
+    preference_weights: Mapping[str, float] | None = None,
+    preference_unit_cents: int = 50,
 ) -> Plan:
     """Re-solve a seven-day plan with one or more household changes.
 
@@ -80,5 +83,7 @@ def replan_week(
         workers=workers,
         fixed_days=fixed,
         exclude_recipe_ids=exclude_recipe_ids,
+        preference_weights=preference_weights,
+        preference_unit_cents=preference_unit_cents,
     )
     return as_next_revision(base_plan, new_plan)

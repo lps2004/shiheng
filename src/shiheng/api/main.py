@@ -24,13 +24,15 @@ from shiheng.ai.embeddings import (
 from shiheng.ai.intake import IntakeService
 from shiheng.ai.ollama import OllamaChatClient
 from shiheng.ai.ports import EmbeddingClient, LLMClient
+from shiheng.ai.preference import PreferenceService
+from shiheng.ai.preference_contracts import PreferenceWeights
 from shiheng.ai.rag import RagService
 from shiheng.ai.retrieval import GuidelineIndex
 from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
 from shiheng.api.deps import ApiState
 from shiheng.api.errors import install_exception_handlers
-from shiheng.api.routers import ai, canteen, catalog, health, intake, plans, rag
+from shiheng.api.routers import ai, canteen, catalog, health, intake, plans, preferences, rag
 from shiheng.application.canteen_report_service import (
     CanteenReportService,
     CanteenTaskManager,
@@ -46,6 +48,7 @@ from shiheng.infrastructure.db import Database
 from shiheng.infrastructure.guideline_repository import SqlAlchemyGuidelineRepository
 from shiheng.infrastructure.household_repository import SqlAlchemyHouseholdRepository
 from shiheng.infrastructure.plan_repository import SqlAlchemyPlanRepository
+from shiheng.infrastructure.preference_repository import SqlAlchemyPreferenceRepository
 
 
 def create_app(
@@ -62,11 +65,24 @@ def create_app(
             database.create_all()
         catalog = Catalog.from_dir(resolved.catalog_dir)
         plan_repository = SqlAlchemyPlanRepository(database)
+        preference_repository = SqlAlchemyPreferenceRepository(database)
+        preference_service = PreferenceService(
+            catalog,
+            preference_repository,
+            weights=PreferenceWeights(
+                like=resolved.preference_like_weight,
+                dislike=resolved.preference_dislike_weight,
+                too_troublesome=resolved.preference_too_troublesome_weight,
+            ),
+            preference_unit_cents=resolved.preference_unit_cents,
+        )
         service = PlanningService(
             catalog,
             plan_repository,
             default_time_limit_s=resolved.default_time_limit_s,
             solver_workers=resolved.solver_workers,
+            preference_provider=preference_service,
+            preference_unit_cents=resolved.preference_unit_cents,
         )
         llm_client = llm or OllamaChatClient(
             base_url=resolved.llm_base_url,
@@ -129,6 +145,7 @@ def create_app(
             service=service,
             insights=insights,
             intake=intake_service,
+            preference=preference_service,
             canteen_catalog=canteen_catalog,
             canteen_service=canteen_service,
             canteen_tasks=canteen_tasks,
@@ -159,6 +176,7 @@ def create_app(
     app.include_router(plans.router)
     app.include_router(ai.router)
     app.include_router(intake.router)
+    app.include_router(preferences.router)
     app.include_router(canteen.router)
     app.include_router(rag.router)
     return app

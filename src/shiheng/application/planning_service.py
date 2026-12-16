@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from shiheng.application.ports import PlanRepository
+from shiheng.application.ports import PlanRepository, PreferenceProfileProvider
 from shiheng.catalog.models import InventoryLot
 from shiheng.catalog.repository import Catalog
 from shiheng.planning.models import Plan
@@ -29,24 +29,35 @@ class PlanningService:
         *,
         default_time_limit_s: float = 5.0,
         solver_workers: int = 8,
+        preference_provider: PreferenceProfileProvider | None = None,
+        preference_unit_cents: int = 50,
     ) -> None:
         if default_time_limit_s <= 0:
             raise ValueError("default_time_limit_s must be positive")
         if solver_workers <= 0:
             raise ValueError("solver_workers must be positive")
+        if preference_unit_cents <= 0:
+            raise ValueError("preference_unit_cents must be positive")
         self._catalog = catalog
         self._repository = repository
         self._default_time_limit_s = default_time_limit_s
         self._solver_workers = solver_workers
+        self._preference_provider = preference_provider
+        self._preference_unit_cents = preference_unit_cents
 
     def generate(self, household_id: str, *, time_limit_s: float | None = None) -> Plan:
         limit = self._resolve_time_limit(time_limit_s)
+        weights, preference_revision = self._preference_context(household_id)
         plan = plan_week(
             self._catalog,
             household_id,
             time_limit_s=limit,
             workers=self._solver_workers,
+            preference_weights=weights,
+            preference_unit_cents=self._preference_unit_cents,
         )
+        if preference_revision is not None:
+            plan = plan.model_copy(update={"preference_revision": preference_revision})
         return self._verify_and_store(plan)
 
     def replan(
@@ -72,6 +83,7 @@ class PlanningService:
         if any(day < 1 or day > 7 for day in freeze_days):
             raise ValidationError("freeze_days must be between 1 and 7")
         limit = self._resolve_time_limit(time_limit_s)
+        weights, preference_revision = self._preference_context(base.household_id)
         plan = replan_week(
             self._catalog,
             base,
@@ -82,7 +94,11 @@ class PlanningService:
             exclude_recipe_ids=exclude_recipe_ids,
             time_limit_s=limit,
             workers=self._solver_workers,
+            preference_weights=weights,
+            preference_unit_cents=self._preference_unit_cents,
         )
+        if preference_revision is not None:
+            plan = plan.model_copy(update={"preference_revision": preference_revision})
         return self._verify_and_store(plan)
 
     def get(self, plan_id: str) -> Plan:
@@ -100,6 +116,16 @@ class PlanningService:
         if limit < 0.5 or limit > 8.0:
             raise ValidationError("time_limit_s must be between 0.5 and 8.0")
         return limit
+
+    def _preference_context(
+        self, household_id: str
+    ) -> tuple[dict[str, float], int | None]:
+        if self._preference_provider is None:
+            return {}, None
+        profile = self._preference_provider.profile_for_household(household_id)
+        if not profile.recipe_weights or profile.revision <= 0:
+            return {}, None
+        return dict(profile.recipe_weights), profile.revision
 
     def _verify_and_store(self, plan: Plan) -> Plan:
         report = verify_plan(self._catalog, plan)

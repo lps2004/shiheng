@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from fastapi import HTTPException, Request
 
 from shiheng.ai.intake import IntakeService
+from shiheng.ai.preference import PreferenceService
 from shiheng.ai.rag import RagService
 from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
@@ -28,6 +29,7 @@ class ApiState:
     service: PlanningService
     insights: PlanInsightService
     intake: IntakeService
+    preference: PreferenceService
     canteen_catalog: CanteenCatalog
     canteen_service: CanteenReportService
     canteen_tasks: CanteenTaskManager
@@ -51,6 +53,10 @@ def get_insights(request: Request) -> PlanInsightService:
 
 def get_intake(request: Request) -> IntakeService:
     return get_state(request).intake
+
+
+def get_preference(request: Request) -> PreferenceService:
+    return get_state(request).preference
 
 
 def get_rag(request: Request) -> RagService:

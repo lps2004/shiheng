@@ -9,6 +9,8 @@ from __future__ import annotations
 import math
 import time
 from collections import defaultdict
+from collections.abc import Mapping
+from typing import Any
 from uuid import uuid4
 
 from ortools.sat.python import cp_model
@@ -109,6 +111,42 @@ def _pack_upper_bound(
     return math.ceil((max_usage - stock_g) / price.package_grams) + 1
 
 
+def _preference_objective(
+    total_cost_expr: Any,
+    x: dict[tuple[int, MealType, SlotType, str], cp_model.IntVar],
+    preference_weights: Mapping[str, float] | None,
+    preference_unit_cents: int,
+) -> Any:
+    """Return cost objective plus optional soft preference terms.
+
+    With no preference weights the expression is exactly the original cost
+    objective. Preference weights never touch hard constraints, budget or the
+    independent verifier; they only shift the solver's choice among feasible
+    plans (one weight unit is worth ``preference_unit_cents`` in the soft
+    objective).
+    """
+
+    if not preference_weights:
+        return total_cost_expr
+    if preference_unit_cents <= 0:
+        raise ValueError("preference_unit_cents must be positive")
+    preference_terms: list[cp_model.LinearExpr] = []
+    scaled_by_recipe: dict[str, int] = {}
+    for key, var in x.items():
+        recipe_id = key[3]
+        if recipe_id not in scaled_by_recipe:
+            raw_weight = float(preference_weights.get(recipe_id, 0.0))
+            if not math.isfinite(raw_weight) or raw_weight < -2.0 or raw_weight > 2.0:
+                raise ValueError("preference weight must be finite and within [-2, 2]")
+            scaled_by_recipe[recipe_id] = round(raw_weight * preference_unit_cents)
+        scaled = scaled_by_recipe[recipe_id]
+        if scaled:
+            preference_terms.append(var * (-scaled))
+    if not preference_terms:
+        return total_cost_expr
+    return total_cost_expr + sum(preference_terms)
+
+
 def _solve(
     catalog: Catalog,
     household_id: str,
@@ -119,6 +157,8 @@ def _solve(
     workers: int,
     fixed_days: dict[int, PlanDay] | None = None,
     exclude_recipe_ids: frozenset[str] = frozenset(),
+    preference_weights: Mapping[str, float] | None = None,
+    preference_unit_cents: int = 50,
 ) -> Plan:
     household = catalog.household(household_id)
     candidates = build_candidate_set(
@@ -290,7 +330,14 @@ def _solve(
         )
         model.Add(sum(vars_for_recipe) <= limit)
 
-    model.Minimize(total_cost_expr)
+    model.Minimize(
+        _preference_objective(
+            total_cost_expr,
+            x,
+            preference_weights,
+            preference_unit_cents,
+        )
+    )
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_s
@@ -413,6 +460,8 @@ def plan_one_day(
     time_limit_s: float = 10.0,
     workers: int = 8,
     exclude_recipe_ids: frozenset[str] = frozenset(),
+    preference_weights: Mapping[str, float] | None = None,
+    preference_unit_cents: int = 50,
 ) -> Plan:
     """G1 behavior: one day, strict pantry stock, no purchase."""
     return _solve(
@@ -423,6 +472,8 @@ def plan_one_day(
         time_limit_s=time_limit_s,
         workers=workers,
         exclude_recipe_ids=exclude_recipe_ids,
+        preference_weights=preference_weights,
+        preference_unit_cents=preference_unit_cents,
     )
 
 
@@ -434,6 +485,8 @@ def plan_week(
     workers: int = 1,
     fixed_days: dict[int, PlanDay] | None = None,
     exclude_recipe_ids: frozenset[str] = frozenset(),
+    preference_weights: Mapping[str, float] | None = None,
+    preference_unit_cents: int = 50,
 ) -> Plan:
     """G2 behavior: seven days, pantry + retail-pack purchasing."""
     return _solve(
@@ -445,4 +498,6 @@ def plan_week(
         workers=workers,
         fixed_days=fixed_days,
         exclude_recipe_ids=exclude_recipe_ids,
+        preference_weights=preference_weights,
+        preference_unit_cents=preference_unit_cents,
     )

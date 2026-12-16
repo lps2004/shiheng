@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-16T11:10:21.264948+00:00",
+  "eval_version": "p1-pref-eval-v1",
+  "command": "python -m shiheng.evaluation.g14_preference_eval --out-dir eval/reports/g14 --households h1,h2,h3 --time-limit 4.0 --workers 1 --preference-unit-cents 50",
+  "files": {
+    "summary.json": {
+      "sha256": "069e828745de0612c3cf437cb068cb9bf55c18c1efde6f6a3644712780ca43f7",
+      "bytes": 2628
+    },
+    "scenarios.csv": {
+      "sha256": "60686e319482f340194fc853b40ff281cef8c7f2ad13b1723ed2e993b8b91d90",
+      "bytes": 1146
+    }
+  },
+  "notes": [
+    "Deterministic local run: no LLM or embedding model calls.",
+    "Each response's verified flag comes from the independent verifier after solving.",
+    "summary.json and scenarios.csv are the evidence; manifest records their hashes."
+  ]
+}

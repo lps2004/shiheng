@@ -1,0 +1,13 @@
+household_id,scenario,target_recipe,signal,target_count_before,target_count_after,total_cost_before_cents,total_cost_after_cents,preference_revision,verified,budget_ok,solver_status,solve_ms
+h1,dislike_top_recipe,yogurt_apple_bowl,dislike,7,0,0,0,1,True,True,optimal,74
+h1,too_troublesome_top_recipe,yogurt_apple_bowl,too_troublesome,7,0,0,0,1,True,True,optimal,80
+h1,like_absent_recipe,beef_tomato,like,0,4,0,0,1,True,True,optimal,112
+h1,clear_profile,yogurt_apple_bowl,clear,7,7,0,0,,True,True,optimal,100
+h2,dislike_top_recipe,potato_rice,dislike,7,0,0,0,1,True,True,optimal,604
+h2,too_troublesome_top_recipe,potato_rice,too_troublesome,7,0,0,0,1,True,True,optimal,1701
+h2,like_absent_recipe,beef_tomato,like,0,4,0,0,1,True,True,optimal,2067
+h2,clear_profile,potato_rice,clear,7,7,0,0,,True,True,optimal,189
+h3,dislike_top_recipe,noodle_vegetable,dislike,7,7,0,0,1,True,True,feasible,4000
+h3,too_troublesome_top_recipe,noodle_vegetable,too_troublesome,7,7,0,0,1,True,True,feasible,4000
+h3,like_absent_recipe,beef_tomato,like,0,3,0,0,1,True,True,feasible,4001
+h3,clear_profile,noodle_vegetable,clear,7,7,0,0,,True,True,optimal,759

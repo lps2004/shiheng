@@ -100,3 +100,32 @@ class GuidelineChunkRow(Base):
         JSON().with_variant(VectorType(), "postgresql"), nullable=True
     )
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+
+class PreferenceProfileRow(Base):
+    """Derived explicit-feedback profile per household (P1 preference memory)."""
+
+    __tablename__ = "preference_profiles"
+
+    household_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    schema_version: Mapped[str] = mapped_column(String(32))
+    revision: Mapped[int] = mapped_column(Integer)
+    payload: Mapped[dict[str, Any]] = mapped_column(
+        JSON().with_variant(JSONB, "postgresql")
+    )
+    updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+
+class FeedbackEventRow(Base):
+    """Append-only explicit feedback events (like / dislike / too_troublesome)."""
+
+    __tablename__ = "feedback_events"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    household_id: Mapped[str] = mapped_column(String(64), index=True)
+    recipe_id: Mapped[str] = mapped_column(String(64), index=True)
+    signal: Mapped[str] = mapped_column(String(32))
+    weight: Mapped[float] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
