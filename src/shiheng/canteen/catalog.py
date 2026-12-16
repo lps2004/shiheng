@@ -144,10 +144,23 @@ class CanteenCatalog:
 
 
 def load_canteen_catalog(canteen_dir: Path | None = None, fixture_dir: Path | None = None) -> CanteenCatalog:
-    """Load and cross-validate the canteen fixtures."""
+    """Load and cross-validate the canteen fixtures.
+
+    Resolution: an explicit ``canteen_dir`` wins; otherwise, when a
+    ``fixture_dir`` is given (e.g. ``/app/data/fixtures`` in the container),
+    the canteen fixtures are expected at its sibling ``../canteen``; only when
+    neither is given do we fall back to the repository layout.
+    """
     root = Path(__file__).resolve().parents[3]
-    canteen_dir = Path(canteen_dir) if canteen_dir is not None else root / "data" / "canteen"
-    fixture_dir = Path(fixture_dir) if fixture_dir is not None else root / "data" / "fixtures"
+    fixture_path = Path(fixture_dir) if fixture_dir is not None else root / "data" / "fixtures"
+    if canteen_dir is not None:
+        canteen_path = Path(canteen_dir)
+    elif fixture_dir is not None:
+        canteen_path = fixture_path.parent / "canteen"
+    else:
+        canteen_path = root / "data" / "canteen"
+    canteen_dir = canteen_path
+    fixture_dir = fixture_path
     canteen = _load_one(canteen_dir / "canteen.json", Canteen)
     dishes = _load_list(canteen_dir / "dishes.json", Dish)
     recipes = _load_list(canteen_dir / "recipes.json", Recipe)

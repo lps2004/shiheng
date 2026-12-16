@@ -20,6 +20,7 @@ services:
     environment:
       SHIHENG_DATABASE_URL: postgresql+psycopg://shiheng:shiheng@db:5432/shiheng
       SHIHENG_CATALOG_DIR: /app/data/fixtures
+      SHIHENG_CANTEEN_DIR: /app/data/canteen
       SHIHENG_AUTO_CREATE_TABLES: "false"
       SHIHENG_SOLVER_WORKERS: "8"
       SHIHENG_LLM_BASE_URL: http://host.docker.internal:11434/v1

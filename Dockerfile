@@ -18,6 +18,7 @@ RUN useradd --create-home --uid 10001 app
 USER app
 
 ENV SHIHENG_CATALOG_DIR=/app/data/fixtures \
+    SHIHENG_CANTEEN_DIR=/app/data/canteen \
     SHIHENG_AUTO_CREATE_TABLES=false
 
 EXPOSE 8000

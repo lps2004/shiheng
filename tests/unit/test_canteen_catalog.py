@@ -36,6 +36,15 @@ def test_canteen_catalog_loads_full_fixture() -> None:
         assert catalog.dishes_for(meal)
 
 
+def test_canteen_catalog_resolves_sibling_dir_from_fixture_dir() -> None:
+    """Container layout: SHIHENG_CATALOG_DIR=/app/data/fixtures, canteen_dir unset."""
+    from shiheng.catalog.repository import default_fixture_dir
+
+    catalog = load_canteen_catalog(fixture_dir=default_fixture_dir())
+    assert catalog.canteen.id == "canteen-800"
+    assert len(catalog.dishes) == 60
+
+
 def test_canteen_solver_full_cycle_is_feasible() -> None:
     catalog = load_canteen_catalog()
     result = solve_cycle_menu(
