@@ -1,9 +1,14 @@
-"""G12 Judge calibration: Spearman correlation between LLM judge and human raters.
+"""G12 Judge calibration: Spearman correlation between LLM judge and raters.
 
 Requires real human ratings (wide CSV: sample_id, rater_id, clarity,
 actionability, evidence_support, conciseness, no_hallucination, note). The
 script never fabricates human scores: when the ratings file is missing or empty
 it writes ``status=awaiting_human_ratings`` with null correlations.
+
+AI-simulated ratings (``simulated_ratings.csv`` produced by
+``g12_simulate_raters``) may only be passed with ``--ratings-kind simulated``.
+That mode writes ``status=simulated_ai_ratings`` and keeps ``passed`` null; it
+only validates the calibration plumbing and is not a human calibration claim.
 
 Usage:
     python -m shiheng.evaluation.g12_calibrate \
@@ -34,6 +39,7 @@ DIMENSIONS: tuple[str, ...] = (
 THRESHOLD = 0.70
 BOOTSTRAP_RESAMPLES = 2000
 BOOTSTRAP_SEED = 20261216
+SIMULATED_RATER_PREFIX = "sim-ai-rater-"
 
 
 def _rank(values: list[float]) -> list[float]:
@@ -163,14 +169,59 @@ def load_human_ratings(path: Path) -> list[dict[str, Any]]:
     return ratings
 
 
-def _metric_payload(spearman_value: float | None, ci: list[float] | None) -> dict[str, Any]:
-    return {
+def _metric_payload(
+    spearman_value: float | None,
+    ci: list[float] | None,
+    *,
+    simulated: bool = False,
+) -> dict[str, Any]:
+    payload: dict[str, Any] = {
         "spearman": round(spearman_value, 4) if spearman_value is not None else None,
         "ci95": ci,
         "threshold": THRESHOLD,
         "passed": (
-            bool(spearman_value >= THRESHOLD) if spearman_value is not None else None
+            None
+            if simulated or spearman_value is None
+            else bool(spearman_value >= THRESHOLD)
         ),
+    }
+    if simulated:
+        payload["simulated_above_threshold"] = (
+            bool(spearman_value >= THRESHOLD) if spearman_value is not None else None
+        )
+    return payload
+
+
+def _source_meta(ratings_kind: str) -> dict[str, Any]:
+    is_simulated = ratings_kind == "simulated"
+    return {
+        "ratings_kind": "simulated_ai" if is_simulated else "human",
+        "is_real_human_calibration": not is_simulated,
+    }
+
+
+def _empty_report(
+    *,
+    rubric_versions: set[str],
+    ratings_kind: str,
+    status: str,
+    note: str,
+) -> dict[str, Any]:
+    simulated = ratings_kind == "simulated"
+    return {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "status": status,
+        **_source_meta(ratings_kind),
+        "rubric_version": sorted(rubric_versions),
+        "n_samples": 0,
+        "n_raters": 0,
+        "overall": _metric_payload(None, None, simulated=simulated),
+        "by_dimension": {
+            dimension: _metric_payload(None, None, simulated=simulated)
+            for dimension in DIMENSIONS
+        },
+        "disagreement_samples": [],
+        "notes": [note],
     }
 
 
@@ -178,11 +229,24 @@ def compute_calibration(
     judge_scores: dict[tuple[str, str], int],
     human_ratings: list[dict[str, Any]],
     rubric_versions: set[str],
+    *,
+    ratings_kind: str = "human",
 ) -> dict[str, Any]:
+    simulated = ratings_kind == "simulated"
+    if ratings_kind not in {"human", "simulated"}:
+        raise ValueError(f"unknown ratings_kind: {ratings_kind!r}")
     if not human_ratings:
+        if simulated:
+            return _empty_report(
+                rubric_versions=rubric_versions,
+                ratings_kind=ratings_kind,
+                status="awaiting_simulated_ratings",
+                note="未提供 AI 模拟评分，未计算 Spearman。",
+            )
         return {
             "generated_at": datetime.now(UTC).isoformat(),
             "status": "awaiting_human_ratings",
+            **_source_meta(ratings_kind),
             "rubric_version": sorted(rubric_versions),
             "n_samples": 0,
             "n_raters": 0,
@@ -213,13 +277,15 @@ def compute_calibration(
         return {
             "generated_at": datetime.now(UTC).isoformat(),
             "status": "insufficient_matched_samples",
+            **_source_meta(ratings_kind),
             "rubric_version": sorted(rubric_versions),
             "n_samples": n_samples,
             "n_raters": n_raters,
             "rater_ids": rater_ids,
-            "overall": _metric_payload(None, None),
+            "overall": _metric_payload(None, None, simulated=simulated),
             "by_dimension": {
-                dimension: _metric_payload(None, None) for dimension in DIMENSIONS
+                dimension: _metric_payload(None, None, simulated=simulated)
+                for dimension in DIMENSIONS
             },
             "disagreement_samples": [],
             "notes": ["有效配对样本不足 2 个，无法计算 Spearman。"],
@@ -264,12 +330,27 @@ def compute_calibration(
     for dimension in DIMENSIONS:
         value = spearman(judge_by_dim[dimension], human_by_dim[dimension])
         ci = bootstrap_ci(judge_by_dim[dimension], human_by_dim[dimension])
-        by_dimension[dimension] = _metric_payload(value, ci)
+        by_dimension[dimension] = _metric_payload(value, ci, simulated=simulated)
     overall_value = spearman(judge_overall, human_overall)
     overall_ci = bootstrap_ci(judge_overall, human_overall)
+    notes = [
+        "只评文本质量，不评营养/安全真值。",
+        "overall = 每个样本五个维度均值的 Spearman；by_dimension = 单维度 Judge 分与"
+        + ("模拟评审均值" if simulated else "人工均值")
+        + "（跨评分者）的 Spearman。",
+        "分歧 >1 分的样本列在 disagreement_samples，"
+        + ("仅列示供参考，不得当作人工复核结论。" if simulated else "需人工复核并记录原因。"),
+    ]
+    if simulated:
+        notes.insert(
+            0,
+            "警告：评分由 AI 模拟评审角色生成，不是真实人工评分；本报告仅验证校准工具链，"
+            "passed=null，不得据此宣称 Judge-人工相关性 ≥0.70。",
+        )
     return {
         "generated_at": datetime.now(UTC).isoformat(),
-        "status": "calibrated",
+        "status": "simulated_ai_ratings" if simulated else "calibrated",
+        **_source_meta(ratings_kind),
         "rubric_version": sorted(rubric_versions),
         "n_samples": n_samples,
         "n_raters": n_raters,
@@ -280,14 +361,10 @@ def compute_calibration(
             "resamples": BOOTSTRAP_RESAMPLES,
             "seed": BOOTSTRAP_SEED,
         },
-        "overall": _metric_payload(overall_value, overall_ci),
+        "overall": _metric_payload(overall_value, overall_ci, simulated=simulated),
         "by_dimension": by_dimension,
         "disagreement_samples": disagreement_samples,
-        "notes": [
-            "只评文本质量，不评营养/安全真值。",
-            "overall = 每个样本五个维度均值的 Spearman；by_dimension = 单维度 Judge 分与人工均值（跨评分者）的 Spearman。",
-            "分歧 >1 分的样本列在 disagreement_samples，需人工复核并记录原因。",
-        ],
+        "notes": notes,
     }
 
 
@@ -304,6 +381,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=Path("eval/reports/g12/judge_calibration.json"),
     )
+    parser.add_argument(
+        "--ratings-kind",
+        choices=("human", "simulated"),
+        default="human",
+        help="human=真实评分者；simulated=AI 模拟评分（passed 恒为 null，仅验证工具链）",
+    )
     args = parser.parse_args(argv)
 
     if not args.judge_csv.exists():
@@ -312,7 +395,20 @@ def main(argv: list[str] | None = None) -> int:
     human_ratings: list[dict[str, Any]] = []
     if args.ratings.exists():
         human_ratings = load_human_ratings(args.ratings)
-    report = compute_calibration(judge_scores, human_ratings, rubric_versions)
+    if args.ratings_kind == "human" and any(
+        str(rating["rater_id"]).startswith(SIMULATED_RATER_PREFIX)
+        for rating in human_ratings
+    ):
+        raise SystemExit(
+            "simulated AI rater ids found but --ratings-kind is human; "
+            "pass --ratings-kind simulated (never treat simulated ratings as human calibration)"
+        )
+    report = compute_calibration(
+        judge_scores,
+        human_ratings,
+        rubric_versions,
+        ratings_kind=args.ratings_kind,
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))

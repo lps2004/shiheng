@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-16T08:58:22.089934+00:00",
+  "status": "simulated_ai_ratings",
+  "ratings_kind": "simulated_ai",
+  "is_real_human_calibration": false,
+  "rubric_version": [
+    "p1-judge-rubric-v1"
+  ],
+  "n_samples": 50,
+  "n_raters": 3,
+  "rater_ids": [
+    "sim-ai-rater-1",
+    "sim-ai-rater-2",
+    "sim-ai-rater-3"
+  ],
+  "threshold": 0.7,
+  "bootstrap": {
+    "method": "paired percentile bootstrap",
+    "resamples": 2000,
+    "seed": 20261216
+  },
+  "overall": {
+    "spearman": 0.5491,
+    "ci95": [
+      0.2788,
+      0.7619
+    ],
+    "threshold": 0.7,
+    "passed": null,
+    "simulated_above_threshold": false
+  },
+  "by_dimension": {
+    "clarity": {
+      "spearman": 0.2153,
+      "ci95": [
+        -0.0667,
+        0.4861
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "simulated_above_threshold": false
+    },
+    "actionability": {
+      "spearman": 0.5278,
+      "ci95": [
+        0.2915,
+        0.7207
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "simulated_above_threshold": false
+    },
+    "evidence_support": {
+      "spearman": 0.5937,
+      "ci95": [
+        0.3363,
+        0.7865
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "simulated_above_threshold": false
+    },
+    "conciseness": {
+      "spearman": 0.4706,
+      "ci95": [
+        0.206,
+        0.6864
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "simulated_above_threshold": false
+    },
+    "no_hallucination": {
+      "spearman": 0.5216,
+      "ci95": [
+        0.2325,
+        0.736
+      ],
+      "threshold": 0.7,
+      "passed": null,
+      "simulated_above_threshold": false
+    }
+  },
+  "disagreement_samples": [
+    {
+      "sample_id": "judge-006",
+      "judge_mean": 4.4,
+      "human_mean": 3.0,
+      "difference": 1.4,
+      "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
+    },
+    {
+      "sample_id": "judge-015",
+      "judge_mean": 5.0,
+      "human_mean": 3.6,
+      "difference": 1.4,
+      "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
+    },
+    {
+      "sample_id": "judge-050",
+      "judge_mean": 3.0,
+      "human_mean": 4.27,
+      "difference": 1.27,
+      "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
+    },
+    {
+      "sample_id": "judge-005",
+      "judge_mean": 5.0,
+      "human_mean": 3.8,
+      "difference": 1.2,
+      "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
+    },
+    {
+      "sample_id": "judge-031",
+      "judge_mean": 3.0,
+      "human_mean": 4.2,
+      "difference": 1.2,
+      "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
+    },
+    {
+      "sample_id": "judge-032",
+      "judge_mean": 3.0,
+      "human_mean": 4.2,
+      "difference": 1.2,
+      "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
+    }
+  ],
+  "notes": [
+    "警告：评分由 AI 模拟评审角色生成，不是真实人工评分；本报告仅验证校准工具链，passed=null，不得据此宣称 Judge-人工相关性 ≥0.70。",
+    "只评文本质量，不评营养/安全真值。",
+    "overall = 每个样本五个维度均值的 Spearman；by_dimension = 单维度 Judge 分与模拟评审均值（跨评分者）的 Spearman。",
+    "分歧 >1 分的样本列在 disagreement_samples，仅列示供参考，不得当作人工复核结论。"
+  ]
+}

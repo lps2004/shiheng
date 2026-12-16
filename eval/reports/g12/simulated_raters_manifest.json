@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-16T08:56:02.711567+00:00",
+  "model": "qwen2.5:7b",
+  "base_url": "http://localhost:11434/v1",
+  "prompt_version": "p1-sim-rater-v1",
+  "rubric_version": "p1-judge-rubric-v1",
+  "source_answers": "eval\\reports\\g12\\full_answers.jsonl",
+  "source_variant": "full",
+  "count_requested": 50,
+  "ratings_written": 150,
+  "failures": 0,
+  "rater_profiles": [
+    {
+      "rater_id": "sim-ai-rater-1",
+      "label": "严格评审员（AI 模拟）",
+      "temperature": 0.2,
+      "note_prefix": "[AI-simulated; NOT a human rating]"
+    },
+    {
+      "rater_id": "sim-ai-rater-2",
+      "label": "普通家庭用户（AI 模拟）",
+      "temperature": 0.5,
+      "note_prefix": "[AI-simulated; NOT a human rating]"
+    },
+    {
+      "rater_id": "sim-ai-rater-3",
+      "label": "证据审校员（AI 模拟）",
+      "temperature": 0.8,
+      "note_prefix": "[AI-simulated; NOT a human rating]"
+    }
+  ],
+  "mean_scores_by_rater": {
+    "sim-ai-rater-1": {
+      "clarity": 3.72,
+      "actionability": 3.76,
+      "evidence_support": 4.18,
+      "conciseness": 4.02,
+      "no_hallucination": 4.46
+    },
+    "sim-ai-rater-2": {
+      "clarity": 3.6,
+      "actionability": 3.82,
+      "evidence_support": 4.32,
+      "conciseness": 3.84,
+      "no_hallucination": 4.4
+    },
+    "sim-ai-rater-3": {
+      "clarity": 3.42,
+      "actionability": 3.44,
+      "evidence_support": 4.36,
+      "conciseness": 3.54,
+      "no_hallucination": 4.54
+    }
+  },
+  "notes": [
+    "本文件中的评分由 AI 模拟评审角色生成，不是真实人工评分。",
+    "仅用于临时验证 g12_calibrate 的 Spearman / bootstrap / 分歧标记工具链。",
+    "运行时只能配合 --ratings-kind simulated 使用，报告 status=simulated_ai_ratings 且 passed=null。",
+    "不得把 simulated_ratings.csv 改名为 human_ratings.csv，也不得据此宣称 Judge-人工相关性 ≥0.70。",
+    "true human calibration remains awaiting_human_ratings until real raters fill human_ratings.csv."
+  ]
+}

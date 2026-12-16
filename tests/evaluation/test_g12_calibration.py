@@ -1,13 +1,31 @@
 from __future__ import annotations
 
+import csv
+import json
+import shutil
+import tempfile
+from collections.abc import Iterator
+from pathlib import Path
+
 import pytest
 
 from shiheng.evaluation.g12_calibrate import (
     DIMENSIONS,
+    SIMULATED_RATER_PREFIX,
     bootstrap_ci,
     compute_calibration,
+    main,
     spearman,
 )
+
+
+@pytest.fixture
+def work_dir() -> Iterator[Path]:
+    path = Path(tempfile.mkdtemp(prefix="shiheng-g12-cal-", dir=Path("tests")))
+    try:
+        yield path
+    finally:
+        shutil.rmtree(path, ignore_errors=True)
 
 
 def test_spearman_handles_perfect_reverse_and_ties() -> None:
@@ -82,3 +100,133 @@ def test_compute_calibration_with_human_ratings_computes_spearman() -> None:
     for dimension in DIMENSIONS:
         assert report["by_dimension"][dimension]["spearman"] == pytest.approx(1.0)
     assert report["disagreement_samples"] == []
+
+
+def test_compute_calibration_simulated_ratings_never_passed() -> None:
+    judge_scores: dict[tuple[str, str], int] = {}
+    simulated_ratings: list[dict[str, object]] = []
+    for index in range(1, 6):
+        sample_id = f"judge-{index:03d}"
+        for dimension in DIMENSIONS:
+            judge_scores[(sample_id, dimension)] = 3 + index % 3
+        simulated_ratings.append(
+            {
+                "sample_id": sample_id,
+                "rater_id": f"{SIMULATED_RATER_PREFIX}1",
+                "scores": {dimension: judge_scores[(sample_id, dimension)] for dimension in DIMENSIONS},
+                "note": "[AI-simulated; NOT a human rating]",
+            }
+        )
+    report = compute_calibration(
+        judge_scores, simulated_ratings, {"p1-judge-rubric-v1"}, ratings_kind="simulated"
+    )
+    assert report["status"] == "simulated_ai_ratings"
+    assert report["ratings_kind"] == "simulated_ai"
+    assert report["is_real_human_calibration"] is False
+    assert report["overall"]["spearman"] == pytest.approx(1.0)
+    assert report["overall"]["passed"] is None
+    assert report["overall"]["simulated_above_threshold"] is True
+    assert report["by_dimension"]["clarity"]["passed"] is None
+    assert any("不是真实人工评分" in note for note in report["notes"])
+
+
+def test_calibrate_cli_rejects_simulated_ids_under_human_kind(
+    work_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    judge_csv = work_dir / "ai_judge.csv"
+    with judge_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=["sample_id", "dimension", "score", "rubric_version"]
+        )
+        writer.writeheader()
+        for index in range(1, 4):
+            for dimension in DIMENSIONS:
+                writer.writerow(
+                    {
+                        "sample_id": f"judge-{index:03d}",
+                        "dimension": dimension,
+                        "score": 4,
+                        "rubric_version": "p1-judge-rubric-v1",
+                    }
+                )
+    ratings_csv = work_dir / "simulated_ratings.csv"
+    with ratings_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["sample_id", "rater_id", *DIMENSIONS, "note"])
+        writer.writeheader()
+        for index in range(1, 4):
+            writer.writerow(
+                {
+                    "sample_id": f"judge-{index:03d}",
+                    "rater_id": f"{SIMULATED_RATER_PREFIX}1",
+                    **{dimension: 4 for dimension in DIMENSIONS},
+                    "note": "[AI-simulated; NOT a human rating]",
+                }
+            )
+    with pytest.raises(SystemExit, match="simulated AI rater ids"):
+        main(
+            [
+                "--judge-csv",
+                str(judge_csv),
+                "--ratings",
+                str(ratings_csv),
+                "--out",
+                str(work_dir / "judge_calibration.json"),
+            ]
+        )
+    assert not (work_dir / "judge_calibration.json").exists()
+
+
+def test_calibrate_cli_simulated_kind_writes_labeled_report(
+    work_dir: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    judge_csv = work_dir / "ai_judge.csv"
+    with judge_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=["sample_id", "dimension", "score", "rubric_version"]
+        )
+        writer.writeheader()
+        for index in range(1, 6):
+            for dimension in DIMENSIONS:
+                writer.writerow(
+                    {
+                        "sample_id": f"judge-{index:03d}",
+                        "dimension": dimension,
+                        "score": 4,
+                        "rubric_version": "p1-judge-rubric-v1",
+                    }
+                )
+    ratings_csv = work_dir / "simulated_ratings.csv"
+    with ratings_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["sample_id", "rater_id", *DIMENSIONS, "note"])
+        writer.writeheader()
+        for index in range(1, 6):
+            writer.writerow(
+                {
+                    "sample_id": f"judge-{index:03d}",
+                    "rater_id": f"{SIMULATED_RATER_PREFIX}1",
+                    **{dimension: 4 for dimension in DIMENSIONS},
+                    "note": "[AI-simulated; NOT a human rating]",
+                }
+            )
+    out = work_dir / "judge_calibration_simulated.json"
+    assert (
+        main(
+            [
+                "--judge-csv",
+                str(judge_csv),
+                "--ratings",
+                str(ratings_csv),
+                "--ratings-kind",
+                "simulated",
+                "--out",
+                str(out),
+            ]
+        )
+        == 0
+    )
+    report = json.loads(out.read_text(encoding="utf-8"))
+    assert report["status"] == "simulated_ai_ratings"
+    assert report["overall"]["passed"] is None
+    assert report["is_real_human_calibration"] is False
+    assert report["n_samples"] == 5
+    assert capsys.readouterr().out.startswith("{")
