@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1–G10）
+# 食衡 · shiheng（G1–G11）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1–G9 全部完成：G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告、G8 一键部署 + CI + 12 E2E + 15 分钟 Demo + proof map；G8+ 补做 Playwright 浏览器级 UI E2E（4 用例）并已推送 GitHub 实跑 Actions 四 job 全绿；G9 完成 P1-AI 约束理解 + 澄清追问 + 输入 Guardrails（自然语言 → 草稿 → 派生家庭 → CP-SAT/Verifier 计划），CI run 49728630984 四 job 全绿；G10 完成 P1-AI 指南 RAG 问答闭环（语料摄取 → pgvector + 词法混合检索 → 查询拆解 → 两轮充分性审查/拒答 → 带引用回答 → 确定性引用校验），CI run 49739356938 四 job 全绿。**
-代码状态：`main` 分支；G1 `3ca9c66`、G2-3 `e021b66`、G3 `bbbbc1a`、G5 `1c60fe1`、G6 `ac7a341`/`4bab8b4`/`2b5adce`、G7 `c8d900d`、部署修复 `adf269b`，G8 见最新记录，G9 `1807dfd`/`49b1889`/`7056ebf`，G10 `2eef56e`。
+当前状态：**G1–G11 已完成：G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告、G8 一键部署 + CI + 12 E2E + 15 分钟 Demo + proof map；G8+ 补做 Playwright 浏览器级 UI E2E 并已推送 GitHub 实跑 Actions 四 job 全绿；G9 完成 P1-AI 约束理解 + 澄清追问 + 输入 Guardrails（自然语言 → 草稿 → 派生家庭 → CP-SAT/Verifier 计划），CI run 49728630984 四 job 全绿；G10 完成 P1-AI 指南 RAG 问答闭环（语料摄取 → pgvector + 词法混合检索 → 查询拆解 → 两轮充分性审查/拒答 → 带引用回答 → 确定性引用校验），CI run 49739356938 四 job 全绿；G11 完成 P1 前端 AI 界面——指南问答页（分节断言 + 引用卡片 + 引用校验摘要 + 拒答 gap）与智能录入页（对话式澄清 → 约束草稿 → 确认落库派生家庭），CI run 49745860265 四 job 全绿。**
+代码状态：`main` 分支；G1 `3ca9c66`、G2-3 `e021b66`、G3 `bbbbc1a`、G5 `1c60fe1`、G6 `ac7a341`/`4bab8b4`/`2b5adce`、G7 `c8d900d`、部署修复 `adf269b`，G8 见最新记录，G9 `1807dfd`/`49b1889`/`7056ebf`，G10 `2eef56e`，G11 `717fdad`。
 
 ---
 
@@ -29,6 +29,7 @@
 - G8：`docker compose up -d --build` 一键部署三容器 healthy（alembic 0003 自动应用）；`.github/workflows/ci.yml` + `scripts/ci.ps1` 本地同构门禁；12 个 E2E（`tests/e2e/`：8 活栈 HTTP + 4 进程内故障注入/无解 fixture）；15 分钟 Demo 脚本与 proof map（`../docs/g8/`）。
 - G9（P1-AI）：自然语言约束理解 + 澄清 + 输入 Guardrails：`POST /api/v1/intake/understand | clarify | commit`；输入 Guardrails（空/超长、prompt 注入 17 条正则、医疗边界 12 类词、PII 脱敏不落原文，拦截返回 400 `GUARDRAIL_BLOCKED`）；本地 LLM 只提议 `ConstraintDraft`，代码做词法落地校验（grounding）、月预算 ÷4.3 确定性重算、显式饮食词校正、未知过敏原重路由/已知别名重分类、成员指代校验；最多 2 轮澄清（每轮 ≤3 问）；`commit` 派生新家庭（`hx-*`）持久化到 `custom_households`（迁移 0004）并注册进 Catalog，供 `POST /api/v1/plans` 生成计划；LLM 不可用或连续两次 schema 无效走规则兜底 `needs_form`。
 - G10（P1-AI）：指南 RAG 问答 `POST /api/v1/rag/ask`：`data/guidelines/guidelines.json` 原创摘要知识卡 39 条（营养 12 / 过敏原 9 / 预算库存 6 / 食堂 5 / 厨具 3 / 规划 4）；Ollama `bge-m3` 向量（HashingEmbeddingClient 字符 bigram 1024 维兜底）+ pgvector `vector(1024)` 存储（迁移 0005，PG 侧 `embedding <=> :q` 余弦，SQLite 侧 Python 余弦）；索引 `guideline_chunks` 按 model+ids 幂等；混合检索（向量 top20 + bigram IDF 词法 top20，RRF 融合 + `0.50*minmax(vector)+0.50*lexical+0.08*tag_boost` 规则重排，未引入交叉编码器 reranker）；查询拆解 1–3 子查询（失败兜底原问题）；两轮充分性审查（LLM few-shot 纯文本证据，失败走 `lexical≥0.45` 规则兜底；首轮不足用「原问题 + top1 标题」二轮重检），仍不足返回 `refused/insufficient_evidence` + `gap`；带引用回答（失败/不可用走抽取式兜底 top2 原句）；确定性引用校验 `_verify_answer`（引用 id 必须在命中集合、数字必须被原文包含、bigram 覆盖 ≥ `MIN_SUPPORT_COVERAGE=0.22`；无效引用剔除、无支持 claim 删除并记入 `verification.dropped_reasons`，全删则 `refused/citation_check_failed`）；每次问答写 `ai_runs.kind="rag"`（`prompt_version=p1-rag-v1`）。
+- G11（P1 前端 AI 界面）：`TopBar` 四页签「家庭 · 一周计划 / 智能录入 / 指南 · 问答 / 食堂 · 28 天报告」。**指南 · 问答**（`RagAskPage`）：调 `POST /api/v1/rag/ask`，`answered` 展示分节断言 + 行内 `[n]` 引用 + 引用卡片（编号 / 标题 / 知识卡 id / 章节 / 来源 / 原文摘要 / 机构官网外链）+ 确定性引用校验摘要行（保留断言、有效引用、剔除原因）；`refused` 展示拒答标题、`refusal_reason` 代码与 `gap` 知识缺口，不渲染分节与引用卡片；HTTP 400（注入 Guardrails）以 `role="alert"` 展示后端 `error.message` 并保留输入。**智能录入**（`IntakePage`）：基于现有家庭输入描述 → `understand` → 最多两轮 `clarify`（每题选项按钮 `aria-pressed` + 自定义输入，全部作答才可提交）→ `ready` 展示约束草稿（过敏原成员名 + 中文标签、周预算、饮食模式、厨具、最长做饭时间、偏好、来源、未知过敏原 / 待补充字段）→ 点「确认并创建新家庭」才 `commit` 落库 `hx-*` →「去生成一周计划」切回家庭页并选中新家庭；`needs_form` 无确认按钮、不落库；切换视图与去生成计划后滚动回顶部，760px 以下页签换行、引用卡片单列；`api.ts` 错误解析优先读后端 `{error:{message}}`。
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -217,13 +218,13 @@ Invoke-RestMethod -Method Post -Uri http://localhost:5174/api/v1/rag/ask -Conten
 
 ### 质量门禁
 
-- 测试：95 passed（默认套件，12 个 e2e 默认取消选择；G9 新增 27 个：单测 8 + 集成 15 + API 4；G10 新增 15 个：单测 5 + 集成 6 + API 4）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 4 个测试文件 / 8 个用例通过。
-- 浏览器级 UI E2E：Playwright 4 passed（`cd web; $env:PLAYWRIGHT_CHANNEL="msedge"; npm run test:ui`，真实浏览器 + 活栈；覆盖家庭计划板/采购清单/AI 评审·解释·改进·运行轨迹闭环、食堂 28 天报告与窄屏切换）。
+- 测试：95 passed（默认套件，12 个 e2e 默认取消选择；G9 新增 27 个：单测 8 + 集成 15 + API 4；G10 新增 15 个：单测 5 + 集成 6 + API 4；G11 后端零改动）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 6 个测试文件 / 15 个用例通过（G11 新增 `RagAskPage.test.tsx` 4 个 + `IntakePage.test.tsx` 3 个）。
+- 浏览器级 UI E2E：Playwright 7 passed（`cd web; $env:PLAYWRIGHT_CHANNEL="msedge"; npm run test:ui`，真实浏览器 + 活栈；覆盖家庭计划板/采购清单/AI 评审·解释·改进·运行轨迹闭环、食堂 28 天报告、指南问答与智能录入/窄屏四页签；G11 新增 `e2e/rag-intake.spec.ts` 3 个，并适配 CI 无 Ollama 的规则兜底分支；本地活栈 Ollama 路径完整走过澄清 → 草稿 → 落库派生家庭，验证后已清理测试生成的 `hx-*` 家庭）。
 - Ruff：all checks passed。
 - mypy：80 source files，no issues。
 - 前端构建：`npm run build` 成功。
 - 一键部署：`docker compose up -d --build` → db(`pgvector/pgvector:pg16`)/api/web 三容器 healthy，容器内 alembic 已到 `0005`（`guideline_chunks` 表 + vector 扩展 1.0.0，`ai_runs.plan_id` 可空 + `custom_households` + `guideline_chunks`）；`GET http://localhost:5174/healthz` → 200。活栈已冒烟：`POST /api/v1/intake/understand`（正常 200 / 注入 400）、`understand → commit`（派生家庭创建成功）、`POST /api/v1/rag/ask`（食盐题 200 answered + 引用、猪肉价格题 200 refused + `gap`、注入 400）；`guideline_chunks` 39 行且 `embedding_model=bge-m3`。
-- CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live / ui-e2e）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`；GitHub 远端 `https://github.com/lps2004/shiheng`，Actions run 49718738880 四 job 全绿（backend 1m34s / frontend 17s / e2e-live 1m55s / ui-e2e 2m14s；runner 无 Ollama 时 AI 走模板兜底）；G9 推送后 run 49728630984 四 job 全绿（frontend 18s / backend 1m37s / e2e-live 1m52s / ui-e2e 1m34s）；G10 推送后 run 49739356938 四 job 全绿（backend 1m38s / frontend 27s / e2e-live 1m45s / ui-e2e 2m07s）。
+- CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live / ui-e2e）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`；GitHub 远端 `https://github.com/lps2004/shiheng`，Actions run 49718738880 四 job 全绿（backend 1m34s / frontend 17s / e2e-live 1m55s / ui-e2e 2m14s；runner 无 Ollama 时 AI 走模板兜底）；G9 推送后 run 49728630984 四 job 全绿（frontend 18s / backend 1m37s / e2e-live 1m52s / ui-e2e 1m34s）；G10 推送后 run 49739356938 四 job 全绿（backend 1m38s / frontend 27s / e2e-live 1m45s / ui-e2e 2m07s）；G11 推送后 run 49745860265 四 job 全绿（backend 1m26s / frontend 25s / e2e-live 1m36s / ui-e2e 1m59s；`ui-e2e` 无 Ollama 走兜底分支通过）。
 - E2E 偏差：E2E-02（NL 抽取→澄清→计划）已在 G9 由 API 闭环测试（`tests/api/test_intake_api.py`）覆盖；E2E-10（RAG 拒答）已在 G10 由 `tests/api/test_rag_api.py`（证据不足拒答、注入 400）+ 活栈冒烟覆盖，P0 曾用等价拒收场景替代，详见 `../docs/g8/G8-完成记录.md` §4.1 与 `../docs/g10/G10-完成记录.md`。
 
 > G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；G4 已在 G6 精度改动后重跑（2026-12-16），数字与当前代码一致。简历数字必须注明模型（qwen2.5:7b 本地）、缓存路径与重跑日期。
@@ -251,7 +252,7 @@ shiheng/
   tests/           # 95 个默认后端测试 + 12 个 E2E（tests/e2e，-m e2e 才运行）
   scripts/         # G8 本地 CI 门禁脚本 ci.ps1
   .github/         # G8 GitHub Actions 工作流（backend / frontend / e2e-live / ui-e2e）
-  web/             # React 19 + TS + Vite 前端、Vitest、Nginx Dockerfile
+  web/             # React 19 + TS + Vite 前端（含 G11 指南问答页 / 智能录入页）、Vitest（6 files / 15 tests）、Playwright（3 spec / 7 tests）、Nginx Dockerfile
   eval/reports/    # G1/G2/G4/G6/G7/G9/G10 CSV/JSON
 ```
 
@@ -274,15 +275,15 @@ shiheng/
 - 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
 - 正式 AI 评测集/P95/token 成本已完成 G4-2（21 计划 ×3）；200 家庭全量尚未开始。
 - RAG 的交叉编码器 reranker（BGE-reranker）、RAG 消融实验与 LLM Judge 相关性评估（相关性 ≥0.70 未度量）。
-- 偏好学习、多轮对话式 RAG、前端 RAG 问答界面（G9/G10 已完成后端闭环与 API）。
+- 偏好学习、多轮对话式 RAG（G11 已完成前端 RAG 问答界面与 intake 对话式补全；LLM Judge 相关性 ≥0.70 未度量）。
 - B 食堂 28 天报告（P0 只读）已完成于 G7；发布/锁定/克隆、完整后台属 P1，不做。
 - 认证/多租户。
 
 ## 7. 下一步
 
 1. 扩展 200 家庭评测的覆盖率（例如扩菜谱池或分阶段求解/热启动），不靠放宽约束刷数字。
-2. 偏好学习、LLM Judge（相关性 ≥0.70）；G10 之后可评估引入交叉编码器 reranker 与检索消融；前端补齐 intake 对话式补全与 RAG 问答界面。
-3. 前端桌面 1280 截图验收与可访问性检查。
+2. LLM Judge（相关性 ≥0.70）与 RAG 消融实验（无 RAG / 无词法 / 无重排 / 无引用校验）；G10 之后可评估引入交叉编码器 reranker；收紧医疗邻域拒答（残余 `g10-094`）。
+3. 前端桌面 1280 截图验收与可访问性检查（G11 已完成 1440×900 / 390×844 抽查与 `:focus-visible` 样式）。
 4. 明确标记：G4/G6/G9/G10 数字必须注明口径；B 食堂只写报告生成/一致性，不写降本；G10 拒答 29/30 不写 100%。
 5. 保持确定性内核，LLM 不允许绕过 Verifier / 引用校验。
 
@@ -305,4 +306,5 @@ shiheng/
 - G8 证据映射：`../docs/g8/G8-proof-map.md`
 - G9 完成记录：`../docs/g9/G9-完成记录.md`
 - G10 完成记录：`../docs/g10/G10-完成记录.md`
+- G11 完成记录：`../docs/g11/G11-完成记录.md`
 - ADR：`../docs/adr/`
