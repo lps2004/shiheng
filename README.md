@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1–G15）
+# 食衡 · shiheng（G1–G16）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1–G15 已完成：G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告、G8 一键部署 + CI + 12 E2E + 15 分钟 Demo + proof map；G8+ 补做 Playwright 浏览器级 UI E2E 并已推送 GitHub 实跑 Actions 四 job 全绿；G9 完成 P1-AI 约束理解 + 澄清追问 + 输入 Guardrails（自然语言 → 草稿 → 派生家庭 → CP-SAT/Verifier 计划），CI run 49728630984 四 job 全绿；G10 完成 P1-AI 指南 RAG 问答闭环（语料摄取 → pgvector + 词法混合检索 → 查询拆解 → 两轮充分性审查/拒答 → 带引用回答 → 确定性引用校验），CI run 49739356938 四 job 全绿；G11 完成 P1 前端 AI 界面——指南问答页（分节断言 + 引用卡片 + 引用校验摘要 + 拒答 gap）与智能录入页（对话式澄清 → 约束草稿 → 确认落库派生家庭），CI run 49745860265 四 job 全绿；G12 完成 P1 评测——RAG 消融实验（5 配置 ×100 题：full / no_rag / no_lexical / no_rerank / no_citation_verification）与 LLM Judge 五维文本质量评分（50 份，qwen2.5:7b）及人工校准工具链（无真实人工评分时状态 awaiting_human_ratings，不宣称相关性 ≥0.70）；另有 AI 模拟评分占位工具链（3 个 AI 模拟 rater ×50 样本，`status=simulated_ai_ratings`、`passed=null`，仅验证校准工具链，非真实人工评分）；G13 完成 P1 评测增强——重复运行方差 + 多模型对比（`qwen2.5:7b` vs `qwen2.5:3b`，各 3 次 ×100 题）；G14 完成 P1 偏好记忆后端——显式反馈事件与派生偏好档案、5 个反馈/档案 API、CP-SAT 软目标影响下一周排序且不越过 Verifier 硬约束、迁移 0006，fixture 22 菜谱 ×3 家庭评测 12 场景全部通过 Verifier 与预算（合成探针，非真实用户语料）；G15 完成 P1 家庭只读共享链接后端——`plan_share_links`（迁移 0007）、令牌只存 SHA-256 且只返回一次、默认 7 天可撤销、公开只读投影字段白名单去 PII、未知/撤销/过期统一 404，安全探针 8/8 场景通过（合成 fixture 探针）。**
-代码状态：`main` 分支；G1 `3ca9c66`、G2-3 `e021b66`、G3 `bbbbc1a`、G5 `1c60fe1`、G6 `ac7a341`/`4bab8b4`/`2b5adce`、G7 `c8d900d`、部署修复 `adf269b`，G8 见最新记录，G9 `1807dfd`/`49b1889`/`7056ebf`，G10 `2eef56e`，G11 `717fdad`，G12 `2aca929`（模拟评分占位 `5d9b90e`），G13 `aa240be`，G14 `fe62a49`，G15 `e0f3ce7`。
+当前状态：**G1–G15 已完成：G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告、G8 一键部署 + CI + 12 E2E + 15 分钟 Demo + proof map；G8+ 补做 Playwright 浏览器级 UI E2E 并已推送 GitHub 实跑 Actions 四 job 全绿；G9 完成 P1-AI 约束理解 + 澄清追问 + 输入 Guardrails（自然语言 → 草稿 → 派生家庭 → CP-SAT/Verifier 计划），CI run 49728630984 四 job 全绿；G10 完成 P1-AI 指南 RAG 问答闭环（语料摄取 → pgvector + 词法混合检索 → 查询拆解 → 两轮充分性审查/拒答 → 带引用回答 → 确定性引用校验），CI run 49739356938 四 job 全绿；G11 完成 P1 前端 AI 界面——指南问答页（分节断言 + 引用卡片 + 引用校验摘要 + 拒答 gap）与智能录入页（对话式澄清 → 约束草稿 → 确认落库派生家庭），CI run 49745860265 四 job 全绿；G12 完成 P1 评测——RAG 消融实验（5 配置 ×100 题：full / no_rag / no_lexical / no_rerank / no_citation_verification）与 LLM Judge 五维文本质量评分（50 份，qwen2.5:7b）及人工校准工具链（无真实人工评分时状态 awaiting_human_ratings，不宣称相关性 ≥0.70）；另有 AI 模拟评分占位工具链（3 个 AI 模拟 rater ×50 样本，`status=simulated_ai_ratings`、`passed=null`，仅验证校准工具链，非真实人工评分）；G13 完成 P1 评测增强——重复运行方差 + 多模型对比（`qwen2.5:7b` vs `qwen2.5:3b`，各 3 次 ×100 题）；G14 完成 P1 偏好记忆后端——显式反馈事件与派生偏好档案、5 个反馈/档案 API、CP-SAT 软目标影响下一周排序且不越过 Verifier 硬约束、迁移 0006，fixture 22 菜谱 ×3 家庭评测 12 场景全部通过 Verifier 与预算（合成探针，非真实用户语料）；G15 完成 P1 家庭只读共享链接后端——`plan_share_links`（迁移 0007）、令牌只存 SHA-256 且只返回一次、默认 7 天可撤销、公开只读投影字段白名单去 PII、未知/撤销/过期统一 404，安全探针 8/8 场景通过（合成 fixture 探针）；G16 完成 P1 MCP 工具服务——FastMCP stdio 服务暴露恰好 5 个窄工具（list_households / search_recipes / list_plans / generate_plan / replan_plan），每次调用写 `mcp_tool_calls` 审计（迁移 0008），计划写入经 PlanningService + CP-SAT + 独立校验器，协议/审计探针 12/12 场景通过（内存客户端 + 真实 stdio 子进程；合成 fixture 探针）。**
+代码状态：`main` 分支；G1 `3ca9c66`、G2-3 `e021b66`、G3 `bbbbc1a`、G5 `1c60fe1`、G6 `ac7a341`/`4bab8b4`/`2b5adce`、G7 `c8d900d`、部署修复 `adf269b`，G8 见最新记录，G9 `1807dfd`/`49b1889`/`7056ebf`，G10 `2eef56e`，G11 `717fdad`，G12 `2aca929`（模拟评分占位 `5d9b90e`），G13 `aa240be`，G14 `fe62a49`，G15 `e0f3ce7`，G16 `d944c40`。
 
 ---
 
@@ -37,6 +37,8 @@
 - G14（P1 偏好记忆，后端）：`preference_contracts.py` 定义 `PreferenceWeights`（默认 like +1.0 / dislike −1.0 / too_troublesome −0.5，边界 `[-2,2]`）、`FeedbackRequest`（仅 `recipe_id` + 枚举 `signal`，`extra="forbid"` 拒绝自由文本/敏感属性夹带）、`FeedbackEvent`、`PreferenceProfile`（`schema_version=p1-pref-v1`、`source=explicit_feedback`、`sensitive_inference=false`、`signal_counts`、`total_events`、`recipe_weights`、`signal_weights`）。`PreferenceService` 按 `(created_at,id)` 每菜谱取最新事件生效，变更 revision+1，清空删除事件与快照并归零；`SqlAlchemyPreferenceRepository` 同事务写 `feedback_events` + `preference_profiles`（迁移 0006，SQLite/Postgres JSON/JSONB），并修复 SQLite 读回 naive datetime 的比较问题。API：`POST/GET /api/v1/households/{id}/feedback`、`DELETE .../feedback/{event_id}`、`GET/DELETE .../preference-profile`。计划：`Plan.preference_revision` 可选；`PlanningService` 把档案权重传给 CP-SAT 软目标 `sum(var * -round(weight * preference_unit_cents))`（默认单位 50 分，可配环境变量），空档案时目标与既有行为一致；偏好只影响可替换排序，不改变预算/过敏原/营养/库存/独立 Verifier 硬约束（生成与重计划均生效）。fixture 评测（默认 22 菜谱 ×3 家庭 ×4 场景 = 12 条）：3/3 无偏好基线 `preference_revision=null` 且通过；12/12 偏好后计划 Verifier/预算通过、revision 一致；`like` 基线未出现菜谱 `beef_tomato` 3/3 进入（0→4/4/3）；`dislike` 最高频菜谱 2/3 降至 0（h1 `yogurt_apple_bowl` 7→0、h2 `potato_rice` 7→0），h3 `noodle_vegetable` 7→7（4s 单 worker `feasible`，未证明最优）；`too_troublesome` 同样 2/3 降至 0；清空后 3/3 下一周计划 `preference_revision=null`。**fixture 成本为 0，属合成单信号探针，非真实用户语料/实验；不做显著性宣称。**
 
 - G15（P1 家庭只读共享链接，后端，FR-H-16 链接部分）：`share_contracts.py` 定义 `ShareLinkCreateRequest`（`expires_in_days` 1–90 默认 7，`extra="forbid"`）、内部 `ShareLink`、`ShareLinkSummary`（`status=active/expired/revoked`）、`ShareLinkCreated`（`link`+一次性 `token`+`public_path`）、公开 `SharedPlanView` 字段白名单。`PlanShareService` 用 `secrets.token_urlsafe(32)` 生成 token，DB 只存 SHA-256 `token_hash`（`plan_share_links` 唯一索引，迁移 0007）；公开 `GET /api/v1/shared/plans/{token}` 仅返回菜名/份数/成本/采购清单/到期时间（17 键白名单，0 PII 字段与值），不暴露 household/member/allergies/budget/plan/share/token；撤销立即失效且幂等，跨家庭撤销 404 且无副作用；未知/撤销/过期/悬空引用统一 404 `share link unavailable`；响应头 no-store + no-referrer + nosniff + noindex/nofollow。API：`POST/GET /api/v1/plans/{plan_id}/share-links`、`DELETE /api/v1/households/{household_id}/share-links/{share_id}`、`GET /api/v1/shared/plans/{token}`。安全探针（真实 FastAPI + SQLite，fixture h1 一周计划；过期用注入时钟）：8/8 场景通过（默认 TTL/active、仅存 hash 且 DB 无原始 token、link/列表无 token、公开去 PII 白名单、安全头、跨家庭撤销被拒且仍 active、撤销后公开 404 与未知 token 响应体相同、到期瞬间拒绝且列表 expired）。**合成 fixture 安全探针，非真实用户分享统计；项目无账号鉴权，token 在 URL path，访问日志脱敏未验证；未做前端分享入口；PDF 导出仍待做。**
+
+- G16（P1 MCP 工具服务，FastMCP stdio）：官方 `mcp` SDK 1.30.0（`pyproject` `api` extra 声明 `mcp>=1.30,<2`），`python -m shiheng.ai.tools.server` / `shiheng-mcp` 以 stdio 暴露**恰好 5 个窄工具**：`list_households`（脱敏家庭摘要，不含成员姓名/过敏原/库存明细）、`search_recipes`（关键词/餐段/菜系/耗时/排除过敏原与 ID，确定性排序）、`list_plans`（家庭计划摘要）、`generate_plan`（经 `PlanningService` 调 CP-SAT + 独立 Verifier 后落库，自动应用显式偏好记忆）、`replan_plan`（预算/追加过敏原/库存/冻结天重规划，生成新版本并校验后落库）。每次已执行工具调用追加一条 `mcp_tool_calls` 审计（迁移 0008：tool_name/arguments/status/error_code/latency_ms/result_summary/created_at），`NOT_FOUND` 等领域错误与 `VALIDATION_ERROR` 参数拒绝也写 error 审计且不写计划；未知工具（如 `execute_sql`）被协议面拒绝且不记已执行审计。协议/审计探针（`g16_mcp_eval`，fixture 22 菜谱 ×3 家庭，临时 SQLite；内存 FastMCP 客户端 + 真实 stdio 子进程）：**12/12 场景通过** —— 工具清单恰好 5、描述/对象 schema 完整、家庭摘要脱敏、菜谱过滤确定性、`generate_plan` 应用偏好 revision=1 且持久化、`list_plans` 可见、`replan_plan` 生成 version=2 并持久化、schema/领域拒绝无计划写入且审计 error、未知工具拒绝不审计、7/7 已执行调用全部持久化审计（5 ok / 2 error）且新运行时实例读回、stdio 子进程 5 工具 + 2 审计行。**合成 fixture 协议/审计探针，非真实 MCP 宿主集成或真实用户统计；无账号鉴权，stdio 依赖本地宿主信任；HTTP/SSE 生产硬化、远程鉴权/限流、审计保留脱敏策略未验证；迁移 0008 仅真实 Alembic SQLite 验证，未重建 Postgres 活栈；`generate_plan`/`replan_plan` 会落库写计划，工具面不是只读服务。**
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -134,6 +136,11 @@ ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe -m shiheng.evaluation.g14_preference_eval --out-dir eval/reports/g14
 # G15 共享链接安全探针（确定，无 Ollama；输出 summary.json / scenarios.csv / manifest.json，不写原始 token）
 .\.venv\Scripts\python.exe -m shiheng.evaluation.g15_share_eval --out-dir eval/reports/g15
+# G16 MCP 工具服务协议/审计探针（确定，无 Ollama；内存客户端 + 真实 stdio 子进程）
+.\.venv\Scripts\python.exe -m shiheng.evaluation.g16_mcp_eval --out-dir eval/reports/g16
+# G16 以 stdio 启动 MCP 工具服务（供 MCP 宿主配置，默认 SQLite ./shiheng.db）
+.\.venv\Scripts\python.exe -m shiheng.ai.tools.server
+# 或使用安装后的入口：.\.venv\Scripts\shiheng-mcp.exe --transport stdio
 ```
 
 > 不要用当前 shell 里的 `python` 别名；用 `py -3.13` 或 `.venv\Scripts\python.exe`。
@@ -304,15 +311,37 @@ ollama pull qwen2.5:3b
 - 复现：`.\.venv\Scripts\python.exe -m shiheng.evaluation.g15_share_eval --out-dir eval/reports/g15`。
 - 口径边界：合成 fixture 安全探针（非真实用户分享统计）；项目无账号/鉴权（按 plan/household id 资源作用域）；bearer token 按设计在 URL path，生产访问日志脱敏/反代未做；未做前端分享入口与 PDF 导出；未重建 Postgres 活栈验证 0007。
 
+### G16：P1 MCP 工具服务（FastMCP stdio + fixture 协议探针，无 LLM 调用）
+
+| 场景类别（12 条） | 实测 |
+|---|---|
+| 工具目录 | 恰好 5 个：`list_households` / `search_recipes` / `list_plans` / `generate_plan` / `replan_plan`；均有 description 与 object inputSchema |
+| `list_households` | 返回 3 家庭脱敏摘要；无 members/allergies/inventory/token 等敏感键与成员姓名；1 条 ok 审计 |
+| `search_recipes` | 关键词「番茄」+ 排除 soy → 仅 `tomato_egg`；过滤确定性；ok 审计 |
+| `generate_plan` | 显式偏好 `preference_revision=1` 生效；`verified=true` 且计划持久化；ok 审计含 `plan_id` |
+| `list_plans` | 返回刚生成的 h1 计划 |
+| `replan_plan` | 生成 `version=2`、`parent_plan_id=base` 并持久化；ok 审计含 version=2 |
+| schema 拒绝 | `limit=0` → MCP `isError` + `VALIDATION_ERROR`；审计 error；计划数不变 |
+| 领域拒绝 | 未知家庭 → MCP `isError` + `NOT_FOUND`；审计 error；计划数不变 |
+| 未知工具 | `execute_sql` 被协议面拒绝（`isError`）；审计增量 0；工具数仍 5 |
+| 审计完整性/持久化 | 7 个已执行调用 → 7 条审计（5 ok / 2 error），id 唯一、UTC aware；新仓储实例读回 7 条 |
+| 运行时组合 | `build_runtime` 从同一 SQLite 读回 2 份持久化计划，并追加 1 条审计（7→8） |
+| 真实 stdio 子进程 | 子进程 `python -m shiheng.ai.tools.server` 列出 5 工具；2 个调用成功；SQLite 落 2 条 ok 审计 |
+| 迁移 0008 | 真实 Alembic `head → insert/read → downgrade 0007（mcp_tool_calls 移除，G15 plan_share_links 保留）→ head` |
+
+- 证据：`eval/reports/g16/summary.json`、`scenarios.csv`、`manifest.json`；记录：`../docs/g16/G16-完成记录.md`。
+- 复现：`.\.venv\Scripts\python.exe -m shiheng.evaluation.g16_mcp_eval --out-dir eval/reports/g16`。
+- 口径边界：合成 fixture 协议/审计探针（22 菜谱 ×3 家庭，临时 SQLite），**不是真实 MCP 宿主集成或真实用户统计**；项目无账号/鉴权，stdio 依赖本地宿主信任，HTTP/SSE 生产硬化、远程鉴权/限流、审计保留与脱敏策略未验证；`generate_plan`/`replan_plan` 会落库写计划（经 PlanningService + CP-SAT + 独立 Verifier，不是只读服务）；迁移 0008 仅真实 Alembic SQLite 验证，未重建 Postgres 活栈。
+
 ### 质量门禁
 
-- 测试：**144 passed**（默认套件，12 个 e2e 默认取消选择；G9 新增 27 个：单测 8 + 集成 15 + API 4；G10 新增 15 个：单测 5 + 集成 6 + API 4；G11 后端零改动；G12 新增 16 个：检索消融 1 + RAG 无引用校验 1 + JudgeService 3 + 校准 7 + AI 模拟评分 4；2026-12-16 P1 医疗邻域收紧新增 8 个：`test_rag.py` 7 + `test_rag_api.py` 1；G13 新增 3 个：`test_g13_stability.py`；G12 补充 AI 助手代理校准新增 3 个：`test_g12_calibration.py` 现 10 个；G14 新增 11 个：偏好契约 4 + 偏好集成 3 + 偏好 API 3 + 迁移 0006 1；G15 新增 8 个：共享契约 2 + 共享集成 3 + 共享 API 2 + 迁移 0007 1）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 6 个测试文件 / 15 个用例通过（G11 新增 `RagAskPage.test.tsx` 4 个 + `IntakePage.test.tsx` 3 个；G12/G13/G14/G15 前端零改动）。
+- 测试：**154 passed**（默认套件，12 个 e2e 默认取消选择；G9 新增 27 个：单测 8 + 集成 15 + API 4；G10 新增 15 个：单测 5 + 集成 6 + API 4；G11 后端零改动；G12 新增 16 个：检索消融 1 + RAG 无引用校验 1 + JudgeService 3 + 校准 7 + AI 模拟评分 4；2026-12-16 P1 医疗邻域收紧新增 8 个：`test_rag.py` 7 + `test_rag_api.py` 1；G13 新增 3 个：`test_g13_stability.py`；G12 补充 AI 助手代理校准新增 3 个：`test_g12_calibration.py` 现 10 个；G14 新增 11 个：偏好契约 4 + 偏好集成 3 + 偏好 API 3 + 迁移 0006 1；G15 新增 8 个：共享契约 2 + 共享集成 3 + 共享 API 2 + 迁移 0007 1；G16 新增 10 个：MCP 契约 3 + MCP 集成/协议 6 + 迁移 0008 1）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 6 个测试文件 / 15 个用例通过（G11 新增 `RagAskPage.test.tsx` 4 个 + `IntakePage.test.tsx` 3 个；G12/G13/G14/G15/G16 前端零改动）。
 - 浏览器级 UI E2E：Playwright 7 passed（`cd web; $env:PLAYWRIGHT_CHANNEL="msedge"; npm run test:ui`，真实浏览器 + 活栈；覆盖家庭计划板/采购清单/AI 评审·解释·改进·运行轨迹闭环、食堂 28 天报告、指南问答与智能录入/窄屏四页签；G11 新增 `e2e/rag-intake.spec.ts` 3 个，并适配 CI 无 Ollama 的规则兜底分支；本地活栈 Ollama 路径完整走过澄清 → 草稿 → 落库派生家庭，验证后已清理测试生成的 `hx-*` 家庭）。
 - Ruff：all checks passed。
-- mypy：96 source files，no issues。
+- mypy：102 source files，no issues。
 - 前端构建：`npm run build` 成功。
-- 一键部署：`docker compose up -d --build` → db(`pgvector/pgvector:pg16`)/api/web 三容器 healthy，此前 G10 活栈验证容器内 alembic 已到 `0005`（`guideline_chunks` 表 + vector 扩展 1.0.0，`ai_runs.plan_id` 可空 + `custom_households` + `guideline_chunks`）；G14 新增迁移 `0006`、G15 新增迁移 `0007` 均已在真实 Alembic 测试（SQLite）验证 upgrade/downgrade，尚未重建 Postgres 活栈验证 0006/0007；`GET http://localhost:5174/healthz` → 200。活栈已冒烟：`POST /api/v1/intake/understand`（正常 200 / 注入 400）、`understand → commit`（派生家庭创建成功）、`POST /api/v1/rag/ask`（食盐题 200 answered + 引用、猪肉价格题 200 refused + `gap`、注入 400）；`guideline_chunks` 39 行且 `embedding_model=bge-m3`。
-- CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live / ui-e2e）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`；GitHub 远端 `https://github.com/lps2004/shiheng`，Actions run 49718738880 四 job 全绿（backend 1m34s / frontend 17s / e2e-live 1m55s / ui-e2e 2m14s；runner 无 Ollama 时 AI 走模板兜底）；G9 推送后 run 49728630984 四 job 全绿（frontend 18s / backend 1m37s / e2e-live 1m52s / ui-e2e 1m34s）；G10 推送后 run 49739356938 四 job 全绿（backend 1m38s / frontend 27s / e2e-live 1m45s / ui-e2e 2m07s）；G11 推送后 run 49745860265 四 job 全绿（backend 1m26s / frontend 25s / e2e-live 1m36s / ui-e2e 1m59s；`ui-e2e` 无 Ollama 走兜底分支通过）；G12 推送后 run 49755529909 四 job 全绿（frontend 15s / backend 1m18s / e2e-live 2m0s / ui-e2e 1m55s）；AI 模拟评分占位推送后 run 49759155762 四 job 全绿（backend 1m38s / frontend 17s / ui-e2e 1m47s / e2e-live 1m58s）；医疗邻域收紧与重跑推送后 run 49768248351 四 job 全绿（backend 1m34s / frontend 22s / e2e-live 1m55s / ui-e2e 1m36s）；G13 推送后 run 49772352857 四 job 全绿（backend / frontend / e2e-live / ui-e2e）；G14 推送后 run 49783436909 四 job 全绿（backend / frontend / e2e-live / ui-e2e）；G15 推送后 run 49788649932 四 job 全绿（backend / frontend / e2e-live / ui-e2e）。
+- 一键部署：`docker compose up -d --build` → db(`pgvector/pgvector:pg16`)/api/web 三容器 healthy，此前 G10 活栈验证容器内 alembic 已到 `0005`（`guideline_chunks` 表 + vector 扩展 1.0.0，`ai_runs.plan_id` 可空 + `custom_households` + `guideline_chunks`）；G14 新增迁移 `0006`、G15 新增迁移 `0007`、G16 新增迁移 `0008` 均已在真实 Alembic 测试（SQLite）验证 upgrade/downgrade，尚未重建 Postgres 活栈验证 0006/0007/0008；`GET http://localhost:5174/healthz` → 200。活栈已冒烟：`POST /api/v1/intake/understand`（正常 200 / 注入 400）、`understand → commit`（派生家庭创建成功）、`POST /api/v1/rag/ask`（食盐题 200 answered + 引用、猪肉价格题 200 refused + `gap`、注入 400）；`guideline_chunks` 39 行且 `embedding_model=bge-m3`。
+- CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live / ui-e2e）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`；GitHub 远端 `https://github.com/lps2004/shiheng`，Actions run 49718738880 四 job 全绿（backend 1m34s / frontend 17s / e2e-live 1m55s / ui-e2e 2m14s；runner 无 Ollama 时 AI 走模板兜底）；G9 推送后 run 49728630984 四 job 全绿（frontend 18s / backend 1m37s / e2e-live 1m52s / ui-e2e 1m34s）；G10 推送后 run 49739356938 四 job 全绿（backend 1m38s / frontend 27s / e2e-live 1m45s / ui-e2e 2m07s）；G11 推送后 run 49745860265 四 job 全绿（backend 1m26s / frontend 25s / e2e-live 1m36s / ui-e2e 1m59s；`ui-e2e` 无 Ollama 走兜底分支通过）；G12 推送后 run 49755529909 四 job 全绿（frontend 15s / backend 1m18s / e2e-live 2m0s / ui-e2e 1m55s）；AI 模拟评分占位推送后 run 49759155762 四 job 全绿（backend 1m38s / frontend 17s / ui-e2e 1m47s / e2e-live 1m58s）；医疗邻域收紧与重跑推送后 run 49768248351 四 job 全绿（backend 1m34s / frontend 22s / e2e-live 1m55s / ui-e2e 1m36s）；G13 推送后 run 49772352857 四 job 全绿（backend / frontend / e2e-live / ui-e2e）；G14 推送后 run 49783436909 四 job 全绿（backend / frontend / e2e-live / ui-e2e）；G15 推送后 run 49788649932 四 job 全绿（backend / frontend / e2e-live / ui-e2e）；G16 推送后 run 49793934878 四 job 全绿（backend / frontend / e2e-live / ui-e2e）。
 - E2E 偏差：E2E-02（NL 抽取→澄清→计划）已在 G9 由 API 闭环测试（`tests/api/test_intake_api.py`）覆盖；E2E-10（RAG 拒答）已在 G10 由 `tests/api/test_rag_api.py`（证据不足拒答、注入 400）+ 活栈冒烟覆盖，P0 曾用等价拒收场景替代，详见 `../docs/g8/G8-完成记录.md` §4.1 与 `../docs/g10/G10-完成记录.md`。
 
 > G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；G4 已在 G6 精度改动后重跑（2026-12-16），数字与当前代码一致。简历数字必须注明模型（qwen2.5:7b 本地）、缓存路径与重跑日期。
@@ -331,18 +360,18 @@ shiheng/
     infrastructure/# SQLAlchemy 模型/DB/仓库适配器
     api/           # FastAPI 组合根/路由/错误映射（含 /api/v1/rag/ask）
     canteen/       # G7 食堂目录、CP-SAT 28 天求解器、独立校验器、报告构建
-    ai/            # 契约/端口/Ollama/Fake/prompts/PlanInsightService + G9 intake/guardrails + G10 embeddings/retrieval/rag/citations + G12 judge + G14 preference
+    ai/            # 契约/端口/Ollama/Fake/prompts/PlanInsightService + G9 intake/guardrails + G10 embeddings/retrieval/rag/citations + G12 judge + G14 preference + G16 tools (FastMCP)
     application/   # PlanningService + G14 preference service + G15 share_service/share_contracts
-    evaluation/    # G1/G2 smoke、G4/G6/G7/G9/G10/G12/G13/G14/G15 评测（g12_ablation/g12_judge/g12_calibrate/g12_simulate_raters/g13_stability/g14_preference_eval/g15_share_eval）
-  alembic/         # 0001 plans、0002 ai_runs、0003 canteen_reports、0004 custom_households、0005 guideline_chunks、0006 preference_memory、0007 plan_share_links 迁移
+    evaluation/    # G1/G2 smoke、G4/G6/G7/G9/G10/G12/G13/G14/G15/G16 评测（g12_ablation/g12_judge/g12_calibrate/g12_simulate_raters/g13_stability/g14_preference_eval/g15_share_eval/g16_mcp_eval）
+  alembic/         # 0001 plans、0002 ai_runs、0003 canteen_reports、0004 custom_households、0005 guideline_chunks、0006 preference_memory、0007 plan_share_links、0008 mcp_tool_calls 迁移
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
   data/canteen/    # G7 食堂 800 人 fixture（60 菜品/27 标准/产能/25 供应商）
   data/guidelines/ # G10 指南原创摘要知识卡 39 条（非原文转载）
-  tests/           # 144 个默认后端测试 + 12 个 E2E（tests/e2e，-m e2e 才运行）
+  tests/           # 154 个默认后端测试 + 12 个 E2E（tests/e2e，-m e2e 才运行）
   scripts/         # G8 本地 CI 门禁脚本 ci.ps1
   .github/         # G8 GitHub Actions 工作流（backend / frontend / e2e-live / ui-e2e）
   web/             # React 19 + TS + Vite 前端（含 G11 指南问答页 / 智能录入页）、Vitest（6 files / 15 tests）、Playwright（3 spec / 7 tests）、Nginx Dockerfile
-  eval/reports/    # G1/G2/G4/G6/G7/G9/G10/G12/G13/G14/G15 CSV/JSON（G12 含消融与 Judge 报告，G14 含偏好场景，G15 含共享链接安全探针）
+  eval/reports/    # G1/G2/G4/G6/G7/G9/G10/G12/G13/G14/G15/G16 CSV/JSON（G12 含消融与 Judge 报告，G14 含偏好场景，G15 含共享链接安全探针，G16 含 MCP 协议/审计探针）
 ```
 
 ## 5. 关键约束
@@ -364,7 +393,7 @@ shiheng/
 - 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
 - 正式 AI 评测集/P95/token 成本已完成 G4-2（21 计划 ×3）；200 家庭全量尚未开始。
 - RAG 的交叉编码器 reranker（BGE-reranker）未引入；G12 已完成 5 配置消融与 Judge 五维评分工具链，但 **Judge-人工相关性 ≥0.70 因尚无真实人工评分仍为未验证**（`awaiting_human_ratings`）；AI 模拟评分占位（`simulated_ai_ratings`，overall Spearman 0.6128）仅用于验证校准工具链，不是人工校准。
-- 偏好学习前端 UI 与真实家庭反馈语料：G14 已完成后端显式偏好记忆（`preference_profiles` + `feedback_events` + 软目标），尚未做前端反馈入口与真实语料评测；家庭共享只读链接后端 G15 已完成，前端分享页/PDF 导出未做；多轮对话式 RAG；真实人工评分与 Judge 校准（G12 待真实评分者填写 `human_ratings.csv`）。
+- 偏好学习前端 UI 与真实家庭反馈语料：G14 已完成后端显式偏好记忆（`preference_profiles` + `feedback_events` + 软目标），尚未做前端反馈入口与真实语料评测；家庭共享只读链接后端 G15 已完成，前端分享页/PDF 导出未做；G16 已完成本地 stdio MCP 5 工具与审计，未做远程 HTTP/SSE 鉴权限流、审计保留脱敏策略与真实 MCP 宿主集成；多轮对话式 RAG；真实人工评分与 Judge 校准（G12 待真实评分者填写 `human_ratings.csv`）。
 - B 食堂 28 天报告（P0 只读）已完成于 G7；发布/锁定/克隆、完整后台属 P1，不做。
 - 认证/多租户。
 
@@ -375,6 +404,7 @@ shiheng/
 3. 前端桌面 1280 截图验收与可访问性检查（G11 已完成 1440×900 / 390×844 抽查与 `:focus-visible` 样式）。
 4. 明确标记：G4/G6/G9/G10 数字必须注明口径；B 食堂只写报告生成/一致性，不写降本；G10 当前拒答 30/30=100%（其中 4 条医疗邻域为确定性范围检查拒答，须与 LLM 充分性拒答分开说明）；G12 消融与 Judge 为本机 `qwen2.5:7b` 单模型单次运行、小样本，不宣称单个组件大幅增益；无真实人工评分前不写 Judge-人工相关性 ≥0.70。
 5. 保持确定性内核，LLM 不允许绕过 Verifier / 引用校验。
+6. G16 MCP 工具服务已完成本地 stdio 5 工具与审计；远程 HTTP/SSE 鉴权/限流、审计保留脱敏策略与真实 MCP 宿主集成属于后续生产化边界。
 
 ## 8. 相关文档
 
@@ -400,4 +430,5 @@ shiheng/
 - G13 完成记录：`../docs/g13/G13-完成记录.md`
 - G14 完成记录：`../docs/g14/G14-完成记录.md`
 - G15 完成记录：`../docs/g15/G15-完成记录.md`
+- G16 完成记录：`../docs/g16/G16-完成记录.md`
 - ADR：`../docs/adr/`
