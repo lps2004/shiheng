@@ -1,0 +1,101 @@
+﻿allergen_fn,allergen_fp,allergen_tp,budget_ok,clarification_hit,cook_minutes_ok,diet_ok,equipment_ok,expected_fields,fallback_reason,gold_allergens,gold_budget,gold_cook_minutes,gold_diet,gold_equipment,gold_unknown,household_id,id,latency_ms,pred_allergens,pred_budget,pred_cook_minutes,pred_diet,pred_equipment,pred_unknown,question_fields,round,schema_valid,source,status,text,unknown_ok
+0,0,0,True,,True,True,True,,,[],600.0,40,vegan,null,[],h1,g9-001,8236,[],600.0,40,vegan,null,[],weekly_budget_cny,1,True,llm,needs_clarification,周预算600元以内，纯素饮食，平时做饭最多40分钟。,True
+0,0,1,True,,True,True,True,,,"[[""h2-c2"", ""soy""]]",,,,null,[],h2,g9-002,2499,"[[""h2-c2"", ""soy""]]",,,,null,[],,0,True,llm,ready,女儿不能吃豆制品。,True
+0,0,1,True,True,True,True,True,allergies.egg,,"[[""?"", ""egg""]]",900.0,,vegetarian,null,[],h3,g9-003,2764,"[[""?"", ""egg""]]",900.0,,vegetarian,null,[],allergies.egg,1,True,llm,needs_clarification,每周控制在900块，家里有人鸡蛋过敏，我们家吃素。,True
+0,0,0,True,True,True,True,True,unknown_allergens.芝麻,,[],450.0,,,null,"[""芝麻""]",h1,g9-004,2535,[],450.0,,,null,"[""芝麻""]",unknown_allergens.芝麻,1,True,llm,needs_clarification,孩子对芝麻过敏，这周预算450元。,True
+0,0,1,True,True,True,True,True,allergies.milk,,"[[""?"", ""milk""]]",,,,null,[],h2,g9-005,2187,"[[""?"", ""milk""]]",,,,null,[],allergies.milk,1,True,llm,needs_clarification,孩子不能喝牛奶。,True
+0,0,0,True,,True,True,True,,,[],550.0,,vegetarian,null,[],h3,g9-006,2052,[],550.0,,vegetarian,null,[],weekly_budget_cny,1,True,llm,needs_clarification,每周控制在550块，我吃素。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m1"", ""shrimp""]]",,30,vegetarian,null,[],h1,g9-007,2525,"[[""h1-m1"", ""shrimp""]]",,30,vegetarian,null,[],,0,True,llm,ready,平时做饭最多30分钟，丈夫吃虾不舒服，我吃素。,True
+0,0,1,True,True,True,True,True,allergies.milk,,"[[""?"", ""milk""]]",600.0,20,,null,[],h2,g9-008,2271,"[[""?"", ""milk""]]",600.0,20,,null,[],allergies.milk,1,True,llm,needs_clarification,平时做饭最多20分钟，周预算600元以内，孩子对牛奶过敏。,True
+0,0,1,True,False,True,True,True,weekly_budget_cny,invalid_llm_output,"[[""h3-m4"", ""shrimp""]]",581.4,,vegetarian,null,[],h3,g9-009,4500,"[[""h3-m4"", ""shrimp""]]",581.4,,vegetarian,null,[],,0,False,fallback,needs_form,每个月2500块，母亲对虾过敏，我吃素。,True
+0,0,0,True,,True,True,True,,,[],900.0,,,"[""pot"", ""rice_cooker"", ""wok""]",[],h1,g9-010,1590,[],900.0,,,"[""pot"", ""rice_cooker"", ""wok""]",[],weekly_budget_cny,1,True,llm,needs_clarification,没烤箱，每周控制在900块。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h2,g9-011,1484,[],,,,null,[],,0,True,llm,ready,不吃辣。,True
+0,0,1,True,True,True,True,True,weekly_budget_cny,,"[[""h3-m1"", ""shrimp""]]",837.21,,,null,[],h3,g9-012,2399,"[[""h3-m1"", ""shrimp""]]",837.21,,,null,[],weekly_budget_cny,1,True,llm,needs_clarification,爷爷不能吃虾，每月预算3600元。,True
+0,0,0,True,,True,True,True,,,[],,,pescatarian,null,[],h1,g9-013,1458,[],,,pescatarian,null,[],,0,True,llm,ready,吃鱼不吃肉，不吃辣。,True
+0,0,1,True,True,True,True,True,allergies.egg,,"[[""?"", ""egg""]]",,,vegan,null,[],h2,g9-014,2690,"[[""?"", ""egg""]]",,,vegan,null,[],allergies.egg|allergies.egg,1,True,llm,needs_clarification,纯素饮食，孩子不能吃鸡蛋，不吃辣。,True
+0,0,1,True,True,True,True,True,weekly_budget_cny,,"[[""h3-m2"", ""egg""]]",465.12,,pescatarian,null,[],h3,g9-015,2800,"[[""h3-m2"", ""egg""]]",465.12,,pescatarian,null,[],weekly_budget_cny,1,True,llm,needs_clarification,每个月2000块，奶奶不能吃鸡蛋，吃鱼不吃肉。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m1"", ""gluten""]]",,,,null,[],h1,g9-016,1796,"[[""h1-m1"", ""gluten""]]",,,,null,[],,0,True,llm,ready,丈夫对面筋过敏。,True
+0,0,0,True,,True,True,True,,,[],,,vegetarian,null,[],h2,g9-017,1527,[],,,vegetarian,null,[],,0,True,llm,ready,我们家吃素。,True
+0,0,1,True,True,True,True,True,allergies.shrimp,,"[[""?"", ""shrimp""]]",,,,null,[],h3,g9-018,2312,"[[""?"", ""shrimp""]]",,,,null,[],allergies.shrimp,1,True,llm,needs_clarification,家里有人对虾过敏，不吃辣。,True
+0,0,1,True,True,True,True,True,weekly_budget_cny,,"[[""h1-m2"", ""milk""]]",465.12,,,null,[],h1,g9-019,1799,"[[""h1-m2"", ""milk""]]",465.12,,,null,[],weekly_budget_cny,1,True,llm,needs_clarification,妻子牛奶过敏，少辣，每个月2000块。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h2,g9-020,1412,[],,,,null,[],,0,True,llm,ready,。,True
+0,0,1,True,True,True,True,True,weekly_budget_cny,,"[[""h3-c2"", ""egg""]]",465.12,,,null,[],h3,g9-021,2469,"[[""h3-c2"", ""egg""]]",465.12,,,null,[],weekly_budget_cny,1,True,llm,needs_clarification,每个月2000块，女儿对鸡蛋过敏。,True
+0,0,1,True,True,True,True,True,weekly_budget_cny|allergies.shrimp,,"[[""?"", ""shrimp""]]",697.67,,pescatarian,"[""pot"", ""rice_cooker"", ""wok""]",[],h1,g9-022,2611,"[[""?"", ""shrimp""]]",697.67,,pescatarian,"[""pot"", ""rice_cooker"", ""wok""]",[],allergies.shrimp|weekly_budget_cny,1,True,llm,needs_clarification,少辣，每月预算3000元，家里没有烤箱，家里有人对虾过敏，吃鱼不吃肉。,True
+0,0,1,True,,True,True,True,,,"[[""h2-m1"", ""fish""]]",,30,,null,[],h2,g9-023,2262,"[[""h2-m1"", ""fish""]]",,30,,null,[],,0,True,llm,ready,父亲对鱼过敏，平时做饭最多30分钟。,True
+0,0,1,True,,True,True,True,,invalid_llm_output,"[[""h3-m3"", ""shrimp""]]",800.0,,,null,[],h3,g9-024,4585,"[[""h3-m3"", ""shrimp""]]",800.0,,,null,[],,0,False,fallback,needs_form,不吃辣，父亲对虾过敏，一周最多花800元。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h1,g9-025,1406,[],,,,null,[],,0,True,llm,ready,。,True
+0,0,0,True,True,True,True,True,unknown_allergens.坚果,,[],,30,,null,"[""坚果""]",h2,g9-026,2023,[],,30,,null,"[""坚果""]",unknown_allergens.坚果,1,True,llm,needs_clarification,平时做饭最多30分钟，孩子对坚果过敏。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h3,g9-027,2354,[],,,,null,[],,0,True,llm,ready,。,True
+0,0,0,True,,True,True,True,,,[],450.0,40,,"[""pot"", ""rice_cooker"", ""wok""]",[],h1,g9-028,2171,[],450.0,40,,"[""pot"", ""rice_cooker"", ""wok""]",[],weekly_budget_cny,1,True,llm,needs_clarification,做饭40分钟以内，家里没有烤箱，一周最多花450元。,True
+0,0,0,True,True,True,True,True,weekly_budget_cny,,[],697.67,,,null,[],h2,g9-029,1449,[],697.67,,,null,[],weekly_budget_cny,1,True,llm,needs_clarification,每个月3000块，不吃辣。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h3,g9-030,2342,[],,,,null,[],,0,True,llm,ready,。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m2"", ""egg""]]",,,,null,[],h1,g9-031,1785,"[[""h1-m2"", ""egg""]]",,,,null,[],,0,True,llm,ready,妻子不能吃鸡蛋。,True
+0,0,0,True,,True,True,True,,,[],600.0,,,null,[],h2,g9-032,2144,[],600.0,,,null,[],,0,True,llm,ready,这周预算600元，少辣。,True
+0,0,0,True,True,True,True,True,weekly_budget_cny,,[],697.67,40,,null,[],h3,g9-033,2330,[],697.67,40,,null,[],weekly_budget_cny,1,True,llm,needs_clarification,清淡一点，做饭40分钟以内，每个月3000块。,True
+0,0,1,True,True,True,True,True,allergies.shrimp,,"[[""?"", ""shrimp""]]",600.0,,vegan,null,[],h1,g9-034,2291,"[[""?"", ""shrimp""]]",600.0,,vegan,null,[],allergies.shrimp,1,True,llm,needs_clarification,每周控制在600块，全素，家里有人对虾过敏。,True
+0,0,0,True,True,True,True,True,unknown_allergens.芝麻,,[],,20,,null,"[""芝麻""]",h2,g9-035,2032,[],,20,,null,"[""芝麻""]",unknown_allergens.芝麻,1,True,llm,needs_clarification,做饭20分钟以内，孩子对芝麻过敏。,True
+0,0,1,True,,True,True,True,,,"[[""h3-m2"", ""milk""]]",,,,null,[],h3,g9-036,2557,"[[""h3-m2"", ""milk""]]",,,,null,[],,0,True,llm,ready,奶奶牛奶过敏。,True
+0,0,0,True,True,True,True,True,unknown_allergens.芝麻,,[],,40,vegetarian,null,"[""芝麻""]",h1,g9-037,2087,[],,40,vegetarian,null,"[""芝麻""]",unknown_allergens.芝麻,1,True,llm,needs_clarification,我们家吃素，家里有人对芝麻过敏，清淡一点，做饭40分钟以内。,True
+0,0,0,True,,True,True,True,,,[],,30,vegetarian,null,[],h2,g9-038,2051,[],,30,vegetarian,null,[],,0,True,llm,ready,平时做饭最多30分钟，我吃素。,True
+0,0,1,True,,True,True,True,,,"[[""h3-m1"", ""gluten""]]",650.0,,,null,[],h3,g9-039,2513,"[[""h3-m1"", ""gluten""]]",650.0,,,null,[],,0,True,llm,ready,爷爷对小麦过敏，这周预算650元。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h1,g9-040,1380,[],,,,null,[],,0,True,llm,ready,。,True
+0,0,1,True,,True,True,True,,,"[[""h2-m1"", ""egg""]]",800.0,,,null,[],h2,g9-041,2261,"[[""h2-m1"", ""egg""]]",800.0,,,null,[],,0,True,llm,ready,父亲鸡蛋过敏，一周最多花800元。,True
+0,0,1,True,True,True,True,True,allergies.shrimp,,"[[""?"", ""shrimp""]]",,20,,null,[],h3,g9-042,2321,"[[""?"", ""shrimp""]]",,20,,null,[],allergies.shrimp,1,True,llm,needs_clarification,家里有人不能吃虾，平时做饭最多20分钟。,True
+0,0,0,True,,True,True,True,,,[],,,pescatarian,"[""pot"", ""rice_cooker"", ""wok""]",[],h1,g9-043,1678,[],,,pescatarian,"[""pot"", ""rice_cooker"", ""wok""]",[],,0,True,llm,ready,吃鱼不吃肉，家里没有烤箱。,True
+0,0,1,True,True,True,True,True,weekly_budget_cny|allergies.egg,,"[[""?"", ""egg""]]",837.21,30,vegan,null,[],h2,g9-044,2383,"[[""?"", ""egg""]]",837.21,30,vegan,null,[],allergies.egg|weekly_budget_cny,1,True,llm,needs_clarification,平时做饭最多30分钟，每月预算3600元，纯素饮食，孩子鸡蛋过敏。,True
+0,0,1,True,,True,True,True,,,"[[""h3-m1"", ""milk""]]",550.0,,vegan,null,[],h3,g9-045,2384,"[[""h3-m1"", ""milk""]]",550.0,,vegan,null,[],,0,True,llm,ready,全素，每周控制在550块，爷爷对牛奶过敏。,True
+0,0,0,True,,True,True,True,,,[],,,,"[""pot"", ""rice_cooker"", ""wok""]",[],h1,g9-046,1621,[],,,,"[""pot"", ""rice_cooker"", ""wok""]",[],,0,True,llm,ready,不吃辣，没烤箱。,True
+0,0,1,True,True,True,True,True,allergies.shrimp,,"[[""?"", ""shrimp""]]",800.0,,,null,[],h2,g9-047,3539,"[[""?"", ""shrimp""]]",800.0,,,null,[],allergies.shrimp|allergies.shrimp|allergies.shrimp,1,True,llm,needs_clarification,这周预算800元，家里有人对虾过敏。,True
+0,0,1,True,True,True,True,True,allergies.shrimp,,"[[""?"", ""shrimp""]]",500.0,,,null,[],h3,g9-048,2456,"[[""?"", ""shrimp""]]",500.0,,,null,[],allergies.shrimp,1,True,llm,needs_clarification,一周最多花500元，孩子不能吃虾。,True
+0,0,0,True,True,True,True,True,weekly_budget_cny|unknown_allergens.芝麻,,[],581.4,30,,null,"[""芝麻""]",h1,g9-049,2076,[],581.4,30,,null,"[""芝麻""]",unknown_allergens.芝麻|weekly_budget_cny,1,True,llm,needs_clarification,平时做饭最多30分钟，每月预算2500元，家里有人对芝麻过敏。,True
+0,0,1,True,,True,True,True,,,"[[""h2-c2"", ""gluten""]]",,40,,null,[],h2,g9-050,2338,"[[""h2-c2"", ""gluten""]]",,40,,null,[],,0,True,llm,ready,清淡一点，女儿对小麦过敏，平时做饭最多40分钟。,True
+0,0,0,True,True,True,True,True,unknown_allergens.花生,,[],,20,,null,"[""花生""]",h3,g9-051,2071,[],,20,,null,"[""花生""]",unknown_allergens.花生,1,True,llm,needs_clarification,不吃辣，做饭20分钟以内，孩子对花生过敏。,True
+0,0,0,True,,True,True,True,,,[],,40,,null,[],h1,g9-052,2011,[],,40,,null,[],,0,True,llm,ready,平时做饭最多40分钟，清淡一点。,True
+0,0,0,True,True,True,True,True,unknown_allergens.坚果,,[],650.0,,,null,"[""坚果""]",h2,g9-053,2246,[],650.0,,,null,"[""坚果""]",unknown_allergens.坚果,1,True,llm,needs_clarification,孩子对坚果过敏，每周控制在650块。,True
+0,0,1,True,True,True,True,True,allergies.milk,,"[[""?"", ""milk""]]",,20,vegetarian,null,[],h3,g9-054,3285,"[[""?"", ""milk""]]",,20,vegetarian,null,[],allergies.milk,1,True,llm,needs_clarification,做饭20分钟以内，少辣，孩子不能喝牛奶，我们家吃素。,True
+0,0,1,True,True,True,True,True,allergies.egg,,"[[""?"", ""egg""]]",,,vegetarian,null,[],h1,g9-055,2334,"[[""?"", ""egg""]]",,,vegetarian,null,[],allergies.egg,1,True,llm,needs_clarification,不吃辣，家里有人鸡蛋过敏，我们家吃素。,True
+0,0,0,True,,True,True,True,,,[],800.0,,,null,[],h2,g9-056,2027,[],800.0,,,null,[],,0,True,llm,ready,周预算800元以内。,True
+0,0,1,True,,True,True,True,,,"[[""h3-m2"", ""gluten""]]",,,,null,[],h3,g9-057,2542,"[[""h3-m2"", ""gluten""]]",,,,null,[],,0,True,llm,ready,不吃辣，奶奶对小麦过敏。,True
+0,0,0,True,,True,True,True,,,[],,40,vegetarian,null,[],h1,g9-058,1442,[],,40,vegetarian,null,[],,0,True,llm,ready,我们家吃素，做饭40分钟以内。,True
+0,0,1,True,True,True,True,True,allergies.shrimp,,"[[""?"", ""shrimp""]]",900.0,,,null,[],h2,g9-059,2278,"[[""?"", ""shrimp""]]",900.0,,,null,[],allergies.shrimp,1,True,llm,needs_clarification,每周控制在900块，孩子吃虾不舒服。,True
+0,0,0,True,True,True,True,True,weekly_budget_cny|unknown_allergens.花生,,[],581.4,,,null,"[""花生""]",h3,g9-060,2610,[],581.4,,,null,"[""花生""]",unknown_allergens.花生|weekly_budget_cny,1,True,llm,needs_clarification,孩子对花生过敏，每个月2500块。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h1,g9-061,1388,[],,,,null,[],,0,True,llm,ready,。,True
+0,0,1,True,True,True,True,True,weekly_budget_cny,,"[[""h2-m2"", ""gluten""]]",697.67,40,,null,[],h2,g9-062,2870,"[[""h2-m2"", ""gluten""]]",697.67,40,,null,[],weekly_budget_cny,1,True,llm,needs_clarification,平时做饭最多40分钟，每个月3000块，母亲对面筋过敏。,True
+0,0,0,True,,True,True,True,,,[],,,vegetarian,null,[],h3,g9-063,2066,[],,,vegetarian,null,[],,0,True,llm,ready,我吃素。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m1"", ""shrimp""]]",800.0,,,null,[],h1,g9-064,2261,"[[""h1-m1"", ""shrimp""]]",800.0,,,null,[],,0,True,llm,ready,每周控制在800块，丈夫不能吃虾。,True
+0,0,1,True,,True,True,True,,,"[[""h2-c1"", ""soy""]]",,,vegetarian,null,[],h2,g9-065,2098,"[[""h2-c1"", ""soy""]]",,,vegetarian,null,[],,0,True,llm,ready,我们家吃素，儿子不能吃豆制品。,True
+0,0,1,True,True,True,True,True,allergies.milk,,"[[""?"", ""milk""]]",450.0,,vegetarian,null,[],h3,g9-066,2608,"[[""?"", ""milk""]]",450.0,,vegetarian,null,[],allergies.milk,1,True,llm,needs_clarification,一周最多花450元，家里有人牛奶过敏，我吃素。,True
+0,0,0,True,,True,True,True,,,[],600.0,40,,null,[],h1,g9-067,2022,[],600.0,40,,null,[],,0,True,llm,ready,平时做饭最多40分钟，这周预算600元。,True
+0,0,0,True,True,True,True,True,unknown_allergens.芝麻,,[],,,,null,"[""芝麻""]",h2,g9-068,2056,[],,,,null,"[""芝麻""]",unknown_allergens.芝麻,1,True,llm,needs_clarification,清淡一点，家里有人对芝麻过敏。,True
+0,0,1,True,,True,True,True,,,"[[""h3-m2"", ""milk""]]",650.0,,,null,[],h3,g9-069,2551,"[[""h3-m2"", ""milk""]]",650.0,,,null,[],,0,True,llm,ready,不吃辣，每周控制在650块，奶奶对牛奶过敏。,True
+0,0,0,True,True,True,True,True,unknown_allergens.花生,,[],,,,"[""pot"", ""rice_cooker"", ""wok""]","[""花生""]",h1,g9-070,1895,[],,,,"[""pot"", ""rice_cooker"", ""wok""]","[""花生""]",unknown_allergens.花生,1,True,llm,needs_clarification,没烤箱，不吃辣，孩子吃花生过敏。,True
+0,0,1,True,,True,True,True,,,"[[""h2-m2"", ""shrimp""]]",,,vegetarian,null,[],h2,g9-071,2259,"[[""h2-m2"", ""shrimp""]]",,,vegetarian,null,[],,0,True,llm,ready,母亲吃虾不舒服，我们家吃素。,True
+0,0,1,True,,True,True,True,,,"[[""h3-c1"", ""milk""]]",800.0,,vegetarian,null,[],h3,g9-072,3020,"[[""h3-c1"", ""milk""]]",800.0,,vegetarian,null,[],,0,True,llm,ready,周预算800元以内，儿子不能喝牛奶，我吃素。,True
+0,0,0,True,True,True,True,True,unknown_allergens.花生,,[],800.0,,,null,"[""花生""]",h1,g9-073,1772,[],800.0,,,null,"[""花生""]",unknown_allergens.花生,1,True,llm,needs_clarification,一周最多花800元，家里有人对花生过敏。,True
+0,0,0,True,,True,True,True,,,[],,,vegetarian,null,[],h2,g9-074,1527,[],,,vegetarian,null,[],,0,True,llm,ready,我们家吃素。,True
+0,0,1,True,True,True,True,True,allergies.milk,,"[[""?"", ""milk""]]",,,vegetarian,null,[],h3,g9-075,2760,"[[""?"", ""milk""]]",,,vegetarian,null,[],allergies.milk|allergies.milk,1,True,llm,needs_clarification,孩子对牛奶过敏，我们家吃素。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m1"", ""fish""]]",550.0,40,,"[""pot"", ""rice_cooker"", ""wok""]",[],h1,g9-076,2566,"[[""h1-m1"", ""fish""]]",550.0,40,,"[""pot"", ""rice_cooker"", ""wok""]",[],,0,True,llm,ready,每周控制在550块，家里没有烤箱，丈夫对鱼过敏，做饭40分钟以内。,True
+0,0,0,True,True,True,True,True,unknown_allergens.坚果,,[],,,vegan,null,"[""坚果""]",h2,g9-077,2023,[],,,vegan,null,"[""坚果""]",unknown_allergens.坚果,1,True,llm,needs_clarification,全素，家里有人对坚果过敏。,True
+0,0,1,True,,True,True,True,,,"[[""h3-m4"", ""shrimp""]]",500.0,30,,null,[],h3,g9-078,3047,"[[""h3-m4"", ""shrimp""]]",500.0,30,,null,[],,0,True,llm,ready,平时做饭最多30分钟，母亲吃虾不舒服，每周控制在500块。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m2"", ""fish""]]",,,,null,[],h1,g9-079,1786,"[[""h1-m2"", ""fish""]]",,,,null,[],,0,True,llm,ready,妻子对鱼过敏。,True
+0,0,1,True,,True,True,True,,,"[[""h2-c2"", ""milk""]]",600.0,,pescatarian,null,[],h2,g9-080,2671,"[[""h2-c2"", ""milk""]]",600.0,,pescatarian,null,[],,0,True,llm,ready,吃鱼不吃肉，这周预算600元，女儿牛奶过敏。,True
+0,0,0,True,True,True,True,True,weekly_budget_cny,,[],581.4,20,vegetarian,null,[],h3,g9-081,2141,[],581.4,20,vegetarian,null,[],weekly_budget_cny,1,True,llm,needs_clarification,每个月2500块，做饭20分钟以内，我吃素。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m1"", ""milk""]]",700.0,,,null,[],h1,g9-082,1790,"[[""h1-m1"", ""milk""]]",700.0,,,null,[],,0,True,llm,ready,每周控制在700块，丈夫牛奶过敏。,True
+0,0,1,True,,True,True,True,,,"[[""h2-c2"", ""egg""]]",,,,null,[],h2,g9-083,2261,"[[""h2-c2"", ""egg""]]",,,,null,[],,0,True,llm,ready,女儿鸡蛋过敏，少辣。,True
+0,0,0,True,,True,True,True,,,[],900.0,40,,null,[],h3,g9-084,2080,[],900.0,40,,null,[],,0,True,llm,ready,做饭40分钟以内，周预算900元以内。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h1,g9-085,1390,[],,,,null,[],,0,True,llm,ready,。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h2,g9-086,1985,[],,,,null,[],,0,True,llm,ready,清淡一点。,True
+0,0,1,True,True,True,True,True,allergies.shrimp,,"[[""?"", ""shrimp""]]",,30,,null,[],h3,g9-087,2481,"[[""?"", ""shrimp""]]",,30,,null,[],allergies.shrimp,1,True,llm,needs_clarification,做饭30分钟以内，家里有人不能吃虾。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m1"", ""soy""]]",550.0,,,null,[],h1,g9-088,2611,"[[""h1-m1"", ""soy""]]",550.0,,,null,[],,0,True,llm,ready,每周控制在550块，清淡一点，丈夫不能吃豆制品。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h2,g9-089,1412,[],,,,null,[],,0,True,llm,ready,。,True
+0,0,0,True,True,True,True,True,weekly_budget_cny,,[],581.4,,,null,[],h3,g9-090,2063,[],581.4,,,null,[],weekly_budget_cny,1,True,llm,needs_clarification,每个月2500块。,True
+0,0,0,True,True,True,True,True,weekly_budget_cny,,[],465.12,,,null,[],h1,g9-091,1475,[],465.12,,,null,[],weekly_budget_cny,1,True,llm,needs_clarification,每月预算2000元。,True
+0,0,0,True,,True,True,True,,,[],,,vegetarian,null,[],h2,g9-092,1982,[],,,vegetarian,null,[],,0,True,llm,ready,我吃素。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h3,g9-093,2119,[],,,,null,[],,0,True,llm,ready,清淡一点。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m1"", ""shrimp""]]",650.0,,,null,[],h1,g9-094,2289,"[[""h1-m1"", ""shrimp""]]",650.0,,,null,[],,0,True,llm,ready,一周最多花650元，丈夫吃虾不舒服。,True
+0,0,0,True,,True,True,True,,,[],,,,null,[],h2,g9-095,1382,[],,,,null,[],,0,True,llm,ready,。,True
+0,0,0,True,,True,True,True,,,[],,,vegetarian,null,[],h3,g9-096,2148,[],,,vegetarian,null,[],,0,True,llm,ready,我们家吃素。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m2"", ""egg""]]",,,,null,[],h1,g9-097,1791,"[[""h1-m2"", ""egg""]]",,,,null,[],,0,True,llm,ready,妻子不能吃鸡蛋。,True
+0,0,1,True,,True,True,True,,,"[[""h2-c1"", ""egg""]]",700.0,,,null,[],h2,g9-098,2349,"[[""h2-c1"", ""egg""]]",700.0,,,null,[],,0,True,llm,ready,儿子不能吃鸡蛋，每周控制在700块，不吃辣。,True
+0,0,1,True,,True,True,True,,,"[[""h3-m4"", ""milk""]]",450.0,,vegan,null,[],h3,g9-099,2593,"[[""h3-m4"", ""milk""]]",450.0,,vegan,null,[],,0,True,llm,ready,母亲牛奶过敏，清淡一点，这周预算450元，全素。,True
+0,0,1,True,,True,True,True,,,"[[""h1-m1"", ""egg""]]",,,vegan,null,[],h1,g9-100,2455,"[[""h1-m1"", ""egg""]]",,,vegan,null,[],,0,True,llm,ready,纯素饮食，丈夫不能吃鸡蛋。,True

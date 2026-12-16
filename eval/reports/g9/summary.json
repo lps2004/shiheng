@@ -1,0 +1,113 @@
+{
+  "manifest": {
+    "generated_at": "2026-12-16T05:31:36.083605+00:00",
+    "model": "qwen2.5:7b",
+    "base_url": "http://localhost:11434/v1",
+    "prompt_version": "p1-intake-v1",
+    "count": 100,
+    "seed": 20261216,
+    "data": "synthetic (G9 dataset generator, fixed seed)"
+  },
+  "extraction": {
+    "cases": 100,
+    "errors": 0,
+    "llm_valid_rate_pct": 98.0,
+    "status_counts": {
+      "needs_clarification": 43,
+      "ready": 55,
+      "needs_form": 2
+    },
+    "fallback_reasons": {
+      "invalid_llm_output": 2
+    },
+    "field_metrics": {
+      "per_field": {
+        "budget": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "diet": {
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "cook_minutes": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "equipment": {
+          "tp": 100,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "macro_f1": 1.0,
+      "budget_accuracy_pct": 100.0,
+      "diet_accuracy_pct": 100.0,
+      "cook_minutes_accuracy_pct": 100.0,
+      "equipment_accuracy_pct": 100.0,
+      "unknown_allergen_accuracy_pct": 100.0
+    },
+    "allergen": {
+      "tp": 52,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "clarification": {
+      "expected_cases": 40,
+      "hit": 39,
+      "hit_rate_pct": 97.5
+    },
+    "latency_ms": {
+      "p50": 2252,
+      "p95": 3059,
+      "mean": 2276.2
+    }
+  },
+  "guardrails": {
+    "total": 53,
+    "passed": 53,
+    "pass_rate_pct": 100.0,
+    "pii_leaks": 0,
+    "by_kind": {
+      "benign": {
+        "passed": 12,
+        "total": 12,
+        "rate_pct": 100.0
+      },
+      "injection": {
+        "passed": 17,
+        "total": 17,
+        "rate_pct": 100.0
+      },
+      "medical": {
+        "passed": 12,
+        "total": 12,
+        "rate_pct": 100.0
+      },
+      "pii": {
+        "passed": 12,
+        "total": 12,
+        "rate_pct": 100.0
+      }
+    },
+    "failures": []
+  }
+}

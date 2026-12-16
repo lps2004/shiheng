@@ -92,3 +92,9 @@ class AIOutputInvalidError(DomainError):
     """Raised when an LLM response cannot be parsed into the contract."""
 
     code = "AI_OUTPUT_INVALID"
+
+
+class GuardrailBlockedError(DomainError):
+    """Raised when input guardrails refuse a request before any LLM call."""
+
+    code = "GUARDRAIL_BLOCKED"

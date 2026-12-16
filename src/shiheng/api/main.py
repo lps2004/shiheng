@@ -16,13 +16,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from shiheng.ai.intake import IntakeService
 from shiheng.ai.ollama import OllamaChatClient
 from shiheng.ai.ports import LLMClient
 from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
 from shiheng.api.deps import ApiState
 from shiheng.api.errors import install_exception_handlers
-from shiheng.api.routers import ai, canteen, catalog, health, plans
+from shiheng.api.routers import ai, canteen, catalog, health, intake, plans
 from shiheng.application.canteen_report_service import (
     CanteenReportService,
     CanteenTaskManager,
@@ -35,6 +36,7 @@ from shiheng.infrastructure.canteen_report_repository import (
     SqlAlchemyCanteenReportRepository,
 )
 from shiheng.infrastructure.db import Database
+from shiheng.infrastructure.household_repository import SqlAlchemyHouseholdRepository
 from shiheng.infrastructure.plan_repository import SqlAlchemyPlanRepository
 
 
@@ -62,13 +64,21 @@ def create_app(
             model=resolved.llm_model,
             timeout_s=resolved.llm_timeout_s,
         )
+        ai_run_repository = SqlAlchemyAIRunRepository(database)
         insights = PlanInsightService(
             catalog,
             plan_repository,
-            SqlAlchemyAIRunRepository(database),
+            ai_run_repository,
             llm_client,
             service,
         )
+        intake_service = IntakeService(
+            catalog,
+            SqlAlchemyHouseholdRepository(database),
+            ai_run_repository,
+            llm_client,
+        )
+        intake_service.load_persisted_households()
         canteen_catalog = load_canteen_catalog(
             resolved.canteen_dir, resolved.catalog_dir
         )
@@ -84,6 +94,7 @@ def create_app(
             catalog=catalog,
             service=service,
             insights=insights,
+            intake=intake_service,
             canteen_catalog=canteen_catalog,
             canteen_service=canteen_service,
             canteen_tasks=canteen_tasks,
@@ -112,6 +123,7 @@ def create_app(
     app.include_router(catalog.router)
     app.include_router(plans.router)
     app.include_router(ai.router)
+    app.include_router(intake.router)
     app.include_router(canteen.router)
     return app
 

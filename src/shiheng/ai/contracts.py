@@ -84,8 +84,8 @@ class AIRun(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     id: str = Field(min_length=1)
-    plan_id: str = Field(min_length=1)
-    kind: Literal["critique", "explanation", "improvement"]
+    plan_id: str | None = None
+    kind: Literal["critique", "explanation", "improvement", "understanding"]
     provider: str = Field(min_length=1)
     model: str = Field(min_length=1)
     prompt_version: str = Field(min_length=1)

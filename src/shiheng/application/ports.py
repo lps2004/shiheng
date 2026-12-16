@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Protocol
 
 from shiheng.ai.contracts import AIRun
+from shiheng.catalog.models import Household
 from shiheng.planning.models import Plan
 
 
@@ -24,3 +25,11 @@ class AIRunRepository(Protocol):
     def add(self, run: AIRun) -> None: ...
 
     def list_by_plan(self, plan_id: str) -> list[AIRun]: ...
+
+
+class HouseholdRepository(Protocol):
+    """Persistence port for households derived from natural-language drafts."""
+
+    def add(self, household: Household, *, base_household_id: str) -> None: ...
+
+    def list_all(self) -> list[Household]: ...

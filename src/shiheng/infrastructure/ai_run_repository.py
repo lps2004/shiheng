@@ -13,6 +13,26 @@ from shiheng.infrastructure.orm import AIRunRow
 
 _MAX_RUNS = 200
 
+RunKind = Literal["critique", "explanation", "improvement", "understanding"]
+
+
+def _to_run(row: AIRunRow) -> AIRun:
+    return AIRun(
+        id=row.id,
+        plan_id=row.plan_id,
+        kind=cast(RunKind, row.kind),
+        provider=row.provider,
+        model=row.model,
+        prompt_version=row.prompt_version,
+        latency_ms=row.latency_ms,
+        prompt_tokens=row.prompt_tokens,
+        completion_tokens=row.completion_tokens,
+        source=cast(Literal["llm", "fallback"], row.source),
+        fallback_reason=row.fallback_reason,
+        output=row.output,
+        created_at=row.created_at,
+    )
+
 
 class SqlAlchemyAIRunRepository(AIRunRepository):
     def __init__(self, database: Database) -> None:
@@ -47,21 +67,10 @@ class SqlAlchemyAIRunRepository(AIRunRepository):
         )
         with self._database.session() as session:
             rows = session.scalars(statement).all()
-        return [
-            AIRun(
-                id=row.id,
-                plan_id=row.plan_id,
-                kind=cast(Literal["critique", "explanation", "improvement"], row.kind),
-                provider=row.provider,
-                model=row.model,
-                prompt_version=row.prompt_version,
-                latency_ms=row.latency_ms,
-                prompt_tokens=row.prompt_tokens,
-                completion_tokens=row.completion_tokens,
-                source=cast(Literal["llm", "fallback"], row.source),
-                fallback_reason=row.fallback_reason,
-                output=row.output,
-                created_at=row.created_at,
-            )
-            for row in rows
-        ]
+        return [_to_run(row) for row in rows]
+
+    def list_recent(self, limit: int = 20) -> list[AIRun]:
+        statement = select(AIRunRow).order_by(AIRunRow.created_at.desc()).limit(limit)
+        with self._database.session() as session:
+            rows = session.scalars(statement).all()
+        return [_to_run(row) for row in rows]

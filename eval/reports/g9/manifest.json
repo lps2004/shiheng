@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-16T05:31:36.083605+00:00",
+  "model": "qwen2.5:7b",
+  "base_url": "http://localhost:11434/v1",
+  "prompt_version": "p1-intake-v1",
+  "count": 100,
+  "seed": 20261216,
+  "data": "synthetic (G9 dataset generator, fixed seed)"
+}

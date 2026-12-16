@@ -85,6 +85,17 @@ class Catalog:
         except KeyError as exc:
             raise NotFoundError(f"unknown household: {household_id}") from exc
 
+    def register_household(self, household: Household) -> None:
+        """Register a derived household (e.g. from a natural-language draft)."""
+        if household.id in self.households:
+            raise ValidationError(f"household already exists: {household.id}")
+        for lot in household.inventory:
+            if lot.food_id not in self.foods:
+                raise ValidationError(
+                    f"household {household.id} inventory references unknown food {lot.food_id}"
+                )
+        self.households[household.id] = household
+
     def recipe_allergens(self, recipe_id: str) -> frozenset[str]:
         return self.recipe(recipe_id).allergens(self.foods)
 
