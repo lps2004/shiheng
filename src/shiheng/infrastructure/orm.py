@@ -145,3 +145,22 @@ class FeedbackEventRow(Base):
     signal: Mapped[str] = mapped_column(String(32))
     weight: Mapped[float] = mapped_column(Float)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+
+class McpToolCallRow(Base):
+    """Append-only audit trail for MCP tool invocations (P1 tools boundary)."""
+
+    __tablename__ = "mcp_tool_calls"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    tool_name: Mapped[str] = mapped_column(String(64), index=True)
+    arguments: Mapped[dict[str, Any]] = mapped_column(
+        JSON().with_variant(JSONB, "postgresql")
+    )
+    status: Mapped[str] = mapped_column(String(16))
+    error_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    latency_ms: Mapped[int] = mapped_column(Integer)
+    result_summary: Mapped[dict[str, Any] | None] = mapped_column(
+        JSON().with_variant(JSONB, "postgresql"), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)

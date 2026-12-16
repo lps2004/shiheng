@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-16T12:10:44.436499+00:00",
+  "eval_version": "p1-mcp-eval-v1",
+  "fixture": "built-in catalog (22 recipes, 3 households), temporary SQLite DB, FastMCP in-memory client session + real stdio subprocess",
+  "metrics": {
+    "scenarios_total": 12,
+    "scenarios_passed": 12,
+    "all_passed": true,
+    "tool_count": 5,
+    "tool_names": [
+      "list_households",
+      "search_recipes",
+      "list_plans",
+      "generate_plan",
+      "replan_plan"
+    ],
+    "audited_calls_in_memory": 7,
+    "audited_ok": 5,
+    "audited_error": 2,
+    "unknown_tool_audited": 0,
+    "plan_writes_on_rejected_calls": 0,
+    "stdio_tool_count": 5,
+    "stdio_audit_rows": 2
+  },
+  "limitations": [
+    "Synthetic fixture protocol probe; not a real MCP host integration or real-user analytics run.",
+    "No account/authentication system exists in the project: the five narrow tools and append-only audit log are enforced, but access relies on the local stdio host trust boundary; HTTP/SSE transport hardening was not exercised.",
+    "Audit arguments include household/plan ids, recipe filters and replan inventory items; retention and operator redaction policies are not configured.",
+    "generate_plan and replan_plan perform persisted writes by design; they route through PlanningService (CP-SAT + independent verifier) and never write repositories directly from tool code.",
+    "In-memory client session and one stdio subprocess were exercised locally; remote/multi-client concurrent access was not load-tested.",
+    "Migration 0008 was verified by real Alembic upgrade/downgrade on SQLite; the live Postgres stack was not rebuilt for this evidence run."
+  ]
+}

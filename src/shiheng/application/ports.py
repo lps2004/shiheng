@@ -8,6 +8,7 @@ from typing import Protocol
 from shiheng.ai.contracts import AIRun
 from shiheng.ai.preference_contracts import FeedbackEvent, PreferenceProfile
 from shiheng.ai.retrieval_contracts import GuidelineChunk
+from shiheng.ai.tools.contracts import ToolCallRecord
 from shiheng.application.share_contracts import ShareLink
 from shiheng.catalog.models import Household
 from shiheng.planning.models import Plan
@@ -76,6 +77,14 @@ class ShareLinkRepository(Protocol):
     def revoke(
         self, share_id: str, household_id: str, revoked_at: datetime
     ) -> ShareLink | None: ...
+
+
+class ToolAuditRepository(Protocol):
+    """Append-only persistence port for MCP tool invocation audit rows."""
+
+    def add(self, record: ToolCallRecord) -> None: ...
+
+    def list_recent(self, *, limit: int = 50) -> list[ToolCallRecord]: ...
 
 
 class GuidelineRepository(Protocol):

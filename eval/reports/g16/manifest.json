@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-16T12:10:44.437821+00:00",
+  "eval_version": "p1-mcp-eval-v1",
+  "command": "python -m shiheng.evaluation.g16_mcp_eval --out-dir eval/reports/g16",
+  "files": {
+    "summary.json": {
+      "sha256": "d09344368016d32c582af006ef7c89e81028c5ebe10bdb4874e551f3e11a75f5",
+      "bytes": 1715
+    },
+    "scenarios.csv": {
+      "sha256": "fc64bfb4ef80f81d426bfb31070d1dc4754464176c807ab103c92676e12720ad",
+      "bytes": 2433
+    }
+  },
+  "notes": [
+    "Deterministic local fixture probe: no LLM or embedding model calls.",
+    "Covers the real FastMCP server through an in-memory client session and a real stdio subprocess.",
+    "summary.json and scenarios.csv are the evidence; manifest records their hashes."
+  ]
+}

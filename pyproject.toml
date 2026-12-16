@@ -27,10 +27,12 @@ api = [
   "alembic>=1.13",
   "psycopg[binary]>=3.2",
   "httpx>=0.27",
+  "mcp>=1.30,<2",
 ]
 
 [project.scripts]
 shiheng-eval-smoke = "shiheng.evaluation.smoke:main"
+shiheng-mcp = "shiheng.ai.tools.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -77,6 +79,9 @@ ignore = ["E501"]
 "src/shiheng/evaluation/g12_calibrate.py" = ["RUF001"]
 "src/shiheng/evaluation/g12_simulate_raters.py" = ["RUF001"]
 "src/shiheng/evaluation/g13_stability.py" = ["RUF001"]
+"src/shiheng/ai/tools/server.py" = ["RUF001"]
+"src/shiheng/evaluation/g16_mcp_eval.py" = ["RUF001"]
+"tests/integration/test_mcp_tools.py" = ["RUF001"]
 "tests/integration/test_rag.py" = ["RUF001"]
 "tests/integration/test_judge.py" = ["RUF001"]
 "tests/evaluation/test_g12_calibration.py" = ["RUF001"]

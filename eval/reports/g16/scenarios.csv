@@ -1,0 +1,13 @@
+scenario,expected,observed,passed,detail
+tool_catalog_exactly_five,5 expected tools; descriptions and object schemas present,"names=['list_households', 'search_recipes', 'list_plans', 'generate_plan', 'replan_plan']; schema_ok=True",True,
+list_households_sanitized_and_audited,3 households; no sensitive keys/member names; 1 ok audit row,count=3; sensitive_keys=[]; no_member_names=True; audit_ok=True,True,
+search_recipes_deterministic_filter,query 番茄 excluding soy returns tomato_egg,recipe_ids=['tomato_egg']; total_matched=1,True,
+generate_plan_verified_persisted_with_preference,verified plan persisted; preference_revision=1; ok audit with plan_id,plan_id=plan-h1-b1bdca15; version=1; preference_revision=1; persisted=True; audit_ok=True,True,
+list_plans_returns_generated_plan,h1 plan list contains generated plan,plan_ids=['plan-h1-b1bdca15'],True,
+schema_rejection_audited_without_plan_write,limit=0 -> isError VALIDATION_ERROR; audit error; plans unchanged,"is_error=True; text_has_code=True; audit=(search_recipes,error,VALIDATION_ERROR); plans_unchanged=True",True,
+replan_plan_next_version_persisted_audited,new version=2 parent=base; persisted; ok audit,"plan_id=plan-h1-d5e99748; version=2; parent=plan-h1-b1bdca15; persisted=True; audit=(ok,{'plan_id': 'plan-h1-d5e99748', 'version': 2, 'status': 'optimal', 'total_cost_cents': 0, 'preference_revision': 1, 'verified': True})",True,
+domain_error_audited_without_plan_write,missing household -> isError NOT_FOUND; audit error; plans unchanged,"is_error=True; text_has_code=True; audit=(generate_plan,error,NOT_FOUND); plans_unchanged=True",True,
+unknown_tool_rejected_not_audited,execute_sql rejected; no audit row; tools remain 5,is_error=True; audit_delta=0; tool_count=5,True,
+audit_complete_and_persisted,"7 executed calls -> 7 persisted audit rows (5 ok, 2 error), unique ids, aware timestamps",rows=7; ok=5; error=2; persisted=7; unique_ids=7; aware=True,True,
+runtime_composition_reuses_persisted_state,fresh runtime reads 2 persisted plans from same SQLite DB and appends 1 audit row,persisted_plans=2; audit_before=7; audit_after=8,True,
+stdio_subprocess_exposes_five_tools_and_audits,stdio process lists 5 tools; 2 calls succeed; 2 audit rows persisted,"names=['list_households', 'search_recipes', 'list_plans', 'generate_plan', 'replan_plan']; households_error=False; recipes_error=False; audit=['search_recipes', 'list_households']",True,
