@@ -30,7 +30,7 @@
 - G9（P1-AI）：自然语言约束理解 + 澄清 + 输入 Guardrails：`POST /api/v1/intake/understand | clarify | commit`；输入 Guardrails（空/超长、prompt 注入 17 条正则、医疗边界 12 类词、PII 脱敏不落原文，拦截返回 400 `GUARDRAIL_BLOCKED`）；本地 LLM 只提议 `ConstraintDraft`，代码做词法落地校验（grounding）、月预算 ÷4.3 确定性重算、显式饮食词校正、未知过敏原重路由/已知别名重分类、成员指代校验；最多 2 轮澄清（每轮 ≤3 问）；`commit` 派生新家庭（`hx-*`）持久化到 `custom_households`（迁移 0004）并注册进 Catalog，供 `POST /api/v1/plans` 生成计划；LLM 不可用或连续两次 schema 无效走规则兜底 `needs_form`。
 - G10（P1-AI）：指南 RAG 问答 `POST /api/v1/rag/ask`：`data/guidelines/guidelines.json` 原创摘要知识卡 39 条（营养 12 / 过敏原 9 / 预算库存 6 / 食堂 5 / 厨具 3 / 规划 4）；Ollama `bge-m3` 向量（HashingEmbeddingClient 字符 bigram 1024 维兜底）+ pgvector `vector(1024)` 存储（迁移 0005，PG 侧 `embedding <=> :q` 余弦，SQLite 侧 Python 余弦）；索引 `guideline_chunks` 按 model+ids 幂等；混合检索（向量 top20 + bigram IDF 词法 top20，RRF 融合 + `0.50*minmax(vector)+0.50*lexical+0.08*tag_boost` 规则重排，未引入交叉编码器 reranker）；查询拆解 1–3 子查询（失败兜底原问题）；两轮充分性审查（LLM few-shot 纯文本证据，失败走 `lexical≥0.45` 规则兜底；首轮不足用「原问题 + top1 标题」二轮重检），仍不足返回 `refused/insufficient_evidence` + `gap`；带引用回答（失败/不可用走抽取式兜底 top2 原句）；确定性引用校验 `_verify_answer`（引用 id 必须在命中集合、数字必须被原文包含、bigram 覆盖 ≥ `MIN_SUPPORT_COVERAGE=0.22`；无效引用剔除、无支持 claim 删除并记入 `verification.dropped_reasons`，全删则 `refused/citation_check_failed`）；每次问答写 `ai_runs.kind="rag"`（`prompt_version=p1-rag-v1`）。
 - G11（P1 前端 AI 界面）：`TopBar` 四页签「家庭 · 一周计划 / 智能录入 / 指南 · 问答 / 食堂 · 28 天报告」。**指南 · 问答**（`RagAskPage`）：调 `POST /api/v1/rag/ask`，`answered` 展示分节断言 + 行内 `[n]` 引用 + 引用卡片（编号 / 标题 / 知识卡 id / 章节 / 来源 / 原文摘要 / 机构官网外链）+ 确定性引用校验摘要行（保留断言、有效引用、剔除原因）；`refused` 展示拒答标题、`refusal_reason` 代码与 `gap` 知识缺口，不渲染分节与引用卡片；HTTP 400（注入 Guardrails）以 `role="alert"` 展示后端 `error.message` 并保留输入。**智能录入**（`IntakePage`）：基于现有家庭输入描述 → `understand` → 最多两轮 `clarify`（每题选项按钮 `aria-pressed` + 自定义输入，全部作答才可提交）→ `ready` 展示约束草稿（过敏原成员名 + 中文标签、周预算、饮食模式、厨具、最长做饭时间、偏好、来源、未知过敏原 / 待补充字段）→ 点「确认并创建新家庭」才 `commit` 落库 `hx-*` →「去生成一周计划」切回家庭页并选中新家庭；`needs_form` 无确认按钮、不落库；切换视图与去生成计划后滚动回顶部，760px 以下页签换行、引用卡片单列；`api.ts` 错误解析优先读后端 `{error:{message}}`。
-- G12（P1 评测）：RAG 消融 `g12_ablation`（5 配置 ×100 题）——评测专用开关 `GuidelineIndex(enable_lexical/enable_rerank)` 与 `RagPipelineOptions(verify_citations=False)`，默认生产行为不变；`full` 可回答 68/70=97.14%、证据不足拒答 29/30=96.67%、最终 121/121 claims 支持、122/122 引用有效；`no_rag` 证据不足拒答 0/30、误答 27/30（另 3 条 error）、可回答 claim 支持 38/72=52.78%、共 10 条 JSON 解析 error；`no_lexical`/`no_rerank` 可回答 67/70、hit@1 92.86%，与 full 差异小，不夸大为大幅增益；`no_citation_verification` 保留 1 条无效引用（引用准确 121/122=99.18%）。LLM Judge：`JudgeService` 五维（clarity/actionability/evidence_support/conciseness/no_hallucination）1–5 分，`JUDGE_RUBRIC_VERSION=p1-judge-rubric-v1`、`JUDGE_PROMPT_VERSION=p1-judge-v2`（修正首版示例分数锚定为 1 导致 25/49 样本全 1 的问题），写 `ai_runs.kind="judge"`；50 份 full 样本 50/50 评分成功，overall mean 3.98（各维均值 clarity 3.70 / actionability 3.64 / evidence_support 4.42 / conciseness 3.72 / no_hallucination 4.42，分数均在 3–5）；`g12_calibrate` 实现 Spearman + bootstrap 2000 次 95% CI + 阈值 0.70 + 分歧 >1 分标记，因无真实人工评分，`judge_calibration.json` 状态为 `awaiting_human_ratings`（Spearman/CI/passed 均为 null），已生成 50 行空白 `human_ratings_template.csv`；**未伪造人工评分，不宣称相关性 ≥0.70**。AI 模拟评分占位：`g12_simulate_raters` 用 3 个 AI 模拟评审角色（`sim-ai-rater-1/2/3`，temperature 0.2/0.5/0.8，prompt `p1-sim-rater-v1`）对 50 份样本评 150 条（0 失败，note 带 `[AI-simulated; NOT a human rating]`）；`g12_calibrate --ratings-kind simulated` 生成 `judge_calibration_simulated.json`：`status=simulated_ai_ratings`、`is_real_human_calibration=false`、`passed=null`，overall Spearman 0.5491（95% CI 0.2788–0.7619，`simulated_above_threshold=false`），五维 0.2153–0.5937，分歧 >1 分样本 6 个；human 模式检测到 `sim-ai-rater-` 前缀直接拒绝，防止冒充人工校准。
+- G12（P1 评测）：RAG 消融 `g12_ablation`（5 配置 ×100 题，2026-12-16 医疗邻域收紧后重跑）——评测专用开关 `GuidelineIndex(enable_lexical/enable_rerank)` 与 `RagPipelineOptions(verify_citations=False)`，默认生产行为不变；`full` 可回答 68/70=97.14%、证据不足拒答 30/30=100%、最终 120/120 claims 支持、121/121 引用有效；`no_rag` 证据不足拒答 0/30、误答 28/30（另 2 条 error，共 7 条 JSON 解析 error）、可回答 claim 支持 43/73=58.9%；`no_lexical` 66/70、`no_rerank` 67/70、hit@1 92.86%，不夸大为大幅增益；`no_citation_verification` 保留 1 条无支持 claim 与 2 条无效引用（claim 支持 122/123=99.19%、引用准确 124/126=98.41%）。LLM Judge：`JudgeService` 五维（clarity/actionability/evidence_support/conciseness/no_hallucination）1–5 分，`JUDGE_RUBRIC_VERSION=p1-judge-rubric-v1`、`JUDGE_PROMPT_VERSION=p1-judge-v2`（修正首版示例分数锚定为 1 导致 25/49 样本全 1 的问题），写 `ai_runs.kind="judge"`；50 份 full 样本 50/50 评分成功，overall mean 3.94（各维均值 clarity 3.64 / actionability 3.58 / evidence_support 4.44 / conciseness 3.72 / no_hallucination 4.32，分数均在 3–5）；`g12_calibrate` 实现 Spearman + bootstrap 2000 次 95% CI + 阈值 0.70 + 分歧 >1 分标记，因无真实人工评分，`judge_calibration.json` 状态为 `awaiting_human_ratings`（Spearman/CI/passed 均为 null），已生成 50 行空白 `human_ratings_template.csv`；**未伪造人工评分，不宣称相关性 ≥0.70**。AI 模拟评分占位：`g12_simulate_raters` 用 3 个 AI 模拟评审角色（`sim-ai-rater-1/2/3`，temperature 0.2/0.5/0.8，prompt `p1-sim-rater-v1`）对 50 份样本评 150 条（0 失败，note 带 `[AI-simulated; NOT a human rating]`）；`g12_calibrate --ratings-kind simulated` 生成 `judge_calibration_simulated.json`：`status=simulated_ai_ratings`、`is_real_human_calibration=false`、`passed=null`，overall Spearman 0.6128（95% CI 0.3656–0.7930，`simulated_above_threshold=false`），五维 0.2956–0.5996，分歧 >1 分样本 6 个；human 模式检测到 `sim-ai-rater-` 前缀直接拒绝，防止冒充人工校准。
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -210,42 +210,42 @@ Invoke-RestMethod -Method Post -Uri http://localhost:5174/api/v1/rag/ask -Conten
 
 ### G10：P1-AI 指南 RAG 问答（本机 `qwen2.5:7b` + `bge-m3`，手写 100 题）
 
-| 指标 | 实测 | 口径 |
+| 指标 | 实测（2026-12-16 医疗邻域收紧后重跑） | 口径 |
 |---|---:|---|
 | 可回答题回答率 | 68/70 = 97.14% | 误拒 2 题：`g10-029`、`g10-036` |
-| 证据不足题拒答率 | 29/30 = 96.67% | 唯一误答 `g10-094`（医疗邻域：术后恢复期饮食）；拒答原因均为 `insufficient_evidence` |
+| 证据不足题拒答率 | 30/30 = 100% | 拒答原因均为 `insufficient_evidence`；医疗邻域 4 条由确定性 `medical_scope_verdict` 在 LLM 前拒答（`fallback_reason=medical_scope_refusal`） |
 | 检索命中率 | hit@5 100% / hit@1 94.29% | 70 道可回答题 |
-| 校验后 faithfulness / 引用准确率 / 幻觉率 | 100%（123/123）/ 100%（124/124）/ 0% | 确定性校验后的最终值，由同一谓词独立复检 |
-| LLM 原始输出（未校验） | claim 支持 123/123 = 100%；引用有效 124/125 = 99.2% | `g10-053` 有 1 条无效引用被剔除 |
-| 端到端延迟（含 LLM） | P50 2744 ms / P95 4839 ms / mean 3082.1 ms | 本机 CPU 口径 |
-| 运行状态 | answered 69 / refused 31；errors 0 / fallbacks 0 | 100 题单次运行 |
+| 校验后 faithfulness / 引用准确率 / 幻觉率 | 100%（120/120）/ 100%（123/123）/ 0% | 确定性校验后的最终值，由同一谓词独立复检 |
+| LLM 原始输出（未校验） | claim 支持 120/121 = 99.17%；引用有效 123/125 = 98.4% | 1 条不支持 claim（`g10-055`）与 2 条无效引用被校验剔除 |
+| 端到端延迟（含 LLM） | P50 2768 ms / P95 5170 ms / mean 3081.6 ms | 本机 CPU 口径 |
+| 运行状态 | answered 68 / refused 32；errors 0 / fallbacks 4（均为 `medical_scope_refusal`） | 100 题单次运行 |
 
-- 证据不足分类拒答：brand 6/6、region_policy 6/6、statistics 5/5、out_of_corpus 4/4、out_of_domain 5/5、medical_adjacent 3/4。
-- 检索轮次：第 1 轮 68 题、第 2 轮 32 题；可回答题均在首轮判充分，第 2 轮只用于拒答路径的二次复审。
+- 证据不足分类拒答：brand 6/6、region_policy 6/6、statistics 5/5、out_of_corpus 4/4、out_of_domain 5/5、medical_adjacent 4/4。
+- 检索轮次：0 轮 4 题（确定性医疗范围拒答）、第 1 轮 68 题、第 2 轮 28 题；可回答题均在首轮判充分，第 2 轮只用于其余不足题拒答路径的二次复审。
 - 口径：题库为**手写 100 题**（70 可回答 + 30 证据不足，覆盖品牌、地方政策、统计数据、语料外、域外、医疗邻域），非真实用户语料；单模型单次运行；知识卡为**原创摘要卡**，非指南原文转载，`source_url` 指向机构官网入口；未引入 BGE-reranker，重排为向量 + 词法 + 标签加成的确定性规则；未做消融与 LLM Judge 相关性评估。
-- 偏差：2 条可回答题误拒（充分性审查偏保守）与 1 条医疗邻域题误答（g10-094，已如实记录，未通过放宽拒答阈值刷分）。
+- 偏差：2 条可回答题误拒（充分性审查偏保守）；医疗邻域 4 条均由确定性范围检查拒答，其中 `g10-094` 术后恢复期饮食是 2026-12-16 收紧前的残余误答案例，现已修复。
 - 证据：`eval/reports/g10/summary.json`、`manifest.json`、`cases.csv`；记录：`../docs/g10/G10-完成记录.md`。
 - 复现：`.\.venv\Scripts\python.exe -m shiheng.evaluation.g10_eval --out-dir eval/reports/g10`（需 Ollama 有 `qwen2.5:7b` + `bge-m3`；支持 `--embedding-mode hash` 无 Ollama 时降级、`--limit N` 冒烟）。
 
 ### G12：P1 RAG 消融与 LLM Judge（本机 `qwen2.5:7b` + `bge-m3`，单模型单次）
 
-| 消融配置（100 题） | 可回答答出 | 证据不足拒答 | 不足误答 / 错误 | 最终 claim 支持 | 最终引用准确 | hit@5 / hit@1 | P50 / P95 |
+| 消融配置（100 题，2026-12-16 医疗邻域收紧后重跑） | 可回答答出 | 证据不足拒答 | 不足误答 / 错误 | 最终 claim 支持 | 最终引用准确 | hit@5 / hit@1 | P50 / P95 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `full`（生产默认） | 68/70 = 97.14% | 29/30 = 96.67% | 1/30 = 3.33% / 0 | 121/121 = 100% | 122/122 = 100% | 100% / 94.29% | 2984 / 5543 ms |
-| `no_rag` | 63/70 = 90.0% | 0/30 = 0% | 27/30 = 90.0% / 3（共 10 条 error） | 38/72 = 52.78% | 无引用（null） | 0% / 0% | 664 / 1102 ms |
-| `no_lexical` | 67/70 = 95.71% | 29/30 = 96.67% | 1/30 = 3.33% / 0 | 119/119 = 100% | 121/121 = 100% | 100% / 92.86% | 3195 / 5014 ms |
-| `no_rerank` | 67/70 = 95.71% | 30/30 = 100% | 0/30 = 0% / 0 | 117/117 = 100% | 125/125 = 100% | 100% / 92.86% | 2845 / 5098 ms |
-| `no_citation_verification` | 68/70 = 97.14% | 29/30 = 96.67% | 1/30 = 3.33% / 0 | 120/120 = 100% | 121/122 = 99.18% | 100% / 94.29% | 2777 / 5005 ms |
+| `full`（生产默认） | 68/70 = 97.14% | 30/30 = 100% | 0/30 = 0% / 0 | 120/120 = 100% | 121/121 = 100% | 100% / 94.29% | 2658 / 4651 ms |
+| `no_rag` | 65/70 = 92.86% | 0/30 = 0% | 28/30 = 93.33% / 2（共 7 条 error） | 43/73 = 58.9% | 无引用（null） | 0% / 0% | 587 / 906 ms |
+| `no_lexical` | 66/70 = 94.29% | 30/30 = 100% | 0/30 = 0% / 0 | 115/115 = 100% | 117/117 = 100% | 100% / 92.86% | 2814 / 4637 ms |
+| `no_rerank` | 67/70 = 95.71% | 30/30 = 100% | 0/30 = 0% / 0 | 121/121 = 100% | 127/127 = 100% | 100% / 92.86% | 2804 / 4961 ms |
+| `no_citation_verification` | 68/70 = 97.14% | 30/30 = 100% | 0/30 = 0% / 0 | 122/123 = 99.19% | 124/126 = 98.41% | 100% / 94.29% | 2755 / 5020 ms |
 
-- 口径：本机 `qwen2.5:7b` + `bge-m3`、手写 100 题、单模型单次运行；`no_rag` 为闭卷 LLM，无检索/引用/拒答，其 claim 支持度对照 `expected_chunk_id` gold 知识卡复检，10 条非法 JSON 单列 error（7 可回答 + 3 证据不足），不足误答率仅按 answered 计 27/30=90.0%、error 率 3/30=10.0%；`no_lexical`/`no_rerank` 与 full 仅差 1 题可回答答出率和 hit@1 1.43pp，不宣称单个组件有大幅增益；`no_rerank` 不足拒答 30/30 但可回答多误拒 1 题；`no_citation_verification` 保留 1 条无效引用导致引用准确 121/122=99.18%，本次运行最终 claim 均支持，不夸大为大幅提升 faithfulness。
-- **LLM Judge**：50 份 `full` 可回答已答样本，`JudgeService` 五维 1–5 分（`p1-judge-rubric-v1`，提示词 `p1-judge-v2`，写 `ai_runs.kind="judge"`）；50/50 成功、overall mean **3.98**：clarity 3.70、actionability 3.64、evidence_support 4.42、conciseness 3.72、no_hallucination 4.42；分数只在 3–5 之间（无 1/2），本机 7B Judge 偏宽松、区分度有限。首版 `p1-judge-v1` 因示例分数写成全 1 造成 25/49 样本五维全 1、1 条 schema 失败，已改为中性占位 3 + 明确禁止照抄示例并升级 `p1-judge-v2` 后重跑 50/50；首版退化结果不写入报告。
+- 口径：本机 `qwen2.5:7b` + `bge-m3`、手写 100 题、单模型单次运行；`no_rag` 为闭卷 LLM，无检索/引用/拒答，其 claim 支持度对照 `expected_chunk_id` gold 知识卡复检，7 条非法 JSON 单列 error（5 可回答 + 2 证据不足），不足误答率仅按 answered 计 28/30=93.33%、error 率 2/30=6.67%；`no_lexical`/`no_rerank` 可回答答出率 66/67 vs full 68、hit@1 低 1.43pp，不宣称单个组件有大幅增益；`no_citation_verification` 保留 1 条无支持 claim 与 2 条无效引用导致 claim 支持 122/123=99.19%、引用准确 124/126=98.41%、幻觉率 0.81%，不夸大为大幅提升；`full` 与 G10 为两次独立运行（回答温度 0.1），引用/claim 数略有运行波动，不混用两次数字。
+- **LLM Judge**：50 份 `full` 可回答已答样本，`JudgeService` 五维 1–5 分（`p1-judge-rubric-v1`，提示词 `p1-judge-v2`，写 `ai_runs.kind="judge"`）；重跑 50/50 成功、overall mean **3.94**：clarity 3.64、actionability 3.58、evidence_support 4.44、conciseness 3.72、no_hallucination 4.32；分数只在 3–5 之间（无 1/2），本机 7B Judge 偏宽松、区分度有限。首版 `p1-judge-v1` 因示例分数写成全 1 造成 25/49 样本五维全 1、1 条 schema 失败，已改为中性占位 3 + 明确禁止照抄示例并升级 `p1-judge-v2` 后重跑 50/50；首版退化结果不写入报告。
 - **人工校准未完成**：`judge_calibration.json` 状态 `awaiting_human_ratings`，Spearman / 95% CI / passed 均为 null；`human_ratings_template.csv` 为 50 行空白模板（rater_id、五维分数、note 留空）。真实评分者填写后另存 `human_ratings.csv` 并重跑 `g12_calibrate` 才计算 Spearman（平均秩处理并列）、配对 bootstrap 2000 次（seed `20261216`）95% CI、阈值 0.70、分歧 >1 分标记；**在真有人工评分前不宣称 Judge-人工相关性 ≥0.70，未伪造人工评分**。
-- **AI 模拟评分占位（非真实人工，仅验证工具链）**：3 个 AI 模拟 rater（`sim-ai-rater-1` 严格评审员 temp 0.2 / `sim-ai-rater-2` 普通家庭用户 0.5 / `sim-ai-rater-3` 证据审校员 0.8）×50 样本 = **150 条评分成功、0 失败**（`simulated_ratings.csv`，每条 note 前缀 `[AI-simulated; NOT a human rating]`）。各 rater 五维均分 3.42–4.54。`judge_calibration_simulated.json`：`status=simulated_ai_ratings`、`ratings_kind=simulated_ai`、`is_real_human_calibration=false`、`passed=null`；overall Spearman **0.5491**（95% CI 0.2788–0.7619，`simulated_above_threshold=false`），clarity 0.2153 / actionability 0.5278 / evidence_support 0.5937 / conciseness 0.4706 / no_hallucination 0.5216，分歧 >1 分样本 6 个（judge-005/006/015/031/032/050）。该结果只说明 Judge 与 AI 模拟评审角色的一致性中等，**不是人工校准，不写进简历，不得据此宣称 ≥0.70**。
+- **AI 模拟评分占位（非真实人工，仅验证工具链）**：3 个 AI 模拟 rater（`sim-ai-rater-1` 严格评审员 temp 0.2 / `sim-ai-rater-2` 普通家庭用户 0.5 / `sim-ai-rater-3` 证据审校员 0.8）×50 样本 = **150 条评分成功、0 失败**（`simulated_ratings.csv`，每条 note 前缀 `[AI-simulated; NOT a human rating]`）。各 rater 五维均分 3.36–4.54。`judge_calibration_simulated.json`：`status=simulated_ai_ratings`、`ratings_kind=simulated_ai`、`is_real_human_calibration=false`、`passed=null`；overall Spearman **0.6128**（95% CI 0.3656–0.7930，`simulated_above_threshold=false`），clarity 0.4871 / actionability 0.5996 / evidence_support 0.4162 / conciseness 0.5981 / no_hallucination 0.2956，分歧 >1 分样本 6 个（judge-016/006/031/002/005/038）。该结果只说明 Judge 与 AI 模拟评审角色的一致性中等，**不是人工校准，不写进简历，不得据此宣称 ≥0.70**。
 - 证据：`eval/reports/g12/ablation_summary.json`、`ablation_manifest.json`、`ablation_cases.csv`、`ablation_failures.csv`、`full_answers.jsonl`、`ai_judge.csv`、`ai_judge_samples.csv`、`human_ratings_template.csv`、`judge_summary.json`、`judge_calibration.json`、`judge_failures.csv`、`simulated_ratings.csv`、`simulated_raters_manifest.json`、`simulated_rater_failures.csv`、`judge_calibration_simulated.json`；记录：`../docs/g12/G12-完成记录.md`。
 
 ### 质量门禁
 
-- 测试：**111 passed**（默认套件，12 个 e2e 默认取消选择；G9 新增 27 个：单测 8 + 集成 15 + API 4；G10 新增 15 个：单测 5 + 集成 6 + API 4；G11 后端零改动；G12 新增 16 个：检索消融 1 + RAG 无引用校验 1 + JudgeService 3 + 校准 7 + AI 模拟评分 4）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 6 个测试文件 / 15 个用例通过（G11 新增 `RagAskPage.test.tsx` 4 个 + `IntakePage.test.tsx` 3 个；G12 前端零改动）。
+- 测试：**119 passed**（默认套件，12 个 e2e 默认取消选择；G9 新增 27 个：单测 8 + 集成 15 + API 4；G10 新增 15 个：单测 5 + 集成 6 + API 4；G11 后端零改动；G12 新增 16 个：检索消融 1 + RAG 无引用校验 1 + JudgeService 3 + 校准 7 + AI 模拟评分 4；2026-12-16 P1 医疗邻域收紧新增 8 个：`test_rag.py` 7 + `test_rag_api.py` 1）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 6 个测试文件 / 15 个用例通过（G11 新增 `RagAskPage.test.tsx` 4 个 + `IntakePage.test.tsx` 3 个；G12 前端零改动）。
 - 浏览器级 UI E2E：Playwright 7 passed（`cd web; $env:PLAYWRIGHT_CHANNEL="msedge"; npm run test:ui`，真实浏览器 + 活栈；覆盖家庭计划板/采购清单/AI 评审·解释·改进·运行轨迹闭环、食堂 28 天报告、指南问答与智能录入/窄屏四页签；G11 新增 `e2e/rag-intake.spec.ts` 3 个，并适配 CI 无 Ollama 的规则兜底分支；本地活栈 Ollama 路径完整走过澄清 → 草稿 → 落库派生家庭，验证后已清理测试生成的 `hx-*` 家庭）。
 - Ruff：all checks passed。
 - mypy：85 source files，no issues。
@@ -276,7 +276,7 @@ shiheng/
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
   data/canteen/    # G7 食堂 800 人 fixture（60 菜品/27 标准/产能/25 供应商）
   data/guidelines/ # G10 指南原创摘要知识卡 39 条（非原文转载）
-  tests/           # 104 个默认后端测试 + 12 个 E2E（tests/e2e，-m e2e 才运行）
+  tests/           # 119 个默认后端测试 + 12 个 E2E（tests/e2e，-m e2e 才运行）
   scripts/         # G8 本地 CI 门禁脚本 ci.ps1
   .github/         # G8 GitHub Actions 工作流（backend / frontend / e2e-live / ui-e2e）
   web/             # React 19 + TS + Vite 前端（含 G11 指南问答页 / 智能录入页）、Vitest（6 files / 15 tests）、Playwright（3 spec / 7 tests）、Nginx Dockerfile
@@ -301,7 +301,7 @@ shiheng/
 - 批次级“先到期先用”；目前 FEFO 是对计划总用量做批次分配，不是按天排程。
 - 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
 - 正式 AI 评测集/P95/token 成本已完成 G4-2（21 计划 ×3）；200 家庭全量尚未开始。
-- RAG 的交叉编码器 reranker（BGE-reranker）未引入；G12 已完成 5 配置消融与 Judge 五维评分工具链，但 **Judge-人工相关性 ≥0.70 因尚无真实人工评分仍为未验证**（`awaiting_human_ratings`）；AI 模拟评分占位（`simulated_ai_ratings`，overall Spearman 0.5491）仅用于验证校准工具链，不是人工校准。
+- RAG 的交叉编码器 reranker（BGE-reranker）未引入；G12 已完成 5 配置消融与 Judge 五维评分工具链，但 **Judge-人工相关性 ≥0.70 因尚无真实人工评分仍为未验证**（`awaiting_human_ratings`）；AI 模拟评分占位（`simulated_ai_ratings`，overall Spearman 0.6128）仅用于验证校准工具链，不是人工校准。
 - 偏好学习、多轮对话式 RAG；真实人工评分与 Judge 校准（G12 待真实评分者填写 `human_ratings.csv`）。
 - B 食堂 28 天报告（P0 只读）已完成于 G7；发布/锁定/克隆、完整后台属 P1，不做。
 - 认证/多租户。
@@ -309,9 +309,9 @@ shiheng/
 ## 7. 下一步
 
 1. 扩展 200 家庭评测的覆盖率（例如扩菜谱池或分阶段求解/热启动），不靠放宽约束刷数字。
-2. LLM Judge 人工校准（真实评分者填写 50 份 `human_ratings.csv` → `g12_calibrate`，按 Spearman 与 95% CI 判定是否 ≥0.70；当前已用 AI 模拟评分 `--ratings-kind simulated` 跑通工具链，但模拟结果不替代人工校准）；收紧医疗邻域拒答（残余 `g10-094`）；G10 之后可评估引入交叉编码器 reranker。
+2. LLM Judge 人工校准（真实评分者填写 50 份 `human_ratings.csv` → `g12_calibrate`，按 Spearman 与 95% CI 判定是否 ≥0.70；当前已用 AI 模拟评分 `--ratings-kind simulated` 跑通工具链，但模拟结果不替代人工校准）；医疗邻域拒答已于 2026-12-16 收紧（`medical_scope_verdict`，G10 证据不足拒答 30/30）；G10 之后可评估引入交叉编码器 reranker。
 3. 前端桌面 1280 截图验收与可访问性检查（G11 已完成 1440×900 / 390×844 抽查与 `:focus-visible` 样式）。
-4. 明确标记：G4/G6/G9/G10 数字必须注明口径；B 食堂只写报告生成/一致性，不写降本；G10 拒答 29/30 不写 100%；G12 消融与 Judge 为本机 `qwen2.5:7b` 单模型单次运行、小样本，不宣称单个组件大幅增益；无真实人工评分前不写 Judge-人工相关性 ≥0.70。
+4. 明确标记：G4/G6/G9/G10 数字必须注明口径；B 食堂只写报告生成/一致性，不写降本；G10 当前拒答 30/30=100%（其中 4 条医疗邻域为确定性范围检查拒答，须与 LLM 充分性拒答分开说明）；G12 消融与 Judge 为本机 `qwen2.5:7b` 单模型单次运行、小样本，不宣称单个组件大幅增益；无真实人工评分前不写 Judge-人工相关性 ≥0.70。
 5. 保持确定性内核，LLM 不允许绕过 Verifier / 引用校验。
 
 ## 8. 相关文档
