@@ -32,12 +32,23 @@ from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
 from shiheng.api.deps import ApiState
 from shiheng.api.errors import install_exception_handlers
-from shiheng.api.routers import ai, canteen, catalog, health, intake, plans, preferences, rag
+from shiheng.api.routers import (
+    ai,
+    canteen,
+    catalog,
+    health,
+    intake,
+    plans,
+    preferences,
+    rag,
+    share_links,
+)
 from shiheng.application.canteen_report_service import (
     CanteenReportService,
     CanteenTaskManager,
 )
 from shiheng.application.planning_service import PlanningService
+from shiheng.application.share_service import PlanShareService
 from shiheng.canteen.catalog import load_canteen_catalog
 from shiheng.catalog.repository import Catalog
 from shiheng.infrastructure.ai_run_repository import SqlAlchemyAIRunRepository
@@ -49,6 +60,7 @@ from shiheng.infrastructure.guideline_repository import SqlAlchemyGuidelineRepos
 from shiheng.infrastructure.household_repository import SqlAlchemyHouseholdRepository
 from shiheng.infrastructure.plan_repository import SqlAlchemyPlanRepository
 from shiheng.infrastructure.preference_repository import SqlAlchemyPreferenceRepository
+from shiheng.infrastructure.share_link_repository import SqlAlchemyShareLinkRepository
 
 
 def create_app(
@@ -83,6 +95,11 @@ def create_app(
             solver_workers=resolved.solver_workers,
             preference_provider=preference_service,
             preference_unit_cents=resolved.preference_unit_cents,
+        )
+        share_service = PlanShareService(
+            catalog,
+            plan_repository,
+            SqlAlchemyShareLinkRepository(database),
         )
         llm_client = llm or OllamaChatClient(
             base_url=resolved.llm_base_url,
@@ -146,6 +163,7 @@ def create_app(
             insights=insights,
             intake=intake_service,
             preference=preference_service,
+            share=share_service,
             canteen_catalog=canteen_catalog,
             canteen_service=canteen_service,
             canteen_tasks=canteen_tasks,
@@ -177,6 +195,7 @@ def create_app(
     app.include_router(ai.router)
     app.include_router(intake.router)
     app.include_router(preferences.router)
+    app.include_router(share_links.router)
     app.include_router(canteen.router)
     app.include_router(rag.router)
     return app

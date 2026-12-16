@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-16T11:41:19.680158+00:00",
+  "eval_version": "p1-share-eval-v1",
+  "command": "python -m shiheng.evaluation.g15_share_eval --out-dir eval/reports/g15",
+  "files": {
+    "summary.json": {
+      "sha256": "f243a26dd931be3d61af9af2c15312fd3104f2bfd1ea53280cdc88e353037f43",
+      "bytes": 1174
+    },
+    "scenarios.csv": {
+      "sha256": "d2ea338ca96ad187bc6ca6023fc6d22b01487185b69ed1ccff52c47b1c3ebf91",
+      "bytes": 1355
+    }
+  },
+  "notes": [
+    "Deterministic local fixture probe: no LLM or embedding model calls.",
+    "Raw share tokens are never written to the report files.",
+    "summary.json and scenarios.csv are the evidence; manifest records their hashes."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-16T11:41:19.677218+00:00",
+  "eval_version": "p1-share-eval-v1",
+  "fixture": "built-in catalog h1 one-week plan via real FastAPI app + SQLite",
+  "schema_version": "p1-share-v1",
+  "metrics": {
+    "scenarios_total": 8,
+    "scenarios_passed": 8,
+    "all_passed": true,
+    "token_returned_once_and_hashed": true,
+    "active_link_resolves": true,
+    "revoked_link_denied": true,
+    "expired_link_denied": true,
+    "cross_household_revoke_rejected": true,
+    "public_projection_no_pii": true,
+    "public_security_headers_ok": true
+  },
+  "limitations": [
+    "Synthetic fixture security probe; not real household usage or sharing analytics.",
+    "No user authentication/accounts exist in this project; creating/revoking links is scoped by plan/household id like the existing API, while the bearer token is the public secret.",
+    "Expiry is verified through the real service/repository with an injected clock; HTTP evidence covers active, revoked, and unknown tokens.",
+    "Share tokens are carried in the URL path by design; production access-log redaction/reverse-proxy handling is not exercised here."
+  ]
+}

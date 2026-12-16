@@ -1,0 +1,9 @@
+scenario,expected,observed,passed,detail
+default_ttl_and_active_status,"status=active, ttl_days=7","status=active, ttl_days=7",True,
+token_storage_is_hash_only,single stored digest equals sha256(token); raw token absent from DB,"rows=1, hash_matches=True, raw_token_in_db=False",True,
+token_not_in_link_or_list,creation link metadata and plan link list omit raw token/hash,"token_in_created_link=False, token_hash_in_created_link=False",True,
+public_whitelist_no_pii,"resolved recipe names, 7 days, allowed keys only, 0 PII values/forbidden keys","status=200, days=7, keys_outside_whitelist=[], forbidden_keys=[], pii_values_found=0",True,
+public_response_headers,no-store + no-referrer + nosniff + noindex,"cache-control=no-store, referrer-policy=no-referrer, nosniff=nosniff, robots=noindex, nofollow",True,
+cross_household_revoke_rejected,404 and link remains active,"revoke_status=404, public_status_after=200",True,
+revoked_link_denied_uniformly,"revoke=200 revoked, public=404 equal to unknown token 404","revoke_status=200, revoke_state=revoked, revoked_public=404, unknown_public=404, same_body=True",True,
+expired_link_denied_at_expiry_instant,active before expiry; denied at expiry instant; list status=expired,"before_status=active, active_view_days=7, expired_denied=True, list_status=expired, message='share link unavailable'",True,

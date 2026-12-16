@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Protocol
 
 from shiheng.ai.contracts import AIRun
 from shiheng.ai.preference_contracts import FeedbackEvent, PreferenceProfile
 from shiheng.ai.retrieval_contracts import GuidelineChunk
+from shiheng.application.share_contracts import ShareLink
 from shiheng.catalog.models import Household
 from shiheng.planning.models import Plan
 
@@ -60,6 +62,20 @@ class PreferenceProfileProvider(Protocol):
     """Read-only port consumed by planning to apply soft preference weights."""
 
     def profile_for_household(self, household_id: str) -> PreferenceProfile: ...
+
+
+class ShareLinkRepository(Protocol):
+    """Persistence port for revocable read-only plan share links."""
+
+    def add(self, link: ShareLink) -> None: ...
+
+    def list_by_plan(self, plan_id: str) -> list[ShareLink]: ...
+
+    def get_by_token_hash(self, token_hash: str) -> ShareLink | None: ...
+
+    def revoke(
+        self, share_id: str, household_id: str, revoked_at: datetime
+    ) -> ShareLink | None: ...
 
 
 class GuidelineRepository(Protocol):

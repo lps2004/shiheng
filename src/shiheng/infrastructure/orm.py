@@ -118,6 +118,22 @@ class PreferenceProfileRow(Base):
     )
 
 
+class PlanShareLinkRow(Base):
+    """Revocable read-only plan share links; only the token digest is stored."""
+
+    __tablename__ = "plan_share_links"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    household_id: Mapped[str] = mapped_column(String(64), index=True)
+    plan_id: Mapped[str] = mapped_column(String(64), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+
 class FeedbackEventRow(Base):
     """Append-only explicit feedback events (like / dislike / too_troublesome)."""
 
