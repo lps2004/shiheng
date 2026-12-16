@@ -156,3 +156,164 @@ export interface AIRun {
   output: Record<string, unknown>;
   created_at: string;
 }
+
+export interface CanteenSummary {
+  id: string;
+  name: string;
+  diner_count: number;
+  days: number;
+  meals: string[];
+  budget_per_meal_cny: Record<string, number>;
+  total_budget_cny: number;
+  max_dish_per_week: number;
+  max_cuisine_streak_days: number;
+  synthetic: boolean;
+  data_version: string;
+}
+
+export interface CanteenDetail extends CanteenSummary {
+  meal_rules: Record<string, { min_dishes: number; max_dishes: number; required_slots: Record<string, number> }>;
+  capacity: { meal_type: string; max_servings: number; labor_minutes: number; equipment: string[] }[];
+  dish_count: number;
+  standards_count: number;
+}
+
+export interface CanteenTaskView {
+  id: string;
+  canteen_id: string;
+  status: "queued" | "running" | "succeeded" | "failed" | "cancelled";
+  created_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+  report_id: string | null;
+  error: string | null;
+}
+
+export interface CanteenReportSummary {
+  id: string;
+  canteen_id: string;
+  status: "ok" | "infeasible" | "unknown";
+  created_at: string;
+  total_cost_cents: number | null;
+  total_budget_cents: number | null;
+  budget_utilization: number | null;
+  nutrition_pass_rate: number | null;
+}
+
+export interface MenuDishView {
+  dish_id: string;
+  name: string;
+  slot: SlotType;
+  cuisine: string;
+  servings: number;
+  cost_cents_per_serving: number;
+  allergens: string[];
+}
+
+export interface MenuMealView {
+  meal: MealType;
+  dishes: MenuDishView[];
+  cost_cents_per_serving: number;
+  nutrition_per_serving: Record<string, number>;
+}
+
+export interface MenuDayView {
+  day: number;
+  meals: MenuMealView[];
+  cost_cents: number;
+}
+
+export interface NutritionCheckView {
+  day: number;
+  meal: MealType;
+  nutrient: string;
+  actual: number;
+  min_value: number | null;
+  max_value: number | null;
+  unit: string;
+  passed: boolean;
+}
+
+export interface CapacityMealView {
+  day: number;
+  meal: MealType;
+  dishes: number;
+  servings: number;
+  max_servings: number;
+  labor_minutes: number;
+  labor_capacity_minutes: number;
+}
+
+export interface PackagingView {
+  food_id: string;
+  name: string;
+  required_g: number;
+  pack_size_g: number;
+  packs: number;
+  purchase_g: number;
+  waste_g: number;
+  cost_cents: number;
+}
+
+export interface ConsistencyCheckView {
+  name: string;
+  passed: boolean;
+  detail: string;
+}
+
+export interface CanteenReportSummaryBlock {
+  days: number;
+  diner_count: number;
+  entries: number;
+  unique_dishes: number;
+  total_cost_cents: number;
+  total_budget_cents: number;
+  budget_utilization: number;
+  per_diner_day_cost_cents: number;
+  nutrition_checks: number;
+  nutrition_passed: number;
+  nutrition_pass_rate: number;
+  capacity_checks: number;
+  packaging_items: number;
+  packaging_packs: number;
+  packaging_cost_cents: number;
+  waste_g: number;
+  waste_rate: number;
+}
+
+export interface ConflictDiagnosis {
+  solver_status: string;
+  conflict_groups: string[];
+  probes: Record<string, unknown>[];
+  message: string;
+}
+
+export interface CanteenViolation {
+  code: string;
+  message: string;
+  day: number | null;
+  meal: string | null;
+}
+
+export interface CanteenReport {
+  id: string;
+  canteen_id: string;
+  canteen_name: string;
+  status: "ok" | "infeasible" | "unknown";
+  created_at: string;
+  report_version: string;
+  data_version: string;
+  synthetic: boolean;
+  solver_status: string;
+  solve_ms: number;
+  objective_millicents: number;
+  summary: CanteenReportSummaryBlock | null;
+  menu: MenuDayView[];
+  nutrition_checks: NutritionCheckView[];
+  capacity: CapacityMealView[];
+  packaging: PackagingView[];
+  violations: CanteenViolation[];
+  consistency_checks: ConsistencyCheckView[];
+  consistent: boolean;
+  conflict_diagnosis: ConflictDiagnosis | null;
+}

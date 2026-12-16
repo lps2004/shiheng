@@ -8,7 +8,12 @@ from fastapi import HTTPException, Request
 
 from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
+from shiheng.application.canteen_report_service import (
+    CanteenReportService,
+    CanteenTaskManager,
+)
 from shiheng.application.planning_service import PlanningService
+from shiheng.canteen.catalog import CanteenCatalog
 from shiheng.catalog.repository import Catalog
 from shiheng.infrastructure.db import Database
 
@@ -20,6 +25,9 @@ class ApiState:
     catalog: Catalog
     service: PlanningService
     insights: PlanInsightService
+    canteen_catalog: CanteenCatalog
+    canteen_service: CanteenReportService
+    canteen_tasks: CanteenTaskManager
 
 
 def get_state(request: Request) -> ApiState:

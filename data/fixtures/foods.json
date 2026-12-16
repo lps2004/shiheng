@@ -9,6 +9,7 @@
       "protein_g": 7.4,
       "fat_g": 0.8,
       "carbs_g": 77.9,
+      "fiber_g": 1.3,
       "sodium_mg": 2,
       "calcium_mg": 13,
       "iron_mg": 2.3,
@@ -16,7 +17,10 @@
     },
     "allergens": [],
     "source_id": "fixture-cn-2026",
-    "tags": ["staple", "chinese"]
+    "tags": [
+      "staple",
+      "chinese"
+    ]
   },
   {
     "id": "noodles",
@@ -28,14 +32,20 @@
       "protein_g": 8.3,
       "fat_g": 0.7,
       "carbs_g": 61.5,
+      "fiber_g": 2.0,
       "sodium_mg": 200,
       "calcium_mg": 13,
       "iron_mg": 2.3,
       "vitamin_c_mg": 0
     },
-    "allergens": ["gluten"],
+    "allergens": [
+      "gluten"
+    ],
     "source_id": "fixture-cn-2026",
-    "tags": ["staple", "chinese"]
+    "tags": [
+      "staple",
+      "chinese"
+    ]
   },
   {
     "id": "oats",
@@ -47,6 +57,7 @@
       "protein_g": 16.9,
       "fat_g": 6.9,
       "carbs_g": 66.3,
+      "fiber_g": 10.6,
       "sodium_mg": 2,
       "calcium_mg": 54,
       "iron_mg": 4.7,
@@ -54,7 +65,10 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["staple", "western"]
+    "tags": [
+      "staple",
+      "western"
+    ]
   },
   {
     "id": "potato",
@@ -66,6 +80,7 @@
       "protein_g": 2.0,
       "fat_g": 0.1,
       "carbs_g": 17.5,
+      "fiber_g": 2.2,
       "sodium_mg": 6,
       "calcium_mg": 12,
       "iron_mg": 0.8,
@@ -73,7 +88,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["vegetable"]
+    "tags": [
+      "vegetable"
+    ]
   },
   {
     "id": "sweet_potato",
@@ -85,6 +102,7 @@
       "protein_g": 1.6,
       "fat_g": 0.1,
       "carbs_g": 20.1,
+      "fiber_g": 3.0,
       "sodium_mg": 55,
       "calcium_mg": 30,
       "iron_mg": 0.6,
@@ -92,7 +110,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["vegetable"]
+    "tags": [
+      "vegetable"
+    ]
   },
   {
     "id": "tofu",
@@ -104,14 +124,21 @@
       "protein_g": 8.1,
       "fat_g": 4.8,
       "carbs_g": 1.9,
+      "fiber_g": 0.4,
       "sodium_mg": 7,
       "calcium_mg": 350,
       "iron_mg": 5.4,
       "vitamin_c_mg": 0
     },
-    "allergens": ["soy"],
+    "allergens": [
+      "soy"
+    ],
     "source_id": "fixture-cn-2026",
-    "tags": ["protein", "vegetarian", "chinese"]
+    "tags": [
+      "protein",
+      "vegetarian",
+      "chinese"
+    ]
   },
   {
     "id": "egg",
@@ -123,14 +150,21 @@
       "protein_g": 12.6,
       "fat_g": 9.5,
       "carbs_g": 0.7,
+      "fiber_g": 0.0,
       "sodium_mg": 142,
       "calcium_mg": 56,
       "iron_mg": 1.8,
       "vitamin_c_mg": 0
     },
-    "allergens": ["egg"],
+    "allergens": [
+      "egg"
+    ],
     "source_id": "fixture-usda-2026",
-    "tags": ["protein", "vegetarian", "chinese"]
+    "tags": [
+      "protein",
+      "vegetarian",
+      "chinese"
+    ]
   },
   {
     "id": "chicken_breast",
@@ -142,6 +176,7 @@
       "protein_g": 31.0,
       "fat_g": 3.6,
       "carbs_g": 0.0,
+      "fiber_g": 0.0,
       "sodium_mg": 74,
       "calcium_mg": 15,
       "iron_mg": 1.0,
@@ -149,7 +184,10 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["protein", "meat"]
+    "tags": [
+      "protein",
+      "meat"
+    ]
   },
   {
     "id": "pork_loin",
@@ -161,6 +199,7 @@
       "protein_g": 27.0,
       "fat_g": 14.0,
       "carbs_g": 0.0,
+      "fiber_g": 0.0,
       "sodium_mg": 62,
       "calcium_mg": 18,
       "iron_mg": 0.9,
@@ -168,7 +207,10 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["protein", "meat"]
+    "tags": [
+      "protein",
+      "meat"
+    ]
   },
   {
     "id": "beef",
@@ -180,6 +222,7 @@
       "protein_g": 26.0,
       "fat_g": 15.0,
       "carbs_g": 0.0,
+      "fiber_g": 0.0,
       "sodium_mg": 72,
       "calcium_mg": 18,
       "iron_mg": 2.6,
@@ -187,7 +230,10 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["protein", "meat"]
+    "tags": [
+      "protein",
+      "meat"
+    ]
   },
   {
     "id": "shrimp",
@@ -199,14 +245,20 @@
       "protein_g": 24.0,
       "fat_g": 0.3,
       "carbs_g": 0.2,
+      "fiber_g": 0.0,
       "sodium_mg": 111,
       "calcium_mg": 70,
       "iron_mg": 0.5,
       "vitamin_c_mg": 0
     },
-    "allergens": ["shrimp"],
+    "allergens": [
+      "shrimp"
+    ],
     "source_id": "fixture-usda-2026",
-    "tags": ["protein", "seafood"]
+    "tags": [
+      "protein",
+      "seafood"
+    ]
   },
   {
     "id": "salmon",
@@ -218,14 +270,20 @@
       "protein_g": 20.0,
       "fat_g": 13.0,
       "carbs_g": 0.0,
+      "fiber_g": 0.0,
       "sodium_mg": 59,
       "calcium_mg": 9,
       "iron_mg": 0.3,
       "vitamin_c_mg": 0
     },
-    "allergens": ["fish"],
+    "allergens": [
+      "fish"
+    ],
     "source_id": "fixture-usda-2026",
-    "tags": ["protein", "seafood"]
+    "tags": [
+      "protein",
+      "seafood"
+    ]
   },
   {
     "id": "broccoli",
@@ -237,6 +295,7 @@
       "protein_g": 2.8,
       "fat_g": 0.4,
       "carbs_g": 6.6,
+      "fiber_g": 2.6,
       "sodium_mg": 33,
       "calcium_mg": 47,
       "iron_mg": 0.7,
@@ -244,7 +303,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["vegetable"]
+    "tags": [
+      "vegetable"
+    ]
   },
   {
     "id": "spinach",
@@ -256,6 +317,7 @@
       "protein_g": 2.9,
       "fat_g": 0.4,
       "carbs_g": 3.6,
+      "fiber_g": 2.2,
       "sodium_mg": 79,
       "calcium_mg": 99,
       "iron_mg": 2.7,
@@ -263,7 +325,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["vegetable"]
+    "tags": [
+      "vegetable"
+    ]
   },
   {
     "id": "tomato",
@@ -275,6 +339,7 @@
       "protein_g": 0.9,
       "fat_g": 0.2,
       "carbs_g": 3.9,
+      "fiber_g": 1.2,
       "sodium_mg": 5,
       "calcium_mg": 10,
       "iron_mg": 0.3,
@@ -282,7 +347,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["vegetable"]
+    "tags": [
+      "vegetable"
+    ]
   },
   {
     "id": "carrot",
@@ -294,6 +361,7 @@
       "protein_g": 0.9,
       "fat_g": 0.2,
       "carbs_g": 9.6,
+      "fiber_g": 2.8,
       "sodium_mg": 69,
       "calcium_mg": 33,
       "iron_mg": 0.3,
@@ -301,7 +369,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["vegetable"]
+    "tags": [
+      "vegetable"
+    ]
   },
   {
     "id": "mushroom",
@@ -313,6 +383,7 @@
       "protein_g": 3.1,
       "fat_g": 0.3,
       "carbs_g": 3.3,
+      "fiber_g": 2.5,
       "sodium_mg": 5,
       "calcium_mg": 3,
       "iron_mg": 0.5,
@@ -320,7 +391,10 @@
     },
     "allergens": [],
     "source_id": "fixture-cn-2026",
-    "tags": ["vegetable", "chinese"]
+    "tags": [
+      "vegetable",
+      "chinese"
+    ]
   },
   {
     "id": "cabbage",
@@ -332,6 +406,7 @@
       "protein_g": 1.3,
       "fat_g": 0.1,
       "carbs_g": 5.8,
+      "fiber_g": 1.0,
       "sodium_mg": 18,
       "calcium_mg": 40,
       "iron_mg": 0.5,
@@ -339,7 +414,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["vegetable"]
+    "tags": [
+      "vegetable"
+    ]
   },
   {
     "id": "apple",
@@ -351,6 +428,7 @@
       "protein_g": 0.3,
       "fat_g": 0.2,
       "carbs_g": 13.8,
+      "fiber_g": 2.4,
       "sodium_mg": 1,
       "calcium_mg": 6,
       "iron_mg": 0.1,
@@ -358,7 +436,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["fruit"]
+    "tags": [
+      "fruit"
+    ]
   },
   {
     "id": "banana",
@@ -370,6 +450,7 @@
       "protein_g": 1.1,
       "fat_g": 0.3,
       "carbs_g": 22.8,
+      "fiber_g": 2.6,
       "sodium_mg": 1,
       "calcium_mg": 5,
       "iron_mg": 0.3,
@@ -377,7 +458,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["fruit"]
+    "tags": [
+      "fruit"
+    ]
   },
   {
     "id": "milk",
@@ -389,14 +472,20 @@
       "protein_g": 3.2,
       "fat_g": 3.3,
       "carbs_g": 4.8,
+      "fiber_g": 0.0,
       "sodium_mg": 43,
       "calcium_mg": 113,
       "iron_mg": 0.0,
       "vitamin_c_mg": 0
     },
-    "allergens": ["milk"],
+    "allergens": [
+      "milk"
+    ],
     "source_id": "fixture-usda-2026",
-    "tags": ["dairy", "vegetarian"]
+    "tags": [
+      "dairy",
+      "vegetarian"
+    ]
   },
   {
     "id": "yogurt",
@@ -408,14 +497,20 @@
       "protein_g": 10.0,
       "fat_g": 0.4,
       "carbs_g": 3.6,
+      "fiber_g": 0.0,
       "sodium_mg": 36,
       "calcium_mg": 110,
       "iron_mg": 0.1,
       "vitamin_c_mg": 0
     },
-    "allergens": ["milk"],
+    "allergens": [
+      "milk"
+    ],
     "source_id": "fixture-usda-2026",
-    "tags": ["dairy", "vegetarian"]
+    "tags": [
+      "dairy",
+      "vegetarian"
+    ]
   },
   {
     "id": "oil",
@@ -427,6 +522,7 @@
       "protein_g": 0.0,
       "fat_g": 100.0,
       "carbs_g": 0.0,
+      "fiber_g": 0.0,
       "sodium_mg": 0,
       "calcium_mg": 0,
       "iron_mg": 0.0,
@@ -434,7 +530,9 @@
     },
     "allergens": [],
     "source_id": "fixture-usda-2026",
-    "tags": ["fat"]
+    "tags": [
+      "fat"
+    ]
   },
   {
     "id": "soy_sauce",
@@ -446,14 +544,20 @@
       "protein_g": 8.1,
       "fat_g": 0.6,
       "carbs_g": 4.9,
+      "fiber_g": 0.0,
       "sodium_mg": 5757,
       "calcium_mg": 33,
       "iron_mg": 1.8,
       "vitamin_c_mg": 0
     },
-    "allergens": ["soy"],
+    "allergens": [
+      "soy"
+    ],
     "source_id": "fixture-cn-2026",
-    "tags": ["condiment", "chinese"]
+    "tags": [
+      "condiment",
+      "chinese"
+    ]
   },
   {
     "id": "salt",
@@ -465,6 +569,7 @@
       "protein_g": 0.0,
       "fat_g": 0.0,
       "carbs_g": 0.0,
+      "fiber_g": 0.0,
       "sodium_mg": 38758,
       "calcium_mg": 24,
       "iron_mg": 0.3,
@@ -472,6 +577,8 @@
     },
     "allergens": [],
     "source_id": "fixture-cn-2026",
-    "tags": ["condiment"]
+    "tags": [
+      "condiment"
+    ]
   }
 ]

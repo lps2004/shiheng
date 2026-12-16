@@ -1,10 +1,32 @@
-export default function TopBar() {
+export type AppView = "family" | "canteen";
+
+export default function TopBar({
+  view,
+  onViewChange,
+}: {
+  view: AppView;
+  onViewChange: (view: AppView) => void;
+}) {
   return (
     <header className="topbar">
       <div className="brand">
         <h1>食衡</h1>
-        <span>家庭膳食约束规划</span>
+        <span>约束规划 · 独立校验</span>
       </div>
+      <nav className="topbar-nav" aria-label="视图切换">
+        <button
+          className={`nav-tab ${view === "family" ? "active" : ""}`}
+          onClick={() => onViewChange("family")}
+        >
+          家庭 · 一周计划
+        </button>
+        <button
+          className={`nav-tab ${view === "canteen" ? "active" : ""}`}
+          onClick={() => onViewChange("canteen")}
+        >
+          食堂 · 28 天报告
+        </button>
+      </nav>
       <div className="topbar-meta">
         <span className="status-dot" aria-hidden="true" />
         <span>CP-SAT 硬约束 · 独立校验器</span>

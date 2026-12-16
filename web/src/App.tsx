@@ -2,14 +2,16 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { api } from "./api";
 import AiRail from "./components/AiRail";
+import CanteenReportPage from "./components/CanteenReportPage";
 import GroceryPanel from "./components/GroceryPanel";
 import HouseholdSidebar from "./components/HouseholdSidebar";
 import PlanBoard from "./components/PlanBoard";
 import SummaryStats from "./components/SummaryStats";
-import TopBar from "./components/TopBar";
+import TopBar, { type AppView } from "./components/TopBar";
 
 export default function App() {
   const queryClient = useQueryClient();
+  const [view, setView] = useState<AppView>("family");
   const [householdId, setHouseholdId] = useState("h1");
   const [planId, setPlanId] = useState<string | null>(null);
 
@@ -60,7 +62,10 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <TopBar />
+      <TopBar view={view} onViewChange={setView} />
+      {view === "canteen" ? (
+        <CanteenReportPage />
+      ) : (
       <main className="layout">
         <HouseholdSidebar
           households={households.data ?? []}
@@ -131,6 +136,7 @@ export default function App() {
 
         <AiRail planId={currentPlan?.id ?? null} onImproved={handleImproved} />
       </main>
+      )}
     </div>
   );
 }

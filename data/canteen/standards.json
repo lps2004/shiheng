@@ -1,0 +1,245 @@
+[
+  {
+    "meal_type": "breakfast",
+    "nutrient": "energy_kcal",
+    "min_value": 480,
+    "max_value": 720,
+    "unit": "kcal",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "breakfast",
+    "nutrient": "protein_g",
+    "min_value": 18,
+    "max_value": null,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "breakfast",
+    "nutrient": "fat_g",
+    "min_value": 12,
+    "max_value": 30,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "breakfast",
+    "nutrient": "carbs_g",
+    "min_value": 55,
+    "max_value": 110,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "breakfast",
+    "nutrient": "fiber_g",
+    "min_value": 3,
+    "max_value": null,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "breakfast",
+    "nutrient": "sodium_mg",
+    "min_value": null,
+    "max_value": 900,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "breakfast",
+    "nutrient": "calcium_mg",
+    "min_value": 180,
+    "max_value": null,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "breakfast",
+    "nutrient": "iron_mg",
+    "min_value": 3,
+    "max_value": null,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "breakfast",
+    "nutrient": "vitamin_c_mg",
+    "min_value": 8,
+    "max_value": null,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "lunch",
+    "nutrient": "energy_kcal",
+    "min_value": 800,
+    "max_value": 1000,
+    "unit": "kcal",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "lunch",
+    "nutrient": "protein_g",
+    "min_value": 28,
+    "max_value": null,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "lunch",
+    "nutrient": "fat_g",
+    "min_value": 24,
+    "max_value": 40,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "lunch",
+    "nutrient": "carbs_g",
+    "min_value": 90,
+    "max_value": 140,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "lunch",
+    "nutrient": "fiber_g",
+    "min_value": 5,
+    "max_value": null,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "lunch",
+    "nutrient": "sodium_mg",
+    "min_value": null,
+    "max_value": 1100,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "lunch",
+    "nutrient": "calcium_mg",
+    "min_value": 250,
+    "max_value": null,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "lunch",
+    "nutrient": "iron_mg",
+    "min_value": 5,
+    "max_value": null,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "lunch",
+    "nutrient": "vitamin_c_mg",
+    "min_value": 25,
+    "max_value": null,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "dinner",
+    "nutrient": "energy_kcal",
+    "min_value": 650,
+    "max_value": 850,
+    "unit": "kcal",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "dinner",
+    "nutrient": "protein_g",
+    "min_value": 24,
+    "max_value": null,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "dinner",
+    "nutrient": "fat_g",
+    "min_value": 18,
+    "max_value": 35,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "dinner",
+    "nutrient": "carbs_g",
+    "min_value": 80,
+    "max_value": 120,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "dinner",
+    "nutrient": "fiber_g",
+    "min_value": 4,
+    "max_value": null,
+    "unit": "g",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "dinner",
+    "nutrient": "sodium_mg",
+    "min_value": null,
+    "max_value": 1100,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "dinner",
+    "nutrient": "calcium_mg",
+    "min_value": 200,
+    "max_value": null,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "dinner",
+    "nutrient": "iron_mg",
+    "min_value": 4,
+    "max_value": null,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  },
+  {
+    "meal_type": "dinner",
+    "nutrient": "vitamin_c_mg",
+    "min_value": 20,
+    "max_value": null,
+    "unit": "mg",
+    "source": "项目 fixture 近似标准（非临床、非监管）",
+    "version": "2026.12"
+  }
+]

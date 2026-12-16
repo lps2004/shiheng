@@ -644,3 +644,166 @@ button {
     grid-template-columns: 1fr;
   }
 }
+.topbar-nav {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+}
+
+.nav-tab {
+  border: none;
+  background: transparent;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+}
+
+.nav-tab.active {
+  background: var(--green);
+  color: #fbf9f1;
+}
+
+.canteen-layout {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.2rem 2rem;
+}
+
+.canteen-layout .panel {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem 1.2rem 1.2rem;
+}
+
+.canteen-layout .workspace-header {
+  padding: 0;
+  align-items: flex-start;
+}
+
+.canteen-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.canteen-history h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.canteen-history .history-list {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  display: grid;
+  gap: 0.45rem;
+}
+
+.canteen-history .history-item {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.canteen-stats {
+  padding: 0;
+}
+
+.canteen-tabs {
+  margin-top: 0.2rem;
+}
+
+.ghost-button.active-tab {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.canteen-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.6rem;
+}
+
+.cuisine-tag {
+  font-style: normal;
+  margin-left: 0.3rem;
+  padding: 0 0.28rem;
+  border-radius: 4px;
+  background: var(--paper-strong);
+  color: var(--muted);
+  font-size: 0.58rem;
+}
+
+.canteen-section {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.canteen-ok {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.82rem;
+}
+
+.canteen-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.canteen-table th,
+.canteen-table td {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.canteen-table th {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.issue.bad {
+  border-color: #e4b8b2;
+  background: var(--red-soft);
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .topbar-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-tab {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.74rem;
+  }
+
+  .canteen-layout {
+    padding: 0.75rem;
+  }
+
+  .canteen-layout .workspace-header {
+    flex-direction: column;
+  }
+}

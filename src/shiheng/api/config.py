@@ -20,6 +20,7 @@ def _env_bool(name: str, default: bool) -> bool:
 class Settings:
     database_url: str = "sqlite:///./shiheng.db"
     catalog_dir: Path = field(default_factory=default_fixture_dir)
+    canteen_dir: Path | None = None
     auto_create_tables: bool = True
     default_time_limit_s: float = 5.0
     solver_workers: int = 8
@@ -33,6 +34,11 @@ class Settings:
             database_url=os.getenv("SHIHENG_DATABASE_URL", "sqlite:///./shiheng.db"),
             catalog_dir=Path(
                 os.getenv("SHIHENG_CATALOG_DIR", str(default_fixture_dir()))
+            ),
+            canteen_dir=(
+                Path(os.environ["SHIHENG_CANTEEN_DIR"])
+                if os.getenv("SHIHENG_CANTEEN_DIR")
+                else None
             ),
             auto_create_tables=_env_bool("SHIHENG_AUTO_CREATE_TABLES", True),
             default_time_limit_s=float(os.getenv("SHIHENG_TIME_LIMIT_S", "5.0")),

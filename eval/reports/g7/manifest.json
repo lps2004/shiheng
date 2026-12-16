@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-16T11:11:36+0800",
+  "command": "python -m shiheng.evaluation.g7_eval",
+  "args": {
+    "runs": 10,
+    "time_limit": 60.0,
+    "boundary_time_limit": 5.0,
+    "workers": 8,
+    "seed": 20261216,
+    "out": "eval/reports/g7"
+  },
+  "baseline_fields": [
+    "run",
+    "status",
+    "solver_status",
+    "consistent",
+    "verifier_passed",
+    "violations",
+    "entries",
+    "unique_dishes",
+    "menu_days",
+    "nutrition_checks",
+    "nutrition_passed",
+    "nutrition_pass_rate",
+    "total_cost_cents",
+    "total_budget_cents",
+    "budget_utilization",
+    "packaging_items",
+    "waste_rate",
+    "solve_ms",
+    "total_ms"
+  ],
+  "boundary_fields": [
+    "scenario",
+    "status",
+    "solver_status",
+    "conflict_groups",
+    "violations",
+    "solve_ms",
+    "total_ms",
+    "menu_days",
+    "nutrition_checks",
+    "nutrition_passed",
+    "consistent",
+    "invariant_ok"
+  ],
+  "synthetic": true,
+  "notes": "canteen P0 report-only; no LLM; fixed synthetic fixtures"
+}

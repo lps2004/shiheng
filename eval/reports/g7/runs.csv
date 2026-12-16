@@ -1,0 +1,11 @@
+run,status,solver_status,consistent,verifier_passed,violations,entries,unique_dishes,menu_days,nutrition_checks,nutrition_passed,nutrition_pass_rate,total_cost_cents,total_budget_cents,budget_utilization,packaging_items,waste_rate,solve_ms,total_ms
+1,ok,optimal,True,True,,299,38,28,756,756,1.0,35051288,38000000,0.9224,19,0.0001,786,951
+2,ok,optimal,True,True,,295,39,28,756,756,1.0,34946240,38000000,0.9196,19,0.0001,719,879
+3,ok,optimal,True,True,,299,39,28,756,756,1.0,35343648,38000000,0.9301,19,0.0001,830,1058
+4,ok,optimal,True,True,,299,38,28,756,756,1.0,35233904,38000000,0.9272,19,0.0001,929,1097
+5,ok,optimal,True,True,,299,39,28,756,756,1.0,35383440,38000000,0.9311,19,0.0,779,970
+6,ok,optimal,True,True,,304,39,28,756,756,1.0,35393464,38000000,0.9314,19,0.0001,887,1075
+7,ok,optimal,True,True,,303,38,28,756,756,1.0,35019752,38000000,0.9216,19,0.0001,780,956
+8,ok,optimal,True,True,,300,37,28,756,756,1.0,34947504,38000000,0.9197,19,0.0001,826,1008
+9,ok,optimal,True,True,,301,37,28,756,756,1.0,35043832,38000000,0.9222,19,0.0001,839,1019
+10,ok,optimal,True,True,,296,39,28,756,756,1.0,35372384,38000000,0.9309,19,0.0001,808,992

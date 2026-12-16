@@ -1,0 +1,37 @@
+[
+  {
+    "meal_type": "breakfast",
+    "max_servings_per_hour": 2400,
+    "available_hours": 1.5,
+    "labor_count": 8,
+    "equipment": [
+      "wok",
+      "pot",
+      "steamer"
+    ]
+  },
+  {
+    "meal_type": "lunch",
+    "max_servings_per_hour": 2400,
+    "available_hours": 2.0,
+    "labor_count": 10,
+    "equipment": [
+      "wok",
+      "pot",
+      "oven",
+      "rice_cooker"
+    ]
+  },
+  {
+    "meal_type": "dinner",
+    "max_servings_per_hour": 2400,
+    "available_hours": 2.0,
+    "labor_count": 10,
+    "equipment": [
+      "wok",
+      "pot",
+      "oven",
+      "rice_cooker"
+    ]
+  }
+]

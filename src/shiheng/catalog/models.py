@@ -19,6 +19,7 @@ class Nutrients(BaseModel):
     protein_g: float = Field(ge=0)
     fat_g: float = Field(ge=0)
     carbs_g: float = Field(ge=0)
+    fiber_g: float = Field(default=0, ge=0)
     sodium_mg: float = Field(default=0, ge=0)
     calcium_mg: float = Field(default=0, ge=0)
     iron_mg: float = Field(default=0, ge=0)
@@ -30,6 +31,7 @@ class Nutrients(BaseModel):
             protein_g=per_100g(self.protein_g, grams),
             fat_g=per_100g(self.fat_g, grams),
             carbs_g=per_100g(self.carbs_g, grams),
+            fiber_g=per_100g(self.fiber_g, grams),
             sodium_mg=per_100g(self.sodium_mg, grams),
             calcium_mg=per_100g(self.calcium_mg, grams),
             iron_mg=per_100g(self.iron_mg, grams),
@@ -42,6 +44,7 @@ class Nutrients(BaseModel):
             protein_g=self.protein_g + other.protein_g,
             fat_g=self.fat_g + other.fat_g,
             carbs_g=self.carbs_g + other.carbs_g,
+            fiber_g=self.fiber_g + other.fiber_g,
             sodium_mg=self.sodium_mg + other.sodium_mg,
             calcium_mg=self.calcium_mg + other.calcium_mg,
             iron_mg=self.iron_mg + other.iron_mg,
@@ -54,6 +57,7 @@ class Nutrients(BaseModel):
             protein_g=self.protein_g * factor,
             fat_g=self.fat_g * factor,
             carbs_g=self.carbs_g * factor,
+            fiber_g=self.fiber_g * factor,
             sodium_mg=self.sodium_mg * factor,
             calcium_mg=self.calcium_mg * factor,
             iron_mg=self.iron_mg * factor,

@@ -1,0 +1,11 @@
+scenario,status,solver_status,conflict_groups,violations,solve_ms,total_ms,menu_days,nutrition_checks,nutrition_passed,consistent,invariant_ok
+budget_half,infeasible,infeasible,cost,HARD_CONSTRAINTS_INFEASIBLE,0,1850,0,0,0,False,True
+budget_tiny,infeasible,infeasible,cost,HARD_CONSTRAINTS_INFEASIBLE,0,1888,0,0,0,False,True
+total_budget_low,infeasible,infeasible,cost,HARD_CONSTRAINTS_INFEASIBLE,0,4453,0,0,0,False,True
+capacity_half_breakfast,ok,optimal,,,582,794,28,756,756,True,True
+lunch_capacity_low,infeasible,infeasible,capacity,HARD_CONSTRAINTS_INFEASIBLE,0,1956,0,0,0,False,True
+rep_one,infeasible,infeasible,repetition,HARD_CONSTRAINTS_INFEASIBLE,0,4195,0,0,0,False,True
+rep_two_tight,infeasible,infeasible,"cost,repetition",HARD_CONSTRAINTS_INFEASIBLE,0,4486,0,0,0,False,True
+streak_one,ok,optimal,,,790,986,28,756,756,True,True
+labor_low_breakfast,infeasible,infeasible,"nutrition,cost,labor",HARD_CONSTRAINTS_INFEASIBLE,0,4293,0,0,0,False,True
+dinner_labor_low,infeasible,infeasible,labor,HARD_CONSTRAINTS_INFEASIBLE,0,2033,0,0,0,False,True

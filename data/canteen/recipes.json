@@ -1,0 +1,2298 @@
+[
+  {
+    "id": "c_bf_rice_congee",
+    "name": "白米粥",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "rice",
+        "grams": 60
+      }
+    ],
+    "steps": [
+      "大米淘洗后加水，大火烧开转小火熬 30 分钟。",
+      "出锅前撒少许盐调味即可。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 35,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_bf_oat_congee",
+    "name": "燕麦粥",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "oats",
+        "grams": 50
+      }
+    ],
+    "steps": [
+      "燕麦加水煮沸，小火煮 15 分钟至稠。",
+      "分装保温，按份出品。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 20,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_bf_veg_egg_noodles",
+    "name": "蔬菜鸡蛋面",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "noodles",
+        "grams": 70
+      },
+      {
+        "food_id": "cabbage",
+        "grams": 60
+      },
+      {
+        "food_id": "egg",
+        "grams": 40
+      },
+      {
+        "food_id": "oil",
+        "grams": 3
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "面条下沸水煮 3 分钟，加入白菜丝。",
+      "淋入蛋液，加盐和油调味。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 15,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_bf_tomato_egg_noodles",
+    "name": "番茄鸡蛋面",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "noodles",
+        "grams": 70
+      },
+      {
+        "food_id": "tomato",
+        "grams": 100
+      },
+      {
+        "food_id": "egg",
+        "grams": 40
+      },
+      {
+        "food_id": "oil",
+        "grams": 3
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "番茄切块炒出汁，加水烧开。",
+      "下面条煮熟，淋蛋液调味。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 15,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_bf_boiled_egg",
+    "name": "水煮蛋",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "egg",
+        "grams": 60
+      }
+    ],
+    "steps": [
+      "鸡蛋冷水下锅，水开后煮 8 分钟。",
+      "过冷水后带壳分装。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 12,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_bf_milk",
+    "name": "热牛奶",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "milk",
+        "grams": 250
+      }
+    ],
+    "steps": [
+      "牛奶倒入锅中加热至 70℃。",
+      "按 250 g 分杯出品。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 3,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_bf_yogurt",
+    "name": "原味酸奶",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "yogurt",
+        "grams": 150
+      }
+    ],
+    "steps": [
+      "酸奶冷藏取出回温。",
+      "按 150 g 分杯出品。"
+    ],
+    "equipment": [],
+    "servings": 1,
+    "time_minutes": 2,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_bf_spinach_salad",
+    "name": "凉拌菠菜",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "spinach",
+        "grams": 150
+      },
+      {
+        "food_id": "oil",
+        "grams": 3
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "菠菜沸水焯 30 秒后过凉。",
+      "挤干切段，拌油和盐。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 8,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_bf_tomato_salad",
+    "name": "凉拌番茄",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "tomato",
+        "grams": 150
+      },
+      {
+        "food_id": "oil",
+        "grams": 2
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.2
+      }
+    ],
+    "steps": [
+      "番茄洗净切片。",
+      "淋油撒盐拌匀。"
+    ],
+    "equipment": [],
+    "servings": 1,
+    "time_minutes": 8,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_bf_steamed_sweet_potato",
+    "name": "蒸红薯",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "sweet_potato",
+        "grams": 200
+      }
+    ],
+    "steps": [
+      "红薯洗净切段。",
+      "上汽蒸 20 分钟至软。"
+    ],
+    "equipment": [
+      "steamer"
+    ],
+    "servings": 1,
+    "time_minutes": 25,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_bf_potato_carrot",
+    "name": "酸辣土豆丝",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "potato",
+        "grams": 120
+      },
+      {
+        "food_id": "carrot",
+        "grams": 40
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "土豆胡萝卜切丝冲水。",
+      "热锅下油快炒，加盐调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 12,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_bf_tomato_tofu_soup",
+    "name": "番茄豆腐汤",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "tomato",
+        "grams": 100
+      },
+      {
+        "food_id": "tofu",
+        "grams": 80
+      },
+      {
+        "food_id": "oil",
+        "grams": 2
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "番茄切块炒软，加水烧开。",
+      "下豆腐丁煮 5 分钟调味。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 12,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_bf_oat_milk_banana",
+    "name": "牛奶燕麦香蕉碗",
+    "cuisine": "western",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "oats",
+        "grams": 45
+      },
+      {
+        "food_id": "milk",
+        "grams": 200
+      },
+      {
+        "food_id": "banana",
+        "grams": 80
+      }
+    ],
+    "steps": [
+      "燕麦加牛奶煮 5 分钟。",
+      "香蕉切片铺面出品。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 8,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_bf_yogurt_apple_oats",
+    "name": "酸奶苹果燕麦杯",
+    "cuisine": "western",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "yogurt",
+        "grams": 150
+      },
+      {
+        "food_id": "apple",
+        "grams": 100
+      },
+      {
+        "food_id": "oats",
+        "grams": 25
+      }
+    ],
+    "steps": [
+      "燕麦片铺底，加入酸奶。",
+      "苹果切丁撒面。"
+    ],
+    "equipment": [],
+    "servings": 1,
+    "time_minutes": 5,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_bf_scrambled_egg_milk",
+    "name": "西式炒蛋配牛奶",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "egg",
+        "grams": 70
+      },
+      {
+        "food_id": "milk",
+        "grams": 150
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "鸡蛋加牛奶打散。",
+      "小火炒至半凝固，配牛奶出品。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 8,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_bf_milk_egg_custard",
+    "name": "牛奶炖蛋",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "egg",
+        "grams": 60
+      },
+      {
+        "food_id": "milk",
+        "grams": 200
+      }
+    ],
+    "steps": [
+      "鸡蛋打散加牛奶搅匀。",
+      "过筛后蒸 10 分钟。"
+    ],
+    "equipment": [
+      "steamer"
+    ],
+    "servings": 1,
+    "time_minutes": 15,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_bf_egg_veg_salad",
+    "name": "水煮蛋蔬菜沙拉",
+    "cuisine": "western",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "egg",
+        "grams": 60
+      },
+      {
+        "food_id": "spinach",
+        "grams": 100
+      },
+      {
+        "food_id": "tomato",
+        "grams": 100
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "鸡蛋煮熟切块，菠菜焯水。",
+      "与番茄拌匀，淋油撒盐。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 10,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_bf_oat_milk_porridge",
+    "name": "燕麦牛奶粥",
+    "cuisine": "western",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "oats",
+        "grams": 60
+      },
+      {
+        "food_id": "milk",
+        "grams": 200
+      }
+    ],
+    "steps": [
+      "燕麦加牛奶小火煮 8 分钟。",
+      "分碗出品。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 10,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_ld_steamed_rice",
+    "name": "米饭",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "rice",
+        "grams": 100
+      }
+    ],
+    "steps": [
+      "大米淘洗后按 1:1.2 加水。",
+      "电饭煲蒸熟后保温分餐。"
+    ],
+    "equipment": [
+      "rice_cooker"
+    ],
+    "servings": 1,
+    "time_minutes": 40,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_ld_veg_rice",
+    "name": "杂蔬焖饭",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "rice",
+        "grams": 80
+      },
+      {
+        "food_id": "potato",
+        "grams": 50
+      },
+      {
+        "food_id": "carrot",
+        "grams": 40
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "土豆胡萝卜切丁炒香。",
+      "与米同入电饭煲焖熟。"
+    ],
+    "equipment": [
+      "rice_cooker"
+    ],
+    "servings": 1,
+    "time_minutes": 40,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_ld_egg_fried_rice",
+    "name": "鸡蛋炒饭",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "rice",
+        "grams": 85
+      },
+      {
+        "food_id": "egg",
+        "grams": 45
+      },
+      {
+        "food_id": "oil",
+        "grams": 6
+      },
+      {
+        "food_id": "carrot",
+        "grams": 30
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "冷饭打散，鸡蛋炒散。",
+      "下胡萝卜丁和饭同炒调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 18,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_ld_tomato_egg_noodles",
+    "name": "番茄鸡蛋面",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "noodles",
+        "grams": 90
+      },
+      {
+        "food_id": "tomato",
+        "grams": 100
+      },
+      {
+        "food_id": "egg",
+        "grams": 45
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "番茄炒出汁加水烧开。",
+      "下面条煮 3 分钟，淋蛋液。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 15,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_ld_veg_noodles",
+    "name": "蔬菜汤面",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "noodles",
+        "grams": 90
+      },
+      {
+        "food_id": "cabbage",
+        "grams": 80
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 3
+      }
+    ],
+    "steps": [
+      "面条煮 3 分钟。",
+      "加白菜和生抽调味。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 15,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_ld_potato_rice",
+    "name": "土豆焖饭",
+    "cuisine": "chinese",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "rice",
+        "grams": 80
+      },
+      {
+        "food_id": "potato",
+        "grams": 80
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "土豆切块炒至微黄。",
+      "与米同入电饭煲焖熟。"
+    ],
+    "equipment": [
+      "rice_cooker"
+    ],
+    "servings": 1,
+    "time_minutes": 40,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_ld_tomato_egg",
+    "name": "番茄炒蛋",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "tomato",
+        "grams": 150
+      },
+      {
+        "food_id": "egg",
+        "grams": 90
+      },
+      {
+        "food_id": "oil",
+        "grams": 6
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "鸡蛋炒至凝固盛出。",
+      "番茄炒软后回锅，加盐调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 12,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_chicken_broccoli",
+    "name": "西兰花鸡胸",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "chicken_breast",
+        "grams": 110
+      },
+      {
+        "food_id": "broccoli",
+        "grams": 100
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 4
+      }
+    ],
+    "steps": [
+      "鸡胸切片上浆，西兰花焯水。",
+      "热锅滑炒鸡肉，合入西兰花调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 18,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_chicken_mushroom",
+    "name": "香菇鸡肉",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "chicken_breast",
+        "grams": 110
+      },
+      {
+        "food_id": "mushroom",
+        "grams": 70
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 4
+      }
+    ],
+    "steps": [
+      "鸡胸切片，香菇泡发切片。",
+      "同炒至熟，生抽调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 18,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_pork_cabbage",
+    "name": "白菜炒肉片",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "pork_loin",
+        "grams": 100
+      },
+      {
+        "food_id": "cabbage",
+        "grams": 120
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 4
+      }
+    ],
+    "steps": [
+      "里脊切片腌制，白菜切片。",
+      "先炒肉片再下白菜，生抽调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 16,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_beef_tomato",
+    "name": "番茄牛肉",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "beef",
+        "grams": 90
+      },
+      {
+        "food_id": "tomato",
+        "grams": 130
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 4
+      }
+    ],
+    "steps": [
+      "牛肉切片滑油盛出。",
+      "番茄炒汁后回锅牛肉，调味收汁。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 20,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_shrimp_egg",
+    "name": "虾仁炒蛋",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "shrimp",
+        "grams": 80
+      },
+      {
+        "food_id": "egg",
+        "grams": 70
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "虾仁焯烫，鸡蛋打散。",
+      "热锅下蛋液和虾仁炒至凝固。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 12,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_salmon_tofu",
+    "name": "三文鱼烧豆腐",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "salmon",
+        "grams": 80
+      },
+      {
+        "food_id": "tofu",
+        "grams": 120
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 4
+      }
+    ],
+    "steps": [
+      "三文鱼切块煎至变色。",
+      "下豆腐和生抽小火焖 5 分钟。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 18,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_tofu_mushroom",
+    "name": "香菇烧豆腐",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "tofu",
+        "grams": 130
+      },
+      {
+        "food_id": "mushroom",
+        "grams": 60
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 5
+      }
+    ],
+    "steps": [
+      "豆腐切块煎至两面微黄。",
+      "下香菇和生抽焖入味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 15,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_tofu_broccoli",
+    "name": "西兰花烧豆腐",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "tofu",
+        "grams": 130
+      },
+      {
+        "food_id": "broccoli",
+        "grams": 100
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 4
+      }
+    ],
+    "steps": [
+      "豆腐煎黄，西兰花焯水。",
+      "合炒加生抽调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 14,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_spinach_egg",
+    "name": "菠菜炒蛋",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "spinach",
+        "grams": 130
+      },
+      {
+        "food_id": "egg",
+        "grams": 70
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "菠菜焯水挤干切段。",
+      "鸡蛋炒散后合入菠菜调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 10,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_beef_potato",
+    "name": "土豆炖牛肉",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "beef",
+        "grams": 80
+      },
+      {
+        "food_id": "potato",
+        "grams": 130
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 5
+      }
+    ],
+    "steps": [
+      "牛肉切块焯水，土豆切块。",
+      "同炖 25 分钟至软烂调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 30,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_mapo_tofu",
+    "name": "麻婆豆腐",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "tofu",
+        "grams": 140
+      },
+      {
+        "food_id": "pork_loin",
+        "grams": 30
+      },
+      {
+        "food_id": "oil",
+        "grams": 6
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 6
+      }
+    ],
+    "steps": [
+      "肉末炒香，下豆腐块轻推。",
+      "加生抽和水淀粉勾芡。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 15,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_shrimp_tofu",
+    "name": "虾仁豆腐",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "shrimp",
+        "grams": 70
+      },
+      {
+        "food_id": "tofu",
+        "grams": 120
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "虾仁焯水，豆腐切丁焯烫。",
+      "合炒加盐和水淀粉勾芡。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 14,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_braised_chicken_potato",
+    "name": "红烧鸡块土豆",
+    "cuisine": "chinese",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "chicken_breast",
+        "grams": 100
+      },
+      {
+        "food_id": "potato",
+        "grams": 100
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "soy_sauce",
+        "grams": 5
+      }
+    ],
+    "steps": [
+      "鸡块焯水，土豆切滚刀块。",
+      "下锅红烧 15 分钟收汁。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 22,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_broccoli",
+    "name": "清炒西兰花",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "broccoli",
+        "grams": 150
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "西兰花切小朵焯水。",
+      "热锅快炒，加盐调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 8,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_spinach",
+    "name": "蒜蓉菠菜",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "spinach",
+        "grams": 150
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "菠菜洗净焯水。",
+      "热锅快炒调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 8,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_cabbage",
+    "name": "清炒白菜",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "cabbage",
+        "grams": 160
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "白菜切段。",
+      "热锅快炒至断生，加盐。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 8,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_carrot_cabbage",
+    "name": "胡萝卜炒白菜",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "carrot",
+        "grams": 60
+      },
+      {
+        "food_id": "cabbage",
+        "grams": 120
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "胡萝卜切片，白菜切段。",
+      "先后下锅快炒调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 9,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_mushroom_cabbage",
+    "name": "香菇白菜",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "mushroom",
+        "grams": 60
+      },
+      {
+        "food_id": "cabbage",
+        "grams": 130
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "香菇切片，白菜切段。",
+      "同炒至熟，加盐。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 9,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_tomato_tofu_soup",
+    "name": "番茄豆腐汤",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "tomato",
+        "grams": 100
+      },
+      {
+        "food_id": "tofu",
+        "grams": 80
+      },
+      {
+        "food_id": "oil",
+        "grams": 2
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "番茄炒软加水烧开。",
+      "下豆腐丁煮 5 分钟。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 10,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_spinach_tofu_soup",
+    "name": "菠菜豆腐汤",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "spinach",
+        "grams": 90
+      },
+      {
+        "food_id": "tofu",
+        "grams": 80
+      },
+      {
+        "food_id": "oil",
+        "grams": 2
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "水烧开下豆腐丁。",
+      "下菠菜煮 1 分钟调味。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 10,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_potato_sour",
+    "name": "酸辣土豆丝",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "potato",
+        "grams": 140
+      },
+      {
+        "food_id": "carrot",
+        "grams": 20
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "土豆胡萝卜切丝冲水。",
+      "大火快炒，加盐调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 10,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_broccoli_carrot",
+    "name": "西兰花胡萝卜",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "broccoli",
+        "grams": 100
+      },
+      {
+        "food_id": "carrot",
+        "grams": 70
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "西兰花焯水，胡萝卜切片。",
+      "快炒加盐调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 9,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_spinach_salad",
+    "name": "凉拌菠菜",
+    "cuisine": "chinese",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "spinach",
+        "grams": 140
+      },
+      {
+        "food_id": "oil",
+        "grams": 3
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "菠菜焯水过凉挤干。",
+      "切段拌油盐。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 8,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "chinese"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_salmon_sweet_potato",
+    "name": "烤三文鱼配红薯",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "salmon",
+        "grams": 110
+      },
+      {
+        "food_id": "sweet_potato",
+        "grams": 160
+      },
+      {
+        "food_id": "oil",
+        "grams": 3
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "红薯切块拌油，200℃ 烤 20 分钟。",
+      "三文鱼调味，烤最后 12 分钟。"
+    ],
+    "equipment": [
+      "oven"
+    ],
+    "servings": 1,
+    "time_minutes": 30,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_chicken_potato_western",
+    "name": "黑椒鸡胸配土豆",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "chicken_breast",
+        "grams": 120
+      },
+      {
+        "food_id": "potato",
+        "grams": 150
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "土豆切角烤 20 分钟。",
+      "鸡胸调味同烤 15 分钟。"
+    ],
+    "equipment": [
+      "oven"
+    ],
+    "servings": 1,
+    "time_minutes": 28,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_chicken_salad",
+    "name": "鸡胸蔬菜沙拉",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "chicken_breast",
+        "grams": 100
+      },
+      {
+        "food_id": "cabbage",
+        "grams": 80
+      },
+      {
+        "food_id": "tomato",
+        "grams": 80
+      },
+      {
+        "food_id": "carrot",
+        "grams": 40
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "鸡胸煮熟撕条，蔬菜切丝。",
+      "拌匀淋油撒盐。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 12,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_beef_tomato_noodles",
+    "name": "番茄牛肉意面",
+    "cuisine": "western",
+    "slot": "staple",
+    "ingredients": [
+      {
+        "food_id": "noodles",
+        "grams": 85
+      },
+      {
+        "food_id": "beef",
+        "grams": 80
+      },
+      {
+        "food_id": "tomato",
+        "grams": 120
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "面条煮至八分熟。",
+      "牛肉番茄炒酱，拌面出锅。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 20,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "staple"
+    ]
+  },
+  {
+    "id": "c_ld_cream_mushroom_chicken",
+    "name": "奶油蘑菇鸡",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "chicken_breast",
+        "grams": 110
+      },
+      {
+        "food_id": "mushroom",
+        "grams": 80
+      },
+      {
+        "food_id": "milk",
+        "grams": 60
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "鸡胸煎至变色，蘑菇炒软。",
+      "加牛奶小火收汁调味。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 18,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_roast_chicken_broccoli",
+    "name": "烤鸡胸西兰花",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "chicken_breast",
+        "grams": 120
+      },
+      {
+        "food_id": "broccoli",
+        "grams": 130
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "鸡胸调味，西兰花拌油。",
+      "200℃ 烤 18 分钟。"
+    ],
+    "equipment": [
+      "oven"
+    ],
+    "servings": 1,
+    "time_minutes": 22,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_beef_mashed_potato",
+    "name": "牛肉土豆泥",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "beef",
+        "grams": 90
+      },
+      {
+        "food_id": "potato",
+        "grams": 160
+      },
+      {
+        "food_id": "milk",
+        "grams": 40
+      },
+      {
+        "food_id": "oil",
+        "grams": 4
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "土豆煮软压泥，加牛奶拌匀。",
+      "牛肉煎熟切片，配土豆泥。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 25,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_mashed_potato",
+    "name": "土豆泥",
+    "cuisine": "western",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "potato",
+        "grams": 180
+      },
+      {
+        "food_id": "milk",
+        "grams": 50
+      },
+      {
+        "food_id": "oil",
+        "grams": 3
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "土豆煮软压泥。",
+      "加牛奶和油拌匀调味。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 15,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_garden_salad",
+    "name": "田园蔬菜沙拉",
+    "cuisine": "western",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "cabbage",
+        "grams": 90
+      },
+      {
+        "food_id": "tomato",
+        "grams": 90
+      },
+      {
+        "food_id": "carrot",
+        "grams": 50
+      },
+      {
+        "food_id": "oil",
+        "grams": 5
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "蔬菜洗净切丝切片。",
+      "拌匀淋油撒盐。"
+    ],
+    "equipment": [],
+    "servings": 1,
+    "time_minutes": 8,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_pan_salmon",
+    "name": "香煎三文鱼",
+    "cuisine": "western",
+    "slot": "main",
+    "ingredients": [
+      {
+        "food_id": "salmon",
+        "grams": 110
+      },
+      {
+        "food_id": "oil",
+        "grams": 3
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "三文鱼两面煎至金黄。",
+      "撒盐调味出品。"
+    ],
+    "equipment": [
+      "wok"
+    ],
+    "servings": 1,
+    "time_minutes": 12,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "main"
+    ]
+  },
+  {
+    "id": "c_ld_baked_sweet_potato",
+    "name": "烤红薯",
+    "cuisine": "western",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "sweet_potato",
+        "grams": 200
+      },
+      {
+        "food_id": "oil",
+        "grams": 2
+      }
+    ],
+    "steps": [
+      "红薯切块拌油。",
+      "200℃ 烤 20 分钟。"
+    ],
+    "equipment": [
+      "oven"
+    ],
+    "servings": 1,
+    "time_minutes": 25,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "side"
+    ]
+  },
+  {
+    "id": "c_ld_cream_broccoli_soup",
+    "name": "奶油西兰花浓汤",
+    "cuisine": "western",
+    "slot": "side",
+    "ingredients": [
+      {
+        "food_id": "broccoli",
+        "grams": 150
+      },
+      {
+        "food_id": "milk",
+        "grams": 120
+      },
+      {
+        "food_id": "oil",
+        "grams": 3
+      },
+      {
+        "food_id": "salt",
+        "grams": 0.3
+      }
+    ],
+    "steps": [
+      "西兰花煮软打碎。",
+      "加牛奶煮开调味。"
+    ],
+    "equipment": [
+      "pot"
+    ],
+    "servings": 1,
+    "time_minutes": 15,
+    "cooking_yield": 0.9,
+    "diet_tags": [
+      "western"
+    ],
+    "tags": [
+      "side"
+    ]
+  }
+]

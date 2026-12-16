@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, Integer, String
+from sqlalchemy import JSON, DateTime, Float, Integer, String
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -45,6 +45,21 @@ class AIRunRow(Base):
     source: Mapped[str] = mapped_column(String(16))
     fallback_reason: Mapped[str | None] = mapped_column(String(256), nullable=True)
     output: Mapped[dict[str, Any]] = mapped_column(
+        JSON().with_variant(JSONB, "postgresql")
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+class CanteenReportRow(Base):
+    __tablename__ = "canteen_reports"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    canteen_id: Mapped[str] = mapped_column(String(64), index=True)
+    status: Mapped[str] = mapped_column(String(16))
+    total_cost_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    total_budget_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    budget_utilization: Mapped[float | None] = mapped_column(Float, nullable=True)
+    nutrition_pass_rate: Mapped[float | None] = mapped_column(Float, nullable=True)
+    payload: Mapped[dict[str, Any]] = mapped_column(
         JSON().with_variant(JSONB, "postgresql")
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)

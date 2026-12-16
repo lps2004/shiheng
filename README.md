@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1–G6）
+# 食衡 · shiheng（G1–G7）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测均已完成；B 食堂 28 天报告未开始。**
-代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`，G3 提交 `bbbbc1a`，G4 提交见最新记录，G5 提交 `1c60fe1`，G6 提交 `ac7a341`。
+当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告（CP-SAT + 独立校验器 + 异步任务 + 冲突诊断 + 前端只读页）均已完成。**
+代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`，G3 提交 `bbbbc1a`，G4 提交见最新记录，G5 提交 `1c60fe1`，G6 提交 `ac7a341`，G7 见最新记录。
 
 ---
 
@@ -25,6 +25,7 @@
 - AI 失败兜底：LLM 不可用/非法 JSON/数字不落地时返回规则兜底或模板解释，不返回违规计划；改进提议不可行时保留原计划。
 - G5：React 19 + TS + Vite 前端；家庭选择、7 天餐表、采购清单、AI 评审/解释/改进、版本历史、AI 运行轨迹；Nginx 生产容器反代 `/api`。
 - G6：200 个固定 seed 合成家庭 ×3 轮 = 600 次；常规集 97.78%、边界集 55.33%、整体 87.17%；过敏原违规 0、预算内 100%；成功计划 P50 5.9s / P95 6.7s / P99 7.0s。
+- G7：食堂 B（800 人 × 28 天 × 3 餐 × 60 菜品）只读报告：CP-SAT 硬约束求解 → 独立 Verifier 复算 → 6 条一致性检查 → 报告持久化；`POST /api/v1/canteens/{id}/reports` 异步任务（202）+ 取消/重试；不可行时输出单约束放宽冲突诊断、不返回菜单；前端「食堂 · 28 天报告」只读页。
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -138,14 +139,30 @@ docker compose up -d --build web
 - 关键修复：`NUTRIENT_SCALE=100`；`GRAM_SCALE=10` + 不设全局采购缓冲；Solver 与 Verifier 统一按 0.1g 网格复算，解决 `GROCERY_PURCHASE_SHORT` 边界差。
 - 证据：`eval/reports/g6/summary.json`、`metrics.csv`、`manifest.json`；归因：`eval/reports/g6-attribution/`；记录：`docs/g6/G6-完成记录.md`、`docs/g6/G6-失败归因.md`。
 
+### G7：食堂 B 28 天只读报告（合成 fixture）
+
+| 指标 | 数值 |
+|---|---|
+| 基准成功 | 10/10（`ok`） |
+| Verifier 违规 / 报告一致性 | 0 / 10/10 |
+| 端到端 P50 / P95 / P99 | 1000.0 / 1087.1 / 1095.0 ms |
+| 求解段 P50 / P95 | 817.0 / 910.1 ms |
+| 平均总成本 / 预算使用率 | ¥351,735.46 / 92.56% |
+| 营养通过率 | 756/756 = 100% |
+| 边界扰动（10 个） | 2 ok（capacity_half_breakfast、streak_one）/ 8 infeasible（均给出冲突组）/ 0 unknown / 0 违规菜单 |
+
+- 数据：`data/canteen/`（canteen-800，800 人、28 天、60 菜品、27 条营养标准、3 餐产能、25 供应商），`synthetic=true`、`data_version=canteen-fixture-2026.12`；**合成数据，不是真实食堂**。
+- 无解场景：`budget_half/total_budget_low/budget_tiny`→cost；`lunch_capacity_low`→capacity；`rep_one`→repetition；`rep_two_tight`→cost,repetition；`labor_low_breakfast`→nutrition,cost,labor；`dinner_labor_low`→labor。
+- 证据：`eval/reports/g7/summary.json`、`runs.csv`、`boundaries.csv`、`manifest.json`；记录：`../docs/g7/G7-完成记录.md`。
+- 复现：`.\.venv\Scripts\python.exe -m shiheng.evaluation.g7_eval --runs 10 --out eval/reports/g7`。
+
 ### 质量门禁
 
-- 测试：41 passed；前端 3 个测试文件 / 7 个用例通过。
-- 覆盖率：总 90%；nutrition 100%、verifier 87%、solver 94%、plan_repository 100%。
+- 测试：52 passed（后端）+ 前端 4 个测试文件 / 8 个用例通过。
 - Ruff：all checks passed。
-- mypy：52 source files，no issues。
-- 数据：`data/fixtures/manifest.json`（synthetic，status=draft）。
-- 部署：`docker compose ps` 三个容器；Postgres 表 `plans`、`ai_runs`、`alembic_version` 已创建；`shiheng-web-1` 在 5174 提供生产页面。
+- mypy：63 source files，no issues。
+- 前端构建：`npm run build` 成功。
+- 部署：本轮未重建 Docker 容器（G3/G5 容器配置保留，Alembic 0003 需要在容器内执行）。
 
 > G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；G4 已在 G6 精度改动后重跑（2026-12-16），数字与当前代码一致。简历数字必须注明模型（qwen2.5:7b 本地）、缓存路径与重跑日期。
 
@@ -162,13 +179,15 @@ shiheng/
     application/   # 用例层 + PlanRepository 端口
     infrastructure/# SQLAlchemy 模型/DB/仓库适配器
     api/           # FastAPI 组合根/路由/错误映射
+    canteen/       # G7 食堂目录、CP-SAT 28 天求解器、独立校验器、报告构建
     ai/            # 契约/端口/Ollama/Fake/prompts/PlanInsightService
-    evaluation/    # G1/G2 smoke、G4 正式评测、G6 200 家庭生成器/评测
-  alembic/         # 0001 plans、0002 ai_runs 迁移
+    evaluation/    # G1/G2 smoke、G4/G6/G7 评测
+  alembic/         # 0001 plans、0002 ai_runs、0003 canteen_reports 迁移
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
-  tests/           # 41 个后端测试（含 API/AI/G6 生成器与归因测试）
+  data/canteen/    # G7 食堂 800 人 fixture（60 菜品/27 标准/产能/25 供应商）
+  tests/           # 52 个后端测试（含 API/AI/G6/G7）
   web/             # React 19 + TS + Vite 前端、Vitest、Nginx Dockerfile
-  eval/reports/    # G1/G2/G4/G6 CSV/JSON
+  eval/reports/    # G1/G2/G4/G6/G7 CSV/JSON
 ```
 
 ## 5. 关键约束
@@ -187,15 +206,16 @@ shiheng/
 - 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
 - 正式 AI 评测集/P95/token 成本已完成 G4-2（21 计划 ×3）；200 家庭全量尚未开始。
 - RAG 解释、意图理解、Guardrails、偏好学习等 P1 AI 能力。
-- B 食堂 28 天报告、200 家庭正式评测；认证/多租户。
+- B 食堂 28 天报告（P0 只读）已完成于 G7；发布/锁定/克隆、完整后台属 P1，不做。
+- 认证/多租户。
 
 ## 7. 下一步
 
-1. G6：200 家庭 ×3 正式评测、并发/冷启动、P95/P99。
-2. B 食堂 28 天报告与一致性校验。
-3. RAG（BGE-M3 + pgvector）、意图理解、Guardrails、偏好学习等 P1 AI 能力。
-4. 前端桌面 1280 截图验收与可访问性检查。
-5. 先保持确定性内核，LLM 不允许绕过 Verifier；简历数字必须注明口径。
+1. 扩展 200 家庭评测的覆盖率（例如扩菜谱池或分阶段求解/热启动），不靠放宽约束刷数字。
+2. RAG（BGE-M3 + pgvector）、意图理解、Guardrails、偏好学习等 P1 AI 能力。
+3. 前端桌面 1280 截图验收与可访问性检查。
+4. 明确标记：G4/G6 数字必须注明口径；B 食堂只写报告生成/一致性，不写降本。
+5. 保持确定性内核，LLM 不允许绕过 Verifier。
 
 ## 8. 相关文档
 
@@ -209,4 +229,6 @@ shiheng/
 - G3 完成记录：`../docs/g3/G3-完成记录.md`
 - G4 完成记录：`../docs/g4/G4-完成记录.md`
 - G5 完成记录：`../docs/g5/G5-完成记录.md`
+- G6 完成记录：`../docs/g6/G6-完成记录.md`
+- G7 完成记录：`../docs/g7/G7-完成记录.md`
 - ADR：`../docs/adr/`

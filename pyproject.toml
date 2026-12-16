@@ -71,5 +71,5 @@ module = ["ortools.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
-module = ["shiheng.planning.solver"]
+module = ["shiheng.planning.solver", "shiheng.canteen.solver"]
 disable_error_code = ["attr-defined"]

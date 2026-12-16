@@ -1,0 +1,127 @@
+[
+  {
+    "food_id": "rice",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "noodles",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "oats",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "potato",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "sweet_potato",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "tofu",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "egg",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "chicken_breast",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "pork_loin",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "beef",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "shrimp",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "salmon",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "broccoli",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "spinach",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "tomato",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "carrot",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "mushroom",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "cabbage",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "apple",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "banana",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "milk",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "yogurt",
+    "supplier": "fixture-fresh",
+    "lead_time_days": 1
+  },
+  {
+    "food_id": "oil",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "soy_sauce",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  },
+  {
+    "food_id": "salt",
+    "supplier": "fixture-dry",
+    "lead_time_days": 3
+  }
+]

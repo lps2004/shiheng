@@ -1,0 +1,51 @@
+{
+  "id": "canteen-800",
+  "name": "示例企业食堂（合成 800 人）",
+  "diner_count": 800,
+  "region": "CN",
+  "currency": "CNY",
+  "days": 28,
+  "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "budget_per_meal_cny": {
+    "breakfast": "5.00",
+    "lunch": "7.00",
+    "dinner": "5.50"
+  },
+  "total_budget_cny": "380000.00",
+  "max_dish_per_week": 3,
+  "max_cuisine_streak_days": 3,
+  "max_lead_time_days": 3,
+  "meal_rules": {
+    "breakfast": {
+      "min_dishes": 3,
+      "max_dishes": 4,
+      "required_slots": {
+        "staple": 1
+      }
+    },
+    "lunch": {
+      "min_dishes": 4,
+      "max_dishes": 5,
+      "required_slots": {
+        "main": 1,
+        "side": 1,
+        "staple": 1
+      }
+    },
+    "dinner": {
+      "min_dishes": 3,
+      "max_dishes": 4,
+      "required_slots": {
+        "main": 1,
+        "side": 1,
+        "staple": 1
+      }
+    }
+  },
+  "synthetic": true,
+  "data_version": "canteen-fixture-2026.12"
+}

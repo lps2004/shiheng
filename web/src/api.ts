@@ -1,5 +1,10 @@
 import type {
   AIRun,
+  CanteenDetail,
+  CanteenReport,
+  CanteenReportSummary,
+  CanteenSummary,
+  CanteenTaskView,
   CritiqueResult,
   ExplanationResult,
   HouseholdDetail,
@@ -52,4 +57,17 @@ export const api = {
       body: JSON.stringify({ time_limit_s: timeLimitS }),
     }),
   aiRuns: (planId: string) => request<AIRun[]>(`/plans/${planId}/ai-runs`),
+  canteens: () => request<CanteenSummary[]>("/canteens"),
+  canteen: (id: string) => request<CanteenDetail>(`/canteens/${id}`),
+  canteenReports: (canteenId: string) =>
+    request<CanteenReportSummary[]>(`/canteens/${canteenId}/reports`),
+  startCanteenReport: (canteenId: string) =>
+    request<CanteenTaskView>(`/canteens/${canteenId}/reports`, { method: "POST" }),
+  canteenTask: (taskId: string) => request<CanteenTaskView>(`/canteen-tasks/${taskId}`),
+  cancelCanteenTask: (taskId: string) =>
+    request<CanteenTaskView>(`/canteen-tasks/${taskId}/cancel`, { method: "POST" }),
+  retryCanteenTask: (taskId: string) =>
+    request<CanteenTaskView>(`/canteen-tasks/${taskId}/retry`, { method: "POST" }),
+  canteenReport: (reportId: string) =>
+    request<CanteenReport>(`/canteen-reports/${reportId}`),
 };

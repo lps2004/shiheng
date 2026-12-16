@@ -69,6 +69,19 @@ class VerificationFailedError(DomainError):
         self.violations: tuple[Violation, ...] = tuple(violations)
 
 
+class CanteenVerificationFailedError(DomainError):
+    """Raised when a canteen menu/report fails independent verification."""
+
+    code = "CANTEEN_VERIFICATION_FAILED"
+
+    def __init__(self, violations: list[object]) -> None:
+        super().__init__(
+            "canteen report failed independent verification",
+            details={"violations": [v.model_dump(mode="json") for v in violations]},  # type: ignore[attr-defined]
+        )
+        self.violations = tuple(violations)
+
+
 class AIUnavailableError(DomainError):
     """Raised when the configured LLM endpoint cannot be reached."""
 

@@ -1,0 +1,644 @@
+[
+  {
+    "id": "c_bf_rice_congee",
+    "name": "白米粥",
+    "recipe_id": "c_bf_rice_congee",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 300,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_oat_congee",
+    "name": "燕麦粥",
+    "recipe_id": "c_bf_oat_congee",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 250,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_veg_egg_noodles",
+    "name": "蔬菜鸡蛋面",
+    "recipe_id": "c_bf_veg_egg_noodles",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_tomato_egg_noodles",
+    "name": "番茄鸡蛋面",
+    "recipe_id": "c_bf_tomato_egg_noodles",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_boiled_egg",
+    "name": "水煮蛋",
+    "recipe_id": "c_bf_boiled_egg",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 400,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_milk",
+    "name": "热牛奶",
+    "recipe_id": "c_bf_milk",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 400,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_yogurt",
+    "name": "原味酸奶",
+    "recipe_id": "c_bf_yogurt",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 400,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_spinach_salad",
+    "name": "凉拌菠菜",
+    "recipe_id": "c_bf_spinach_salad",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_tomato_salad",
+    "name": "凉拌番茄",
+    "recipe_id": "c_bf_tomato_salad",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_steamed_sweet_potato",
+    "name": "蒸红薯",
+    "recipe_id": "c_bf_steamed_sweet_potato",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_potato_carrot",
+    "name": "酸辣土豆丝",
+    "recipe_id": "c_bf_potato_carrot",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_tomato_tofu_soup",
+    "name": "番茄豆腐汤",
+    "recipe_id": "c_bf_tomato_tofu_soup",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_oat_milk_banana",
+    "name": "牛奶燕麦香蕉碗",
+    "recipe_id": "c_bf_oat_milk_banana",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_yogurt_apple_oats",
+    "name": "酸奶苹果燕麦杯",
+    "recipe_id": "c_bf_yogurt_apple_oats",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_scrambled_egg_milk",
+    "name": "西式炒蛋配牛奶",
+    "recipe_id": "c_bf_scrambled_egg_milk",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_milk_egg_custard",
+    "name": "牛奶炖蛋",
+    "recipe_id": "c_bf_milk_egg_custard",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_egg_veg_salad",
+    "name": "水煮蛋蔬菜沙拉",
+    "recipe_id": "c_bf_egg_veg_salad",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_bf_oat_milk_porridge",
+    "name": "燕麦牛奶粥",
+    "recipe_id": "c_bf_oat_milk_porridge",
+    "meal_types": [
+      "breakfast"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_steamed_rice",
+    "name": "米饭",
+    "recipe_id": "c_ld_steamed_rice",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_veg_rice",
+    "name": "杂蔬焖饭",
+    "recipe_id": "c_ld_veg_rice",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_egg_fried_rice",
+    "name": "鸡蛋炒饭",
+    "recipe_id": "c_ld_egg_fried_rice",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_tomato_egg_noodles",
+    "name": "番茄鸡蛋面",
+    "recipe_id": "c_ld_tomato_egg_noodles",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_veg_noodles",
+    "name": "蔬菜汤面",
+    "recipe_id": "c_ld_veg_noodles",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_potato_rice",
+    "name": "土豆焖饭",
+    "recipe_id": "c_ld_potato_rice",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_tomato_egg",
+    "name": "番茄炒蛋",
+    "recipe_id": "c_ld_tomato_egg",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_chicken_broccoli",
+    "name": "西兰花鸡胸",
+    "recipe_id": "c_ld_chicken_broccoli",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_chicken_mushroom",
+    "name": "香菇鸡肉",
+    "recipe_id": "c_ld_chicken_mushroom",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_pork_cabbage",
+    "name": "白菜炒肉片",
+    "recipe_id": "c_ld_pork_cabbage",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_beef_tomato",
+    "name": "番茄牛肉",
+    "recipe_id": "c_ld_beef_tomato",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 100,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_shrimp_egg",
+    "name": "虾仁炒蛋",
+    "recipe_id": "c_ld_shrimp_egg",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_salmon_tofu",
+    "name": "三文鱼烧豆腐",
+    "recipe_id": "c_ld_salmon_tofu",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 100,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_tofu_mushroom",
+    "name": "香菇烧豆腐",
+    "recipe_id": "c_ld_tofu_mushroom",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_tofu_broccoli",
+    "name": "西兰花烧豆腐",
+    "recipe_id": "c_ld_tofu_broccoli",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_spinach_egg",
+    "name": "菠菜炒蛋",
+    "recipe_id": "c_ld_spinach_egg",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_beef_potato",
+    "name": "土豆炖牛肉",
+    "recipe_id": "c_ld_beef_potato",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 100,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_mapo_tofu",
+    "name": "麻婆豆腐",
+    "recipe_id": "c_ld_mapo_tofu",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_shrimp_tofu",
+    "name": "虾仁豆腐",
+    "recipe_id": "c_ld_shrimp_tofu",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_braised_chicken_potato",
+    "name": "红烧鸡块土豆",
+    "recipe_id": "c_ld_braised_chicken_potato",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_broccoli",
+    "name": "清炒西兰花",
+    "recipe_id": "c_ld_broccoli",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_spinach",
+    "name": "蒜蓉菠菜",
+    "recipe_id": "c_ld_spinach",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_cabbage",
+    "name": "清炒白菜",
+    "recipe_id": "c_ld_cabbage",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_carrot_cabbage",
+    "name": "胡萝卜炒白菜",
+    "recipe_id": "c_ld_carrot_cabbage",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_mushroom_cabbage",
+    "name": "香菇白菜",
+    "recipe_id": "c_ld_mushroom_cabbage",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_tomato_tofu_soup",
+    "name": "番茄豆腐汤",
+    "recipe_id": "c_ld_tomato_tofu_soup",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_spinach_tofu_soup",
+    "name": "菠菜豆腐汤",
+    "recipe_id": "c_ld_spinach_tofu_soup",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_potato_sour",
+    "name": "酸辣土豆丝",
+    "recipe_id": "c_ld_potato_sour",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_broccoli_carrot",
+    "name": "西兰花胡萝卜",
+    "recipe_id": "c_ld_broccoli_carrot",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_spinach_salad",
+    "name": "凉拌菠菜",
+    "recipe_id": "c_ld_spinach_salad",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_salmon_sweet_potato",
+    "name": "烤三文鱼配红薯",
+    "recipe_id": "c_ld_salmon_sweet_potato",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 100,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_chicken_potato_western",
+    "name": "黑椒鸡胸配土豆",
+    "recipe_id": "c_ld_chicken_potato_western",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 100,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_chicken_salad",
+    "name": "鸡胸蔬菜沙拉",
+    "recipe_id": "c_ld_chicken_salad",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_beef_tomato_noodles",
+    "name": "番茄牛肉意面",
+    "recipe_id": "c_ld_beef_tomato_noodles",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_cream_mushroom_chicken",
+    "name": "奶油蘑菇鸡",
+    "recipe_id": "c_ld_cream_mushroom_chicken",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_roast_chicken_broccoli",
+    "name": "烤鸡胸西兰花",
+    "recipe_id": "c_ld_roast_chicken_broccoli",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 120,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_beef_mashed_potato",
+    "name": "牛肉土豆泥",
+    "recipe_id": "c_ld_beef_mashed_potato",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 100,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_mashed_potato",
+    "name": "土豆泥",
+    "recipe_id": "c_ld_mashed_potato",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_garden_salad",
+    "name": "田园蔬菜沙拉",
+    "recipe_id": "c_ld_garden_salad",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_pan_salmon",
+    "name": "香煎三文鱼",
+    "recipe_id": "c_ld_pan_salmon",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 100,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_baked_sweet_potato",
+    "name": "烤红薯",
+    "recipe_id": "c_ld_baked_sweet_potato",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 200,
+    "synthetic": true
+  },
+  {
+    "id": "c_ld_cream_broccoli_soup",
+    "name": "奶油西兰花浓汤",
+    "recipe_id": "c_ld_cream_broccoli_soup",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "batch_yield_servings": 150,
+    "synthetic": true
+  }
+]

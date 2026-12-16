@@ -22,10 +22,18 @@ from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
 from shiheng.api.deps import ApiState
 from shiheng.api.errors import install_exception_handlers
-from shiheng.api.routers import ai, catalog, health, plans
+from shiheng.api.routers import ai, canteen, catalog, health, plans
+from shiheng.application.canteen_report_service import (
+    CanteenReportService,
+    CanteenTaskManager,
+)
 from shiheng.application.planning_service import PlanningService
+from shiheng.canteen.catalog import load_canteen_catalog
 from shiheng.catalog.repository import Catalog
 from shiheng.infrastructure.ai_run_repository import SqlAlchemyAIRunRepository
+from shiheng.infrastructure.canteen_report_repository import (
+    SqlAlchemyCanteenReportRepository,
+)
 from shiheng.infrastructure.db import Database
 from shiheng.infrastructure.plan_repository import SqlAlchemyPlanRepository
 
@@ -61,16 +69,29 @@ def create_app(
             llm_client,
             service,
         )
+        canteen_catalog = load_canteen_catalog(
+            resolved.canteen_dir, resolved.catalog_dir
+        )
+        canteen_service = CanteenReportService(
+            canteen_catalog,
+            SqlAlchemyCanteenReportRepository(database),
+            solver_workers=resolved.solver_workers,
+        )
+        canteen_tasks = CanteenTaskManager(canteen_service)
         app.state.api_state = ApiState(
             settings=resolved,
             database=database,
             catalog=catalog,
             service=service,
             insights=insights,
+            canteen_catalog=canteen_catalog,
+            canteen_service=canteen_service,
+            canteen_tasks=canteen_tasks,
         )
         try:
             yield
         finally:
+            canteen_tasks.shutdown()
             database.dispose()
 
     app = FastAPI(
@@ -91,6 +112,7 @@ def create_app(
     app.include_router(catalog.router)
     app.include_router(plans.router)
     app.include_router(ai.router)
+    app.include_router(canteen.router)
     return app
 
 

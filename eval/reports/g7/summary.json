@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-16T11:11:36+0800",
+  "canteen_id": "canteen-800",
+  "data_version": "canteen-fixture-2026.12",
+  "synthetic": true,
+  "runs": 10,
+  "baseline": {
+    "ok": 10,
+    "success_rate": 1.0,
+    "verifier_failures": 0,
+    "consistent": 10,
+    "latency_ms": {
+      "p50": 1000.0,
+      "p95": 1087.1,
+      "p99": 1095.0,
+      "max": 1097
+    },
+    "solve_ms": {
+      "p50": 817.0,
+      "p95": 910.1,
+      "max": 929
+    },
+    "mean_cost_cents": 35173545.6,
+    "mean_budget_utilization": 0.9256,
+    "nutrition_pass_rate": 1.0
+  },
+  "boundaries": {
+    "total": 10,
+    "ok": 2,
+    "infeasible": 8,
+    "unknown": 0,
+    "invariant_failures": [],
+    "returned_violating_menu": 0
+  },
+  "targets": {
+    "p95_target_ms": 60000,
+    "p95_cap_ms": 90000,
+    "p95_meets_target": true
+  }
+}
