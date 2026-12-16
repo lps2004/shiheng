@@ -5,13 +5,18 @@ import type {
   CanteenReportSummary,
   CanteenSummary,
   CanteenTaskView,
+  ClarifyPayload,
+  CommitResult,
+  ConstraintDraft,
   CritiqueResult,
   ExplanationResult,
   HouseholdDetail,
   HouseholdSummary,
   ImprovementResult,
+  IntakeResult,
   Plan,
   PlanSummary,
+  RagAnswer,
   Recipe,
 } from "./types";
 
@@ -25,8 +30,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (!response.ok) {
     let message = `请求失败（HTTP ${response.status}）`;
     try {
-      const body = (await response.json()) as { detail?: string };
-      if (body.detail) message = body.detail;
+      const body = (await response.json()) as {
+        detail?: string;
+        error?: { message?: string };
+      };
+      if (body.error?.message) message = body.error.message;
+      else if (body.detail) message = body.detail;
     } catch {
       // keep the status message
     }
@@ -70,4 +79,24 @@ export const api = {
     request<CanteenTaskView>(`/canteen-tasks/${taskId}/retry`, { method: "POST" }),
   canteenReport: (reportId: string) =>
     request<CanteenReport>(`/canteen-reports/${reportId}`),
+  askGuideline: (question: string) =>
+    request<RagAnswer>("/rag/ask", {
+      method: "POST",
+      body: JSON.stringify({ question }),
+    }),
+  intakeUnderstand: (householdId: string, text: string) =>
+    request<IntakeResult>("/intake/understand", {
+      method: "POST",
+      body: JSON.stringify({ household_id: householdId, text }),
+    }),
+  intakeClarify: (payload: ClarifyPayload) =>
+    request<IntakeResult>("/intake/clarify", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  intakeCommit: (draft: ConstraintDraft) =>
+    request<CommitResult>("/intake/commit", {
+      method: "POST",
+      body: JSON.stringify({ draft }),
+    }),
 };

@@ -1,4 +1,4 @@
-export type AppView = "family" | "canteen";
+export type AppView = "family" | "intake" | "rag" | "canteen";
 
 export default function TopBar({
   view,
@@ -19,6 +19,18 @@ export default function TopBar({
           onClick={() => onViewChange("family")}
         >
           家庭 · 一周计划
+        </button>
+        <button
+          className={`nav-tab ${view === "intake" ? "active" : ""}`}
+          onClick={() => onViewChange("intake")}
+        >
+          智能录入
+        </button>
+        <button
+          className={`nav-tab ${view === "rag" ? "active" : ""}`}
+          onClick={() => onViewChange("rag")}
+        >
+          指南 · 问答
         </button>
         <button
           className={`nav-tab ${view === "canteen" ? "active" : ""}`}

@@ -147,7 +147,7 @@ export interface ImprovementResult {
 export interface AIRun {
   id: string;
   plan_id: string;
-  kind: "critique" | "explanation" | "improvement";
+  kind: "critique" | "explanation" | "improvement" | "rag";
   model: string;
   prompt_version: string;
   latency_ms: number;
@@ -155,6 +155,119 @@ export interface AIRun {
   fallback_reason: string | null;
   output: Record<string, unknown>;
   created_at: string;
+}
+
+export interface Claim {
+  text: string;
+  citation_ids: string[];
+}
+
+export interface AnswerSection {
+  title: string;
+  claims: Claim[];
+}
+
+export interface Citation {
+  id: string;
+  type: "guideline";
+  title: string;
+  section: string;
+  source: string;
+  source_url: string;
+  text: string;
+}
+
+export interface VerificationReport {
+  raw_claims: number;
+  kept_claims: number;
+  dropped_claims: number;
+  raw_citations: number;
+  valid_citations: number;
+  dropped_reasons: string[];
+}
+
+export interface RagAnswer {
+  question: string;
+  status: "answered" | "refused";
+  sections: AnswerSection[];
+  citations: Citation[];
+  uncertainty: string[];
+  refusal_reason: string | null;
+  gap: string | null;
+  sub_queries: string[];
+  retrieval_rounds: number;
+  retrieved_chunk_ids: string[];
+  verification: VerificationReport | null;
+  meta: AIResultMeta | null;
+}
+
+export type AllergenCode = "egg" | "fish" | "gluten" | "milk" | "shrimp" | "soy";
+export type DietPatternCode = "omnivore" | "pescatarian" | "vegetarian" | "vegan";
+export type EquipmentCode = "pot" | "rice_cooker" | "wok" | "oven";
+
+export interface AllergyFinding {
+  member_id: string | null;
+  allergen: AllergenCode;
+  confidence: number;
+}
+
+export interface ConstraintDraft {
+  household_id: string;
+  allergies: AllergyFinding[];
+  unknown_allergens: string[];
+  weekly_budget_cny: number | null;
+  diet_pattern: DietPatternCode | null;
+  equipment: EquipmentCode[] | null;
+  max_cook_minutes: number | null;
+  preferences: string[];
+  confidence: Record<string, number>;
+  missing_fields: string[];
+  source: "llm" | "rule";
+}
+
+export interface ClarificationQuestion {
+  question_id: string;
+  field: string;
+  question: string;
+  options: string[];
+  impact: "high" | "medium" | "low";
+  round: number;
+  reason: string;
+}
+
+export interface IntakeResult {
+  status: "ready" | "needs_clarification" | "needs_form";
+  round: number;
+  draft: ConstraintDraft;
+  questions: ClarificationQuestion[];
+  guardrail_flags: string[];
+  meta: AIResultMeta | null;
+}
+
+export interface ClarifyAnswer {
+  question_id: string;
+  answer: string;
+}
+
+export interface ClarifyPayload {
+  household_id: string;
+  draft: ConstraintDraft;
+  questions: ClarificationQuestion[];
+  answers: ClarifyAnswer[];
+  round: number;
+  guardrail_flags: string[];
+  meta: AIResultMeta | null;
+}
+
+export interface CommitResult {
+  household_id: string;
+  base_household_id: string;
+  name: string;
+  members: number;
+  weekly_budget_cny: number;
+  equipment: string[];
+  max_cook_minutes: number;
+  allergies: Record<string, string[]>;
 }
 
 export interface CanteenSummary {

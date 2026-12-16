@@ -5,8 +5,11 @@ test.describe("家庭 · 一周计划（真实浏览器）", () => {
     await page.goto("/");
     await expect(page.locator(".brand h1")).toHaveText("食衡");
 
-    // 三个家庭 fixture 渲染，默认选中 h1。
-    await expect(page.locator(".household-button")).toHaveCount(3);
+    // 三个内置家庭 fixture 始终存在；智能录入创建的派生家庭会追加在后面。
+    const householdNames = page.locator(".sidebar .household-button strong");
+    await expect(householdNames.filter({ hasText: /^两口之家$/ })).toHaveCount(1);
+    await expect(householdNames.filter({ hasText: /^四口之家$/ })).toHaveCount(1);
+    await expect(householdNames.filter({ hasText: /^六口之家（含过敏）$/ })).toHaveCount(1);
     await expect(page.locator(".household-button.active")).toContainText("两口之家");
 
     await page.locator(".sidebar").getByRole("button", { name: "生成本周计划" }).click();

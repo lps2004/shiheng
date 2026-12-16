@@ -5,7 +5,9 @@ import AiRail from "./components/AiRail";
 import CanteenReportPage from "./components/CanteenReportPage";
 import GroceryPanel from "./components/GroceryPanel";
 import HouseholdSidebar from "./components/HouseholdSidebar";
+import IntakePage from "./components/IntakePage";
 import PlanBoard from "./components/PlanBoard";
+import RagAskPage from "./components/RagAskPage";
 import SummaryStats from "./components/SummaryStats";
 import TopBar, { type AppView } from "./components/TopBar";
 
@@ -53,6 +55,19 @@ export default function App() {
     void queryClient.invalidateQueries({ queryKey: ["history", householdId] });
   };
 
+  const handleUseHousehold = (id: string) => {
+    setHouseholdId(id);
+    setPlanId(null);
+    setView("family");
+    window.scrollTo(0, 0);
+    void queryClient.invalidateQueries({ queryKey: ["households"] });
+  };
+
+  const changeView = (next: AppView) => {
+    setView(next);
+    window.scrollTo(0, 0);
+  };
+
   const currentPlan = plan.data?.plan ?? null;
   const error =
     generate.error?.message ??
@@ -62,9 +77,17 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <TopBar view={view} onViewChange={setView} />
+      <TopBar view={view} onViewChange={changeView} />
       {view === "canteen" ? (
         <CanteenReportPage />
+      ) : view === "rag" ? (
+        <RagAskPage />
+      ) : view === "intake" ? (
+        <IntakePage
+          households={households.data ?? []}
+          defaultHouseholdId={householdId}
+          onUseHousehold={handleUseHousehold}
+        />
       ) : (
       <main className="layout">
         <HouseholdSidebar
