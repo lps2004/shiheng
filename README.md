@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1–G13）
+# 食衡 · shiheng（G1–G14）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1–G13 已完成：G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告、G8 一键部署 + CI + 12 E2E + 15 分钟 Demo + proof map；G8+ 补做 Playwright 浏览器级 UI E2E 并已推送 GitHub 实跑 Actions 四 job 全绿；G9 完成 P1-AI 约束理解 + 澄清追问 + 输入 Guardrails（自然语言 → 草稿 → 派生家庭 → CP-SAT/Verifier 计划），CI run 49728630984 四 job 全绿；G10 完成 P1-AI 指南 RAG 问答闭环（语料摄取 → pgvector + 词法混合检索 → 查询拆解 → 两轮充分性审查/拒答 → 带引用回答 → 确定性引用校验），CI run 49739356938 四 job 全绿；G11 完成 P1 前端 AI 界面——指南问答页（分节断言 + 引用卡片 + 引用校验摘要 + 拒答 gap）与智能录入页（对话式澄清 → 约束草稿 → 确认落库派生家庭），CI run 49745860265 四 job 全绿；G12 完成 P1 评测——RAG 消融实验（5 配置 ×100 题：full / no_rag / no_lexical / no_rerank / no_citation_verification）与 LLM Judge 五维文本质量评分（50 份，qwen2.5:7b）及人工校准工具链（无真实人工评分时状态 awaiting_human_ratings，不宣称相关性 ≥0.70）；另有 AI 模拟评分占位工具链（3 个 AI 模拟 rater ×50 样本，`status=simulated_ai_ratings`、`passed=null`，仅验证校准工具链，非真实人工评分）；G13 完成 P1 评测增强——重复运行方差 + 多模型对比（`qwen2.5:7b` vs `qwen2.5:3b`，各 3 次 ×100 题）。**
-代码状态：`main` 分支；G1 `3ca9c66`、G2-3 `e021b66`、G3 `bbbbc1a`、G5 `1c60fe1`、G6 `ac7a341`/`4bab8b4`/`2b5adce`、G7 `c8d900d`、部署修复 `adf269b`，G8 见最新记录，G9 `1807dfd`/`49b1889`/`7056ebf`，G10 `2eef56e`，G11 `717fdad`，G12 `2aca929`（模拟评分占位 `5d9b90e`），G13 `aa240be`。
+当前状态：**G1–G13 已完成：G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告、G8 一键部署 + CI + 12 E2E + 15 分钟 Demo + proof map；G8+ 补做 Playwright 浏览器级 UI E2E 并已推送 GitHub 实跑 Actions 四 job 全绿；G9 完成 P1-AI 约束理解 + 澄清追问 + 输入 Guardrails（自然语言 → 草稿 → 派生家庭 → CP-SAT/Verifier 计划），CI run 49728630984 四 job 全绿；G10 完成 P1-AI 指南 RAG 问答闭环（语料摄取 → pgvector + 词法混合检索 → 查询拆解 → 两轮充分性审查/拒答 → 带引用回答 → 确定性引用校验），CI run 49739356938 四 job 全绿；G11 完成 P1 前端 AI 界面——指南问答页（分节断言 + 引用卡片 + 引用校验摘要 + 拒答 gap）与智能录入页（对话式澄清 → 约束草稿 → 确认落库派生家庭），CI run 49745860265 四 job 全绿；G12 完成 P1 评测——RAG 消融实验（5 配置 ×100 题：full / no_rag / no_lexical / no_rerank / no_citation_verification）与 LLM Judge 五维文本质量评分（50 份，qwen2.5:7b）及人工校准工具链（无真实人工评分时状态 awaiting_human_ratings，不宣称相关性 ≥0.70）；另有 AI 模拟评分占位工具链（3 个 AI 模拟 rater ×50 样本，`status=simulated_ai_ratings`、`passed=null`，仅验证校准工具链，非真实人工评分）；G13 完成 P1 评测增强——重复运行方差 + 多模型对比（`qwen2.5:7b` vs `qwen2.5:3b`，各 3 次 ×100 题）；G14 完成 P1 偏好记忆后端——显式反馈事件与派生偏好档案、5 个反馈/档案 API、CP-SAT 软目标影响下一周排序且不越过 Verifier 硬约束、迁移 0006，fixture 22 菜谱 ×3 家庭评测 12 场景全部通过 Verifier 与预算（合成探针，非真实用户语料）。**
+代码状态：`main` 分支；G1 `3ca9c66`、G2-3 `e021b66`、G3 `bbbbc1a`、G5 `1c60fe1`、G6 `ac7a341`/`4bab8b4`/`2b5adce`、G7 `c8d900d`、部署修复 `adf269b`，G8 见最新记录，G9 `1807dfd`/`49b1889`/`7056ebf`，G10 `2eef56e`，G11 `717fdad`，G12 `2aca929`（模拟评分占位 `5d9b90e`），G13 `aa240be`，G14 `fe62a49`。
 
 ---
 
@@ -33,6 +33,8 @@
 - G12（P1 评测）：RAG 消融 `g12_ablation`（5 配置 ×100 题，2026-12-16 医疗邻域收紧后重跑）——评测专用开关 `GuidelineIndex(enable_lexical/enable_rerank)` 与 `RagPipelineOptions(verify_citations=False)`，默认生产行为不变；`full` 可回答 68/70=97.14%、证据不足拒答 30/30=100%、最终 120/120 claims 支持、121/121 引用有效；`no_rag` 证据不足拒答 0/30、误答 28/30（另 2 条 error，共 7 条 JSON 解析 error）、可回答 claim 支持 43/73=58.9%；`no_lexical` 66/70、`no_rerank` 67/70、hit@1 92.86%，不夸大为大幅增益；`no_citation_verification` 保留 1 条无支持 claim 与 2 条无效引用（claim 支持 122/123=99.19%、引用准确 124/126=98.41%）。LLM Judge：`JudgeService` 五维（clarity/actionability/evidence_support/conciseness/no_hallucination）1–5 分，`JUDGE_RUBRIC_VERSION=p1-judge-rubric-v1`、`JUDGE_PROMPT_VERSION=p1-judge-v2`（修正首版示例分数锚定为 1 导致 25/49 样本全 1 的问题），写 `ai_runs.kind="judge"`；50 份 full 样本 50/50 评分成功，overall mean 3.94（各维均值 clarity 3.64 / actionability 3.58 / evidence_support 4.44 / conciseness 3.72 / no_hallucination 4.32，分数均在 3–5）；`g12_calibrate` 实现 Spearman + bootstrap 2000 次 95% CI + 阈值 0.70 + 分歧 >1 分标记，因无真实人工评分，`judge_calibration.json` 状态为 `awaiting_human_ratings`（Spearman/CI/passed 均为 null），已生成 50 行空白 `human_ratings_template.csv`；**未伪造人工评分，不宣称相关性 ≥0.70**。AI 模拟评分占位：`g12_simulate_raters` 用 3 个 AI 模拟评审角色（`sim-ai-rater-1/2/3`，temperature 0.2/0.5/0.8，prompt `p1-sim-rater-v1`）对 50 份样本评 150 条（0 失败，note 带 `[AI-simulated; NOT a human rating]`）；`g12_calibrate --ratings-kind simulated` 生成 `judge_calibration_simulated.json`：`status=simulated_ai_ratings`、`is_real_human_calibration=false`、`passed=null`，overall Spearman 0.6128（95% CI 0.3656–0.7930，`simulated_above_threshold=false`），五维 0.2956–0.5996，分歧 >1 分样本 6 个；human 模式检测到 `sim-ai-rater-` 前缀直接拒绝，防止冒充人工校准。
 
 - G13（P1 评测增强）：新增 `g13_stability` 对同一份 G10 手写 100 题按「模型 × 重复次数」运行并聚合：`qwen2.5:7b`（基线）与 `qwen2.5:3b` 各 3 次重复（6 次运行 / 600 条逐题记录，本机 Ollama + `bge-m3`）。`failures=[]`、每次 `errors=0`；两模型 3 次重复逐题状态一致（`stable_pct=100%`、`flaky_cases=[]`）。7b 可回答答出 68/70=97.14%（std 0）、证据不足拒答 30/30=100%；3b 可回答答出 23/70=32.86%（std 0）、误拒 67.14%、证据不足拒答 30/30=100%。两者最终 claim 支持 / 引用准确均 100%（校验后口径），但未校验原始 claim 支持 7b 99.18±0.01 vs 3b 94.72±0.72、原始引用有效 97.87±0.47 vs 93.43±0.73；延迟 P50 2653.33±62.13 vs 1072.00±5.29 ms、P95 4800.67±93.13 vs 3356.00±315.98 ms。**3b 更小更快但误拒高，不作为默认模型；题目仍为手写合成 100 题（非真实用户语料），仅描述性统计、不宣称显著。**
+
+- G14（P1 偏好记忆，后端）：`preference_contracts.py` 定义 `PreferenceWeights`（默认 like +1.0 / dislike −1.0 / too_troublesome −0.5，边界 `[-2,2]`）、`FeedbackRequest`（仅 `recipe_id` + 枚举 `signal`，`extra="forbid"` 拒绝自由文本/敏感属性夹带）、`FeedbackEvent`、`PreferenceProfile`（`schema_version=p1-pref-v1`、`source=explicit_feedback`、`sensitive_inference=false`、`signal_counts`、`total_events`、`recipe_weights`、`signal_weights`）。`PreferenceService` 按 `(created_at,id)` 每菜谱取最新事件生效，变更 revision+1，清空删除事件与快照并归零；`SqlAlchemyPreferenceRepository` 同事务写 `feedback_events` + `preference_profiles`（迁移 0006，SQLite/Postgres JSON/JSONB），并修复 SQLite 读回 naive datetime 的比较问题。API：`POST/GET /api/v1/households/{id}/feedback`、`DELETE .../feedback/{event_id}`、`GET/DELETE .../preference-profile`。计划：`Plan.preference_revision` 可选；`PlanningService` 把档案权重传给 CP-SAT 软目标 `sum(var * -round(weight * preference_unit_cents))`（默认单位 50 分，可配环境变量），空档案时目标与既有行为一致；偏好只影响可替换排序，不改变预算/过敏原/营养/库存/独立 Verifier 硬约束（生成与重计划均生效）。fixture 评测（默认 22 菜谱 ×3 家庭 ×4 场景 = 12 条）：3/3 无偏好基线 `preference_revision=null` 且通过；12/12 偏好后计划 Verifier/预算通过、revision 一致；`like` 基线未出现菜谱 `beef_tomato` 3/3 进入（0→4/4/3）；`dislike` 最高频菜谱 2/3 降至 0（h1 `yogurt_apple_bowl` 7→0、h2 `potato_rice` 7→0），h3 `noodle_vegetable` 7→7（4s 单 worker `feasible`，未证明最优）；`too_troublesome` 同样 2/3 降至 0；清空后 3/3 下一周计划 `preference_revision=null`。**fixture 成本为 0，属合成单信号探针，非真实用户语料/实验；不做显著性宣称。**
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -126,6 +128,8 @@ Invoke-RestMethod -Method Post -Uri http://localhost:5174/api/v1/rag/ask -Conten
 # G13 重复运行方差 + 多模型对比（需 Ollama qwen2.5:7b、qwen2.5:3b、bge-m3；2 模型 ×3 重复 ×100 题约 22 分钟）
 ollama pull qwen2.5:3b
 .\.venv\Scripts\python.exe -m shiheng.evaluation.g13_stability --models qwen2.5:7b,qwen2.5:3b --repeats 3 --out-dir eval/reports/g13
+# G14 偏好记忆 fixture 评测（确定，无 Ollama；输出 summary.json / scenarios.csv / manifest.json）
+.\.venv\Scripts\python.exe -m shiheng.evaluation.g14_preference_eval --out-dir eval/reports/g14
 ```
 
 > 不要用当前 shell 里的 `python` 别名；用 `py -3.13` 或 `.venv\Scripts\python.exe`。
@@ -264,15 +268,30 @@ ollama pull qwen2.5:3b
 - 证据：`eval/reports/g13/stability_summary.json`、`metric_stability.csv`，以及 `runs/{qwen2.5_7b,qwen2.5_3b}/run-{1,2,3}/{summary.json,manifest.json,cases.csv}`（共 20 个文件）；记录：`../docs/g13/G13-完成记录.md`。
 - 复现：`.\.venv\Scripts\python.exe -m shiheng.evaluation.g13_stability --models qwen2.5:7b,qwen2.5:3b --repeats 3 --out-dir eval/reports/g13`（需 Ollama `qwen2.5:7b`、`qwen2.5:3b`、`bge-m3`；支持 `--limit N` 冒烟）。
 
+### G14：P1 偏好记忆（后端 + fixture 确定性评测，无 LLM 调用）
+
+| 场景（3 家庭 ×4） | h1 | h2 | h3 |
+|---|---|---|---|
+| 无偏好基线 | `preference_revision=null`，Verifier 通过 | 同左 | 同左 |
+| `dislike` 最高频菜谱 | `yogurt_apple_bowl` 7→0 | `potato_rice` 7→0 | `noodle_vegetable` 7→7（4s `feasible`） |
+| `too_troublesome` 最高频菜谱 | `yogurt_apple_bowl` 7→0 | `potato_rice` 7→0 | `noodle_vegetable` 7→7（4s `feasible`） |
+| `like` 基线未出现菜谱 `beef_tomato` | 0→4 | 0→4 | 0→3 |
+| 清空档案后下一周 | `preference_revision=null` | 同左 | 同左 |
+
+- 12/12 偏好后计划 Verifier 通过且预算内（fixture 库存充足，成本均 0 分）；`preference_revision` 与档案 revision 全部一致（1 或清空后 null）。
+- 口径边界：fixture 合成单信号探针，非真实用户语料/实验；h3 偏好场景在 4s 单 worker 下求解状态为 `feasible`（未证明最优），`dislike` 后仍出现 7 次不能外推为偏好无效；默认权重与 50 分单位是可配置参数，不是支付意愿校准；未做前端偏好 UI；跨进程并发反馈未加锁。
+- 证据：`eval/reports/g14/summary.json`、`scenarios.csv`、`manifest.json`；记录：`../docs/g14/G14-完成记录.md`。
+- 复现：`.\.venv\Scripts\python.exe -m shiheng.evaluation.g14_preference_eval --out-dir eval/reports/g14`。
+
 ### 质量门禁
 
-- 测试：**125 passed**（默认套件，12 个 e2e 默认取消选择；G9 新增 27 个：单测 8 + 集成 15 + API 4；G10 新增 15 个：单测 5 + 集成 6 + API 4；G11 后端零改动；G12 新增 16 个：检索消融 1 + RAG 无引用校验 1 + JudgeService 3 + 校准 7 + AI 模拟评分 4；2026-12-16 P1 医疗邻域收紧新增 8 个：`test_rag.py` 7 + `test_rag_api.py` 1；G13 新增 3 个：`test_g13_stability.py`；G12 补充 AI 助手代理校准新增 3 个：`test_g12_calibration.py` 现 10 个）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 6 个测试文件 / 15 个用例通过（G11 新增 `RagAskPage.test.tsx` 4 个 + `IntakePage.test.tsx` 3 个；G12/G13 前端零改动）。
+- 测试：**136 passed**（默认套件，12 个 e2e 默认取消选择；G9 新增 27 个：单测 8 + 集成 15 + API 4；G10 新增 15 个：单测 5 + 集成 6 + API 4；G11 后端零改动；G12 新增 16 个：检索消融 1 + RAG 无引用校验 1 + JudgeService 3 + 校准 7 + AI 模拟评分 4；2026-12-16 P1 医疗邻域收紧新增 8 个：`test_rag.py` 7 + `test_rag_api.py` 1；G13 新增 3 个：`test_g13_stability.py`；G12 补充 AI 助手代理校准新增 3 个：`test_g12_calibration.py` 现 10 个；G14 新增 11 个：偏好契约 4 + 偏好集成 3 + 偏好 API 3 + 迁移 0006 1）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 6 个测试文件 / 15 个用例通过（G11 新增 `RagAskPage.test.tsx` 4 个 + `IntakePage.test.tsx` 3 个；G12/G13/G14 前端零改动）。
 - 浏览器级 UI E2E：Playwright 7 passed（`cd web; $env:PLAYWRIGHT_CHANNEL="msedge"; npm run test:ui`，真实浏览器 + 活栈；覆盖家庭计划板/采购清单/AI 评审·解释·改进·运行轨迹闭环、食堂 28 天报告、指南问答与智能录入/窄屏四页签；G11 新增 `e2e/rag-intake.spec.ts` 3 个，并适配 CI 无 Ollama 的规则兜底分支；本地活栈 Ollama 路径完整走过澄清 → 草稿 → 落库派生家庭，验证后已清理测试生成的 `hx-*` 家庭）。
 - Ruff：all checks passed。
-- mypy：86 source files，no issues。
+- mypy：91 source files，no issues。
 - 前端构建：`npm run build` 成功。
-- 一键部署：`docker compose up -d --build` → db(`pgvector/pgvector:pg16`)/api/web 三容器 healthy，容器内 alembic 已到 `0005`（`guideline_chunks` 表 + vector 扩展 1.0.0，`ai_runs.plan_id` 可空 + `custom_households` + `guideline_chunks`）；`GET http://localhost:5174/healthz` → 200。活栈已冒烟：`POST /api/v1/intake/understand`（正常 200 / 注入 400）、`understand → commit`（派生家庭创建成功）、`POST /api/v1/rag/ask`（食盐题 200 answered + 引用、猪肉价格题 200 refused + `gap`、注入 400）；`guideline_chunks` 39 行且 `embedding_model=bge-m3`。
-- CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live / ui-e2e）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`；GitHub 远端 `https://github.com/lps2004/shiheng`，Actions run 49718738880 四 job 全绿（backend 1m34s / frontend 17s / e2e-live 1m55s / ui-e2e 2m14s；runner 无 Ollama 时 AI 走模板兜底）；G9 推送后 run 49728630984 四 job 全绿（frontend 18s / backend 1m37s / e2e-live 1m52s / ui-e2e 1m34s）；G10 推送后 run 49739356938 四 job 全绿（backend 1m38s / frontend 27s / e2e-live 1m45s / ui-e2e 2m07s）；G11 推送后 run 49745860265 四 job 全绿（backend 1m26s / frontend 25s / e2e-live 1m36s / ui-e2e 1m59s；`ui-e2e` 无 Ollama 走兜底分支通过）；G12 推送后 run 49755529909 四 job 全绿（frontend 15s / backend 1m18s / e2e-live 2m0s / ui-e2e 1m55s）；AI 模拟评分占位推送后 run 49759155762 四 job 全绿（backend 1m38s / frontend 17s / ui-e2e 1m47s / e2e-live 1m58s）；医疗邻域收紧与重跑推送后 run 49768248351 四 job 全绿（backend 1m34s / frontend 22s / e2e-live 1m55s / ui-e2e 1m36s）；G13 推送后 run 49772352857 四 job 全绿（backend / frontend / e2e-live / ui-e2e）。
+- 一键部署：`docker compose up -d --build` → db(`pgvector/pgvector:pg16`)/api/web 三容器 healthy，此前 G10 活栈验证容器内 alembic 已到 `0005`（`guideline_chunks` 表 + vector 扩展 1.0.0，`ai_runs.plan_id` 可空 + `custom_households` + `guideline_chunks`）；G14 新增迁移 `0006` 已在真实 Alembic 测试（SQLite）验证 upgrade/downgrade，尚未重建 Postgres 活栈验证 0006；`GET http://localhost:5174/healthz` → 200。活栈已冒烟：`POST /api/v1/intake/understand`（正常 200 / 注入 400）、`understand → commit`（派生家庭创建成功）、`POST /api/v1/rag/ask`（食盐题 200 answered + 引用、猪肉价格题 200 refused + `gap`、注入 400）；`guideline_chunks` 39 行且 `embedding_model=bge-m3`。
+- CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live / ui-e2e）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`；GitHub 远端 `https://github.com/lps2004/shiheng`，Actions run 49718738880 四 job 全绿（backend 1m34s / frontend 17s / e2e-live 1m55s / ui-e2e 2m14s；runner 无 Ollama 时 AI 走模板兜底）；G9 推送后 run 49728630984 四 job 全绿（frontend 18s / backend 1m37s / e2e-live 1m52s / ui-e2e 1m34s）；G10 推送后 run 49739356938 四 job 全绿（backend 1m38s / frontend 27s / e2e-live 1m45s / ui-e2e 2m07s）；G11 推送后 run 49745860265 四 job 全绿（backend 1m26s / frontend 25s / e2e-live 1m36s / ui-e2e 1m59s；`ui-e2e` 无 Ollama 走兜底分支通过）；G12 推送后 run 49755529909 四 job 全绿（frontend 15s / backend 1m18s / e2e-live 2m0s / ui-e2e 1m55s）；AI 模拟评分占位推送后 run 49759155762 四 job 全绿（backend 1m38s / frontend 17s / ui-e2e 1m47s / e2e-live 1m58s）；医疗邻域收紧与重跑推送后 run 49768248351 四 job 全绿（backend 1m34s / frontend 22s / e2e-live 1m55s / ui-e2e 1m36s）；G13 推送后 run 49772352857 四 job 全绿（backend / frontend / e2e-live / ui-e2e）；G14 推送后 run 49783436909 四 job 全绿（backend / frontend / e2e-live / ui-e2e）。
 - E2E 偏差：E2E-02（NL 抽取→澄清→计划）已在 G9 由 API 闭环测试（`tests/api/test_intake_api.py`）覆盖；E2E-10（RAG 拒答）已在 G10 由 `tests/api/test_rag_api.py`（证据不足拒答、注入 400）+ 活栈冒烟覆盖，P0 曾用等价拒收场景替代，详见 `../docs/g8/G8-完成记录.md` §4.1 与 `../docs/g10/G10-完成记录.md`。
 
 > G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；G4 已在 G6 精度改动后重跑（2026-12-16），数字与当前代码一致。简历数字必须注明模型（qwen2.5:7b 本地）、缓存路径与重跑日期。
@@ -291,17 +310,17 @@ shiheng/
     infrastructure/# SQLAlchemy 模型/DB/仓库适配器
     api/           # FastAPI 组合根/路由/错误映射（含 /api/v1/rag/ask）
     canteen/       # G7 食堂目录、CP-SAT 28 天求解器、独立校验器、报告构建
-    ai/            # 契约/端口/Ollama/Fake/prompts/PlanInsightService + G9 intake/guardrails + G10 embeddings/retrieval/rag/citations + G12 judge
-    evaluation/    # G1/G2 smoke、G4/G6/G7/G9/G10/G12/G13 评测（g12_ablation/g12_judge/g12_calibrate/g12_simulate_raters/g13_stability）
-  alembic/         # 0001 plans、0002 ai_runs、0003 canteen_reports、0004 custom_households、0005 guideline_chunks 迁移
+    ai/            # 契约/端口/Ollama/Fake/prompts/PlanInsightService + G9 intake/guardrails + G10 embeddings/retrieval/rag/citations + G12 judge + G14 preference
+    evaluation/    # G1/G2 smoke、G4/G6/G7/G9/G10/G12/G13/G14 评测（g12_ablation/g12_judge/g12_calibrate/g12_simulate_raters/g13_stability/g14_preference_eval）
+  alembic/         # 0001 plans、0002 ai_runs、0003 canteen_reports、0004 custom_households、0005 guideline_chunks、0006 preference_memory 迁移
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
   data/canteen/    # G7 食堂 800 人 fixture（60 菜品/27 标准/产能/25 供应商）
   data/guidelines/ # G10 指南原创摘要知识卡 39 条（非原文转载）
-  tests/           # 119 个默认后端测试 + 12 个 E2E（tests/e2e，-m e2e 才运行）
+  tests/           # 136 个默认后端测试 + 12 个 E2E（tests/e2e，-m e2e 才运行）
   scripts/         # G8 本地 CI 门禁脚本 ci.ps1
   .github/         # G8 GitHub Actions 工作流（backend / frontend / e2e-live / ui-e2e）
   web/             # React 19 + TS + Vite 前端（含 G11 指南问答页 / 智能录入页）、Vitest（6 files / 15 tests）、Playwright（3 spec / 7 tests）、Nginx Dockerfile
-  eval/reports/    # G1/G2/G4/G6/G7/G9/G10/G12 CSV/JSON（G12 含消融与 Judge 报告）
+  eval/reports/    # G1/G2/G4/G6/G7/G9/G10/G12/G13/G14 CSV/JSON（G12 含消融与 Judge 报告，G14 含偏好场景）
 ```
 
 ## 5. 关键约束
@@ -323,7 +342,7 @@ shiheng/
 - 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
 - 正式 AI 评测集/P95/token 成本已完成 G4-2（21 计划 ×3）；200 家庭全量尚未开始。
 - RAG 的交叉编码器 reranker（BGE-reranker）未引入；G12 已完成 5 配置消融与 Judge 五维评分工具链，但 **Judge-人工相关性 ≥0.70 因尚无真实人工评分仍为未验证**（`awaiting_human_ratings`）；AI 模拟评分占位（`simulated_ai_ratings`，overall Spearman 0.6128）仅用于验证校准工具链，不是人工校准。
-- 偏好学习、多轮对话式 RAG；真实人工评分与 Judge 校准（G12 待真实评分者填写 `human_ratings.csv`）。
+- 偏好学习前端 UI 与真实家庭反馈语料：G14 已完成后端显式偏好记忆（`preference_profiles` + `feedback_events` + 软目标），尚未做前端反馈入口与真实语料评测；多轮对话式 RAG；真实人工评分与 Judge 校准（G12 待真实评分者填写 `human_ratings.csv`）。
 - B 食堂 28 天报告（P0 只读）已完成于 G7；发布/锁定/克隆、完整后台属 P1，不做。
 - 认证/多租户。
 
@@ -356,4 +375,6 @@ shiheng/
 - G10 完成记录：`../docs/g10/G10-完成记录.md`
 - G11 完成记录：`../docs/g11/G11-完成记录.md`
 - G12 完成记录：`../docs/g12/G12-完成记录.md`
+- G13 完成记录：`../docs/g13/G13-完成记录.md`
+- G14 完成记录：`../docs/g14/G14-完成记录.md`
 - ADR：`../docs/adr/`
