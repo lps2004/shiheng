@@ -29,7 +29,7 @@ jobs:
       - name: Pytest (unit / integration / api / evaluation; e2e deselected)
         run: pytest -q
 
-      - name: Pytest (in-process E2E: fault injection + infeasible canteen)
+      - name: "Pytest (in-process E2E: fault injection + infeasible canteen)"
         run: pytest -q -m e2e tests/e2e/test_e2e_faults.py
 
   frontend:
@@ -90,7 +90,7 @@ jobs:
           docker compose logs --tail=80
           exit 1
 
-      - name: Pytest (live E2E: A family + B canteen)
+      - name: "Pytest (live E2E: A family + B canteen)"
         run: pytest -q -m e2e tests/e2e/test_e2e_live.py
 
       - name: Dump compose logs on failure
