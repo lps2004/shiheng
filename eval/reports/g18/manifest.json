@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-16T13:00:49.632608+00:00",
+  "eval_version": "p1-canteen-report-pdf-eval-v1",
+  "command": "python -m shiheng.evaluation.g18_canteen_pdf_eval --out-dir eval/reports/g18",
+  "files": {
+    "summary.json": {
+      "sha256": "574e685889c842d7f1a6fa816425baeefc07c202d892397cba8ef4041fc43ccd",
+      "bytes": 2046
+    },
+    "scenarios.csv": {
+      "sha256": "d7539e72db9d66ca3a5f0f90622dc588d77e6e40ef5593568f7f08c88118e5cb",
+      "bytes": 2312
+    }
+  },
+  "notes": [
+    "Deterministic local fixture probe: no LLM calls; embedder is HashingEmbeddingClient.",
+    "Parses returned PDFs with pypdf; canteen report ids are random per run, so report hashes change on re-run.",
+    "summary.json and scenarios.csv are the evidence; manifest records their hashes."
+  ]
+}

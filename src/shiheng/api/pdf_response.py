@@ -1,4 +1,4 @@
-"""HTTP response builder for printable plan PDF exports."""
+"""HTTP response builder for read-only printable PDF exports."""
 
 from __future__ import annotations
 

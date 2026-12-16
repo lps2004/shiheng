@@ -43,6 +43,7 @@ from shiheng.api.routers import (
     rag,
     share_links,
 )
+from shiheng.application.canteen_report_export import CanteenReportExportService
 from shiheng.application.canteen_report_service import (
     CanteenReportService,
     CanteenTaskManager,
@@ -132,6 +133,7 @@ def create_app(
             solver_workers=resolved.solver_workers,
         )
         canteen_tasks = CanteenTaskManager(canteen_service)
+        canteen_export = CanteenReportExportService(canteen_service)
         if embedder is not None:
             resolved_embedder = embedder
         elif llm is not None:
@@ -169,6 +171,7 @@ def create_app(
             export=export_service,
             canteen_catalog=canteen_catalog,
             canteen_service=canteen_service,
+            canteen_export=canteen_export,
             canteen_tasks=canteen_tasks,
             rag=rag_service,
         )

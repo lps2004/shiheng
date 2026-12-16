@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-16T13:00:49.610821+00:00",
+  "eval_version": "p1-canteen-report-pdf-eval-v1",
+  "fixture": "built-in canteen fixture (canteen-800, 60 dishes), temporary SQLite, real FastAPI app + pypdf text extraction; one solved 28-day report",
+  "metrics": {
+    "scenarios_total": 10,
+    "scenarios_passed": 10,
+    "all_passed": true,
+    "pdf_media_type": "application/pdf",
+    "pdf_pages": 11,
+    "a4_pages": 11,
+    "summary_pairs_found": 16,
+    "summary_pairs_total": 16,
+    "owner_dish_names_found": 34,
+    "owner_dish_names_total": 34,
+    "nutrition_checks": 756,
+    "nutrition_meal_pairs": 84,
+    "nutrition_nutrients_found": 9,
+    "owner_packaging_items_found": 19,
+    "capacity_rows": 84,
+    "consistency_checks_found": 6,
+    "read_only_pages_identical": true,
+    "infeasible_forbidden_hits": 0,
+    "rejected_unknown_report_status": 404
+  },
+  "limitations": [
+    "Synthetic fixture probe (built-in canteen-800 fixture, one solved 28-day menu); not real canteen operations or user analytics.",
+    "PDF verification is structural/text extraction via pypdf (A4, pages, headers, metadata, field tokens); no visual rendering/print raster check, physical printer test, PDF/A archival or accessibility tagging was performed.",
+    "Chinese text uses ReportLab built-in STSong-Light CID font (not embedded); rendering depends on viewer CJK font support and was not verified in external desktop/print viewers.",
+    "The infeasible-report PDF scenario uses a persisted synthetic conflict report; solver-generated conflict diagnosis is covered by G7 report tests, not re-solved here. The PDF never fabricates menu/cost/nutrition numbers for non-ok reports.",
+    "No account/authentication system exists: canteen export follows report_id resource scope and includes canteen report identifiers; production access-log redaction/reverse proxy was not verified.",
+    "No frontend download button/browser print CSS was added; FR-C-11 publish/lock/clone remains out of scope."
+  ]
+}

@@ -1,0 +1,11 @@
+scenario,expected,observed,passed,detail
+canteen_pdf_contract_a4_headers_metadata,200 application/pdf + safe filename/security headers + all-A4 pages + metadata,status=200; headers_ok=True; pages=11; a4_pages=11; title=食衡 食堂 28 天菜单报告,True,
+canteen_pdf_meta_and_summary_complete,all 17 summary fields (16 pairs) + identity/version/solver/consistency tokens present,meta_found=13/13; summary_pairs_found=16/16; missing_meta=[]; missing_summary=[],True,
+canteen_pdf_menu_complete_all_days_and_dishes,28 day tables present; every unique dish name and menu header present,days=28; entries=301; unique_dishes=34; missing_dishes=0; missing_menu_tokens=[],True,
+canteen_pdf_nutrition_complete,756 checks / 84 meal rows / 9 nutrient standards present; 0 failures; 9/9 verdict x84,checks=756; passed=756; meal_pairs=84; verdict_9_9=84; nutrients_found=9/9; missing=[]; missing_actuals=[],True,
+canteen_pdf_cost_packaging_complete,cost summary/day table + every packaging item with packs/pack size,packaging_items=19; names_found=19; missing_tokens=[],True,
+canteen_pdf_capacity_constraints_complete,84 capacity rows summary + all consistency check names + zero violations + disclaimer,capacity_rows=84; consistency_found=6/6; missing=[]; missing_samples=[],True,
+canteen_pdf_read_only_and_reproducible,repeat export page text identical; DB rows/payload unchanged across exports; GET report intact,same_pages=True; db_unchanged=True; report_unchanged=True; rows=1,True,
+canteen_pdf_unknown_report_returns_json_404,"unknown report -> 404 JSON NOT_FOUND (not PDF), same body as report detail, no DB change",status=404; content_type=application/json; code=NOT_FOUND; message=unknown canteen report: creport-missing; same_body=True; db_unchanged=True,True,
+canteen_pdf_openapi_and_existing_routes,OpenAPI lists export route; existing report/canteen/history routes intact,openapi=200; export_in_openapi=True; report_in_openapi=True; pdf_content=True; detail=200; canteen=200; history=200; report_in_history=True,True,
+canteen_pdf_infeasible_report_no_fabricated_menu,persisted non-ok report exports conflict diagnosis; no menu/cost/nutrition numbers; read-only,status=200; title=食衡 食堂菜单报告（已证明无解）; missing=[]; forbidden_hits=[]; json_status=200; db_unchanged=True,True,

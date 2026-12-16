@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Response, status
 from pydantic import BaseModel
 
 from shiheng.api.deps import ApiState, get_state
+from shiheng.api.pdf_response import export_response
+from shiheng.application.export_contracts import PDF_MEDIA_TYPE
 from shiheng.canteen.models import (
     CanteenReport,
     CanteenReportSummary,
@@ -137,6 +139,23 @@ def get_canteen_report(
     state: Annotated[ApiState, Depends(get_state)],
 ) -> CanteenReport:
     return state.canteen_service.get(report_id)
+
+
+@router.get(
+    "/canteen-reports/{report_id}/export.pdf",
+    response_class=Response,
+    responses={
+        200: {
+            "content": {PDF_MEDIA_TYPE: {}},
+            "description": "A4 printable canteen report PDF (menu/cost/nutrition)",
+        }
+    },
+)
+def export_canteen_report_pdf(
+    report_id: str,
+    state: Annotated[ApiState, Depends(get_state)],
+) -> Response:
+    return export_response(state.canteen_export.export_report(report_id), public=False)
 
 
 @router.get("/canteen-tasks/{task_id}", response_model=CanteenTaskView)

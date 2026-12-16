@@ -11,6 +11,7 @@ from shiheng.ai.preference import PreferenceService
 from shiheng.ai.rag import RagService
 from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
+from shiheng.application.canteen_report_export import CanteenReportExportService
 from shiheng.application.canteen_report_service import (
     CanteenReportService,
     CanteenTaskManager,
@@ -36,6 +37,7 @@ class ApiState:
     export: PlanExportService
     canteen_catalog: CanteenCatalog
     canteen_service: CanteenReportService
+    canteen_export: CanteenReportExportService
     canteen_tasks: CanteenTaskManager
     rag: RagService
 

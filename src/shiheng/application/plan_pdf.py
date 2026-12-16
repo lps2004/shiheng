@@ -9,157 +9,34 @@ font file required on CI); tests parse the resulting PDFs with pypdf.
 
 from __future__ import annotations
 
-import io
-from collections.abc import Callable
-from datetime import UTC, datetime
 from xml.sax.saxutils import escape
 
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.cidfonts import UnicodeCIDFont
-from reportlab.pdfgen.canvas import Canvas
-from reportlab.platypus import (
-    Paragraph,
-    SimpleDocTemplate,
-    Spacer,
-    Table,
-    TableStyle,
-)
+from reportlab.platypus import Paragraph, Spacer, Table, TableStyle
 
 from shiheng.application.export_contracts import PDF_SCHEMA_VERSION
+from shiheng.application.pdf_layout import (
+    PdfStyles,
+    build_pdf,
+    table_style,
+)
+from shiheng.application.pdf_layout import format_time as _format_time
+from shiheng.application.pdf_layout import heading as _heading
+from shiheng.application.pdf_layout import section_title as _section_title
 from shiheng.application.share_contracts import SharedPlanView
 from shiheng.catalog.models import Household
 from shiheng.catalog.repository import Catalog
 from shiheng.planning.models import MEALS, SLOTS, Plan
 
-FONT_NAME = "STSong-Light"
-_MARGIN = 36.0
-_CONTENT_WIDTH = A4[0] - 2 * _MARGIN
 _MEAL_LABELS = {"breakfast": "早餐", "lunch": "午餐", "dinner": "晚餐"}
 _SLOT_LABELS = {"main": "主菜", "side": "配菜", "staple": "主食"}
 _STATUS_LABELS = {"optimal": "最优解", "feasible": "可行解（时限内）"}
 _MEAL_ORDER = {meal: index for index, meal in enumerate(MEALS)}
 _SLOT_ORDER = {slot: index for index, slot in enumerate(SLOTS)}
-_INK = colors.HexColor("#0f172a")
-_MUTED = colors.HexColor("#475569")
-_LINE = colors.HexColor("#cbd5e1")
-_HEADER_BG = colors.HexColor("#0f172a")
-_ZEBRA = colors.HexColor("#f8fafc")
+_Styles = PdfStyles
 
 
-def _ensure_font() -> None:
-    if FONT_NAME not in pdfmetrics.getRegisteredFontNames():
-        pdfmetrics.registerFont(UnicodeCIDFont(FONT_NAME))
-
-
-def _as_utc(value: datetime) -> datetime:
-    if value.tzinfo is None:
-        return value.replace(tzinfo=UTC)
-    return value.astimezone(UTC)
-
-
-def _format_time(value: datetime) -> str:
-    return f"{_as_utc(value):%Y-%m-%d %H:%M} UTC"
-
-
-class _Styles:
-    def __init__(self) -> None:
-        _ensure_font()
-        self.title = ParagraphStyle(
-            "ShihengPdfTitle",
-            fontName=FONT_NAME,
-            fontSize=19,
-            leading=25,
-            textColor=_INK,
-            spaceAfter=4,
-        )
-        self.subtitle = ParagraphStyle(
-            "ShihengPdfSubtitle",
-            fontName=FONT_NAME,
-            fontSize=9,
-            leading=13,
-            textColor=_MUTED,
-            spaceAfter=10,
-        )
-        self.meta = ParagraphStyle(
-            "ShihengPdfMeta",
-            fontName=FONT_NAME,
-            fontSize=9.5,
-            leading=14,
-            textColor=_INK,
-            wordWrap="CJK",
-        )
-        self.section = ParagraphStyle(
-            "ShihengPdfSection",
-            fontName=FONT_NAME,
-            fontSize=12,
-            leading=16,
-            textColor=_INK,
-            spaceBefore=8,
-            spaceAfter=5,
-        )
-        self.body = ParagraphStyle(
-            "ShihengPdfBody",
-            fontName=FONT_NAME,
-            fontSize=9,
-            leading=13,
-            textColor=_INK,
-            wordWrap="CJK",
-        )
-        self.cell = ParagraphStyle(
-            "ShihengPdfCell",
-            fontName=FONT_NAME,
-            fontSize=8.5,
-            leading=11,
-            textColor=_INK,
-            wordWrap="CJK",
-        )
-        self.note = ParagraphStyle(
-            "ShihengPdfNote",
-            fontName=FONT_NAME,
-            fontSize=8,
-            leading=12,
-            textColor=_MUTED,
-            wordWrap="CJK",
-            spaceBefore=6,
-        )
-
-
-def _table_style(header_bg: colors.Color = _HEADER_BG) -> TableStyle:
-    return TableStyle(
-        [
-            ("FONTNAME", (0, 0), (-1, -1), FONT_NAME),
-            ("FONTSIZE", (0, 0), (-1, -1), 8.5),
-            ("LEADING", (0, 0), (-1, -1), 11),
-            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-            ("BACKGROUND", (0, 0), (-1, 0), header_bg),
-            ("TEXTCOLOR", (0, 1), (-1, -1), _INK),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, _ZEBRA]),
-            ("GRID", (0, 0), (-1, -1), 0.25, _LINE),
-            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 4),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-            ("TOPPADDING", (0, 0), (-1, -1), 3.5),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
-        ]
-    )
-
-
-def _footer(label: str) -> Callable[[Canvas, SimpleDocTemplate], None]:
-    def draw(canvas: Canvas, doc: SimpleDocTemplate) -> None:
-        canvas.saveState()
-        canvas.setStrokeColor(_LINE)
-        canvas.setLineWidth(0.5)
-        canvas.line(_MARGIN, 31, A4[0] - _MARGIN, 31)
-        canvas.setFillColor(_MUTED)
-        canvas.setFont(FONT_NAME, 8)
-        canvas.drawString(_MARGIN, 19, f"食衡 · {label} · 只读打印版")
-        canvas.drawRightString(A4[0] - _MARGIN, 19, f"第 {doc.page} 页")
-        canvas.restoreState()
-
-    return draw
+def _table_style() -> TableStyle:
+    return table_style()
 
 
 def _build_pdf(
@@ -168,30 +45,12 @@ def _build_pdf(
     title: str,
     footer_label: str,
 ) -> bytes:
-    buffer = io.BytesIO()
-    document = SimpleDocTemplate(
-        buffer,
-        pagesize=A4,
-        leftMargin=_MARGIN,
-        rightMargin=_MARGIN,
-        topMargin=40,
-        bottomMargin=44,
+    return build_pdf(
+        story,
         title=title,
-        author="食衡",
+        footer_label=footer_label,
         subject=PDF_SCHEMA_VERSION,
-        creator="shiheng",
     )
-    footer = _footer(footer_label)
-    document.build(story, onFirstPage=footer, onLaterPages=footer)
-    return buffer.getvalue()
-
-
-def _heading(text: str, style: ParagraphStyle) -> Paragraph:
-    return Paragraph(escape(text), style)
-
-
-def _section_title(text: str, styles: _Styles) -> Paragraph:
-    return Paragraph(escape(text), styles.section)
 
 
 def _owner_story(
