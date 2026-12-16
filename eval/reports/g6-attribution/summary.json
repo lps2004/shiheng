@@ -1,0 +1,120 @@
+{
+  "source": "eval\\reports\\g6",
+  "probe_time_limit_s": 30.0,
+  "solver_workers": 8,
+  "summary": {
+    "failed_households_probed": 30,
+    "outcomes": {
+      "infeasible": 14,
+      "solver_unknown": 8,
+      "verified": 8
+    },
+    "by_split": {
+      "edge": {
+        "infeasible": 14,
+        "solver_unknown": 7,
+        "verified": 3
+      },
+      "test": {
+        "solver_unknown": 1,
+        "verified": 5
+      }
+    }
+  },
+  "breakdown": {
+    "split": {
+      "edge": {
+        "households": 50,
+        "pass_all": 26,
+        "any_fail": 24
+      },
+      "test": {
+        "households": 150,
+        "pass_all": 144,
+        "any_fail": 6
+      }
+    },
+    "template": {
+      "h1": {
+        "households": 67,
+        "pass_all": 63,
+        "any_fail": 4
+      },
+      "h2": {
+        "households": 67,
+        "pass_all": 54,
+        "any_fail": 13
+      },
+      "h3": {
+        "households": 66,
+        "pass_all": 53,
+        "any_fail": 13
+      }
+    },
+    "tight_budget": {
+      "False": {
+        "households": 108,
+        "pass_all": 106,
+        "any_fail": 2
+      },
+      "True": {
+        "households": 92,
+        "pass_all": 64,
+        "any_fail": 28
+      }
+    },
+    "has_pantry": {
+      "False": {
+        "households": 92,
+        "pass_all": 70,
+        "any_fail": 22
+      },
+      "True": {
+        "households": 108,
+        "pass_all": 100,
+        "any_fail": 8
+      }
+    },
+    "has_allergy": {
+      "False": {
+        "households": 112,
+        "pass_all": 109,
+        "any_fail": 3
+      },
+      "True": {
+        "households": 88,
+        "pass_all": 61,
+        "any_fail": 27
+      }
+    },
+    "has_oven": {
+      "False": {
+        "households": 160,
+        "pass_all": 131,
+        "any_fail": 29
+      },
+      "True": {
+        "households": 40,
+        "pass_all": 39,
+        "any_fail": 1
+      }
+    },
+    "members": {
+      "2": {
+        "households": 67,
+        "pass_all": 63,
+        "any_fail": 4
+      },
+      "4": {
+        "households": 67,
+        "pass_all": 54,
+        "any_fail": 13
+      },
+      "6": {
+        "households": 66,
+        "pass_all": 53,
+        "any_fail": 13
+      }
+    }
+  }
+}

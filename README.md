@@ -105,19 +105,20 @@ docker compose up -d --build web
 - 严格多样性上限：主菜 ≤4、配菜 ≤6、主食 ≤7；低库存三家庭分别出现 18/17/15 个独特菜谱。
 - 10 个场景 = 3 个基础家庭 × 不同库存系数，不是 10 个独立家庭。
 
-### G4：真实 Ollama 正式评测（21 计划 ×3）
+### G4：真实 Ollama 正式评测（21 计划 ×3，2026-12-16 重跑）
 
 | 能力 | schema 合法 | fallback | P50 | P95 |
 |---|---:|---:|---:|---:|
-| Critic | 100% | 0% | 3960 ms | 6868 ms |
-| Explanation | 100% | 0% | 1533 ms | 2016 ms |
-| Improve（复用 Critic） | 98.41% | 1.59% | 2414 ms | 5644 ms |
+| Critic | 95.24% | 4.76%（3/63） | 3549 ms | 5507 ms |
+| Explanation | 100% | 0% | 1450 ms | 1913 ms |
+| Improve（复用 Critic） | 95.24% | 4.76%（3/63） | 1764 ms | 5650 ms |
 
-- 模型：`qwen2.5:7b`，本机 Ollama；63 次/端点，共 189 行；原始数据在 `eval/reports/g4/`。
-- Improve 的 `applied_rate = 66.67%`，applied 样本平均改动 24.17 个餐位。
-- 关键优化：同一计划已有最新合法 Critic 时复用，少一次 3–4s 模型回合；**首次单独调用 improve（未缓存）P95 仍约 9.4s**，前端应先 critique 再 improve。
+- 模型：`qwen2.5:7b`，本机 Ollama；63 次/端点，共 189 行；原始数据在 `eval/reports/g4/`（G6 精度改动后重跑）。
+- Improve 的 `applied_rate = 63.49%`（h1 18/21、h2 19/21、h3 3/21），applied 样本平均改动 26.88 个餐位；3 次 fallback 均为 `invalid_llm_output`，走规则兜底。
+- 关键优化：同一计划已有最新合法 Critic 时复用，少一次 3–4s 模型回合；**首次单独调用 improve（未缓存）P95 上一轮手工测得约 9.4s**，前端应先 critique 再 improve。
 - 本地 Ollama 无按 token 账单；只报告 token，不写单次 ¥ 成本。
 - 若完整排除提议不可行，自动回退到单菜排除；单菜仍不可行则保留原计划并返回 `applied=false`。
+- 上一轮（2026-12-15，重跑前）数字留在 `eval/reports/g4-pre-g6/`：Critic P95 6868ms / 0 fallback，Explanation P95 2016ms，Improve P95 5644ms / applied 66.67%。两轮差异来自 LLM 采样随机性。
 
 ### G6：200 合成家庭 ×3 正式评测
 
@@ -133,19 +134,20 @@ docker compose up -d --build web
 
 - 数据：固定 seed `20261215`，150 test + 50 edge；合成家庭，不是真实用户数据；22 菜谱池；不注入 egg 过敏/pescatarian/vegetarian。
 - 失败：8 次硬约束不可行、69 次 5s 求解超时；0 次 Verifier 判违规、0 次返回违规计划。
+- 失败归因（`docs/g6/G6-失败归因.md`）：77 次失败分布在 30 户；30 秒复测 14 户真无解、8 户约 30.4–31.6s 才能解出、8 户仍未知；失败集中在紧预算+过敏+无库存+无烤箱的边界户。
 - 关键修复：`NUTRIENT_SCALE=100`；`GRAM_SCALE=10` + 不设全局采购缓冲；Solver 与 Verifier 统一按 0.1g 网格复算，解决 `GROCERY_PURCHASE_SHORT` 边界差。
-- 证据：`eval/reports/g6/summary.json`、`metrics.csv`、`manifest.json`；记录：`docs/g6/G6-完成记录.md`。
+- 证据：`eval/reports/g6/summary.json`、`metrics.csv`、`manifest.json`；归因：`eval/reports/g6-attribution/`；记录：`docs/g6/G6-完成记录.md`、`docs/g6/G6-失败归因.md`。
 
 ### 质量门禁
 
-- 测试：40 passed；前端 3 个测试文件 / 7 个用例通过。
+- 测试：41 passed；前端 3 个测试文件 / 7 个用例通过。
 - 覆盖率：总 90%；nutrition 100%、verifier 87%、solver 94%、plan_repository 100%。
 - Ruff：all checks passed。
 - mypy：52 source files，no issues。
 - 数据：`data/fixtures/manifest.json`（synthetic，status=draft）。
 - 部署：`docker compose ps` 三个容器；Postgres 表 `plans`、`ai_runs`、`alembic_version` 已创建；`shiheng-web-1` 在 5174 提供生产页面。
 
-> G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；上述数字测于 G6 求解精度改动前，当前代码未重跑 G4。简历数字必须注明模型、缓存路径与版本。
+> G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；G4 已在 G6 精度改动后重跑（2026-12-16），数字与当前代码一致。简历数字必须注明模型（qwen2.5:7b 本地）、缓存路径与重跑日期。
 
 ## 4. 目录
 
@@ -164,7 +166,7 @@ shiheng/
     evaluation/    # G1/G2 smoke、G4 正式评测、G6 200 家庭生成器/评测
   alembic/         # 0001 plans、0002 ai_runs 迁移
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
-  tests/           # 40 个后端测试（含 API/AI/G6 生成器测试）
+  tests/           # 41 个后端测试（含 API/AI/G6 生成器与归因测试）
   web/             # React 19 + TS + Vite 前端、Vitest、Nginx Dockerfile
   eval/reports/    # G1/G2/G4/G6 CSV/JSON
 ```
