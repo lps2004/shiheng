@@ -16,14 +16,21 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from shiheng.ai.embeddings import (
+    HashingEmbeddingClient,
+    OllamaEmbeddingClient,
+    ResilientEmbedder,
+)
 from shiheng.ai.intake import IntakeService
 from shiheng.ai.ollama import OllamaChatClient
-from shiheng.ai.ports import LLMClient
+from shiheng.ai.ports import EmbeddingClient, LLMClient
+from shiheng.ai.rag import RagService
+from shiheng.ai.retrieval import GuidelineIndex
 from shiheng.ai.service import PlanInsightService
 from shiheng.api.config import Settings
 from shiheng.api.deps import ApiState
 from shiheng.api.errors import install_exception_handlers
-from shiheng.api.routers import ai, canteen, catalog, health, intake, plans
+from shiheng.api.routers import ai, canteen, catalog, health, intake, plans, rag
 from shiheng.application.canteen_report_service import (
     CanteenReportService,
     CanteenTaskManager,
@@ -36,6 +43,7 @@ from shiheng.infrastructure.canteen_report_repository import (
     SqlAlchemyCanteenReportRepository,
 )
 from shiheng.infrastructure.db import Database
+from shiheng.infrastructure.guideline_repository import SqlAlchemyGuidelineRepository
 from shiheng.infrastructure.household_repository import SqlAlchemyHouseholdRepository
 from shiheng.infrastructure.plan_repository import SqlAlchemyPlanRepository
 
@@ -43,6 +51,7 @@ from shiheng.infrastructure.plan_repository import SqlAlchemyPlanRepository
 def create_app(
     settings: Settings | None = None,
     llm: LLMClient | None = None,
+    embedder: EmbeddingClient | None = None,
 ) -> FastAPI:
     resolved = settings or Settings.from_env()
 
@@ -88,6 +97,31 @@ def create_app(
             solver_workers=resolved.solver_workers,
         )
         canteen_tasks = CanteenTaskManager(canteen_service)
+        if embedder is not None:
+            resolved_embedder = embedder
+        elif llm is not None:
+            # Test/offline injection: never call a real embedding server.
+            resolved_embedder = HashingEmbeddingClient()
+        else:
+            resolved_embedder = ResilientEmbedder(
+                OllamaEmbeddingClient(
+                    base_url=resolved.embedding_base_url or resolved.llm_base_url,
+                    model=resolved.embedding_model,
+                    timeout_s=resolved.embedding_timeout_s,
+                ),
+                HashingEmbeddingClient(),
+            )
+        guideline_index = GuidelineIndex(
+            SqlAlchemyGuidelineRepository(database),
+            resolved_embedder,
+            resolved.guideline_dir,
+        )
+        guideline_index.ensure_index()
+        rag_service = RagService(
+            llm=llm_client,
+            index=guideline_index,
+            runs=ai_run_repository,
+        )
         app.state.api_state = ApiState(
             settings=resolved,
             database=database,
@@ -98,6 +132,7 @@ def create_app(
             canteen_catalog=canteen_catalog,
             canteen_service=canteen_service,
             canteen_tasks=canteen_tasks,
+            rag=rag_service,
         )
         try:
             yield
@@ -125,6 +160,7 @@ def create_app(
     app.include_router(ai.router)
     app.include_router(intake.router)
     app.include_router(canteen.router)
+    app.include_router(rag.router)
     return app
 
 

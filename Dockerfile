@@ -19,6 +19,7 @@ USER app
 
 ENV SHIHENG_CATALOG_DIR=/app/data/fixtures \
     SHIHENG_CANTEEN_DIR=/app/data/canteen \
+    SHIHENG_GUIDELINE_DIR=/app/data/guidelines \
     SHIHENG_AUTO_CREATE_TABLES=false
 
 EXPOSE 8000

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Protocol
 
 from shiheng.ai.contracts import AIRun
+from shiheng.ai.retrieval_contracts import GuidelineChunk
 from shiheng.catalog.models import Household
 from shiheng.planning.models import Plan
 
@@ -33,3 +34,25 @@ class HouseholdRepository(Protocol):
     def add(self, household: Household, *, base_household_id: str) -> None: ...
 
     def list_all(self) -> list[Household]: ...
+
+
+class GuidelineRepository(Protocol):
+    """Persistence + vector search port for guideline knowledge cards."""
+
+    def replace_all(
+        self,
+        chunks: list[GuidelineChunk],
+        embeddings: list[list[float]],
+        model: str,
+    ) -> None: ...
+
+    def list_chunks(self) -> list[GuidelineChunk]: ...
+
+    def embedding_models(self) -> set[str]: ...
+
+    def vector_search(
+        self,
+        query_embedding: list[float],
+        model: str,
+        limit: int,
+    ) -> list[tuple[str, float]]: ...

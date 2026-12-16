@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-16T06:55:33.045940+00:00",
+  "model": "qwen2.5:7b",
+  "base_url": "http://localhost:11434/v1",
+  "embedding_mode": "ollama",
+  "embedding_model_requested": "bge-m3",
+  "index_embedding_model": "bge-m3",
+  "prompt_version": "p1-rag-v1",
+  "count": 100,
+  "answerable_count": 70,
+  "insufficient_count": 30,
+  "corpus_size": 39,
+  "min_support_coverage": 0.22,
+  "data": "hand-written questions against original summary cards (data/guidelines/guidelines.json)",
+  "notes": [
+    "知识卡为原创摘要卡，非指南原文转载；source_url 指向机构官网首页/栏目入口。",
+    "重排为向量分数+词法覆盖+标签加成的确定性规则，未引入 BGE-reranker 交叉编码器。",
+    "faithfulness/citation_accuracy/hallucination_rate 为引用校验后的最终值，由同一确定性谓词独立复检；raw_llm_* 为未校验的 LLM 原始表现。"
+  ]
+}

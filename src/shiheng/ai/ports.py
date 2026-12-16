@@ -27,3 +27,16 @@ class LLMClient(Protocol):
         temperature: float = 0.2,
         max_tokens: int = 800,
     ) -> LLMResponse: ...
+
+
+class EmbeddingClient(Protocol):
+    @property
+    def provider(self) -> str: ...
+
+    @property
+    def model(self) -> str: ...
+
+    @property
+    def dim(self) -> int: ...
+
+    def embed(self, texts: list[str]) -> list[list[float]]: ...

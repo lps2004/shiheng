@@ -85,7 +85,7 @@ class AIRun(BaseModel):
 
     id: str = Field(min_length=1)
     plan_id: str | None = None
-    kind: Literal["critique", "explanation", "improvement", "understanding"]
+    kind: Literal["critique", "explanation", "improvement", "understanding", "rag"]
     provider: str = Field(min_length=1)
     model: str = Field(min_length=1)
     prompt_version: str = Field(min_length=1)

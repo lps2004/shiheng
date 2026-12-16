@@ -6,6 +6,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from shiheng.ai.retrieval import default_guideline_dir
 from shiheng.catalog.repository import default_fixture_dir
 
 
@@ -27,9 +28,14 @@ class Settings:
     llm_base_url: str = "http://localhost:11434/v1"
     llm_model: str = "qwen2.5:7b"
     llm_timeout_s: float = 90.0
+    guideline_dir: Path = field(default_factory=default_guideline_dir)
+    embedding_base_url: str | None = None
+    embedding_model: str = "bge-m3"
+    embedding_timeout_s: float = 30.0
 
     @classmethod
     def from_env(cls) -> Settings:
+        llm_base_url = os.getenv("SHIHENG_LLM_BASE_URL", "http://localhost:11434/v1")
         return cls(
             database_url=os.getenv("SHIHENG_DATABASE_URL", "sqlite:///./shiheng.db"),
             catalog_dir=Path(
@@ -43,9 +49,13 @@ class Settings:
             auto_create_tables=_env_bool("SHIHENG_AUTO_CREATE_TABLES", True),
             default_time_limit_s=float(os.getenv("SHIHENG_TIME_LIMIT_S", "5.0")),
             solver_workers=int(os.getenv("SHIHENG_SOLVER_WORKERS", "8")),
-            llm_base_url=os.getenv(
-                "SHIHENG_LLM_BASE_URL", "http://localhost:11434/v1"
-            ),
+            llm_base_url=llm_base_url,
             llm_model=os.getenv("SHIHENG_LLM_MODEL", "qwen2.5:7b"),
             llm_timeout_s=float(os.getenv("SHIHENG_LLM_TIMEOUT_S", "90.0")),
+            guideline_dir=Path(
+                os.getenv("SHIHENG_GUIDELINE_DIR", str(default_guideline_dir()))
+            ),
+            embedding_base_url=os.getenv("SHIHENG_EMBEDDING_BASE_URL", llm_base_url),
+            embedding_model=os.getenv("SHIHENG_EMBEDDING_MODEL", "bge-m3"),
+            embedding_timeout_s=float(os.getenv("SHIHENG_EMBEDDING_TIMEOUT_S", "30.0")),
         )

@@ -5,9 +5,11 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, Float, Integer, String
+from sqlalchemy import JSON, DateTime, Float, Integer, String, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+from shiheng.infrastructure.pgvector import VectorType
 
 
 class Base(DeclarativeBase):
@@ -77,3 +79,24 @@ class CustomHouseholdRow(Base):
         JSON().with_variant(JSONB, "postgresql")
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+
+class GuidelineChunkRow(Base):
+    """Curated guideline knowledge cards and their embeddings (pgvector on Postgres)."""
+
+    __tablename__ = "guideline_chunks"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    title: Mapped[str] = mapped_column(String(120))
+    section: Mapped[str] = mapped_column(String(120))
+    source: Mapped[str] = mapped_column(String(200))
+    source_url: Mapped[str] = mapped_column(String(300))
+    version: Mapped[str] = mapped_column(String(32))
+    license: Mapped[str] = mapped_column(String(160))
+    tags: Mapped[list[str]] = mapped_column(JSON)
+    text: Mapped[str] = mapped_column(Text)
+    embedding_model: Mapped[str] = mapped_column(String(64), index=True)
+    embedding: Mapped[list[float] | None] = mapped_column(
+        JSON().with_variant(VectorType(), "postgresql"), nullable=True
+    )
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)

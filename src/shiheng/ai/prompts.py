@@ -18,6 +18,7 @@ from shiheng.planning.models import Plan
 
 PROMPT_VERSION = "p0-v1"
 INTAKE_PROMPT_VERSION = "p1-intake-v1"
+RAG_PROMPT_VERSION = "p1-rag-v1"
 
 UNDERSTANDING_SYSTEM = """你是家庭膳食系统的约束理解器。把用户的一句话解析成结构化约束草稿。
 只输出一个 JSON 对象，不要输出 Markdown 或解释文字。
@@ -143,6 +144,94 @@ def build_improvement_prompt(catalog: Catalog, plan: Plan, critique: Critique) -
             "plan": facts,
             "critique": critique.model_dump(mode="json"),
             "allowed_recipe_ids": facts["allowed_recipe_ids"],
+        },
+        ensure_ascii=False,
+    )
+
+QUERY_DECOMPOSE_SYSTEM = """你是膳食指南知识库的检索查询拆解器。把用户问题改写成 1 到 3 条简短的中文检索子查询，覆盖问题涉及的主题。
+只输出一个 JSON 对象：{"sub_queries": ["...", "..."]}
+规则：
+1. 每条子查询不超过 30 字，去掉“请问”“为什么”等口语词，保留关键名词（例如 蔬菜、深色蔬菜、过敏原、交叉污染、预算、先到期先用、食堂产能、烤箱、硬约束）。
+2. 不要回答问题，不要加入知识库里没有的新事实。
+3. 如果问题本身已经很短，只输出一条子查询。"""
+
+SUFFICIENCY_SYSTEM = """你是检索证据充分性审查器。只依据给出的证据文字判断它是否足以回答用户问题，不要用常识补充。
+只输出一个 JSON 对象：{"sufficient": true 或 false, "reason": "一句话理由", "gap": "若不足写缺少什么，若充分填 null"}
+
+示例1：
+问题：成年人每天食盐摄入上限是多少克？
+证据：
+[1] 编号 gd-nut-06《少盐少油，控糖限酒》：成年人每天摄入食盐不超过5g，烹调油25-30g；添加糖每天不超过50g。
+输出：{"sufficient": true, "reason": "证据直接写明成年人每天食盐不超过5g", "gap": null}
+
+示例2：
+问题：家庭每周食品预算应该怎样分配给不同类别？
+证据：
+[1] 编号 gd-bud-01《家庭周预算规划》：先确定家庭每周食品预算，再分配给主食、蛋白质、蔬菜水果和奶类等类别。优先保证必需营养，再考虑品种丰富。
+输出：{"sufficient": true, "reason": "证据给出了预算分配的类别和原则", "gap": null}
+
+示例3：
+问题：海底捞门店的致敏物质信息公示在哪里？
+证据：
+[1] 编号 gd-all-06《外出就餐与食堂告知》：外出就餐应主动告知服务员自己的过敏原，询问菜品配料和制作过程。
+输出：{"sufficient": false, "reason": "证据只讲外出就餐的一般做法，没有海底捞门店的公示信息", "gap": "缺少该品牌门店的公示信息"}
+
+规则：证据里写出了回答问题所需的事实、数字或范围、比例、处置原则或做法，就判 true；只有全部证据都没有覆盖问题（例如问具体品牌、具体地区或年份统计、具体价格、医疗内容或其他主题）时才判 false。"""
+
+RAG_ANSWER_SYSTEM = """你是家庭膳食指南解释助手。只能根据给定的证据片段回答用户问题，每条主张必须引用证据编号。
+只输出一个 JSON 对象，不要输出 Markdown：
+{"sections":[{"title":"小标题","claims":[{"text":"一句结论（不超过 80 字）","citation_ids":["gd-xxx"]}]}],"uncertainty":["不确定说明"]}
+规则：
+1. 每条 claim 的 citation_ids 必须且只能从证据编号里选；没有证据支持的话不要写。
+2. 只能使用证据里出现的事实和数字；禁止编造具体品牌、机构、价格、疗效或医疗建议。数字必须与证据原文一致。
+3. 尽量沿用证据原文的关键词和短语，便于引用核对。
+4. sections 给 1 到 3 节，每节 1 到 3 条 claim；总 claim 不超过 6 条。
+5. 如果证据只能部分回答问题，在 uncertainty 里写 1 到 2 条局限说明；没有局限就填 []。
+6. 不要输出证据编号列表之外的引用，不要回答用户问题以外的内容。"""
+
+
+def build_decompose_prompt(question: str) -> str:
+    return json.dumps(
+        {
+            "task": "decompose_query",
+            "prompt_version": RAG_PROMPT_VERSION,
+            "question": question,
+        },
+        ensure_ascii=False,
+    )
+
+
+def _evidence_items(evidence: list[dict[str, str]]) -> list[dict[str, str]]:
+    return [
+        {
+            "id": item["id"],
+            "title": item["title"],
+            "section": item["section"],
+            "source": item["source"],
+            "text": item["text"],
+        }
+        for item in evidence
+    ]
+
+
+def build_sufficiency_prompt(
+    question: str, evidence: list[dict[str, str]], *, round_no: int
+) -> str:
+    del round_no  # prompt is deliberately identical across rounds (less variance)
+    lines = [f"问题：{question}", "证据："]
+    for index, item in enumerate(evidence, start=1):
+        lines.append(f"[{index}] 编号 {item['id']}《{item['title']}》：{item['text']}")
+    lines.append("请判断以上证据是否足以回答问题，只输出 JSON。")
+    return "\n".join(lines)
+
+
+def build_rag_answer_prompt(question: str, evidence: list[dict[str, str]]) -> str:
+    return json.dumps(
+        {
+            "task": "answer_with_citations",
+            "prompt_version": RAG_PROMPT_VERSION,
+            "question": question,
+            "evidence": _evidence_items(evidence),
         },
         ensure_ascii=False,
     )
