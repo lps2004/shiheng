@@ -1,0 +1,584 @@
+{
+  "generated_at": "2026-12-16T10:34:59.695989+00:00",
+  "baseline_model": "qwen2.5:7b",
+  "models": [
+    "qwen2.5:7b",
+    "qwen2.5:3b"
+  ],
+  "repeats_requested": 3,
+  "limit": 0,
+  "base_url": "http://localhost:11434/v1",
+  "embedding_model": "bge-m3",
+  "embedding_mode": "ollama",
+  "prompt_version": "p1-rag-v1",
+  "case_count": 100,
+  "run_records": [
+    {
+      "model": "qwen2.5:7b",
+      "run": 1,
+      "dir": "eval\\reports\\g13\\runs\\qwen2.5_7b\\run-1",
+      "duration_s": 296.3,
+      "cases": 100
+    },
+    {
+      "model": "qwen2.5:7b",
+      "run": 2,
+      "dir": "eval\\reports\\g13\\runs\\qwen2.5_7b\\run-2",
+      "duration_s": 291.8,
+      "cases": 100
+    },
+    {
+      "model": "qwen2.5:7b",
+      "run": 3,
+      "dir": "eval\\reports\\g13\\runs\\qwen2.5_7b\\run-3",
+      "duration_s": 291.7,
+      "cases": 100
+    },
+    {
+      "model": "qwen2.5:3b",
+      "run": 1,
+      "dir": "eval\\reports\\g13\\runs\\qwen2.5_3b\\run-1",
+      "duration_s": 152.0,
+      "cases": 100
+    },
+    {
+      "model": "qwen2.5:3b",
+      "run": 2,
+      "dir": "eval\\reports\\g13\\runs\\qwen2.5_3b\\run-2",
+      "duration_s": 144.4,
+      "cases": 100
+    },
+    {
+      "model": "qwen2.5:3b",
+      "run": 3,
+      "dir": "eval\\reports\\g13\\runs\\qwen2.5_3b\\run-3",
+      "duration_s": 154.6,
+      "cases": 100
+    }
+  ],
+  "failures": [],
+  "model_summaries": {
+    "qwen2.5:7b": {
+      "repeats": 3,
+      "runs": [
+        {
+          "run": 1,
+          "metrics": {
+            "answerable_answered_rate_pct": 97.14,
+            "answerable_false_refusal_rate_pct": 2.86,
+            "retrieval_hit_at_5_pct": 100.0,
+            "retrieval_hit_at_1_pct": 94.29,
+            "faithfulness_pct": 100.0,
+            "citation_accuracy_pct": 100.0,
+            "hallucination_rate_pct": 0.0,
+            "raw_llm_claim_support_pct": 99.19,
+            "raw_llm_citation_valid_pct": 97.64,
+            "insufficient_refusal_rate_pct": 100.0,
+            "insufficient_false_answer_rate_pct": 0.0,
+            "latency_p50_ms": 2658,
+            "latency_p95_ms": 4901,
+            "latency_mean_ms": 2942.1,
+            "errors": 0
+          }
+        },
+        {
+          "run": 2,
+          "metrics": {
+            "answerable_answered_rate_pct": 97.14,
+            "answerable_false_refusal_rate_pct": 2.86,
+            "retrieval_hit_at_5_pct": 100.0,
+            "retrieval_hit_at_1_pct": 94.29,
+            "faithfulness_pct": 100.0,
+            "citation_accuracy_pct": 100.0,
+            "hallucination_rate_pct": 0.0,
+            "raw_llm_claim_support_pct": 99.17,
+            "raw_llm_citation_valid_pct": 97.56,
+            "insufficient_refusal_rate_pct": 100.0,
+            "insufficient_false_answer_rate_pct": 0.0,
+            "latency_p50_ms": 2589,
+            "latency_p95_ms": 4717,
+            "latency_mean_ms": 2897.0,
+            "errors": 0
+          }
+        },
+        {
+          "run": 3,
+          "metrics": {
+            "answerable_answered_rate_pct": 97.14,
+            "answerable_false_refusal_rate_pct": 2.86,
+            "retrieval_hit_at_5_pct": 100.0,
+            "retrieval_hit_at_1_pct": 94.29,
+            "faithfulness_pct": 100.0,
+            "citation_accuracy_pct": 100.0,
+            "hallucination_rate_pct": 0.0,
+            "raw_llm_claim_support_pct": 99.19,
+            "raw_llm_citation_valid_pct": 98.41,
+            "insufficient_refusal_rate_pct": 100.0,
+            "insufficient_false_answer_rate_pct": 0.0,
+            "latency_p50_ms": 2713,
+            "latency_p95_ms": 4784,
+            "latency_mean_ms": 2897.9,
+            "errors": 0
+          }
+        }
+      ],
+      "metrics": {
+        "answerable_answered_rate_pct": {
+          "mean": 97.14,
+          "std": 0.0,
+          "min": 97.14,
+          "max": 97.14,
+          "values": [
+            97.14,
+            97.14,
+            97.14
+          ]
+        },
+        "answerable_false_refusal_rate_pct": {
+          "mean": 2.86,
+          "std": 0.0,
+          "min": 2.86,
+          "max": 2.86,
+          "values": [
+            2.86,
+            2.86,
+            2.86
+          ]
+        },
+        "retrieval_hit_at_5_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "retrieval_hit_at_1_pct": {
+          "mean": 94.29,
+          "std": 0.0,
+          "min": 94.29,
+          "max": 94.29,
+          "values": [
+            94.29,
+            94.29,
+            94.29
+          ]
+        },
+        "faithfulness_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "citation_accuracy_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "hallucination_rate_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "raw_llm_claim_support_pct": {
+          "mean": 99.18,
+          "std": 0.01,
+          "min": 99.17,
+          "max": 99.19,
+          "values": [
+            99.19,
+            99.17,
+            99.19
+          ]
+        },
+        "raw_llm_citation_valid_pct": {
+          "mean": 97.87,
+          "std": 0.47,
+          "min": 97.56,
+          "max": 98.41,
+          "values": [
+            97.64,
+            97.56,
+            98.41
+          ]
+        },
+        "insufficient_refusal_rate_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "insufficient_false_answer_rate_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p50_ms": {
+          "mean": 2653.33,
+          "std": 62.13,
+          "min": 2589.0,
+          "max": 2713.0,
+          "values": [
+            2658,
+            2589,
+            2713
+          ]
+        },
+        "latency_p95_ms": {
+          "mean": 4800.67,
+          "std": 93.13,
+          "min": 4717.0,
+          "max": 4901.0,
+          "values": [
+            4901,
+            4717,
+            4784
+          ]
+        },
+        "latency_mean_ms": {
+          "mean": 2912.33,
+          "std": 25.78,
+          "min": 2897.0,
+          "max": 2942.1,
+          "values": [
+            2942.1,
+            2897.0,
+            2897.9
+          ]
+        },
+        "errors": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "case_stability": {
+        "total_cases": 100,
+        "stable_pct": 100.0,
+        "answerable_answered_all": 68,
+        "answerable_answered_all_pct": 97.14,
+        "insufficient_refused_all": 30,
+        "insufficient_refused_all_pct": 100.0,
+        "flaky_cases": []
+      },
+      "model": "qwen2.5:7b",
+      "run_dirs": [
+        "eval\\reports\\g13\\runs\\qwen2.5_7b\\run-1\\summary.json",
+        "eval\\reports\\g13\\runs\\qwen2.5_7b\\run-2\\summary.json",
+        "eval\\reports\\g13\\runs\\qwen2.5_7b\\run-3\\summary.json"
+      ]
+    },
+    "qwen2.5:3b": {
+      "repeats": 3,
+      "runs": [
+        {
+          "run": 1,
+          "metrics": {
+            "answerable_answered_rate_pct": 32.86,
+            "answerable_false_refusal_rate_pct": 67.14,
+            "retrieval_hit_at_5_pct": 100.0,
+            "retrieval_hit_at_1_pct": 95.71,
+            "faithfulness_pct": 100.0,
+            "citation_accuracy_pct": 100.0,
+            "hallucination_rate_pct": 0.0,
+            "raw_llm_claim_support_pct": 95.52,
+            "raw_llm_citation_valid_pct": 94.2,
+            "insufficient_refusal_rate_pct": 100.0,
+            "insufficient_false_answer_rate_pct": 0.0,
+            "latency_p50_ms": 1068,
+            "latency_p95_ms": 3596,
+            "latency_mean_ms": 1501.8,
+            "errors": 0
+          }
+        },
+        {
+          "run": 2,
+          "metrics": {
+            "answerable_answered_rate_pct": 32.86,
+            "answerable_false_refusal_rate_pct": 67.14,
+            "retrieval_hit_at_5_pct": 100.0,
+            "retrieval_hit_at_1_pct": 95.71,
+            "faithfulness_pct": 100.0,
+            "citation_accuracy_pct": 100.0,
+            "hallucination_rate_pct": 0.0,
+            "raw_llm_claim_support_pct": 94.12,
+            "raw_llm_citation_valid_pct": 92.75,
+            "insufficient_refusal_rate_pct": 100.0,
+            "insufficient_false_answer_rate_pct": 0.0,
+            "latency_p50_ms": 1078,
+            "latency_p95_ms": 2998,
+            "latency_mean_ms": 1425.3,
+            "errors": 0
+          }
+        },
+        {
+          "run": 3,
+          "metrics": {
+            "answerable_answered_rate_pct": 32.86,
+            "answerable_false_refusal_rate_pct": 67.14,
+            "retrieval_hit_at_5_pct": 100.0,
+            "retrieval_hit_at_1_pct": 95.71,
+            "faithfulness_pct": 100.0,
+            "citation_accuracy_pct": 100.0,
+            "hallucination_rate_pct": 0.0,
+            "raw_llm_claim_support_pct": 94.52,
+            "raw_llm_citation_valid_pct": 93.33,
+            "insufficient_refusal_rate_pct": 100.0,
+            "insufficient_false_answer_rate_pct": 0.0,
+            "latency_p50_ms": 1070,
+            "latency_p95_ms": 3474,
+            "latency_mean_ms": 1526.8,
+            "errors": 0
+          }
+        }
+      ],
+      "metrics": {
+        "answerable_answered_rate_pct": {
+          "mean": 32.86,
+          "std": 0.0,
+          "min": 32.86,
+          "max": 32.86,
+          "values": [
+            32.86,
+            32.86,
+            32.86
+          ]
+        },
+        "answerable_false_refusal_rate_pct": {
+          "mean": 67.14,
+          "std": 0.0,
+          "min": 67.14,
+          "max": 67.14,
+          "values": [
+            67.14,
+            67.14,
+            67.14
+          ]
+        },
+        "retrieval_hit_at_5_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "retrieval_hit_at_1_pct": {
+          "mean": 95.71,
+          "std": 0.0,
+          "min": 95.71,
+          "max": 95.71,
+          "values": [
+            95.71,
+            95.71,
+            95.71
+          ]
+        },
+        "faithfulness_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "citation_accuracy_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "hallucination_rate_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "raw_llm_claim_support_pct": {
+          "mean": 94.72,
+          "std": 0.72,
+          "min": 94.12,
+          "max": 95.52,
+          "values": [
+            95.52,
+            94.12,
+            94.52
+          ]
+        },
+        "raw_llm_citation_valid_pct": {
+          "mean": 93.43,
+          "std": 0.73,
+          "min": 92.75,
+          "max": 94.2,
+          "values": [
+            94.2,
+            92.75,
+            93.33
+          ]
+        },
+        "insufficient_refusal_rate_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "values": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "insufficient_false_answer_rate_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p50_ms": {
+          "mean": 1072.0,
+          "std": 5.29,
+          "min": 1068.0,
+          "max": 1078.0,
+          "values": [
+            1068,
+            1078,
+            1070
+          ]
+        },
+        "latency_p95_ms": {
+          "mean": 3356.0,
+          "std": 315.98,
+          "min": 2998.0,
+          "max": 3596.0,
+          "values": [
+            3596,
+            2998,
+            3474
+          ]
+        },
+        "latency_mean_ms": {
+          "mean": 1484.63,
+          "std": 52.88,
+          "min": 1425.3,
+          "max": 1526.8,
+          "values": [
+            1501.8,
+            1425.3,
+            1526.8
+          ]
+        },
+        "errors": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "case_stability": {
+        "total_cases": 100,
+        "stable_pct": 100.0,
+        "answerable_answered_all": 23,
+        "answerable_answered_all_pct": 32.86,
+        "insufficient_refused_all": 30,
+        "insufficient_refused_all_pct": 100.0,
+        "flaky_cases": []
+      },
+      "model": "qwen2.5:3b",
+      "run_dirs": [
+        "eval\\reports\\g13\\runs\\qwen2.5_3b\\run-1\\summary.json",
+        "eval\\reports\\g13\\runs\\qwen2.5_3b\\run-2\\summary.json",
+        "eval\\reports\\g13\\runs\\qwen2.5_3b\\run-3\\summary.json"
+      ]
+    }
+  },
+  "comparison": {
+    "qwen2.5:3b": {
+      "delta_mean_vs_baseline": {
+        "answerable_answered_rate_pct": -64.28,
+        "answerable_false_refusal_rate_pct": 64.28,
+        "retrieval_hit_at_5_pct": 0.0,
+        "retrieval_hit_at_1_pct": 1.42,
+        "faithfulness_pct": 0.0,
+        "citation_accuracy_pct": 0.0,
+        "hallucination_rate_pct": 0.0,
+        "raw_llm_claim_support_pct": -4.46,
+        "raw_llm_citation_valid_pct": -4.44,
+        "insufficient_refusal_rate_pct": 0.0,
+        "insufficient_false_answer_rate_pct": 0.0,
+        "latency_p50_ms": -1581.33,
+        "latency_p95_ms": -1444.67,
+        "latency_mean_ms": -1427.7,
+        "errors": 0.0
+      }
+    }
+  },
+  "notes": [
+    "每模型重复运行同一份 G10 手写 100 题；重复间仅 chat 模型采样变化，检索/引用校验规则不变。",
+    "std 为样本标准差（n-1），repeats=1 时 std=0.0；所有数值仅作描述性统计，不做显著性宣称。",
+    "case_stability 统计同一题跨重复运行的状态是否一致；flaky_cases 列出状态发生变化的题。",
+    "多模型对比以第一个模型为基线给出均值差；模型均为本机 Ollama，延迟仅本机口径，无按 token 账单。",
+    "题目为手写合成题，非真实用户语料；真实用户语料仍未采集。"
+  ]
+}

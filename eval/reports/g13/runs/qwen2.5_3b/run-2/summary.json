@@ -1,0 +1,90 @@
+{
+  "manifest": {
+    "generated_at": "2026-12-16T10:32:25.090747+00:00",
+    "model": "qwen2.5:3b",
+    "base_url": "http://localhost:11434/v1",
+    "embedding_mode": "ollama",
+    "embedding_model_requested": "bge-m3",
+    "index_embedding_model": "bge-m3",
+    "prompt_version": "p1-rag-v1",
+    "count": 100,
+    "answerable_count": 70,
+    "insufficient_count": 30,
+    "corpus_size": 39,
+    "min_support_coverage": 0.22,
+    "data": "hand-written questions against original summary cards (data/guidelines/guidelines.json)",
+    "notes": [
+      "知识卡为原创摘要卡，非指南原文转载；source_url 指向机构官网首页/栏目入口。",
+      "重排为向量分数+词法覆盖+标签加成的确定性规则，未引入 BGE-reranker 交叉编码器。",
+      "faithfulness/citation_accuracy/hallucination_rate 为引用校验后的最终值，由同一确定性谓词独立复检；raw_llm_* 为未校验的 LLM 原始表现。"
+    ]
+  },
+  "summary": {
+    "total": 100,
+    "errors": 0,
+    "status_counts": {
+      "answered": 23,
+      "refused": 77
+    },
+    "answerable": {
+      "total": 70,
+      "answered": 23,
+      "answered_rate_pct": 32.86,
+      "false_refusals": 47,
+      "false_refusal_rate_pct": 67.14,
+      "retrieval_hit_at_5_pct": 100.0,
+      "retrieval_hit_at_1_pct": 95.71
+    },
+    "faithfulness": {
+      "final_claims_checked": 64,
+      "final_claims_supported": 64,
+      "faithfulness_pct": 100.0,
+      "final_citations_checked": 64,
+      "final_citations_valid": 64,
+      "citation_accuracy_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "raw_llm_claims": 68,
+      "raw_llm_claims_kept": 64,
+      "raw_llm_claims_dropped": 4,
+      "raw_llm_claim_support_pct": 94.12,
+      "raw_llm_hallucination_rate_pct": 5.88,
+      "raw_llm_citations": 69,
+      "raw_llm_citations_valid": 64,
+      "raw_llm_citation_valid_pct": 92.75
+    },
+    "insufficient": {
+      "total": 30,
+      "refused": 30,
+      "refusal_rate_pct": 100.0,
+      "false_answer_rate_pct": 0.0,
+      "refusal_reasons": {
+        "insufficient_evidence": 30
+      },
+      "refused_by_category": {
+        "brand": "6/6",
+        "medical_adjacent": "4/4",
+        "out_of_corpus": "4/4",
+        "out_of_domain": "5/5",
+        "region_policy": "6/6",
+        "statistics": "5/5"
+      }
+    },
+    "retrieval_rounds": {
+      "0": 4,
+      "1": 22,
+      "2": 74
+    },
+    "fallbacks": {
+      "count": 15,
+      "reasons": {
+        "invalid_llm_output": 11,
+        "medical_scope_refusal": 4
+      }
+    },
+    "latency_ms": {
+      "p50": 1078,
+      "p95": 2998,
+      "mean": 1425.3
+    }
+  }
+}
