@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:56:02.711567+00:00",
+  "generated_at": "2026-12-16T09:45:18.469177+00:00",
   "model": "qwen2.5:7b",
   "base_url": "http://localhost:11434/v1",
   "prompt_version": "p1-sim-rater-v1",
@@ -32,23 +32,23 @@
   "mean_scores_by_rater": {
     "sim-ai-rater-1": {
       "clarity": 3.72,
-      "actionability": 3.76,
-      "evidence_support": 4.18,
-      "conciseness": 4.02,
-      "no_hallucination": 4.46
+      "actionability": 3.7,
+      "evidence_support": 4.26,
+      "conciseness": 4.08,
+      "no_hallucination": 4.5
     },
     "sim-ai-rater-2": {
-      "clarity": 3.6,
-      "actionability": 3.82,
-      "evidence_support": 4.32,
-      "conciseness": 3.84,
-      "no_hallucination": 4.4
+      "clarity": 3.56,
+      "actionability": 3.86,
+      "evidence_support": 4.28,
+      "conciseness": 3.88,
+      "no_hallucination": 4.42
     },
     "sim-ai-rater-3": {
-      "clarity": 3.42,
-      "actionability": 3.44,
-      "evidence_support": 4.36,
-      "conciseness": 3.54,
+      "clarity": 3.36,
+      "actionability": 3.54,
+      "evidence_support": 4.5,
+      "conciseness": 3.7,
       "no_hallucination": 4.54
     }
   },

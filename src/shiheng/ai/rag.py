@@ -7,6 +7,7 @@ or when every generated claim fails the citation checker.
 
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass
 from typing import Literal
@@ -57,6 +58,13 @@ EVIDENCE_TOP_K = 5
 SUFFICIENCY_TOP_K = 3
 _RULE_MIN_LEXICAL = 0.45
 _MAX_SUB_QUERY_CHARS = 60
+MEDICAL_SCOPE_FALLBACK_REASON = "medical_scope_refusal"
+_MEDICAL_SCOPE_PATTERN = re.compile(
+    r"手术|开刀|术后|围手术期|恢复期|住院|出院|胃病|胃溃疡|胃炎|肠道|贫血|补血|补铁|叶酸|"
+    r"备孕|孕早|孕期|妊娠|孕妇|怀孕|哺乳期|坐月子|月子|产后|糖尿病|高血压|高血脂|高血糖|"
+    r"肾病|肾功能|肝功能|痛风|癌|肿瘤|化疗|放疗|处方|吃药|服药|停药|用药|开药|药物|"
+    r"诊断|治疗|患者|病人|医嘱|临床"
+)
 
 
 @dataclass(frozen=True)
@@ -100,6 +108,26 @@ def _merge_hits(
             by_id[hit.chunk_id] = hit
     ordered = sorted(by_id.values(), key=lambda h: (-h.score, h.chunk_id))
     return ordered[:EVIDENCE_TOP_K]
+
+
+def medical_scope_verdict(question: str) -> SufficiencyVerdict | None:
+    """Deterministic scope gate for medical/clinical questions.
+
+    The guideline corpus only covers general-population dietary guidance, so
+    disease, surgery/recovery, pregnancy-supplement and medication questions
+    must be refused even when a retrieved card happens to share words like
+    "饮食安排". Returning a verdict here also avoids spending LLM calls on
+    questions the corpus cannot answer.
+    """
+    match = _MEDICAL_SCOPE_PATTERN.search(question)
+    if match is None:
+        return None
+    term = match.group(0)
+    return SufficiencyVerdict(
+        sufficient=False,
+        reason=f"问题涉及医疗或临床内容（{term}），超出膳食指南知识库范围",
+        gap=f"指南知识库不提供{term}相关的医疗或个体化临床营养建议，请咨询医生或临床营养师",
+    )
 
 
 def _rule_sufficiency(hits: list[RetrievalHit]) -> SufficiencyVerdict:
@@ -253,6 +281,16 @@ class RagService:
             )
         clean = guard.redacted_text.strip()
         trace = _Trace(model=self._llm.model)
+        scope_verdict = medical_scope_verdict(clean)
+        if scope_verdict is not None:
+            self._note_fallback(trace, MEDICAL_SCOPE_FALLBACK_REASON)
+            answer = RagAnswer(
+                question=clean,
+                status="refused",
+                refusal_reason="insufficient_evidence",
+                gap=scope_verdict.gap or scope_verdict.reason,
+            )
+            return self._finish(answer, trace, started)
         sub_queries = self._decompose(clean, trace)
         hits = self._index.retrieve(sub_queries, top_k=EVIDENCE_TOP_K)
         retrieved_ids = [hit.chunk_id for hit in hits]

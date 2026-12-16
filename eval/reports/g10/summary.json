@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "generated_at": "2026-12-16T06:55:33.045940+00:00",
+    "generated_at": "2026-12-16T09:18:19.271240+00:00",
     "model": "qwen2.5:7b",
     "base_url": "http://localhost:11434/v1",
     "embedding_mode": "ollama",
@@ -23,8 +23,8 @@
     "total": 100,
     "errors": 0,
     "status_counts": {
-      "answered": 69,
-      "refused": 31
+      "answered": 68,
+      "refused": 32
     },
     "answerable": {
       "total": 70,
@@ -36,33 +36,33 @@
       "retrieval_hit_at_1_pct": 94.29
     },
     "faithfulness": {
-      "final_claims_checked": 123,
-      "final_claims_supported": 123,
+      "final_claims_checked": 120,
+      "final_claims_supported": 120,
       "faithfulness_pct": 100.0,
-      "final_citations_checked": 124,
-      "final_citations_valid": 124,
+      "final_citations_checked": 123,
+      "final_citations_valid": 123,
       "citation_accuracy_pct": 100.0,
       "hallucination_rate_pct": 0.0,
-      "raw_llm_claims": 123,
-      "raw_llm_claims_kept": 123,
-      "raw_llm_claims_dropped": 0,
-      "raw_llm_claim_support_pct": 100.0,
-      "raw_llm_hallucination_rate_pct": 0.0,
+      "raw_llm_claims": 121,
+      "raw_llm_claims_kept": 120,
+      "raw_llm_claims_dropped": 1,
+      "raw_llm_claim_support_pct": 99.17,
+      "raw_llm_hallucination_rate_pct": 0.83,
       "raw_llm_citations": 125,
-      "raw_llm_citations_valid": 124,
-      "raw_llm_citation_valid_pct": 99.2
+      "raw_llm_citations_valid": 123,
+      "raw_llm_citation_valid_pct": 98.4
     },
     "insufficient": {
       "total": 30,
-      "refused": 29,
-      "refusal_rate_pct": 96.67,
-      "false_answer_rate_pct": 3.33,
+      "refused": 30,
+      "refusal_rate_pct": 100.0,
+      "false_answer_rate_pct": 0.0,
       "refusal_reasons": {
-        "insufficient_evidence": 29
+        "insufficient_evidence": 30
       },
       "refused_by_category": {
         "brand": "6/6",
-        "medical_adjacent": "3/4",
+        "medical_adjacent": "4/4",
         "out_of_corpus": "4/4",
         "out_of_domain": "5/5",
         "region_policy": "6/6",
@@ -70,17 +70,20 @@
       }
     },
     "retrieval_rounds": {
+      "0": 4,
       "1": 68,
-      "2": 32
+      "2": 28
     },
     "fallbacks": {
-      "count": 0,
-      "reasons": {}
+      "count": 4,
+      "reasons": {
+        "medical_scope_refusal": 4
+      }
     },
     "latency_ms": {
-      "p50": 2744,
-      "p95": 4839,
-      "mean": 3082.1
+      "p50": 2768,
+      "p95": 5170,
+      "mean": 3081.6
     }
   }
 }

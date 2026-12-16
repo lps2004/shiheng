@@ -1,6 +1,8 @@
 {
-  "generated_at": "2026-12-16T08:30:47.510623+00:00",
+  "generated_at": "2026-12-16T09:45:27.566171+00:00",
   "status": "awaiting_human_ratings",
+  "ratings_kind": "human",
+  "is_real_human_calibration": true,
   "rubric_version": [
     "p1-judge-rubric-v1"
   ],

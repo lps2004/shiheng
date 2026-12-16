@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "generated_at": "2026-12-16T08:30:38.515061+00:00",
+    "generated_at": "2026-12-16T09:42:11.879269+00:00",
     "model": "qwen2.5:7b",
     "base_url": "http://localhost:11434/v1",
     "prompt_version": "p1-judge-v2",
@@ -19,22 +19,9 @@
   "summary": {
     "rows": 250,
     "judged_samples": 50,
-    "overall_mean": 3.98,
+    "overall_mean": 3.94,
     "dimensions": {
       "clarity": {
-        "count": 50,
-        "mean": 3.7,
-        "min": 3,
-        "max": 5,
-        "distribution": {
-          "1": 0,
-          "2": 0,
-          "3": 25,
-          "4": 15,
-          "5": 10
-        }
-      },
-      "actionability": {
         "count": 50,
         "mean": 3.64,
         "min": 3,
@@ -42,22 +29,35 @@
         "distribution": {
           "1": 0,
           "2": 0,
-          "3": 28,
-          "4": 12,
-          "5": 10
+          "3": 27,
+          "4": 14,
+          "5": 9
+        }
+      },
+      "actionability": {
+        "count": 50,
+        "mean": 3.58,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 30,
+          "4": 11,
+          "5": 9
         }
       },
       "evidence_support": {
         "count": 50,
-        "mean": 4.42,
+        "mean": 4.44,
         "min": 3,
         "max": 5,
         "distribution": {
           "1": 0,
           "2": 0,
           "3": 13,
-          "4": 3,
-          "5": 34
+          "4": 2,
+          "5": 35
         }
       },
       "conciseness": {
@@ -68,22 +68,22 @@
         "distribution": {
           "1": 0,
           "2": 0,
-          "3": 26,
-          "4": 12,
-          "5": 12
+          "3": 27,
+          "4": 10,
+          "5": 13
         }
       },
       "no_hallucination": {
         "count": 50,
-        "mean": 4.42,
+        "mean": 4.32,
         "min": 3,
         "max": 5,
         "distribution": {
           "1": 0,
           "2": 0,
-          "3": 14,
-          "4": 1,
-          "5": 35
+          "3": 17,
+          "4": 0,
+          "5": 33
         }
       }
     },

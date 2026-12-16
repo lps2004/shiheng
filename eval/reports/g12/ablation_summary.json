@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "generated_at": "2026-12-16T08:23:37.348178+00:00",
+    "generated_at": "2026-12-16T09:39:46.362529+00:00",
     "model": "qwen2.5:7b",
     "base_url": "http://localhost:11434/v1",
     "embedding_mode": "ollama",
@@ -43,8 +43,8 @@
       "total": 100,
       "errors": 0,
       "status_counts": {
-        "answered": 69,
-        "refused": 31
+        "answered": 68,
+        "refused": 32
       },
       "answerable": {
         "total": 70,
@@ -56,72 +56,73 @@
         "retrieval_hit_at_1_pct": 94.29
       },
       "faithfulness": {
-        "final_claims_checked": 121,
-        "final_claims_supported": 121,
+        "final_claims_checked": 120,
+        "final_claims_supported": 120,
         "faithfulness_pct": 100.0,
-        "final_citations_checked": 122,
-        "final_citations_valid": 122,
+        "final_citations_checked": 121,
+        "final_citations_valid": 121,
         "citation_accuracy_pct": 100.0,
         "citation_presence_pct": 100.0,
         "hallucination_rate_pct": 0.0,
-        "raw_llm_claims": 122,
-        "raw_llm_claims_kept": 121,
-        "raw_llm_claims_dropped": 1,
-        "raw_llm_claim_support_pct": 99.18,
-        "raw_llm_hallucination_rate_pct": 0.82,
-        "raw_llm_citations": 125,
-        "raw_llm_citations_valid": 122,
-        "raw_llm_citation_valid_pct": 97.6
+        "raw_llm_claims": 120,
+        "raw_llm_claims_kept": 120,
+        "raw_llm_claims_dropped": 0,
+        "raw_llm_claim_support_pct": 100.0,
+        "raw_llm_hallucination_rate_pct": 0.0,
+        "raw_llm_citations": 123,
+        "raw_llm_citations_valid": 121,
+        "raw_llm_citation_valid_pct": 98.37
       },
       "insufficient": {
         "total": 30,
-        "refused": 29,
-        "answered": 1,
+        "refused": 30,
+        "answered": 0,
         "errors": 0,
-        "refusal_rate_pct": 96.67,
-        "false_answer_rate_pct": 3.33,
+        "refusal_rate_pct": 100.0,
+        "false_answer_rate_pct": 0.0,
         "error_rate_pct": 0.0
       },
       "retrieval_rounds": {
+        "0": 4,
         "1": 68,
-        "2": 32
+        "2": 28
       },
       "fallbacks": {
-        "count": 0
+        "count": 4
       },
       "latency_ms": {
-        "p50": 2984,
-        "p95": 5543,
-        "mean": 3372.1
+        "p50": 2658,
+        "p95": 4651,
+        "mean": 2925.2
       }
     },
     "no_rag": {
       "variant": "no_rag",
       "description": "无 RAG：闭卷 LLM 直接回答，无检索/引用/充分性拒答；可回答题的 claim 用同一谓词对照 gold 知识卡复检",
       "total": 100,
-      "errors": 10,
+      "errors": 7,
       "status_counts": {
-        "answered": 90,
-        "error": 10
+        "answered": 93,
+        "error": 7
       },
       "answerable": {
         "total": 70,
-        "answered": 63,
-        "answered_rate_pct": 90.0,
+        "answered": 65,
+        "answered_rate_pct": 92.86,
         "false_refusals": 0,
         "false_refusal_rate_pct": 0.0,
         "retrieval_hit_at_5_pct": 0.0,
         "retrieval_hit_at_1_pct": 0.0
       },
       "faithfulness": {
-        "final_claims_checked": 72,
-        "final_claims_supported": 38,
-        "faithfulness_pct": 52.78,
+        "final_claims_checked": 73,
+        "final_claims_supported": 43,
+        "faithfulness_pct": 58.9,
         "final_citations_checked": 0,
         "final_citations_valid": 0,
         "citation_accuracy_pct": null,
         "citation_presence_pct": 0.0,
-        "hallucination_rate_pct": 47.22,
+        "hallucination_rate_pct": 41.1,
         "raw_llm_claims": 0,
         "raw_llm_claims_kept": 0,
         "raw_llm_claims_dropped": 0,
@@ -134,22 +135,22 @@
       "insufficient": {
         "total": 30,
         "refused": 0,
-        "answered": 27,
-        "errors": 3,
+        "answered": 28,
+        "errors": 2,
         "refusal_rate_pct": 0.0,
-        "false_answer_rate_pct": 90.0,
-        "error_rate_pct": 10.0
+        "false_answer_rate_pct": 93.33,
+        "error_rate_pct": 6.67
       },
       "retrieval_rounds": {
-        "0": 90
+        "0": 93
       },
       "fallbacks": {
         "count": 0
       },
       "latency_ms": {
-        "p50": 664,
-        "p95": 1102,
-        "mean": 730.1
+        "p50": 587,
+        "p95": 906,
+        "mean": 628.6
       }
     },
     "no_lexical": {
@@ -158,56 +159,57 @@
       "total": 100,
       "errors": 0,
       "status_counts": {
-        "answered": 68,
-        "refused": 32
+        "answered": 66,
+        "refused": 34
       },
       "answerable": {
         "total": 70,
-        "answered": 67,
-        "answered_rate_pct": 95.71,
-        "false_refusals": 3,
-        "false_refusal_rate_pct": 4.29,
+        "answered": 66,
+        "answered_rate_pct": 94.29,
+        "false_refusals": 4,
+        "false_refusal_rate_pct": 5.71,
         "retrieval_hit_at_5_pct": 100.0,
         "retrieval_hit_at_1_pct": 92.86
       },
       "faithfulness": {
-        "final_claims_checked": 119,
-        "final_claims_supported": 119,
+        "final_claims_checked": 115,
+        "final_claims_supported": 115,
         "faithfulness_pct": 100.0,
-        "final_citations_checked": 121,
-        "final_citations_valid": 121,
+        "final_citations_checked": 117,
+        "final_citations_valid": 117,
         "citation_accuracy_pct": 100.0,
         "citation_presence_pct": 100.0,
         "hallucination_rate_pct": 0.0,
-        "raw_llm_claims": 119,
-        "raw_llm_claims_kept": 119,
+        "raw_llm_claims": 115,
+        "raw_llm_claims_kept": 115,
         "raw_llm_claims_dropped": 0,
         "raw_llm_claim_support_pct": 100.0,
         "raw_llm_hallucination_rate_pct": 0.0,
-        "raw_llm_citations": 122,
-        "raw_llm_citations_valid": 121,
-        "raw_llm_citation_valid_pct": 99.18
+        "raw_llm_citations": 118,
+        "raw_llm_citations_valid": 117,
+        "raw_llm_citation_valid_pct": 99.15
       },
       "insufficient": {
         "total": 30,
-        "refused": 29,
-        "answered": 1,
+        "refused": 30,
+        "answered": 0,
         "errors": 0,
-        "refusal_rate_pct": 96.67,
-        "false_answer_rate_pct": 3.33,
+        "refusal_rate_pct": 100.0,
+        "false_answer_rate_pct": 0.0,
         "error_rate_pct": 0.0
       },
       "retrieval_rounds": {
-        "1": 68,
-        "2": 32
+        "0": 4,
+        "1": 67,
+        "2": 29
       },
       "fallbacks": {
-        "count": 0
+        "count": 4
       },
       "latency_ms": {
-        "p50": 3195,
-        "p95": 5014,
-        "mean": 3269.6
+        "p50": 2814,
+        "p95": 4637,
+        "mean": 2941.5
       }
     },
     "no_rerank": {
@@ -229,22 +231,22 @@
         "retrieval_hit_at_1_pct": 92.86
       },
       "faithfulness": {
-        "final_claims_checked": 117,
-        "final_claims_supported": 117,
+        "final_claims_checked": 121,
+        "final_claims_supported": 121,
         "faithfulness_pct": 100.0,
-        "final_citations_checked": 125,
-        "final_citations_valid": 125,
+        "final_citations_checked": 127,
+        "final_citations_valid": 127,
         "citation_accuracy_pct": 100.0,
         "citation_presence_pct": 100.0,
         "hallucination_rate_pct": 0.0,
-        "raw_llm_claims": 117,
-        "raw_llm_claims_kept": 117,
+        "raw_llm_claims": 121,
+        "raw_llm_claims_kept": 121,
         "raw_llm_claims_dropped": 0,
         "raw_llm_claim_support_pct": 100.0,
         "raw_llm_hallucination_rate_pct": 0.0,
-        "raw_llm_citations": 128,
-        "raw_llm_citations_valid": 125,
-        "raw_llm_citation_valid_pct": 97.66
+        "raw_llm_citations": 129,
+        "raw_llm_citations_valid": 127,
+        "raw_llm_citation_valid_pct": 98.45
       },
       "insufficient": {
         "total": 30,
@@ -256,16 +258,17 @@
         "error_rate_pct": 0.0
       },
       "retrieval_rounds": {
+        "0": 4,
         "1": 67,
-        "2": 33
+        "2": 29
       },
       "fallbacks": {
-        "count": 0
+        "count": 4
       },
       "latency_ms": {
-        "p50": 2845,
-        "p95": 5098,
-        "mean": 3206.7
+        "p50": 2804,
+        "p95": 4961,
+        "mean": 3043.1
       }
     },
     "no_citation_verification": {
@@ -274,8 +277,8 @@
       "total": 100,
       "errors": 0,
       "status_counts": {
-        "answered": 69,
-        "refused": 31
+        "answered": 68,
+        "refused": 32
       },
       "answerable": {
         "total": 70,
@@ -287,59 +290,60 @@
         "retrieval_hit_at_1_pct": 94.29
       },
       "faithfulness": {
-        "final_claims_checked": 120,
-        "final_claims_supported": 120,
-        "faithfulness_pct": 100.0,
-        "final_citations_checked": 122,
-        "final_citations_valid": 121,
-        "citation_accuracy_pct": 99.18,
+        "final_claims_checked": 123,
+        "final_claims_supported": 122,
+        "faithfulness_pct": 99.19,
+        "final_citations_checked": 126,
+        "final_citations_valid": 124,
+        "citation_accuracy_pct": 98.41,
         "citation_presence_pct": 100.0,
-        "hallucination_rate_pct": 0.0,
-        "raw_llm_claims": 120,
-        "raw_llm_claims_kept": 120,
-        "raw_llm_claims_dropped": 0,
-        "raw_llm_claim_support_pct": 100.0,
-        "raw_llm_hallucination_rate_pct": 0.0,
-        "raw_llm_citations": 122,
-        "raw_llm_citations_valid": 121,
-        "raw_llm_citation_valid_pct": 99.18
+        "hallucination_rate_pct": 0.81,
+        "raw_llm_claims": 123,
+        "raw_llm_claims_kept": 122,
+        "raw_llm_claims_dropped": 1,
+        "raw_llm_claim_support_pct": 99.19,
+        "raw_llm_hallucination_rate_pct": 0.81,
+        "raw_llm_citations": 126,
+        "raw_llm_citations_valid": 124,
+        "raw_llm_citation_valid_pct": 98.41
       },
       "insufficient": {
         "total": 30,
-        "refused": 29,
-        "answered": 1,
+        "refused": 30,
+        "answered": 0,
         "errors": 0,
-        "refusal_rate_pct": 96.67,
-        "false_answer_rate_pct": 3.33,
+        "refusal_rate_pct": 100.0,
+        "false_answer_rate_pct": 0.0,
         "error_rate_pct": 0.0
       },
       "retrieval_rounds": {
+        "0": 4,
         "1": 68,
-        "2": 32
+        "2": 28
       },
       "fallbacks": {
-        "count": 0
+        "count": 4
       },
       "latency_ms": {
-        "p50": 2777,
-        "p95": 5005,
-        "mean": 3121.2
+        "p50": 2755,
+        "p95": 5020,
+        "mean": 3037.1
       }
     }
   },
   "comparison": {
     "no_rag": {
-      "answerable_answered_rate_delta_pct": -7.14,
-      "insufficient_refusal_rate_delta_pct": -96.67,
-      "insufficient_false_answer_rate_delta_pct": 86.67,
-      "insufficient_error_rate_delta_pct": 10.0,
-      "claim_support_rate_delta_pct": -47.22,
+      "answerable_answered_rate_delta_pct": -4.28,
+      "insufficient_refusal_rate_delta_pct": -100.0,
+      "insufficient_false_answer_rate_delta_pct": 93.33,
+      "insufficient_error_rate_delta_pct": 6.67,
+      "claim_support_rate_delta_pct": -41.1,
       "citation_accuracy_delta_pct": null,
       "citation_presence_delta_pct": -100.0,
       "retrieval_hit_at_5_delta_pct": -100.0
     },
     "no_lexical": {
-      "answerable_answered_rate_delta_pct": -1.43,
+      "answerable_answered_rate_delta_pct": -2.85,
       "insufficient_refusal_rate_delta_pct": 0.0,
       "insufficient_false_answer_rate_delta_pct": 0.0,
       "insufficient_error_rate_delta_pct": 0.0,
@@ -350,8 +354,8 @@
     },
     "no_rerank": {
       "answerable_answered_rate_delta_pct": -1.43,
-      "insufficient_refusal_rate_delta_pct": 3.33,
-      "insufficient_false_answer_rate_delta_pct": -3.33,
+      "insufficient_refusal_rate_delta_pct": 0.0,
+      "insufficient_false_answer_rate_delta_pct": 0.0,
       "insufficient_error_rate_delta_pct": 0.0,
       "claim_support_rate_delta_pct": 0.0,
       "citation_accuracy_delta_pct": 0.0,
@@ -363,8 +367,8 @@
       "insufficient_refusal_rate_delta_pct": 0.0,
       "insufficient_false_answer_rate_delta_pct": 0.0,
       "insufficient_error_rate_delta_pct": 0.0,
-      "claim_support_rate_delta_pct": 0.0,
-      "citation_accuracy_delta_pct": -0.82,
+      "claim_support_rate_delta_pct": -0.81,
+      "citation_accuracy_delta_pct": -1.59,
       "citation_presence_delta_pct": 0.0,
       "retrieval_hit_at_5_delta_pct": 0.0
     }

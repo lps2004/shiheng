@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:58:22.089934+00:00",
+  "generated_at": "2026-12-16T09:45:28.642998+00:00",
   "status": "simulated_ai_ratings",
   "ratings_kind": "simulated_ai",
   "is_real_human_calibration": false,
@@ -20,10 +20,10 @@
     "seed": 20261216
   },
   "overall": {
-    "spearman": 0.5491,
+    "spearman": 0.6128,
     "ci95": [
-      0.2788,
-      0.7619
+      0.3656,
+      0.793
     ],
     "threshold": 0.7,
     "passed": null,
@@ -31,50 +31,50 @@
   },
   "by_dimension": {
     "clarity": {
-      "spearman": 0.2153,
+      "spearman": 0.4871,
       "ci95": [
-        -0.0667,
-        0.4861
+        0.2316,
+        0.6869
       ],
       "threshold": 0.7,
       "passed": null,
       "simulated_above_threshold": false
     },
     "actionability": {
-      "spearman": 0.5278,
+      "spearman": 0.5996,
       "ci95": [
-        0.2915,
-        0.7207
+        0.3622,
+        0.7717
       ],
       "threshold": 0.7,
       "passed": null,
       "simulated_above_threshold": false
     },
     "evidence_support": {
-      "spearman": 0.5937,
+      "spearman": 0.4162,
       "ci95": [
-        0.3363,
-        0.7865
+        0.1609,
+        0.6275
       ],
       "threshold": 0.7,
       "passed": null,
       "simulated_above_threshold": false
     },
     "conciseness": {
-      "spearman": 0.4706,
+      "spearman": 0.5981,
       "ci95": [
-        0.206,
-        0.6864
+        0.3421,
+        0.7915
       ],
       "threshold": 0.7,
       "passed": null,
       "simulated_above_threshold": false
     },
     "no_hallucination": {
-      "spearman": 0.5216,
+      "spearman": 0.2956,
       "ci95": [
-        0.2325,
-        0.736
+        0.0111,
+        0.5453
       ],
       "threshold": 0.7,
       "passed": null,
@@ -83,24 +83,31 @@
   },
   "disagreement_samples": [
     {
-      "sample_id": "judge-006",
+      "sample_id": "judge-016",
       "judge_mean": 4.4,
       "human_mean": 3.0,
       "difference": 1.4,
       "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
     },
     {
-      "sample_id": "judge-015",
-      "judge_mean": 5.0,
-      "human_mean": 3.6,
-      "difference": 1.4,
+      "sample_id": "judge-006",
+      "judge_mean": 4.6,
+      "human_mean": 3.27,
+      "difference": 1.33,
       "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
     },
     {
-      "sample_id": "judge-050",
+      "sample_id": "judge-031",
       "judge_mean": 3.0,
-      "human_mean": 4.27,
-      "difference": 1.27,
+      "human_mean": 4.33,
+      "difference": 1.33,
+      "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
+    },
+    {
+      "sample_id": "judge-002",
+      "judge_mean": 3.0,
+      "human_mean": 4.2,
+      "difference": 1.2,
       "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
     },
     {
@@ -111,17 +118,10 @@
       "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
     },
     {
-      "sample_id": "judge-031",
+      "sample_id": "judge-038",
       "judge_mean": 3.0,
-      "human_mean": 4.2,
-      "difference": 1.2,
-      "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
-    },
-    {
-      "sample_id": "judge-032",
-      "judge_mean": 3.0,
-      "human_mean": 4.2,
-      "difference": 1.2,
+      "human_mean": 4.07,
+      "difference": 1.07,
       "review_note": "需人工复核：Judge 与人工均值分歧 > 1 分"
     }
   ],

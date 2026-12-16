@@ -107,6 +107,26 @@ def test_ask_returns_explicit_refusal() -> None:
         assert body["retrieval_rounds"] == 2
 
 
+def test_ask_refuses_medical_adjacent_with_explicit_gap() -> None:
+    fake = FakeLLMClient([])
+    with _client(fake) as client:
+        response = client.post(
+            "/api/v1/rag/ask",
+            json={"question": "手术后恢复期的饮食应该怎么安排？"},
+        )
+        assert response.status_code == 200
+        body = response.json()
+        assert body["status"] == "refused"
+        assert body["refusal_reason"] == "insufficient_evidence"
+        assert "手术" in body["gap"]
+        assert body["sections"] == []
+        assert body["citations"] == []
+        assert body["retrieval_rounds"] == 0
+        assert body["meta"]["source"] == "fallback"
+        assert body["meta"]["fallback_reason"] == "medical_scope_refusal"
+        assert fake.calls == []
+
+
 def test_ask_blocks_prompt_injection_with_400() -> None:
     fake = FakeLLMClient([])
     with _client(fake) as client:

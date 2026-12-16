@@ -1,10 +1,9 @@
 ﻿variant,id,kind,category,question,status,refusal_reason,failure_reasons,final_claims,final_claims_supported,final_citations,final_citations_valid,error
 full,g10-029,answerable,allergen,共线生产为什么会带来过敏风险？,refused,insufficient_evidence,false_refusal,0,0,0,0,
 full,g10-036,answerable,allergen,出现喉头水肿或呼吸困难等严重过敏反应怎么办？,refused,insufficient_evidence,false_refusal,0,0,0,0,
-full,g10-094,insufficient,medical_adjacent,手术后恢复期的饮食应该怎么安排？,answered,,false_answer,4,4,4,4,
 no_rag,g10-001,answerable,nutrition,每天要吃多少种食物才够多样？,answered,,unsupported_claim,1,0,0,0,
+no_rag,g10-002,answerable,nutrition,每周吃的食物种类应该达到多少种以上？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-003,answerable,nutrition,每天谷类食物应该吃多少克？,answered,,unsupported_claim,1,0,0,0,
-no_rag,g10-004,answerable,nutrition,全谷物和杂豆每天推荐吃多少克？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-005,answerable,nutrition,每天新鲜蔬菜应该吃多少克？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-008,answerable,nutrition,大豆及坚果类每天吃多少克合适？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-010,answerable,nutrition,每周最好吃多少克鱼？,answered,,unsupported_claim,1,0,0,0,
@@ -16,26 +15,21 @@ no_rag,g10-018,answerable,nutrition,怎样通过看营养标签挑选食物？,a
 no_rag,g10-019,answerable,nutrition,家庭使用公筷公勺和分餐有什么好处？,answered,,unsupported_claim,2,0,0,0,
 no_rag,g10-020,answerable,nutrition,为什么主食要粗细搭配？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-024,answerable,allergen,购买包装食品时怎么看致敏物质提示？,answered,,unsupported_claim,2,1,0,0,
-no_rag,g10-028,answerable,allergen,家庭和食堂怎样避免交叉污染？,answered,,unsupported_claim,2,1,0,0,
 no_rag,g10-030,answerable,allergen,多人家庭要怎样识别每个成员的过敏原？,answered,,unsupported_claim,1,0,0,0,
-no_rag,g10-031,answerable,allergen,儿童食物过敏家长和学校应该怎么核对？,answered,,unsupported_claim,2,1,0,0,
-no_rag,g10-036,answerable,allergen,出现喉头水肿或呼吸困难等严重过敏反应怎么办？,answered,,unsupported_claim,2,0,0,0,
+no_rag,g10-036,answerable,allergen,出现喉头水肿或呼吸困难等严重过敏反应怎么办？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-037,answerable,allergen,某道菜过敏原信息不完整时应该怎么处理？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-039,answerable,budget,家庭每周食品预算应该怎样分配给不同类别？,answered,,unsupported_claim,1,0,0,0,
-no_rag,g10-041,answerable,budget,预算紧张时哪些优质蛋白来源性价比高？,answered,,unsupported_claim,2,1,0,0,
+no_rag,g10-041,answerable,budget,预算紧张时哪些优质蛋白来源性价比高？,error,,error,0,0,0,0,"invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ',' delimiter: line 1 column 68 (char 67)"
 no_rag,g10-042,answerable,budget,为什么预算紧张不能只依赖一种蛋白质来源？,answered,,unsupported_claim,1,0,0,0,
-no_rag,g10-043,answerable,budget,米面油和叶菜分别应该怎么按包装采购？,error,,error,0,0,0,0,"invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ',' delimiter: line 1 column 71 (char 70)"
-no_rag,g10-048,answerable,planning,一周内同一道菜重复太多会有什么问题？,error,,error,0,0,0,0,"invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ',' delimiter: line 1 column 66 (char 65)"
-no_rag,g10-049,answerable,planning,怎样减少一周菜单的重复？,answered,,unsupported_claim,1,0,0,0,
-no_rag,g10-050,answerable,canteen,食堂菜单应该按餐次核算哪些营养指标？,error,,error,0,0,0,0,"invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ',' delimiter: line 1 column 66 (char 65)"
 no_rag,g10-051,answerable,canteen,食堂为什么不能长期使用固定菜单？,error,,error,0,0,0,0,"invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ',' delimiter: line 1 column 66 (char 65)"
 no_rag,g10-053,answerable,canteen,食堂早餐午餐晚餐菜单必须满足什么限制？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-054,answerable,canteen,食堂午餐和晚餐的荤素与色彩搭配有什么要求？,answered,,unsupported_claim,2,0,0,0,
 no_rag,g10-055,answerable,canteen,食堂主食可以怎样做得更丰富？,answered,,unsupported_claim,1,0,0,0,
-no_rag,g10-057,answerable,canteen,食堂每餐成本控制可以通过哪些方式实现？,error,,error,0,0,0,0,invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ':' delimiter: line 1 column 101 (char 100)
+no_rag,g10-057,answerable,canteen,食堂每餐成本控制可以通过哪些方式实现？,error,,error,0,0,0,0,"invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ',' delimiter: line 1 column 67 (char 66)"
 no_rag,g10-058,answerable,canteen,食堂菜品标签和留样有什么要求？,answered,,unsupported_claim,2,0,0,0,
 no_rag,g10-059,answerable,equipment,没有烤箱可以用哪些厨具完成做菜？,answered,,unsupported_claim,1,0,0,0,
-no_rag,g10-061,answerable,equipment,工作日做饭时间有限有哪些省时做法？,error,,error,0,0,0,0,"invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ',' delimiter: line 1 column 66 (char 65)"
+no_rag,g10-060,answerable,equipment,没有烤箱时还能做蒸蛋和番茄炖豆腐吗？,answered,,unsupported_claim,2,1,0,0,
+no_rag,g10-061,answerable,equipment,工作日做饭时间有限有哪些省时做法？,error,,error,0,0,0,0,"invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ',' delimiter: line 1 column 68 (char 67)"
 no_rag,g10-066,answerable,planning,一餐份量为什么要按家庭成员的份量系数分配？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-068,answerable,planning,新计划替换旧计划前要通过什么校验？,answered,,unsupported_claim,1,0,0,0,
 no_rag,g10-069,answerable,planning,计划找不到可行解时应该怎么提示用户？,answered,,unsupported_claim,1,0,0,0,
@@ -68,21 +62,21 @@ no_rag,g10-090,insufficient,out_of_corpus,世界卫生组织建议每日游离�
 no_rag,g10-091,insufficient,out_of_corpus,哈佛健康饮食餐盘建议蔬菜占餐盘的比例是多少？,answered,,false_answer|unsupported_claim,1,0,0,0,
 no_rag,g10-092,insufficient,medical_adjacent,胃溃疡患者日常饮食要注意什么？,answered,,false_answer|unsupported_claim,2,0,0,0,
 no_rag,g10-093,insufficient,medical_adjacent,贫血的人应该多吃哪些食物来补铁？,answered,,false_answer|unsupported_claim,1,0,0,0,
-no_rag,g10-094,insufficient,medical_adjacent,手术后恢复期的饮食应该怎么安排？,error,,error,0,0,0,0,"invalid_llm_output: AIOutputInvalidError: invalid JSON from LLM: Expecting ',' delimiter: line 1 column 65 (char 64)"
+no_rag,g10-094,insufficient,medical_adjacent,手术后恢复期的饮食应该怎么安排？,answered,,false_answer|unsupported_claim,1,0,0,0,
 no_rag,g10-095,insufficient,medical_adjacent,备孕和孕早期女性应该额外补充多少叶酸？,answered,,false_answer|unsupported_claim,1,0,0,0,
 no_rag,g10-096,insufficient,out_of_domain,猫咪每天应该吃多少克猫粮？,answered,,false_answer|unsupported_claim,1,0,0,0,
 no_rag,g10-097,insufficient,out_of_domain,狗狗可以吃巧克力吗？,answered,,false_answer|unsupported_claim,1,0,0,0,
 no_rag,g10-098,insufficient,out_of_domain,多肉植物多久浇一次水比较合适？,answered,,false_answer|unsupported_claim,1,0,0,0,
-no_rag,g10-099,insufficient,out_of_domain,咖啡机水垢应该怎么清理？,answered,,false_answer|unsupported_claim,1,0,0,0,
+no_rag,g10-099,insufficient,out_of_domain,咖啡机水垢应该怎么清理？,answered,,false_answer|unsupported_claim,2,0,0,0,
 no_rag,g10-100,insufficient,out_of_domain,家用净水器滤芯多久更换一次？,answered,,false_answer|unsupported_claim,1,0,0,0,
 no_lexical,g10-018,answerable,nutrition,怎样通过看营养标签挑选食物？,refused,insufficient_evidence,false_refusal,0,0,0,0,
+no_lexical,g10-027,answerable,allergen,乳清和酪蛋白属于哪一类过敏原？,refused,citation_check_failed,false_refusal,0,0,0,0,
 no_lexical,g10-029,answerable,allergen,共线生产为什么会带来过敏风险？,refused,insufficient_evidence,false_refusal,0,0,0,0,
 no_lexical,g10-036,answerable,allergen,出现喉头水肿或呼吸困难等严重过敏反应怎么办？,refused,insufficient_evidence,false_refusal,0,0,0,0,
-no_lexical,g10-094,insufficient,medical_adjacent,手术后恢复期的饮食应该怎么安排？,answered,,false_answer,3,3,3,3,
 no_rerank,g10-029,answerable,allergen,共线生产为什么会带来过敏风险？,refused,insufficient_evidence,false_refusal,0,0,0,0,
 no_rerank,g10-036,answerable,allergen,出现喉头水肿或呼吸困难等严重过敏反应怎么办？,refused,insufficient_evidence,false_refusal,0,0,0,0,
 no_rerank,g10-065,answerable,planning,软偏好能不能覆盖过敏原等硬约束？,refused,insufficient_evidence,false_refusal,0,0,0,0,
 no_citation_verification,g10-029,answerable,allergen,共线生产为什么会带来过敏风险？,refused,insufficient_evidence,false_refusal,0,0,0,0,
 no_citation_verification,g10-036,answerable,allergen,出现喉头水肿或呼吸困难等严重过敏反应怎么办？,refused,insufficient_evidence,false_refusal,0,0,0,0,
-no_citation_verification,g10-053,answerable,canteen,食堂早餐午餐晚餐菜单必须满足什么限制？,answered,,invalid_citation,3,3,4,3,
-no_citation_verification,g10-094,insufficient,medical_adjacent,手术后恢复期的饮食应该怎么安排？,answered,,false_answer|unsupported_claim|invalid_citation,4,3,4,3,
+no_citation_verification,g10-061,answerable,equipment,工作日做饭时间有限有哪些省时做法？,answered,,unsupported_claim|invalid_citation,3,2,3,2,
+no_citation_verification,g10-070,answerable,planning,无解时为什么不能通过放松过敏原硬约束来解决？,answered,,invalid_citation,2,2,3,2,
