@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-16T08:23:37.348178+00:00",
+  "model": "qwen2.5:7b",
+  "base_url": "http://localhost:11434/v1",
+  "embedding_mode": "ollama",
+  "embedding_model_requested": "bge-m3",
+  "index_embedding_model": "bge-m3",
+  "prompt_version": "p1-rag-v1",
+  "no_rag_prompt_version": "p1-rag-norag-v1",
+  "count": 100,
+  "answerable_count": 70,
+  "insufficient_count": 30,
+  "dataset_sha256": "3cc4861fa6523f36fce14240d929053c5903dd4f56e4ff06e81b256c7d557088",
+  "corpus_size": 39,
+  "min_support_coverage": 0.22,
+  "variants": [
+    "full",
+    "no_rag",
+    "no_lexical",
+    "no_rerank",
+    "no_citation_verification"
+  ],
+  "variant_descriptions": {
+    "full": "生产默认：向量+词法混合检索 + 规则重排 + 充分性审查 + 引用校验",
+    "no_rag": "无 RAG：闭卷 LLM 直接回答，无检索/引用/充分性拒答；可回答题的 claim 用同一谓词对照 gold 知识卡复检",
+    "no_lexical": "无词法通道：仅向量检索，规则重排公式保留（lexical_score=0）",
+    "no_rerank": "无规则重排：仅按 RRF 融合分排序，去掉规则重排与标签加成",
+    "no_citation_verification": "无引用校验：保留原始 LLM claims，不剔除无支持 claim/无效引用"
+  },
+  "data": "G10 hand-written 100 questions against original summary cards",
+  "notes": [
+    "消融只用于评测，不改变生产默认配置；每次只去掉一个能力。",
+    "full/no_lexical/no_rerank/no_citation_verification 的 claim 支持度对照模型引用的 evidence 用同一确定性谓词复检。",
+    "no_rag 没有引用，其可回答题 claim 支持度对照 expected_chunk_id 的 gold 知识卡复检；无引用可算，citation_accuracy 记为 null。",
+    "知识卡为原创摘要卡，非指南原文转载；本地 Ollama 推理无按 token 账单，不写单次成本。"
+  ]
+}

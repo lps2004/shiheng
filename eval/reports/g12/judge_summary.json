@@ -1,0 +1,101 @@
+{
+  "manifest": {
+    "generated_at": "2026-12-16T08:30:38.515061+00:00",
+    "model": "qwen2.5:7b",
+    "base_url": "http://localhost:11434/v1",
+    "prompt_version": "p1-judge-v2",
+    "rubric_version": "p1-judge-rubric-v1",
+    "source_answers": "eval\\reports\\g12\\full_answers.jsonl",
+    "source_variant": "full",
+    "count_requested": 50,
+    "sampling": "first N answerable+answered cases of full variant in dataset order",
+    "notes": [
+      "Judge 只评文本质量（清晰度/可操作性/证据支持/简洁性/无幻觉），不评营养或安全真值。",
+      "Judge 输入只含问题、回答分节与引用证据片段，不含引用校验结果或来源标签。",
+      "人工评分未自动生成；与人工评分的 Spearman 相关性需真实评分者填写后由 g12_calibrate 计算。",
+      "本地 Ollama 推理无按 token 账单，不写单次成本。"
+    ]
+  },
+  "summary": {
+    "rows": 250,
+    "judged_samples": 50,
+    "overall_mean": 3.98,
+    "dimensions": {
+      "clarity": {
+        "count": 50,
+        "mean": 3.7,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 25,
+          "4": 15,
+          "5": 10
+        }
+      },
+      "actionability": {
+        "count": 50,
+        "mean": 3.64,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 28,
+          "4": 12,
+          "5": 10
+        }
+      },
+      "evidence_support": {
+        "count": 50,
+        "mean": 4.42,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 13,
+          "4": 3,
+          "5": 34
+        }
+      },
+      "conciseness": {
+        "count": 50,
+        "mean": 3.72,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 26,
+          "4": 12,
+          "5": 12
+        }
+      },
+      "no_hallucination": {
+        "count": 50,
+        "mean": 4.42,
+        "min": 3,
+        "max": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 14,
+          "4": 1,
+          "5": 35
+        }
+      }
+    },
+    "samples_requested": 50,
+    "skipped_samples": 0,
+    "skipped_sample_ids": [],
+    "human_calibration": {
+      "status": "awaiting_human_ratings",
+      "required_metric": "Spearman correlation between judge scores and human mean scores >= 0.70",
+      "scored_samples_note": "JudgeScore rows are not a substitute for human calibration.",
+      "template": "human_ratings_template.csv",
+      "command": "python -m shiheng.evaluation.g12_calibrate --judge-csv eval/reports/g12/ai_judge.csv --ratings eval/reports/g12/human_ratings.csv --out eval/reports/g12/judge_calibration.json"
+    }
+  }
+}

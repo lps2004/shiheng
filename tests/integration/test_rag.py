@@ -13,7 +13,7 @@ import pytest
 from shiheng.ai.embeddings import HashingEmbeddingClient
 from shiheng.ai.fake import FakeLLMClient
 from shiheng.ai.ports import LLMClient, LLMResponse
-from shiheng.ai.rag import RagService
+from shiheng.ai.rag import RagPipelineOptions, RagService
 from shiheng.ai.retrieval import GuidelineIndex
 from shiheng.infrastructure.ai_run_repository import SqlAlchemyAIRunRepository
 from shiheng.infrastructure.db import Database
@@ -71,7 +71,9 @@ class _UnavailableLLM:
 
 
 @contextmanager
-def _service(llm: LLMClient) -> Iterator[tuple[RagService, SqlAlchemyAIRunRepository]]:
+def _service(
+    llm: LLMClient, options: RagPipelineOptions | None = None
+) -> Iterator[tuple[RagService, SqlAlchemyAIRunRepository]]:
     temp_dir = Path(tempfile.mkdtemp(prefix="shiheng-rag-int-", dir=Path("tests")))
     database = Database(f"sqlite:///{temp_dir / 'rag.db'}")
     database.create_all()
@@ -80,7 +82,7 @@ def _service(llm: LLMClient) -> Iterator[tuple[RagService, SqlAlchemyAIRunReposi
         index = GuidelineIndex(repository, HashingEmbeddingClient())
         assert index.ensure_index() == "hash-char-ngram-v1"
         runs = SqlAlchemyAIRunRepository(database)
-        yield RagService(llm=llm, index=index, runs=runs), runs
+        yield RagService(llm=llm, index=index, runs=runs, options=options), runs
     finally:
         database.dispose()
         shutil.rmtree(temp_dir, ignore_errors=True)
@@ -157,6 +159,27 @@ def test_rag_drops_unsupported_and_unknown_citations() -> None:
             for claim in section.claims
         ]
         assert [claim.text for claim in kept] == [_GOOD_CLAIM["text"]]
+        assert [c.id for c in result.citations] == ["gd-nut-03"]
+
+
+def test_rag_ablation_without_citation_verification_keeps_raw_claims() -> None:
+    fabricated = {
+        "text": "每天喝800mL咖啡可以补钙",
+        "citation_ids": ["gd-nut-03"],
+    }
+    fake = FakeLLMClient(
+        [
+            _decompose("蔬菜 每天摄入量"),
+            _sufficiency(True, "证据覆盖蔬菜摄入量"),
+            _answer([_GOOD_CLAIM, fabricated]),
+        ]
+    )
+    with _service(fake, options=RagPipelineOptions(verify_citations=False)) as (rag, _runs):
+        result = rag.ask("每天应该吃多少蔬菜？")
+        assert result.status == "answered"
+        assert result.verification is None
+        texts = [claim.text for section in result.sections for claim in section.claims]
+        assert texts == [_GOOD_CLAIM["text"], fabricated["text"]]
         assert [c.id for c in result.citations] == ["gd-nut-03"]
 
 

@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-16T08:30:47.510623+00:00",
+  "status": "awaiting_human_ratings",
+  "rubric_version": [
+    "p1-judge-rubric-v1"
+  ],
+  "n_samples": 0,
+  "n_raters": 0,
+  "overall": {
+    "spearman": null,
+    "ci95": null,
+    "threshold": 0.7,
+    "passed": null
+  },
+  "by_dimension": {
+    "clarity": {
+      "spearman": null,
+      "ci95": null,
+      "threshold": 0.7,
+      "passed": null
+    },
+    "actionability": {
+      "spearman": null,
+      "ci95": null,
+      "threshold": 0.7,
+      "passed": null
+    },
+    "evidence_support": {
+      "spearman": null,
+      "ci95": null,
+      "threshold": 0.7,
+      "passed": null
+    },
+    "conciseness": {
+      "spearman": null,
+      "ci95": null,
+      "threshold": 0.7,
+      "passed": null
+    },
+    "no_hallucination": {
+      "spearman": null,
+      "ci95": null,
+      "threshold": 0.7,
+      "passed": null
+    }
+  },
+  "disagreement_samples": [],
+  "notes": [
+    "未提供人工评分，未计算 Spearman，不宣称 Judge-人工相关性 ≥0.70。",
+    "请真实评分者填写 human_ratings_template.csv 并另存为 human_ratings.csv 后重跑。"
+  ]
+}

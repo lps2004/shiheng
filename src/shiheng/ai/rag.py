@@ -59,6 +59,14 @@ _RULE_MIN_LEXICAL = 0.45
 _MAX_SUB_QUERY_CHARS = 60
 
 
+@dataclass(frozen=True)
+class RagPipelineOptions:
+    """Pipeline switches. Defaults are the production configuration; turning
+    ``verify_citations`` off exists only for G12 ablation evaluation."""
+
+    verify_citations: bool = True
+
+
 @dataclass
 class _Trace:
     model: str
@@ -190,6 +198,37 @@ def _verify_answer(
     return kept_sections, citations, report
 
 
+def _accept_unverified(
+    raw: LLMRagAnswer, evidence: list[RetrievalHit]
+) -> tuple[list[AnswerSection], list[Citation]]:
+    """Ablation-only: keep every LLM claim without checking citation support."""
+    evidence_by_id = {hit.chunk_id: hit for hit in evidence}
+    kept_sections: list[AnswerSection] = []
+    used_ids: list[str] = []
+    for section in raw.sections:
+        kept_claims: list[Claim] = []
+        for llm_claim in section.claims:
+            citation_ids = list(dict.fromkeys(cid.strip() for cid in llm_claim.citation_ids))
+            kept_claims.append(Claim(text=llm_claim.text, citation_ids=citation_ids))
+            for cid in citation_ids:
+                if cid in evidence_by_id and cid not in used_ids:
+                    used_ids.append(cid)
+        if kept_claims:
+            kept_sections.append(AnswerSection(title=section.title, claims=kept_claims))
+    citations = [
+        Citation(
+            id=cid,
+            title=evidence_by_id[cid].title,
+            section=evidence_by_id[cid].section,
+            source=evidence_by_id[cid].source,
+            source_url=evidence_by_id[cid].source_url,
+            text=evidence_by_id[cid].text,
+        )
+        for cid in used_ids
+    ]
+    return kept_sections, citations
+
+
 class RagService:
     def __init__(
         self,
@@ -197,10 +236,12 @@ class RagService:
         llm: LLMClient,
         index: GuidelineIndex,
         runs: AIRunRepository,
+        options: RagPipelineOptions | None = None,
     ) -> None:
         self._llm = llm
         self._index = index
         self._runs = runs
+        self._options = options or RagPipelineOptions()
 
     def ask(self, question: str) -> RagAnswer:
         started = time.perf_counter()
@@ -241,7 +282,12 @@ class RagService:
             return self._finish(answer, trace, started)
 
         raw_answer = self._generate_answer(clean, hits, trace)
-        sections, citations, report = _verify_answer(raw_answer, hits)
+        report: VerificationReport | None
+        if self._options.verify_citations:
+            sections, citations, report = _verify_answer(raw_answer, hits)
+        else:
+            sections, citations = _accept_unverified(raw_answer, hits)
+            report = None
         if not sections:
             answer = RagAnswer(
                 question=clean,

@@ -80,12 +80,48 @@ class ImprovementResult(BaseModel):
     meta: AIResultMeta
 
 
+JudgeDimension = Literal[
+    "clarity",
+    "actionability",
+    "evidence_support",
+    "conciseness",
+    "no_hallucination",
+]
+
+
+class JudgeScore(BaseModel):
+    """LLM-as-judge text-quality score for one rubric dimension (evaluation only)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    sample_id: str = Field(min_length=1, max_length=64)
+    dimension: JudgeDimension
+    score: int = Field(ge=1, le=5)
+    rationale: str = Field(min_length=1, max_length=300)
+    rubric_version: str = Field(min_length=1, max_length=64)
+
+
+class JudgeResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    sample_id: str = Field(min_length=1, max_length=64)
+    scores: list[JudgeScore] = Field(min_length=5, max_length=5)
+    meta: AIResultMeta
+
+
 class AIRun(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     id: str = Field(min_length=1)
     plan_id: str | None = None
-    kind: Literal["critique", "explanation", "improvement", "understanding", "rag"]
+    kind: Literal[
+        "critique",
+        "explanation",
+        "improvement",
+        "understanding",
+        "rag",
+        "judge",
+    ]
     provider: str = Field(min_length=1)
     model: str = Field(min_length=1)
     prompt_version: str = Field(min_length=1)

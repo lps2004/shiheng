@@ -19,6 +19,8 @@ from shiheng.planning.models import Plan
 PROMPT_VERSION = "p0-v1"
 INTAKE_PROMPT_VERSION = "p1-intake-v1"
 RAG_PROMPT_VERSION = "p1-rag-v1"
+JUDGE_RUBRIC_VERSION = "p1-judge-rubric-v1"
+JUDGE_PROMPT_VERSION = "p1-judge-v2"
 
 UNDERSTANDING_SYSTEM = """你是家庭膳食系统的约束理解器。把用户的一句话解析成结构化约束草稿。
 只输出一个 JSON 对象，不要输出 Markdown 或解释文字。
@@ -235,3 +237,41 @@ def build_rag_answer_prompt(question: str, evidence: list[dict[str, str]]) -> st
         },
         ensure_ascii=False,
     )
+
+
+JUDGE_SYSTEM = """你是家庭膳食指南回答的文本质量评审员。只评估回答的文本质量，不判断营养、安全或医疗结论是否正确，也不要补充外部知识。
+评分维度（每项 1-5 的整数，5 最好）：
+- clarity 清晰度：1 结构混乱或自相矛盾；3 基本能读懂但有拗口或跳跃；5 结构清楚、结论直白。
+- actionability 可操作性：1 只有空泛原则、无法照着做；3 给出部分可执行做法；5 给出具体可执行的做法且没有超出证据范围。
+- evidence_support 证据支持：只对比随附证据片段与回答主张；1 多数主张没有证据支持；3 部分主张有支持；5 每条主张都能在随附证据中找到依据。
+- conciseness 简洁性：1 冗长重复、重点缺失；3 有少量冗余但可读；5 简明扼要、无废话。
+- no_hallucination 无幻觉：只对比随附证据片段与回答内容；1 多处编造证据之外的事实、数字或品牌；3 有少量证据外内容；5 没有编造证据之外的内容。
+只输出一个 JSON 对象，不要输出 Markdown 或解释文字：
+{"scores":[{"dimension":"clarity","score":3,"rationale":"..."},{"dimension":"actionability","score":3,"rationale":"..."},{"dimension":"evidence_support","score":3,"rationale":"..."},{"dimension":"conciseness","score":3,"rationale":"..."},{"dimension":"no_hallucination","score":3,"rationale":"..."}]}
+要求：scores 必须恰好包含 clarity、actionability、evidence_support、conciseness、no_hallucination 五个维度各一条；score 为 1 到 5 的整数；rationale 不超过 80 字并说明依据对应 rubric 条目的理由。示例中的 score 3 只是格式占位，必须按 rubric 逐维独立打分，不要照抄示例分数。"""
+
+
+def build_judge_prompt(
+    *,
+    question: str,
+    sections: list[dict[str, Any]],
+    evidence: list[dict[str, str]],
+) -> str:
+    payload = {
+        "task": "judge_text_quality",
+        "prompt_version": JUDGE_PROMPT_VERSION,
+        "rubric_version": JUDGE_RUBRIC_VERSION,
+        "sample": {
+            "question": question,
+            "sections": sections,
+            "evidence": [
+                {
+                    "id": item["id"],
+                    "title": item["title"],
+                    "text": item["text"],
+                }
+                for item in evidence
+            ],
+        },
+    }
+    return json.dumps(payload, ensure_ascii=False)

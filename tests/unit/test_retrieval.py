@@ -85,3 +85,36 @@ def test_index_builds_from_hashing_and_retrieves_hybrid() -> None:
     finally:
         database.dispose()
         shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+def test_index_ablation_flags_disable_lexical_or_rerank() -> None:
+    temp_dir = Path(tempfile.mkdtemp(prefix="shiheng-rag-ablation-unit-", dir=Path("tests")))
+    database = Database(f"sqlite:///{temp_dir / 'rag.db'}")
+    database.create_all()
+    try:
+        repository = SqlAlchemyGuidelineRepository(database)
+        embedder = HashingEmbeddingClient()
+        no_lexical = GuidelineIndex(repository, embedder, enable_lexical=False)
+        assert no_lexical.ensure_index() == "hash-char-ngram-v1"
+        hits = no_lexical.retrieve(["深色蔬菜 每天摄入量"], top_k=3)
+        assert hits
+        assert all(hit.lexical_rank is None and hit.lexical_score == 0.0 for hit in hits)
+        assert any(hit.vector_rank is not None for hit in hits)
+
+        no_rerank = GuidelineIndex(repository, embedder, enable_rerank=False)
+        assert no_rerank.ensure_index() == "hash-char-ngram-v1"
+        rrf_hits = no_rerank.retrieve(["深色蔬菜 每天摄入量"], top_k=5)
+        assert rrf_hits
+        for hit in rrf_hits:
+            expected = 0.0
+            if hit.vector_rank is not None:
+                expected += 1.0 / (60 + hit.vector_rank)
+            if hit.lexical_rank is not None:
+                expected += 1.0 / (60 + hit.lexical_rank)
+            assert math.isclose(hit.score, round(expected, 6), rel_tol=1e-6)
+        assert [hit.score for hit in rrf_hits] == sorted(
+            (hit.score for hit in rrf_hits), reverse=True
+        )
+    finally:
+        database.dispose()
+        shutil.rmtree(temp_dir, ignore_errors=True)

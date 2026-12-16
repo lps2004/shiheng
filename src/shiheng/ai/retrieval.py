@@ -88,10 +88,17 @@ class GuidelineIndex:
         repository: GuidelineRepository,
         embedder: EmbeddingClient,
         corpus_dir: Path | None = None,
+        *,
+        enable_lexical: bool = True,
+        enable_rerank: bool = True,
     ) -> None:
         self._repository = repository
         self._embedder = embedder
         self._corpus_dir = corpus_dir
+        # Production always uses the hybrid + rule-rerank defaults. The flags
+        # exist only for G12 ablation evaluation (remove one component at a time).
+        self._enable_lexical = enable_lexical
+        self._enable_rerank = enable_rerank
         self._chunks: list[GuidelineChunk] = []
         self._by_id: dict[str, GuidelineChunk] = {}
         self._idf: dict[str, float] = {}
@@ -196,12 +203,13 @@ class GuidelineIndex:
                 entry["vector_rank"] = rank
                 entry["vector_score"] = 1.0 - distance
 
-        for rank, (chunk_id, score) in enumerate(
-            self._lexical_ranking(query_text)[:TOP_K_PER_CHANNEL], start=1
-        ):
-            entry = candidates.setdefault(chunk_id, {})
-            entry["lexical_rank"] = rank
-            entry["lexical_score"] = score
+        if self._enable_lexical:
+            for rank, (chunk_id, score) in enumerate(
+                self._lexical_ranking(query_text)[:TOP_K_PER_CHANNEL], start=1
+            ):
+                entry = candidates.setdefault(chunk_id, {})
+                entry["lexical_rank"] = rank
+                entry["lexical_score"] = score
 
         if not candidates:
             return []
@@ -221,12 +229,17 @@ class GuidelineIndex:
                 rrf += 1.0 / (_RRF_K + int(entry["vector_rank"]))
             if "lexical_rank" in entry:
                 rrf += 1.0 / (_RRF_K + int(entry["lexical_rank"]))
-            vector_norm = 0.0
-            if "vector_score" in entry and v_max > v_min:
-                vector_norm = (float(entry["vector_score"]) - v_min) / (v_max - v_min)
             lexical_score = float(entry.get("lexical_score", 0.0))
-            tag_boost = _TAG_BOOST if wanted_tags & set(chunk.tags) else 0.0
-            rerank_score = 0.50 * vector_norm + 0.50 * lexical_score + tag_boost
+            if self._enable_rerank:
+                vector_norm = 0.0
+                if "vector_score" in entry and v_max > v_min:
+                    vector_norm = (float(entry["vector_score"]) - v_min) / (v_max - v_min)
+                tag_boost = _TAG_BOOST if wanted_tags & set(chunk.tags) else 0.0
+                rerank_score = 0.50 * vector_norm + 0.50 * lexical_score + tag_boost
+                final_score = rerank_score + rrf * 0.01
+            else:
+                # Ablation: rank by RRF fusion only, without rule rerank/tag prior.
+                final_score = rrf
             ranked.append(
                 RetrievalHit(
                     chunk_id=chunk.id,
@@ -236,7 +249,7 @@ class GuidelineIndex:
                     source_url=chunk.source_url,
                     text=chunk.text,
                     tags=list(chunk.tags),
-                    score=round(rerank_score + rrf * 0.01, 6),
+                    score=round(final_score, 6),
                     vector_score=(
                         round(float(entry["vector_score"]), 6)
                         if "vector_score" in entry
