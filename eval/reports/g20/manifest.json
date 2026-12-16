@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-16T14:08:20.999981+00:00",
+  "eval_version": "p1-canteen-release-eval-v1",
+  "command": "python -m shiheng.evaluation.g20_canteen_release_eval --out-dir eval/reports/g20",
+  "files": {
+    "summary.json": {
+      "sha256": "2ab642891a1e2a58072e6dff9d720c5b27d5efaedd6ffadb492ecbbba291d60a",
+      "bytes": 2035
+    },
+    "scenarios.csv": {
+      "sha256": "06e345e14f6aa8fd3d7360ed39b9c029279c5cc7ff14d1aa9a6605b22f98719c",
+      "bytes": 4650
+    }
+  },
+  "notes": [
+    "Deterministic local fixture probe: no LLM calls; embedder is HashingEmbeddingClient.",
+    "Canteen report ids are random per run, so report hashes/ids change on re-run; scenario rows record booleans/counts rather than raw ids.",
+    "summary.json and scenarios.csv are the evidence; manifest records their hashes."
+  ]
+}

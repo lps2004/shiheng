@@ -1,10 +1,13 @@
 """Canteen report use case and the P0/P1 in-process async task manager.
 
 Scope P0: generate a read-only 28-day report (menu / nutrition / cost /
-capacity / packaging / constraint report); no publish / lock / clone.
+capacity / packaging / constraint report).
 Scope P1 FR-C-12: recalculate a derived report version from an existing
 consistent ``ok`` report with explicit budget/standard/capacity/dish-swap
 adjustments; the base report stays immutable.
+Scope P1 FR-C-11: publish (lock) a consistent ``ok`` report; locked reports
+reject recalculation, while cloning creates a new unlocked version without
+touching the locked source.
 
 The report is only persisted when the independent verifier accepts the menu
 and the report-level consistency checks agree with it. If the solver proves
@@ -39,6 +42,7 @@ from shiheng.canteen.models import (
     CycleMenuDraft,
     DishSwap,
 )
+from shiheng.canteen.release import CanteenPublishRequest
 from shiheng.canteen.report import build_canteen_report
 from shiheng.canteen.solver import diagnose_infeasible, solve_cycle_menu
 from shiheng.canteen.verifier import verify_cycle_menu
@@ -60,6 +64,14 @@ class CanteenReportRepository(Protocol):
     def get(self, report_id: str) -> CanteenReport | None: ...
 
     def list_by_canteen(self, canteen_id: str) -> list[CanteenReportSummary]: ...
+
+    def publish(
+        self,
+        report_id: str,
+        *,
+        published_at: datetime,
+        note: str | None,
+    ) -> bool: ...
 
 
 @dataclass(frozen=True)
@@ -134,6 +146,68 @@ class CanteenReportService:
         self._repository.add(report)
         return report
 
+    @staticmethod
+    def _is_locked(report: CanteenReport) -> bool:
+        return report.locked or report.published_at is not None
+
+    @staticmethod
+    def _ensure_releasable(report: CanteenReport, *, action: str) -> None:
+        if report.status != "ok" or not report.consistent or report.summary is None:
+            raise ValidationError(
+                f"only consistent ok canteen reports can be {action}"
+            )
+
+    def _ensure_not_locked(self, report: CanteenReport) -> None:
+        if self._is_locked(report):
+            raise ValidationError(
+                "canteen report is locked and cannot be recalculated; "
+                f"clone it to a new version first: {report.id}"
+            )
+
+    def publish(
+        self,
+        report_id: str,
+        request: CanteenPublishRequest | None = None,
+    ) -> CanteenReport:
+        """Publish and lock one consistent ``ok`` report without touching its payload."""
+        report = self.get(report_id)
+        if self._is_locked(report):
+            raise ValidationError(f"canteen report is already locked: {report_id}")
+        self._ensure_releasable(report, action="published")
+        note = request.note if request is not None else None
+        updated = self._repository.publish(
+            report_id,
+            published_at=datetime.now(UTC),
+            note=note,
+        )
+        if not updated:
+            current = self.get(report_id)
+            if self._is_locked(current):
+                raise ValidationError(f"canteen report is already locked: {report_id}")
+            raise NotFoundError(f"unknown canteen report: {report_id}")
+        return self.get(report_id)
+
+    def clone_report(self, report_id: str) -> CanteenReport:
+        """Create a new unlocked report version copied from an ok consistent report."""
+        source = self.get(report_id)
+        self._ensure_releasable(source, action="cloned")
+        clone_payload = source.model_dump()
+        clone_payload.update(
+            {
+                "id": f"creport-{uuid.uuid4().hex[:8]}",
+                "created_at": datetime.now(UTC),
+                "version": source.version + 1,
+                "parent_report_id": source.id,
+                "adjustments": [],
+                "published_at": None,
+                "locked": False,
+                "publication_note": None,
+            }
+        )
+        clone = CanteenReport.model_validate(clone_payload)
+        self._repository.add(clone)
+        return clone
+
     def prepare_recalculation(
         self,
         report_id: str,
@@ -141,6 +215,7 @@ class CanteenReportService:
     ) -> PreparedCanteenRecalculation:
         """Validate a recalculation request synchronously without side effects."""
         base = self.get(report_id)
+        self._ensure_not_locked(base)
         adjusted = apply_recalculation(
             self._catalog,
             base,
@@ -166,6 +241,7 @@ class CanteenReportService:
         plan = prepared if prepared is not None else self.prepare_recalculation(report_id, request)
         if plan.base_report.id != report_id:
             raise ValidationError("prepared recalculation does not match report id")
+        self._ensure_not_locked(self.get(report_id))
         base = plan.base_report
         adjusted = plan.adjusted
         limit = time_limit_s if time_limit_s is not None else self._default_time_limit_s

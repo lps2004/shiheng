@@ -377,6 +377,9 @@ class CanteenReport(BaseModel):
     report_version: str = "1.0"
     version: int = Field(default=1, ge=1)
     parent_report_id: str | None = None
+    published_at: datetime | None = None
+    locked: bool = False
+    publication_note: str | None = None
     adjustments: list[AppliedAdjustment] = Field(default_factory=list)
     parameters: CanteenParameterSnapshot | None = None
     data_version: str
@@ -406,6 +409,9 @@ class CanteenReportSummary(BaseModel):
     created_at: datetime
     version: int = Field(default=1, ge=1)
     parent_report_id: str | None = None
+    published_at: datetime | None = None
+    locked: bool = False
+    publication_note: str | None = None
     total_cost_cents: int | None = None
     total_budget_cents: int | None = None
     budget_utilization: float | None = None

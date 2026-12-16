@@ -1,4 +1,4 @@
-"""Canteen (B) report endpoints: read-only generation, PDF export and FR-C-12 recalculation."""
+"""Canteen (B) endpoints: generation, PDF export, FR-C-12 recalculation and FR-C-11 release."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from shiheng.canteen.models import (
     CanteenReportSummary,
     CanteenTaskView,
 )
+from shiheng.canteen.release import CanteenPublishRequest
 
 router = APIRouter(prefix="/api/v1", tags=["canteen"])
 
@@ -153,6 +154,30 @@ def recalculate_canteen_report(
     state: Annotated[ApiState, Depends(get_state)],
 ) -> CanteenTaskView:
     return state.canteen_tasks.start_recalculation(report_id, request)
+
+
+@router.post(
+    "/canteen-reports/{report_id}/publish",
+    response_model=CanteenReport,
+)
+def publish_canteen_report(
+    report_id: str,
+    state: Annotated[ApiState, Depends(get_state)],
+    request: CanteenPublishRequest | None = None,
+) -> CanteenReport:
+    return state.canteen_service.publish(report_id, request)
+
+
+@router.post(
+    "/canteen-reports/{report_id}/clone",
+    response_model=CanteenReport,
+    status_code=status.HTTP_201_CREATED,
+)
+def clone_canteen_report(
+    report_id: str,
+    state: Annotated[ApiState, Depends(get_state)],
+) -> CanteenReport:
+    return state.canteen_service.clone_report(report_id)
 
 
 @router.get(

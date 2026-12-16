@@ -21,6 +21,7 @@ import csv
 import json
 import time
 from dataclasses import replace
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 from statistics import mean
@@ -86,6 +87,25 @@ class _MemoryRepo:
 
     def list_by_canteen(self, canteen_id: str) -> list[CanteenReportSummary]:
         return []
+
+    def publish(
+        self,
+        report_id: str,
+        *,
+        published_at: datetime,
+        note: str | None,
+    ) -> bool:
+        for index, report in enumerate(self.rows):
+            if report.id == report_id and report.published_at is None:
+                self.rows[index] = report.model_copy(
+                    update={
+                        "published_at": published_at,
+                        "locked": True,
+                        "publication_note": note,
+                    }
+                )
+                return True
+        return False
 
 
 def _percentile(values: list[float], p: float) -> float:

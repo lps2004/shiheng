@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Literal, cast
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from shiheng.canteen.models import (
     CanteenReport,
@@ -14,6 +15,14 @@ from shiheng.infrastructure.db import Database
 from shiheng.infrastructure.orm import CanteenReportRow
 
 _MAX_HISTORY = 100
+
+
+def _as_utc(value: datetime | None) -> datetime | None:
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        return value.replace(tzinfo=UTC)
+    return value.astimezone(UTC)
 
 
 class SqlAlchemyCanteenReportRepository:
@@ -28,6 +37,8 @@ class SqlAlchemyCanteenReportRepository:
             status=report.status,
             version=report.version,
             parent_report_id=report.parent_report_id,
+            published_at=_as_utc(report.published_at),
+            publication_note=report.publication_note,
             total_cost_cents=summary.total_cost_cents if summary else None,
             total_budget_cents=summary.total_budget_cents if summary else None,
             budget_utilization=summary.budget_utilization if summary else None,
@@ -44,7 +55,39 @@ class SqlAlchemyCanteenReportRepository:
             row = session.get(CanteenReportRow, report_id)
             if row is None:
                 return None
-            return CanteenReport.model_validate(row.payload)
+            published_at = _as_utc(row.published_at)
+            report = CanteenReport.model_validate(row.payload)
+            return report.model_copy(
+                update={
+                    "published_at": published_at,
+                    "locked": published_at is not None,
+                    "publication_note": row.publication_note,
+                }
+            )
+
+    def publish(
+        self,
+        report_id: str,
+        *,
+        published_at: datetime,
+        note: str | None,
+    ) -> bool:
+        """Atomically set publication metadata once; never touches the payload."""
+        statement = (
+            update(CanteenReportRow)
+            .where(
+                CanteenReportRow.id == report_id,
+                CanteenReportRow.published_at.is_(None),
+            )
+            .values(
+                published_at=_as_utc(published_at),
+                publication_note=note,
+            )
+        )
+        with self._database.session() as session:
+            result = session.execute(statement)
+            session.commit()
+            return int(getattr(result, "rowcount", 0) or 0) == 1
 
     def list_by_canteen(self, canteen_id: str) -> list[CanteenReportSummary]:
         statement = (
@@ -63,6 +106,9 @@ class SqlAlchemyCanteenReportRepository:
                 created_at=row.created_at,
                 version=row.version,
                 parent_report_id=row.parent_report_id,
+                published_at=_as_utc(row.published_at),
+                locked=row.published_at is not None,
+                publication_note=row.publication_note,
                 total_cost_cents=row.total_cost_cents,
                 total_budget_cents=row.total_budget_cents,
                 budget_utilization=row.budget_utilization,

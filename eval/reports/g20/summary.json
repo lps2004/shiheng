@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-16T14:08:20.995470+00:00",
+  "eval_version": "p1-canteen-release-eval-v1",
+  "fixture": "built-in canteen fixture (canteen-800, 60 dishes), temporary SQLite, real FastAPI app + pypdf text extraction; one published/locked baseline plus infeasible child, two unlocked clone branches, one clone recalc and rejected paths",
+  "metrics": {
+    "scenarios_total": 10,
+    "scenarios_passed": 10,
+    "all_passed": true,
+    "baseline_version": 1,
+    "published_note": "复核<通过> & 归档",
+    "chain_version": 3,
+    "chain_budget_cents": 36000000,
+    "base_budget_cents": 38000000,
+    "rejected_count": 8,
+    "pdf_draft_pages": 11,
+    "pdf_locked_pages": 11,
+    "reports_total": 5
+  },
+  "limitations": [
+    "Synthetic fixture probe (built-in canteen-800 fixture, 60 dishes); not real canteen operations, user analytics or procurement approval.",
+    "Verification is real FastAPI + temporary SQLite API/state assertions plus pypdf text extraction; no frontend UI, browser flow, visual PDF rendering/print check, PDF/A archival or accessibility tagging was run.",
+    "Publish locks are immutable: there is no unlock endpoint; cloning creates unlocked branches with DAG version semantics (sibling clones share a version number with different report ids), not a globally monotonic version.",
+    "The async task manager is an in-process ThreadPoolExecutor with a non-durable queue; locked recalculation rejection is process-local and not a crash-recovery guarantee.",
+    "Migration 0010 is covered by a real SQLite Alembic upgrade/downgrade test; the PostgreSQL live stack was not rebuilt or re-verified here.",
+    "No account/authentication system exists: publish/clone is scoped by report_id resource scope; production access-log redaction and reverse proxy hardening were not verified.",
+    "Chinese PDF text uses ReportLab built-in STSong-Light CID font (not embedded); rendering depends on viewer CJK font support and was not verified in external viewers."
+  ]
+}

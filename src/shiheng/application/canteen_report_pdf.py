@@ -169,6 +169,17 @@ def _meta_story(report: CanteenReport, styles: PdfStyles) -> list[object]:
             f"报告一致性：{_consistency_line(report)}"
         ),
     ]
+    if report.locked or report.published_at is not None:
+        published_at = (
+            format_time(report.published_at)
+            if report.published_at is not None
+            else "—"
+        )
+        lines.append(f"发布状态：已发布并锁定    发布时间：{published_at}")
+        if report.publication_note:
+            lines.append(f"发布备注：{report.publication_note}")
+    else:
+        lines.append("发布状态：未发布（草稿）")
     return [heading(line, styles.meta) for line in lines]
 
 

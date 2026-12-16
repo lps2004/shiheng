@@ -61,6 +61,10 @@ class CanteenReportRow(Base):
     parent_report_id: Mapped[str | None] = mapped_column(
         String(64), nullable=True, index=True
     )
+    published_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    publication_note: Mapped[str | None] = mapped_column(String(200), nullable=True)
     total_cost_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
     total_budget_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
     budget_utilization: Mapped[float | None] = mapped_column(Float, nullable=True)
