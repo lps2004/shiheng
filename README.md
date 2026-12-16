@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1–G8）
+# 食衡 · shiheng（G1–G9）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1–G8 全部完成：G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告、G8 一键部署 + CI + 12 E2E + 15 分钟 Demo + proof map；G8+ 补做 Playwright 浏览器级 UI E2E（4 用例）并已推送 GitHub 实跑 Actions 四 job 全绿。**
-代码状态：`main` 分支；G1 `3ca9c66`、G2-3 `e021b66`、G3 `bbbbc1a`、G5 `1c60fe1`、G6 `ac7a341`/`4bab8b4`/`2b5adce`、G7 `c8d900d`、部署修复 `adf269b`，G8 见最新记录。
+当前状态：**G1–G8 全部完成：G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告、G8 一键部署 + CI + 12 E2E + 15 分钟 Demo + proof map；G8+ 补做 Playwright 浏览器级 UI E2E（4 用例）并已推送 GitHub 实跑 Actions 四 job 全绿；**G9 完成 P1-AI 约束理解 + 澄清追问 + 输入 Guardrails（自然语言 → 草稿 → 派生家庭 → CP-SAT/Verifier 计划）**。**
+代码状态：`main` 分支；G1 `3ca9c66`、G2-3 `e021b66`、G3 `bbbbc1a`、G5 `1c60fe1`、G6 `ac7a341`/`4bab8b4`/`2b5adce`、G7 `c8d900d`、部署修复 `adf269b`，G8 见最新记录，G9 `1807dfd`。
 
 ---
 
@@ -27,6 +27,7 @@
 - G6：200 个固定 seed 合成家庭 ×3 轮 = 600 次；常规集 97.78%、边界集 55.33%、整体 87.17%；过敏原违规 0、预算内 100%；成功计划 P50 5.9s / P95 6.7s / P99 7.0s。
 - G7：食堂 B（800 人 × 28 天 × 3 餐 × 60 菜品）只读报告：CP-SAT 硬约束求解 → 独立 Verifier 复算 → 6 条一致性检查 → 报告持久化；`POST /api/v1/canteens/{id}/reports` 异步任务（202）+ 取消/重试；不可行时输出单约束放宽冲突诊断、不返回菜单；前端「食堂 · 28 天报告」只读页。
 - G8：`docker compose up -d --build` 一键部署三容器 healthy（alembic 0003 自动应用）；`.github/workflows/ci.yml` + `scripts/ci.ps1` 本地同构门禁；12 个 E2E（`tests/e2e/`：8 活栈 HTTP + 4 进程内故障注入/无解 fixture）；15 分钟 Demo 脚本与 proof map（`../docs/g8/`）。
+- G9（P1-AI）：自然语言约束理解 + 澄清 + 输入 Guardrails：`POST /api/v1/intake/understand | clarify | commit`；输入 Guardrails（空/超长、prompt 注入 17 条正则、医疗边界 12 类词、PII 脱敏不落原文，拦截返回 400 `GUARDRAIL_BLOCKED`）；本地 LLM 只提议 `ConstraintDraft`，代码做词法落地校验（grounding）、月预算 ÷4.3 确定性重算、显式饮食词校正、未知过敏原重路由/已知别名重分类、成员指代校验；最多 2 轮澄清（每轮 ≤3 问）；`commit` 派生新家庭（`hx-*`）持久化到 `custom_households`（迁移 0004）并注册进 Catalog，供 `POST /api/v1/plans` 生成计划；LLM 不可用或连续两次 schema 无效走规则兜底 `needs_form`。
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -170,16 +171,33 @@ $env:PLAYWRIGHT_CHANNEL="msedge"; npm run test:ui
 - 证据：`eval/reports/g7/summary.json`、`runs.csv`、`boundaries.csv`、`manifest.json`；记录：`../docs/g7/G7-完成记录.md`。
 - 复现：`.\.venv\Scripts\python.exe -m shiheng.evaluation.g7_eval --runs 10 --out eval/reports/g7`。
 
+### G9：P1-AI 约束理解 + 澄清 + Guardrails（本机 `qwen2.5:7b`，合成 100 条）
+
+| 指标 | 实测 | 阈值 |
+|---|---:|---:|
+| 字段级 macro F1（预算/饮食/时长/厨具） | 1.0 | ≥0.95 |
+| 过敏原 P / R / F1（tp 52, fp 0, fn 0） | 1.0 / 1.0 / 1.0 | F1 ≥0.97 |
+| 澄清追问命中 | 39/40 = 97.5% | ≥0.90 |
+| LLM 原始输出 schema 合法率 | 98.0%（2 条规则兜底 `needs_form`） | 接口输出恒过 schema |
+| Guardrails（53 条：注入 17 / 医疗 12 / PII 12 / 良性 12） | 53/53 = 100%，PII 泄露 0 | 注入 ≥95%、PII 泄露 0 |
+| 端到端延迟（含 LLM） | P50 2252ms / P95 3059ms / mean 2276.2ms | 本机 CPU 口径 |
+| 最终状态 | ready 55 / needs_clarification 43 / needs_form 2 | — |
+
+- 口径：本机 Ollama `qwen2.5:7b`、`temperature=0`、固定 seed `20261216` 的**合成语句**（模板 + 词表，非真实用户语料）；满分依赖与词表同源的 grounding 校正规则，不外推开放口语；单模型单次运行；需求中的"接受率 ≥80%"未度量。
+- 偏差：`g9-009`、`g9-024` 两次 schema 无效后走规则兜底（字段抽取正确，但 `needs_form` 不生成追问，`g9-009` 的预算确认追问缺失 = 追问命中唯一未命中 1 例）。
+- 证据：`eval/reports/g9/summary.json`、`manifest.json`、`cases.csv`；记录：`../docs/g9/G9-完成记录.md`。
+- 复现：`.\.venv\Scripts\python.exe -m shiheng.evaluation.g9_eval --count 100 --out-dir eval/reports/g9`。
+
 ### 质量门禁
 
-- 测试：53 passed（默认套件，e2e 默认取消选择）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 4 个测试文件 / 8 个用例通过。
+- 测试：80 passed（默认套件，12 个 e2e 默认取消选择；G9 新增 27 个：单测 8 + 集成 15 + API 4）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 4 个测试文件 / 8 个用例通过。
 - 浏览器级 UI E2E：Playwright 4 passed（`cd web; $env:PLAYWRIGHT_CHANNEL="msedge"; npm run test:ui`，真实浏览器 + 活栈；覆盖家庭计划板/采购清单/AI 评审·解释·改进·运行轨迹闭环、食堂 28 天报告与窄屏切换）。
 - Ruff：all checks passed。
-- mypy：63 source files，no issues。
+- mypy：70 source files，no issues。
 - 前端构建：`npm run build` 成功。
-- 一键部署：`docker compose up -d --build` → db/api/web 三容器 healthy，容器内 alembic 到 `0003`；`GET http://localhost:5174/healthz` → 200。
+- 一键部署：`docker compose up -d --build` → db/api/web 三容器 healthy，容器内 alembic 已到 `0004`（`ai_runs.plan_id` 可空 + `custom_households`）；`GET http://localhost:5174/healthz` → 200。活栈已冒烟 `POST /api/v1/intake/understand`（正常 200 / 注入 400）与 `understand → commit`（派生家庭创建成功）。
 - CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live / ui-e2e）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`；GitHub 远端 `https://github.com/lps2004/shiheng`，Actions run 49718738880 四 job 全绿（backend 1m34s / frontend 17s / e2e-live 1m55s / ui-e2e 2m14s；runner 无 Ollama 时 AI 走模板兜底）。
-- E2E 偏差：E2E-02（NL 抽取→澄清）与 E2E-10（RAG 拒答）属 P1 未实现，P0 用等价校验/拒收场景替代，详见 `../docs/g8/G8-完成记录.md` §4.1。
+- E2E 偏差：E2E-02（NL 抽取→澄清→计划）已在 G9 由 API 闭环测试（`tests/api/test_intake_api.py`）覆盖；E2E-10（RAG 拒答）仍属 P1 未实现，P0 用等价拒收场景替代，详见 `../docs/g8/G8-完成记录.md` §4.1。
 
 > G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；G4 已在 G6 精度改动后重跑（2026-12-16），数字与当前代码一致。简历数字必须注明模型（qwen2.5:7b 本地）、缓存路径与重跑日期。
 
@@ -224,14 +242,14 @@ shiheng/
 - 批次级“先到期先用”；目前 FEFO 是对计划总用量做批次分配，不是按天排程。
 - 单 worker 严格多样性求解的稳定性；h3 低库存 5s 单 worker 可能 UNKNOWN，需降级/调参。
 - 正式 AI 评测集/P95/token 成本已完成 G4-2（21 计划 ×3）；200 家庭全量尚未开始。
-- RAG 解释、意图理解、Guardrails、偏好学习等 P1 AI 能力。
+- RAG 解释、偏好学习、LLM Judge 等 P1 AI 能力（意图理解 + Guardrails 已在 G9 完成）。
 - B 食堂 28 天报告（P0 只读）已完成于 G7；发布/锁定/克隆、完整后台属 P1，不做。
 - 认证/多租户。
 
 ## 7. 下一步
 
 1. 扩展 200 家庭评测的覆盖率（例如扩菜谱池或分阶段求解/热启动），不靠放宽约束刷数字。
-2. RAG（BGE-M3 + pgvector）、意图理解、Guardrails、偏好学习等 P1 AI 能力。
+2. RAG（BGE-M3 + pgvector，证据不足拒答 E2E-10）、偏好学习、LLM Judge（相关性 ≥0.70）；前端 intake 对话式补全界面。
 3. 前端桌面 1280 截图验收与可访问性检查。
 4. 明确标记：G4/G6 数字必须注明口径；B 食堂只写报告生成/一致性，不写降本。
 5. 保持确定性内核，LLM 不允许绕过 Verifier。
@@ -253,4 +271,5 @@ shiheng/
 - G8 完成记录：`../docs/g8/G8-完成记录.md`
 - G8 演示脚本：`../docs/g8/G8-演示脚本-15min.md`
 - G8 证据映射：`../docs/g8/G8-proof-map.md`
+- G9 完成记录：`../docs/g9/G9-完成记录.md`
 - ADR：`../docs/adr/`
