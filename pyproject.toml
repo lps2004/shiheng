@@ -37,7 +37,10 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not e2e'"
+markers = [
+  "e2e: G8 end-to-end scenarios (excluded from the default suite; run with -m e2e)",
+]
 pythonpath = ["src"]
 
 [tool.coverage.run]
@@ -58,6 +61,7 @@ ignore = ["E501"]
 "src/shiheng/ai/prompts.py" = ["RUF001"]
 "src/shiheng/ai/service.py" = ["RUF001"]
 "tests/integration/test_ai_insights.py" = ["RUF001"]
+"tests/e2e/test_e2e_faults.py" = ["RUF001"]
 
 [tool.mypy]
 python_version = "3.13"

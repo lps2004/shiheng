@@ -1,9 +1,9 @@
-# 食衡 · shiheng（G1–G7）
+# 食衡 · shiheng（G1–G8）
 
 约束驱动膳食规划系统的代码仓库：**先把硬约束、营养计算、验证器做对，再接 LLM。**
 
-当前状态：**G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告（CP-SAT + 独立校验器 + 异步任务 + 冲突诊断 + 前端只读页）均已完成。**
-代码状态：`main` 分支；G1 首个提交 `3ca9c66`，G2-3 提交 `e021b66`，G3 提交 `bbbbc1a`，G4 提交见最新记录，G5 提交 `1c60fe1`，G6 提交 `ac7a341`，G7 见最新记录。
+当前状态：**G1–G8 全部完成：G1 一天计划、G2 七天采购/重规划/FEFO/22 菜谱严格多样性、G3 FastAPI/PostgreSQL/Alembic/版本持久化/容器部署、G4 真实 Ollama LLM 评审/解释/改进闭环、G5 React 界面与 Nginx 生产容器、G6 200 合成家庭 ×3 正式评测、G7 食堂 B 28 天只读报告、G8 一键部署 + CI + 12 E2E + 15 分钟 Demo + proof map。**
+代码状态：`main` 分支；G1 `3ca9c66`、G2-3 `e021b66`、G3 `bbbbc1a`、G5 `1c60fe1`、G6 `ac7a341`/`4bab8b4`/`2b5adce`、G7 `c8d900d`、部署修复 `adf269b`，G8 见最新记录。
 
 ---
 
@@ -26,6 +26,7 @@
 - G5：React 19 + TS + Vite 前端；家庭选择、7 天餐表、采购清单、AI 评审/解释/改进、版本历史、AI 运行轨迹；Nginx 生产容器反代 `/api`。
 - G6：200 个固定 seed 合成家庭 ×3 轮 = 600 次；常规集 97.78%、边界集 55.33%、整体 87.17%；过敏原违规 0、预算内 100%；成功计划 P50 5.9s / P95 6.7s / P99 7.0s。
 - G7：食堂 B（800 人 × 28 天 × 3 餐 × 60 菜品）只读报告：CP-SAT 硬约束求解 → 独立 Verifier 复算 → 6 条一致性检查 → 报告持久化；`POST /api/v1/canteens/{id}/reports` 异步任务（202）+ 取消/重试；不可行时输出单约束放宽冲突诊断、不返回菜单；前端「食堂 · 28 天报告」只读页。
+- G8：`docker compose up -d --build` 一键部署三容器 healthy（alembic 0003 自动应用）；`.github/workflows/ci.yml` + `scripts/ci.ps1` 本地同构门禁；12 个 E2E（`tests/e2e/`：8 活栈 HTTP + 4 进程内故障注入/无解 fixture）；15 分钟 Demo 脚本与 proof map（`../docs/g8/`）。
 
 ## 2. 快速开始（Windows PowerShell）
 
@@ -84,6 +85,14 @@ npm run build
 cd ..
 docker compose up -d --build web
 # 打开 http://localhost:5174
+
+# G8 本地 CI 门禁（ruff + mypy + pytest + 进程内 E2E + 前端 test/build）
+pwsh scripts/ci.ps1
+# G8 含一键部署与活栈 E2E（需 Docker 与 compose 运行）
+pwsh scripts/ci.ps1 -WithE2E
+# 12 个 E2E（单独跑：进程内 4 个不需要栈；活栈 8 个需要 docker compose up -d）
+.\.venv\Scripts\python.exe -m pytest -m e2e tests/e2e/test_e2e_faults.py
+$env:SHIHENG_E2E_REQUIRE="1"; .\.venv\Scripts\python.exe -m pytest -m e2e tests/e2e/test_e2e_live.py
 ```
 
 > 不要用当前 shell 里的 `python` 别名；用 `py -3.13` 或 `.venv\Scripts\python.exe`。
@@ -158,11 +167,13 @@ docker compose up -d --build web
 
 ### 质量门禁
 
-- 测试：52 passed（后端）+ 前端 4 个测试文件 / 8 个用例通过。
+- 测试：53 passed（默认套件，e2e 默认取消选择）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 4 个测试文件 / 8 个用例通过。
 - Ruff：all checks passed。
 - mypy：63 source files，no issues。
 - 前端构建：`npm run build` 成功。
-- 部署：本轮未重建 Docker 容器（G3/G5 容器配置保留，Alembic 0003 需要在容器内执行）。
+- 一键部署：`docker compose up -d --build` → db/api/web 三容器 healthy，容器内 alembic 到 `0003`；`GET http://localhost:5174/healthz` → 200。
+- CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`（仓库未配置 git remote，Actions 尚未在线执行）。
+- E2E 偏差：E2E-02（NL 抽取→澄清）与 E2E-10（RAG 拒答）属 P1 未实现，P0 用等价校验/拒收场景替代，详见 `../docs/g8/G8-完成记录.md` §4.1。
 
 > G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；G4 已在 G6 精度改动后重跑（2026-12-16），数字与当前代码一致。简历数字必须注明模型（qwen2.5:7b 本地）、缓存路径与重跑日期。
 
@@ -185,7 +196,9 @@ shiheng/
   alembic/         # 0001 plans、0002 ai_runs、0003 canteen_reports 迁移
   data/fixtures/   # 25 食物/22 菜谱/3 家庭/25 价格 + manifest
   data/canteen/    # G7 食堂 800 人 fixture（60 菜品/27 标准/产能/25 供应商）
-  tests/           # 52 个后端测试（含 API/AI/G6/G7）
+  tests/           # 53 个默认后端测试 + 12 个 E2E（tests/e2e，-m e2e 才运行）
+  scripts/         # G8 本地 CI 门禁脚本 ci.ps1
+  .github/         # G8 GitHub Actions 工作流（backend / frontend / e2e-live）
   web/             # React 19 + TS + Vite 前端、Vitest、Nginx Dockerfile
   eval/reports/    # G1/G2/G4/G6/G7 CSV/JSON
 ```
@@ -231,4 +244,7 @@ shiheng/
 - G5 完成记录：`../docs/g5/G5-完成记录.md`
 - G6 完成记录：`../docs/g6/G6-完成记录.md`
 - G7 完成记录：`../docs/g7/G7-完成记录.md`
+- G8 完成记录：`../docs/g8/G8-完成记录.md`
+- G8 演示脚本：`../docs/g8/G8-演示脚本-15min.md`
+- G8 证据映射：`../docs/g8/G8-proof-map.md`
 - ADR：`../docs/adr/`

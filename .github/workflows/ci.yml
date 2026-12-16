@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,api]"
+
+      - name: Ruff
+        run: ruff check .
+
+      - name: Mypy
+        run: mypy src
+
+      - name: Pytest (unit / integration / api / evaluation; e2e deselected)
+        run: pytest -q
+
+      - name: Pytest (in-process E2E: fault injection + infeasible canteen)
+        run: pytest -q -m e2e tests/e2e/test_e2e_faults.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Vitest
+        run: npm test
+
+      - name: Build (tsc + vite)
+        run: npm run build
+
+  e2e-live:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    env:
+      SHIHENG_E2E_BASE_URL: http://localhost:5174
+      SHIHENG_E2E_REQUIRE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,api]"
+
+      - name: Start stack (docker compose)
+        run: docker compose up -d --build
+
+      - name: Wait for one-click deployment health
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost:5174/healthz >/dev/null; then
+              echo "stack healthy after ${i} attempts"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "stack did not become healthy"
+          docker compose ps
+          docker compose logs --tail=80
+          exit 1
+
+      - name: Pytest (live E2E: A family + B canteen)
+        run: pytest -q -m e2e tests/e2e/test_e2e_live.py
+
+      - name: Dump compose logs on failure
+        if: failure()
+        run: docker compose logs --tail=120
+
+      - name: Stop stack
+        if: always()
+        run: docker compose down -v
