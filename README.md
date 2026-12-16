@@ -93,6 +93,11 @@ pwsh scripts/ci.ps1 -WithE2E
 # 12 个 E2E（单独跑：进程内 4 个不需要栈；活栈 8 个需要 docker compose up -d）
 .\.venv\Scripts\python.exe -m pytest -m e2e tests/e2e/test_e2e_faults.py
 $env:SHIHENG_E2E_REQUIRE="1"; .\.venv\Scripts\python.exe -m pytest -m e2e tests/e2e/test_e2e_live.py
+
+# G8+ 浏览器级 UI E2E（Playwright，活栈需已启动；本地复用系统 Edge 不下载浏览器）
+cd web
+$env:PLAYWRIGHT_CHANNEL="msedge"; npm run test:ui
+# CI runner 无 Edge 时：npx playwright install --with-deps chromium 后 npm run test:ui
 ```
 
 > 不要用当前 shell 里的 `python` 别名；用 `py -3.13` 或 `.venv\Scripts\python.exe`。
@@ -168,11 +173,12 @@ $env:SHIHENG_E2E_REQUIRE="1"; .\.venv\Scripts\python.exe -m pytest -m e2e tests/
 ### 质量门禁
 
 - 测试：53 passed（默认套件，e2e 默认取消选择）；12 个 E2E 通过（`pytest -m e2e tests/e2e`）；前端 4 个测试文件 / 8 个用例通过。
+- 浏览器级 UI E2E：Playwright 4 passed（`cd web; $env:PLAYWRIGHT_CHANNEL="msedge"; npm run test:ui`，真实浏览器 + 活栈；覆盖家庭计划板/采购清单/AI 评审·解释·改进·运行轨迹闭环、食堂 28 天报告与窄屏切换）。
 - Ruff：all checks passed。
 - mypy：63 source files，no issues。
 - 前端构建：`npm run build` 成功。
 - 一键部署：`docker compose up -d --build` → db/api/web 三容器 healthy，容器内 alembic 到 `0003`；`GET http://localhost:5174/healthz` → 200。
-- CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`（仓库未配置 git remote，Actions 尚未在线执行）。
+- CI：`.github/workflows/ci.yml`（backend / frontend / e2e-live / ui-e2e）；本地同构脚本 `pwsh scripts/ci.ps1 -WithE2E` 输出 `CI OK`（含 Playwright；仓库未配置 git remote，Actions 尚未在线执行）。
 - E2E 偏差：E2E-02（NL 抽取→澄清）与 E2E-10（RAG 拒答）属 P1 未实现，P0 用等价校验/拒收场景替代，详见 `../docs/g8/G8-完成记录.md` §4.1。
 
 > G4 是 21 个计划 ×3 的 AI 链路评测，不是 200 家庭全量评测；G4 已在 G6 精度改动后重跑（2026-12-16），数字与当前代码一致。简历数字必须注明模型（qwen2.5:7b 本地）、缓存路径与重跑日期。

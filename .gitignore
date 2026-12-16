@@ -17,3 +17,6 @@ build/
 *.sqlite3
 .plan_id.tmp
 tests/.tmp*
+web/test-results/
+web/playwright-report/
+web/blob-report/

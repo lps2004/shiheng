@@ -6,7 +6,8 @@ Local CI gate for shiheng (same steps as .github/workflows/ci.yml).
 .DESCRIPTION
 Runs ruff, mypy, the default pytest suite, in-process E2E tests and the
 frontend tests/build. With -WithE2E it also rebuilds the docker compose stack,
-waits for /healthz and runs the live E2E suite against http://localhost:5174.
+waits for /healthz, runs the live E2E suite against http://localhost:5174 and
+runs the Playwright browser-level UI E2E (reusing local Edge via msedge channel).
 
 .PARAMETER WithE2E
 Also start docker compose and run the live E2E suite (tests/e2e/test_e2e_live.py).
@@ -81,6 +82,21 @@ if ($WithE2E) {
   $env:SHIHENG_E2E_REQUIRE = "1"
   Invoke-CiStep "pytest (live e2e)" {
     & $python -m pytest -q -m e2e tests/e2e/test_e2e_live.py
+  }
+
+  # Browser-level UI E2E (Playwright). Locally we reuse the installed Edge via
+  # channel=msedge; set PLAYWRIGHT_CHANNEL=chromium after `npx playwright install chromium`.
+  $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+  if (-not $env:PLAYWRIGHT_CHANNEL -and (Test-Path $edge)) {
+    $env:PLAYWRIGHT_CHANNEL = "msedge"
+  }
+  $env:SHIHENG_UI_BASE_URL = "http://localhost:5174"
+  Push-Location (Join-Path $root "web")
+  try {
+    Invoke-CiStep "web: npm run test:ui (Playwright)" { npm run test:ui }
+  }
+  finally {
+    Pop-Location
   }
 }
 
