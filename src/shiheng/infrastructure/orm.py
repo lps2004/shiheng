@@ -57,6 +57,10 @@ class CanteenReportRow(Base):
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
     canteen_id: Mapped[str] = mapped_column(String(64), index=True)
     status: Mapped[str] = mapped_column(String(16))
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+    parent_report_id: Mapped[str | None] = mapped_column(
+        String(64), nullable=True, index=True
+    )
     total_cost_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
     total_budget_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
     budget_utilization: Mapped[float | None] = mapped_column(Float, nullable=True)

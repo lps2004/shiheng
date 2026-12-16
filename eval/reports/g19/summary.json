@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-16T13:33:46.560452+00:00",
+  "eval_version": "p1-canteen-recalc-eval-v1",
+  "fixture": "built-in canteen fixture (canteen-800, 60 dishes), temporary SQLite, real FastAPI app + pypdf text extraction; one baseline menu plus budget, standard, capacity, dish-swap, chained, infeasible and rejected recalcs",
+  "metrics": {
+    "scenarios_total": 10,
+    "scenarios_passed": 10,
+    "all_passed": true,
+    "baseline_version": 1,
+    "baseline_standards": 27,
+    "standard_max_lunch_energy": 979.55,
+    "swap_from": "c_ld_tofu_broccoli",
+    "swap_to": "c_ld_spinach_egg",
+    "chain_version": 3,
+    "infeasible_conflict_groups": [
+      "cost"
+    ],
+    "rejected_count": 8,
+    "pdf_base_pages": 11,
+    "pdf_v2_pages": 11,
+    "reports_total": 7
+  },
+  "limitations": [
+    "Synthetic fixture probe (built-in canteen-800 fixture, 60 dishes); not real canteen operations, user analytics or procurement approval.",
+    "Verification is real FastAPI + temporary SQLite API/state assertions plus pypdf text extraction; no frontend UI, browser flow, visual PDF rendering/print check, PDF/A archival or accessibility tagging was run.",
+    "Versioning is immutable DAG-branch semantics: sibling recalcs from the same parent share a version number with different report ids; not a globally monotonic version and not FR-C-11 publish/lock/clone.",
+    "The async task manager is an in-process ThreadPoolExecutor with a non-durable queue; cancel/retry semantics are process-local and not crash-recovery guarantees.",
+    "Migration 0009 is covered by a real SQLite Alembic upgrade/downgrade test; the PostgreSQL live stack was not rebuilt or re-verified here.",
+    "No account/authentication system exists: recalculation is scoped by report_id resource scope; production access-log redaction and reverse proxy hardening were not verified.",
+    "Chinese PDF text uses ReportLab built-in STSong-Light CID font (not embedded); rendering depends on viewer CJK font support and was not verified in external viewers."
+  ]
+}

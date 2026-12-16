@@ -1,4 +1,4 @@
-"""Canteen (B) report endpoints: P0 read-only report generation."""
+"""Canteen (B) report endpoints: read-only generation, PDF export and FR-C-12 recalculation."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from shiheng.api.deps import ApiState, get_state
 from shiheng.api.pdf_response import export_response
 from shiheng.application.export_contracts import PDF_MEDIA_TYPE
+from shiheng.canteen.adjustments import CanteenRecalculationRequest
 from shiheng.canteen.models import (
     CanteenReport,
     CanteenReportSummary,
@@ -139,6 +140,19 @@ def get_canteen_report(
     state: Annotated[ApiState, Depends(get_state)],
 ) -> CanteenReport:
     return state.canteen_service.get(report_id)
+
+
+@router.post(
+    "/canteen-reports/{report_id}/recalculate",
+    response_model=CanteenTaskView,
+    status_code=status.HTTP_202_ACCEPTED,
+)
+def recalculate_canteen_report(
+    report_id: str,
+    request: CanteenRecalculationRequest,
+    state: Annotated[ApiState, Depends(get_state)],
+) -> CanteenTaskView:
+    return state.canteen_tasks.start_recalculation(report_id, request)
 
 
 @router.get(

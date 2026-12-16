@@ -31,6 +31,7 @@ from shiheng.canteen.models import (
     CycleMenuDraft,
     CycleMenuEntry,
     DishFacts,
+    DishSwap,
 )
 from shiheng.shared.errors import InfeasibleError, Violation
 
@@ -70,6 +71,7 @@ def solve_cycle_menu(
     start_date: Any = None,
     stop_after_first_solution: bool = False,
     objective: bool = True,
+    dish_swaps: tuple[DishSwap, ...] = (),
 ) -> SolveResult:
     facts = catalog.facts()
     canteen = catalog.canteen
@@ -94,6 +96,31 @@ def solve_cycle_menu(
         for day in range(1, use_days + 1):
             for dish_id in opts:
                 x[(day, meal, dish_id)] = model.NewBoolVar(f"x_{day}_{meal}_{dish_id}")
+
+    # 0. Explicit dish swaps: force the replacement in and the original out
+    # at the exact day/meal; the remaining menu is still re-solved under all
+    # hard constraints.
+    for swap in dish_swaps:
+        if (
+            swap.day > use_days
+            or swap.meal not in options
+            or swap.to_dish_id not in options[swap.meal]
+            or swap.from_dish_id not in options[swap.meal]
+        ):
+            raise InfeasibleError(
+                "invalid dish swap for solver options",
+                [
+                    Violation(
+                        code="INVALID_DISH_SWAP",
+                        message=(
+                            f"day {swap.day} {swap.meal}: "
+                            f"{swap.from_dish_id} -> {swap.to_dish_id}"
+                        ),
+                    )
+                ],
+            )
+        model.Add(x[(swap.day, swap.meal, swap.to_dish_id)] == 1)
+        model.Add(x[(swap.day, swap.meal, swap.from_dish_id)] == 0)
 
     # 1. Meal rules
     for day in range(1, use_days + 1):
@@ -286,6 +313,7 @@ def diagnose_infeasible(
     workers: int = 8,
     seed: int = 20261216,
     solver_violation_code: str | None = None,
+    dish_swaps: tuple[DishSwap, ...] = (),
 ) -> tuple[str, list[str], list[dict[str, Any]]]:
     """Single-constraint relaxation probe.
 
@@ -308,6 +336,7 @@ def diagnose_infeasible(
                 seed=seed,
                 relax=frozenset({group}),
                 stop_after_first_solution=True,
+                dish_swaps=dish_swaps,
             )
             probes.append(
                 {

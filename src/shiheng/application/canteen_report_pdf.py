@@ -74,6 +74,12 @@ _CONFLICT_LABELS = {
     "capacity": "产能",
     "labor": "工时",
 }
+_ADJUSTMENT_LABELS = {
+    "budget": "预算",
+    "standard": "标准",
+    "capacity": "产能",
+    "dish_swap": "换菜",
+}
 
 
 def _meal_label(meal: str) -> str:
@@ -147,6 +153,7 @@ def _meta_story(report: CanteenReport, styles: PdfStyles) -> list[object]:
     synthetic = "是" if report.synthetic else "否"
     lines = [
         f"食堂：{report.canteen_name}（{report.canteen_id}）    报告编号：{report.id}",
+        f"修订版本：v{report.version}    父报告：{report.parent_report_id or '—'}",
         (
             f"状态：{_status_label(report.status)}（{report.status}）    "
             f"报告版本：{report.report_version}    数据版本：{report.data_version}    "
@@ -163,6 +170,30 @@ def _meta_story(report: CanteenReport, styles: PdfStyles) -> list[object]:
         ),
     ]
     return [heading(line, styles.meta) for line in lines]
+
+
+def _adjustments_story(report: CanteenReport, styles: PdfStyles) -> list[object]:
+    if not report.adjustments:
+        return []
+    rows: list[list[object]] = [["序号", "类型", "调整内容"]]
+    for index, item in enumerate(report.adjustments, start=1):
+        rows.append(
+            [
+                str(index),
+                _ADJUSTMENT_LABELS.get(item.kind, item.kind),
+                _p(item.summary, styles.tiny),
+            ]
+        )
+    return [
+        section_title("调整记录", styles),
+        heading(
+            f"本版本在父报告基础上应用了 {len(report.adjustments)} 项调整。",
+            styles.body,
+        ),
+        Spacer(1, 4),
+        _table(rows, [35, 55, 433], font_size=7.2, leading=9.0),
+        Spacer(1, 6),
+    ]
 
 
 def _summary_table(summary: ReportSummary, styles: PdfStyles) -> Table:
@@ -466,6 +497,7 @@ def _owner_story(
             styles.subtitle,
         ),
         *_meta_story(report, styles),
+        *_adjustments_story(report, styles),
         section_title("报告摘要", styles),
         _summary_table(summary, styles),
         section_title(f"{summary.days} 天菜单", styles),
@@ -558,6 +590,7 @@ def _conflict_story(report: CanteenReport, styles: PdfStyles) -> list[object]:
             styles.subtitle,
         ),
         *_meta_story(report, styles),
+        *_adjustments_story(report, styles),
         section_title("处理结论", styles),
         heading(
             (

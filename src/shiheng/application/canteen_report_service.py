@@ -1,7 +1,10 @@
-"""Canteen report use case and the P0 in-process async task manager.
+"""Canteen report use case and the P0/P1 in-process async task manager.
 
 Scope P0: generate a read-only 28-day report (menu / nutrition / cost /
 capacity / packaging / constraint report); no publish / lock / clone.
+Scope P1 FR-C-12: recalculate a derived report version from an existing
+consistent ``ok`` report with explicit budget/standard/capacity/dish-swap
+adjustments; the base report stays immutable.
 
 The report is only persisted when the independent verifier accepts the menu
 and the report-level consistency checks agree with it. If the solver proves
@@ -18,13 +21,23 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Literal, Protocol
 
+from shiheng.canteen.adjustments import (
+    CanteenRecalculationRequest,
+    PreparedAdjustment,
+    apply_recalculation,
+    snapshot_from_catalog,
+)
 from shiheng.canteen.catalog import CanteenCatalog
 from shiheng.canteen.models import (
+    AppliedAdjustment,
+    CanteenParameterSnapshot,
     CanteenReport,
     CanteenReportSummary,
     CanteenTaskView,
     CanteenViolation,
     ConflictDiagnosis,
+    CycleMenuDraft,
+    DishSwap,
 )
 from shiheng.canteen.report import build_canteen_report
 from shiheng.canteen.solver import diagnose_infeasible, solve_cycle_menu
@@ -47,6 +60,19 @@ class CanteenReportRepository(Protocol):
     def get(self, report_id: str) -> CanteenReport | None: ...
 
     def list_by_canteen(self, canteen_id: str) -> list[CanteenReportSummary]: ...
+
+
+@dataclass(frozen=True)
+class PreparedCanteenRecalculation:
+    """Validated recalculation plan tied to one immutable parent report."""
+
+    base_report: CanteenReport
+    request: CanteenRecalculationRequest
+    adjusted: PreparedAdjustment
+
+    @property
+    def next_version(self) -> int:
+        return self.base_report.version + 1
 
 
 class CanteenReportService:
@@ -102,9 +128,110 @@ class CanteenReportService:
         if should_cancel is not None and should_cancel():
             raise TaskCancelled()
 
-        verification = verify_cycle_menu(self._catalog, result.draft)
+        report = self._build_ok_report(self._catalog, result.draft)
+        if should_cancel is not None and should_cancel():
+            raise TaskCancelled()
+        self._repository.add(report)
+        return report
+
+    def prepare_recalculation(
+        self,
+        report_id: str,
+        request: CanteenRecalculationRequest,
+    ) -> PreparedCanteenRecalculation:
+        """Validate a recalculation request synchronously without side effects."""
+        base = self.get(report_id)
+        adjusted = apply_recalculation(
+            self._catalog,
+            base,
+            request,
+            next_version=base.version + 1,
+        )
+        return PreparedCanteenRecalculation(
+            base_report=base,
+            request=request,
+            adjusted=adjusted,
+        )
+
+    def recalculate(
+        self,
+        report_id: str,
+        request: CanteenRecalculationRequest,
+        *,
+        prepared: PreparedCanteenRecalculation | None = None,
+        time_limit_s: float | None = None,
+        should_cancel: Callable[[], bool] | None = None,
+    ) -> CanteenReport:
+        """Create a new derived report version; the parent report is immutable."""
+        plan = prepared if prepared is not None else self.prepare_recalculation(report_id, request)
+        if plan.base_report.id != report_id:
+            raise ValidationError("prepared recalculation does not match report id")
+        base = plan.base_report
+        adjusted = plan.adjusted
+        limit = time_limit_s if time_limit_s is not None else self._default_time_limit_s
+        if should_cancel is not None and should_cancel():
+            raise TaskCancelled()
+
+        try:
+            result = solve_cycle_menu(
+                adjusted.catalog,
+                time_limit_s=limit,
+                workers=self._solver_workers,
+                seed=self._solve_seed,
+                stop_after_first_solution=True,
+                objective=self._minimize_cost,
+                dish_swaps=adjusted.dish_swaps,
+            )
+        except InfeasibleError as exc:
+            return self._store_conflict_report(
+                exc,
+                limit,
+                should_cancel,
+                catalog=adjusted.catalog,
+                version=plan.next_version,
+                parent_report_id=base.id,
+                adjustments=adjusted.adjustments,
+                parameters=adjusted.parameters,
+                dish_swaps=adjusted.dish_swaps,
+            )
+
+        if should_cancel is not None and should_cancel():
+            raise TaskCancelled()
+
+        report = self._build_ok_report(
+            adjusted.catalog,
+            result.draft,
+            version=plan.next_version,
+            parent_report_id=base.id,
+            adjustments=adjusted.adjustments,
+            parameters=adjusted.parameters,
+            dish_swaps=adjusted.dish_swaps,
+        )
+        if should_cancel is not None and should_cancel():
+            raise TaskCancelled()
+        self._repository.add(report)
+        return report
+
+    def _build_ok_report(
+        self,
+        catalog: CanteenCatalog,
+        draft: CycleMenuDraft,
+        *,
+        version: int = 1,
+        parent_report_id: str | None = None,
+        adjustments: tuple[AppliedAdjustment, ...] = (),
+        parameters: CanteenParameterSnapshot | None = None,
+        dish_swaps: tuple[DishSwap, ...] = (),
+    ) -> CanteenReport:
+        verification = verify_cycle_menu(catalog, draft, dish_swaps=dish_swaps)
         report = build_canteen_report(
-            self._catalog, result.draft, verification=verification
+            catalog,
+            draft,
+            verification=verification,
+            version=version,
+            parent_report_id=parent_report_id,
+            adjustments=list(adjustments),
+            parameters=parameters,
         )
         if not verification.passed:
             raise CanteenVerificationFailedError(list(verification.violations))
@@ -118,9 +245,6 @@ class CanteenReportService:
                     )
                 ]
             )
-        if should_cancel is not None and should_cancel():
-            raise TaskCancelled()
-        self._repository.add(report)
         return report
 
     def _store_conflict_report(
@@ -128,15 +252,24 @@ class CanteenReportService:
         exc: InfeasibleError,
         limit: float,
         should_cancel: Callable[[], bool] | None,
+        *,
+        catalog: CanteenCatalog | None = None,
+        version: int = 1,
+        parent_report_id: str | None = None,
+        adjustments: tuple[AppliedAdjustment, ...] = (),
+        parameters: CanteenParameterSnapshot | None = None,
+        dish_swaps: tuple[DishSwap, ...] = (),
     ) -> CanteenReport:
+        target_catalog = catalog or self._catalog
         code = exc.violations[0].code if exc.violations else None
         probe_limit = min(10.0, limit)
         status, groups, probes = diagnose_infeasible(
-            self._catalog,
+            target_catalog,
             time_limit_s=probe_limit,
             workers=self._solver_workers,
             seed=self._solve_seed,
             solver_violation_code=code,
+            dish_swaps=dish_swaps,
         )
         if should_cancel is not None and should_cancel():
             raise TaskCancelled()
@@ -152,12 +285,20 @@ class CanteenReportService:
         )
         report = CanteenReport(
             id=f"creport-{uuid.uuid4().hex[:8]}",
-            canteen_id=self._catalog.canteen.id,
-            canteen_name=self._catalog.canteen.name,
+            canteen_id=target_catalog.canteen.id,
+            canteen_name=target_catalog.canteen.name,
             status="infeasible" if status == "infeasible" else "unknown",
             created_at=datetime.now(UTC),
-            data_version=self._catalog.canteen.data_version,
-            synthetic=self._catalog.canteen.synthetic,
+            version=version,
+            parent_report_id=parent_report_id,
+            adjustments=list(adjustments),
+            parameters=(
+                parameters
+                if parameters is not None
+                else snapshot_from_catalog(target_catalog)
+            ),
+            data_version=target_catalog.canteen.data_version,
+            synthetic=target_catalog.canteen.synthetic,
             solver_status="infeasible" if status == "infeasible" else "unknown",
             solve_ms=0,
             objective_millicents=0,
@@ -190,6 +331,9 @@ class _TaskRecord:
     finished_at: datetime | None = None
     report_id: str | None = None
     error: str | None = None
+    kind: Literal["generate", "recalculate"] = "generate"
+    source_report_id: str | None = None
+    recalc_request: CanteenRecalculationRequest | None = None
     cancel_event: threading.Event = field(default_factory=threading.Event)
 
     def view(self) -> CanteenTaskView:
@@ -198,6 +342,8 @@ class _TaskRecord:
             canteen_id=self.canteen_id,
             status=self.status,
             created_at=self.created_at,
+            kind=self.kind,
+            source_report_id=self.source_report_id,
             started_at=self.started_at,
             finished_at=self.finished_at,
             report_id=self.report_id,
@@ -234,7 +380,60 @@ class CanteenTaskManager:
         self._executor.submit(self._run, task.id)
         return task.view()
 
+    def start_recalculation(
+        self,
+        report_id: str,
+        request: CanteenRecalculationRequest,
+    ) -> CanteenTaskView:
+        """Validate synchronously, then queue a recalculation task.
+
+        Validation errors and unknown reports are raised before any task is
+        recorded or submitted, so rejected requests leave no state behind.
+        """
+        prepared = self._service.prepare_recalculation(report_id, request)
+        task = _TaskRecord(
+            id=f"ctask-{uuid.uuid4().hex[:8]}",
+            canteen_id=prepared.base_report.canteen_id,
+            status="queued",
+            created_at=datetime.now(UTC),
+            kind="recalculate",
+            source_report_id=report_id,
+            recalc_request=request,
+        )
+        with self._lock:
+            self._tasks[task.id] = task
+        self._executor.submit(self._run_recalculation, task.id, prepared)
+        return task.view()
+
     def _run(self, task_id: str) -> None:
+        canteen_id = self._tasks[task_id].canteen_id
+        self._run_task(
+            task_id,
+            lambda should_cancel: self._service.generate(
+                canteen_id, should_cancel=should_cancel
+            ),
+        )
+
+    def _run_recalculation(
+        self,
+        task_id: str,
+        prepared: PreparedCanteenRecalculation,
+    ) -> None:
+        self._run_task(
+            task_id,
+            lambda should_cancel: self._service.recalculate(
+                prepared.base_report.id,
+                prepared.request,
+                prepared=prepared,
+                should_cancel=should_cancel,
+            ),
+        )
+
+    def _run_task(
+        self,
+        task_id: str,
+        runner: Callable[[Callable[[], bool]], CanteenReport],
+    ) -> None:
         with self._lock:
             task = self._tasks[task_id]
             if task.cancel_event.is_set():
@@ -244,9 +443,7 @@ class CanteenTaskManager:
             task.status = "running"
             task.started_at = datetime.now(UTC)
         try:
-            report = self._service.generate(
-                task.canteen_id, should_cancel=task.cancel_event.is_set
-            )
+            report = runner(task.cancel_event.is_set)
         except TaskCancelled:
             with self._lock:
                 task.status = "cancelled"
@@ -296,6 +493,10 @@ class CanteenTaskManager:
             raise NotFoundError(f"unknown canteen task: {task_id}")
         if task.status not in ("failed", "cancelled"):
             raise ValidationError("only failed or cancelled tasks can be retried")
+        if task.kind == "recalculate":
+            if task.source_report_id is None or task.recalc_request is None:
+                raise ValidationError("recalculation task is missing its request")
+            return self.start_recalculation(task.source_report_id, task.recalc_request)
         return self.start(task.canteen_id)
 
     def shutdown(self) -> None:

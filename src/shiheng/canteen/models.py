@@ -124,6 +124,22 @@ class CanteenCapacity(BaseModel):
         return int(self.labor_count * self.available_hours * 60)
 
 
+class CanteenParameterSnapshot(BaseModel):
+    """Effective adjustable parameters captured by a persisted report.
+
+    This is the self-contained input state for FR-C-12 recalculation: a new
+    report starts from its parent's snapshot (or the fixture catalog for a
+    legacy v1 report without a snapshot) and stores the resulting snapshot.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    total_budget_cny: Decimal = Field(gt=0)
+    budget_per_meal_cny: dict[MealType, Decimal]
+    standards: tuple[CanteenStandard, ...] = ()
+    capacities: tuple[CanteenCapacity, ...] = ()
+
+
 class ProcurementSupplier(BaseModel):
     """Supplier contract for one food: who delivers and how early to order."""
 
@@ -171,6 +187,17 @@ class CycleMenuEntry(BaseModel):
     slot: SlotType
     dish_id: str = Field(min_length=1)
     servings: int = Field(gt=0)
+
+
+class DishSwap(BaseModel):
+    """Replace one scheduled dish at a specific day/meal with another dish."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    day: int = Field(ge=1, le=28)
+    meal: MealType
+    from_dish_id: str = Field(min_length=1)
+    to_dish_id: str = Field(min_length=1)
 
 
 class CycleMenuDraft(BaseModel):
@@ -303,6 +330,18 @@ class ConsistencyCheckView(BaseModel):
     detail: str = ""
 
 
+class AppliedAdjustment(BaseModel):
+    """One resolved adjustment applied when creating a derived report version."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    kind: Literal["budget", "standard", "capacity", "dish_swap"]
+    target: str
+    before: dict[str, Any] = Field(default_factory=dict)
+    after: dict[str, Any] = Field(default_factory=dict)
+    summary: str
+
+
 class ReportSummary(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -336,6 +375,10 @@ class CanteenReport(BaseModel):
     status: Literal["ok", "infeasible", "unknown"]
     created_at: datetime
     report_version: str = "1.0"
+    version: int = Field(default=1, ge=1)
+    parent_report_id: str | None = None
+    adjustments: list[AppliedAdjustment] = Field(default_factory=list)
+    parameters: CanteenParameterSnapshot | None = None
     data_version: str
     synthetic: bool
     solver_status: str
@@ -361,6 +404,8 @@ class CanteenReportSummary(BaseModel):
     canteen_id: str
     status: Literal["ok", "infeasible", "unknown"]
     created_at: datetime
+    version: int = Field(default=1, ge=1)
+    parent_report_id: str | None = None
     total_cost_cents: int | None = None
     total_budget_cents: int | None = None
     budget_utilization: float | None = None
@@ -374,6 +419,8 @@ class CanteenTaskView(BaseModel):
     canteen_id: str
     status: Literal["queued", "running", "succeeded", "failed", "cancelled"]
     created_at: datetime
+    kind: Literal["generate", "recalculate"] = "generate"
+    source_report_id: str | None = None
     started_at: datetime | None = None
     finished_at: datetime | None = None
     report_id: str | None = None

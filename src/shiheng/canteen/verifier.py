@@ -19,6 +19,7 @@ from shiheng.canteen.models import (
     CanteenViolation,
     CycleMenuDraft,
     CycleMenuEntry,
+    DishSwap,
     MealType,
     PackagingRow,
 )
@@ -81,7 +82,12 @@ def _dish_cost_millicents(catalog: CanteenCatalog, recipe_id: str) -> int:
     return int((per_serving * Decimal(100_000)).to_integral_value())
 
 
-def verify_cycle_menu(catalog: CanteenCatalog, draft: CycleMenuDraft) -> CanteenVerification:
+def verify_cycle_menu(
+    catalog: CanteenCatalog,
+    draft: CycleMenuDraft,
+    *,
+    dish_swaps: tuple[DishSwap, ...] = (),
+) -> CanteenVerification:
     violations: list[CanteenViolation] = []
 
     def add(code: str, message: str, *, day: int | None = None, meal: MealType | None = None) -> None:
@@ -249,6 +255,27 @@ def verify_cycle_menu(catalog: CanteenCatalog, draft: CycleMenuDraft) -> Canteen
                         day=day,
                         meal=meal,
                     )
+
+    # Explicit dish swaps requested for this recalculation (FR-C-12): the
+    # replacement must be present and the original absent at the exact slot.
+    for swap in dish_swaps:
+        day_meal_ids = [
+            entry.dish_id for entry in by_day_meal.get((swap.day, swap.meal), [])
+        ]
+        if swap.to_dish_id not in day_meal_ids:
+            add(
+                "DISH_SWAP_NOT_APPLIED",
+                f"expected replacement dish {swap.to_dish_id} on day {swap.day} {swap.meal}",
+                day=swap.day,
+                meal=swap.meal,
+            )
+        if swap.from_dish_id in day_meal_ids:
+            add(
+                "DISH_SWAP_NOT_APPLIED",
+                f"original dish {swap.from_dish_id} still present on day {swap.day} {swap.meal}",
+                day=swap.day,
+                meal=swap.meal,
+            )
 
     # Packaging + food usage
     required_grams: dict[str, float] = defaultdict(float)

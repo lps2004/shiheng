@@ -14,9 +14,12 @@ from collections import defaultdict
 from datetime import UTC, datetime
 from typing import Literal
 
+from shiheng.canteen.adjustments import snapshot_from_catalog
 from shiheng.canteen.catalog import CanteenCatalog
 from shiheng.canteen.models import (
     NUTRIENTS,
+    AppliedAdjustment,
+    CanteenParameterSnapshot,
     CanteenReport,
     CapacityMealView,
     ConflictDiagnosis,
@@ -43,6 +46,10 @@ def build_canteen_report(
     created_at: datetime | None = None,
     verification: CanteenVerification | None = None,
     conflict_diagnosis: ConflictDiagnosis | None = None,
+    version: int = 1,
+    parent_report_id: str | None = None,
+    adjustments: list[AppliedAdjustment] | None = None,
+    parameters: CanteenParameterSnapshot | None = None,
 ) -> CanteenReport:
     facts = catalog.facts()
     ver = verification or verify_cycle_menu(catalog, draft)
@@ -234,6 +241,10 @@ def build_canteen_report(
         canteen_name=canteen.name,
         status=status,
         created_at=created_at or datetime.now(UTC),
+        version=version,
+        parent_report_id=parent_report_id,
+        adjustments=list(adjustments or []),
+        parameters=parameters if parameters is not None else snapshot_from_catalog(catalog),
         data_version=canteen.data_version,
         synthetic=canteen.synthetic,
         solver_status=draft.status,
