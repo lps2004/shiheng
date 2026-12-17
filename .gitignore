@@ -20,3 +20,4 @@ tests/.tmp*
 web/test-results/
 web/playwright-report/
 web/blob-report/
+eval/cache/

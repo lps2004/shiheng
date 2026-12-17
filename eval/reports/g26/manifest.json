@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-17T11:15:55.488753+00:00",
+  "eval_version": "p1-vision-image-eval-v1",
+  "command": "python -m shiheng.evaluation.g26_vision_eval --manifest C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g26_vision_eval_set.json --images-dir C:/Users/lps/Desktop/项目/食衡/shiheng/eval/cache/g26_pilot --out-dir eval/reports/g26",
+  "client": {
+    "provider": "openai_compatible",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "confidence_threshold": 0.75
+  },
+  "inputs": {
+    "g26_vision_eval_set.json": {
+      "sha256": "8c2c1d23f6481d6af0cc4b9693cd7fff7bd470a6d225cc7e2bb2ece0170e6b0e",
+      "bytes": 11770
+    },
+    "images/g26-001-rice-egg-meal.jpg": {
+      "sha256": "cdc13e5ade5753f31d478f77d963cf4c9679e139bb3bc70f73a0862c49ec1be1",
+      "bytes": 476969
+    },
+    "images/g26-002-eggs-tray.jpg": {
+      "sha256": "536d11df0f98e347d3e85620b4b8ce9bbd842ac10a1f05c1e90d165768de77cf",
+      "bytes": 89318
+    },
+    "images/g26-003-broccoli.jpg": {
+      "sha256": "b6b7bff34cf92ad3a1a09c096f93a774216acc6997f56567f670a2a7bc3367bc",
+      "bytes": 202848
+    },
+    "images/g26-004-tomatoes.jpg": {
+      "sha256": "dd6e4c589f74ee3294fd08cdb8c25efc4c3dea344ef45eb03f7ac2c946f49339",
+      "bytes": 92559
+    },
+    "images/g26-005-carrots.jpg": {
+      "sha256": "9c1cd8a4c75bddac30a3522bfd7409c9cd39b61ee55e22a8ade5a472d378b20b",
+      "bytes": 137142
+    },
+    "images/g26-006-tofu.jpg": {
+      "sha256": "ea6ac8d51fbcd10e299703a59dc385f8e6fcb132fdf4eeaee4ab7e5655aea4e2",
+      "bytes": 118494
+    },
+    "images/g26-008-milk.jpg": {
+      "sha256": "e8f0b3440a7567b56cdc876c93c70315b5dddec86041ba9dae84304783c24e7d",
+      "bytes": 100026
+    },
+    "images/g26-009-mushrooms.jpg": {
+      "sha256": "c1c934a93e20e45eac9bae8821861b321230e46ca3386af8b091c942721a59c1",
+      "bytes": 70154
+    },
+    "images/g26-010-shrimp.jpg": {
+      "sha256": "b751677ffa8b94dc9bc01bd05c9ea459a643a6a83c61ce9205b5a7a40c2191ae",
+      "bytes": 236530
+    },
+    "images/g26-011-noodles.jpg": {
+      "sha256": "fde70ee2e82f4ca94bd4e80fc4585e99baf9ea124507b57f518fdeb9b4a47fcc",
+      "bytes": 102006
+    },
+    "images/g26-012-salmon.jpg": {
+      "sha256": "09fe2cc2abd0e33f8c5f33199a0b9a88786776e22653c5203d4c04a7a2224687",
+      "bytes": 87063
+    },
+    "images/g26-013-fridge-mixed.jpg": {
+      "sha256": "28f605e78f06a3dbeaec6365d66c1f47961a29694e7acf39e09560cb8bb4a9e4",
+      "bytes": 94070
+    },
+    "images/g26-015-fridge-vegetables-2.jpg": {
+      "sha256": "d1e171f8e76fbddce400b5fc1c351b11ae5377d47599fadda63a2b6db4dfb602",
+      "bytes": 170815
+    }
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "242c88cac9bfe648cf77febd79df96430a78b61ff7852e9fca5435a929a78b63",
+      "bytes": 17949
+    },
+    "predictions.csv": {
+      "sha256": "59a61bcb6bb46788974c76be4f7a9188522b4260635f4d2d8161d70c5fbac60c",
+      "bytes": 4147
+    },
+    "human_review_template.csv": {
+      "sha256": "af977e420392a5fa4c5c7c718473b604ac7e671b963d03c6a0a1f6d5b3e5aeb5",
+      "bytes": 1514
+    }
+  },
+  "notes": [
+    "Real-photo pilot evaluation only; manifest records source URL, author, license and image hashes.",
+    "Images are cached locally in a gitignored directory and verified by sha256/bytes before model calls.",
+    "Vision API calls run one time per image with the production prompt and upload guardrails; no retries.",
+    "human_review_template.csv starts pending and is never counted as completed human correction.",
+    "summary.json and predictions.csv are the evidence; manifest.json records input/output hashes."
+  ]
+}

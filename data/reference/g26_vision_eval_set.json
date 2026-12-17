@@ -1,0 +1,286 @@
+{
+  "schema_version": "g26-vision-eval-v1",
+  "dataset_kind": "real_photo_pilot",
+  "asset_origin": "public_real_photo",
+  "ai_generated": false,
+  "accessed_date": "2026-12-17",
+  "scope_note": "G26 FR-E-11 真实公开照片试点集（13 张 Pexels 真实食物/冰箱照片），用于打通图片评测工具链与真模型真实评测；不是 50–100 张终版数据集，也不含 AI 生成图。",
+  "license_note": "各图片页标注 Pexels License / Free；仓库只登记来源页、作者、下载 URL、访问日期与 sha256，不把图片作为自有素材再分发；本地缓存目录 eval/cache 已 gitignore。",
+  "cases": [
+    {
+      "id": "G26-001",
+      "image_file": "g26-001-rice-egg-meal.jpg",
+      "download_url": "https://images.pexels.com/photos/8467686/pexels-photo-8467686.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/white-rice-and-boiled-egg-in-a-bowl-and-a-sauteed-vegetables-in-a-bowl-8467686/",
+      "author": "Bình food_diary",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "meal_bowl",
+      "image_sha256": "cdc13e5ade5753f31d478f77d963cf4c9679e139bb3bc70f73a0862c49ec1be1",
+      "image_bytes": 476969,
+      "expected_items": [
+        {
+          "food_id": "rice",
+          "grams": null,
+          "note": ""
+        },
+        {
+          "food_id": "egg",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "清晰可见米饭与两半水煮蛋；炒菜中的肉类与绿色蔬菜无法可靠映射到单一 catalog food_id，因此未计入 ground truth。"
+    },
+    {
+      "id": "G26-002",
+      "image_file": "g26-002-eggs-tray.jpg",
+      "download_url": "https://images.pexels.com/photos/2959317/pexels-photo-2959317.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/six-brown-eggs-in-tray-2959317/",
+      "author": "Estudio Gourmet",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "egg_tray",
+      "image_sha256": "536d11df0f98e347d3e85620b4b8ce9bbd842ac10a1f05c1e90d165768de77cf",
+      "image_bytes": 89318,
+      "expected_items": [
+        {
+          "food_id": "egg",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "白色蛋托中的六个棕壳鸡蛋。"
+    },
+    {
+      "id": "G26-003",
+      "image_file": "g26-003-broccoli.jpg",
+      "download_url": "https://images.pexels.com/photos/30893315/pexels-photo-30893315.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/fresh-green-broccoli-close-up-in-natural-light-30893315/",
+      "author": "Matheus Bertelli",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "b6b7bff34cf92ad3a1a09c096f93a774216acc6997f56567f670a2a7bc3367bc",
+      "image_bytes": 202848,
+      "expected_items": [
+        {
+          "food_id": "broccoli",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "西兰花近景特写。"
+    },
+    {
+      "id": "G26-004",
+      "image_file": "g26-004-tomatoes.jpg",
+      "download_url": "https://images.pexels.com/photos/4197906/pexels-photo-4197906.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/ripe-datterino-tomatoes-lying-on-cutting-board-on-table-4197906/",
+      "author": "kaboompics",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "dd6e4c589f74ee3294fd08cdb8c25efc4c3dea344ef45eb03f7ac2c946f49339",
+      "image_bytes": 92559,
+      "expected_items": [
+        {
+          "food_id": "tomato",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "木砧板上的小番茄。"
+    },
+    {
+      "id": "G26-005",
+      "image_file": "g26-005-carrots.jpg",
+      "download_url": "https://images.pexels.com/photos/1306559/pexels-photo-1306559.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-photography-of-orange-carrots-1306559/",
+      "author": "Suzy Hazelwood",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "9c1cd8a4c75bddac30a3522bfd7409c9cd39b61ee55e22a8ade5a472d378b20b",
+      "image_bytes": 137142,
+      "expected_items": [
+        {
+          "food_id": "carrot",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "带叶胡萝卜近景。"
+    },
+    {
+      "id": "G26-006",
+      "image_file": "g26-006-tofu.jpg",
+      "download_url": "https://images.pexels.com/photos/4518585/pexels-photo-4518585.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/photo-of-tofu-soybeans-and-soy-milk-against-white-background-4518585/",
+      "author": "Polina Tankilevitch",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "ingredient_flatlay",
+      "image_sha256": "ea6ac8d51fbcd10e299703a59dc385f8e6fcb132fdf4eeaee4ab7e5655aea4e2",
+      "image_bytes": 118494,
+      "expected_items": [
+        {
+          "food_id": "tofu",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "豆腐块清晰可见；黄豆与豆浆不在 catalog，未计入 ground truth。"
+    },
+    {
+      "id": "G26-007",
+      "image_file": "g26-008-milk.jpg",
+      "download_url": "https://images.pexels.com/photos/1675976/pexels-photo-1675976.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/photo-of-glass-of-milk-on-table-1675976/",
+      "author": "Romero Fá",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "drink",
+      "image_sha256": "e8f0b3440a7567b56cdc876c93c70315b5dddec86041ba9dae84304783c24e7d",
+      "image_bytes": 100026,
+      "expected_items": [
+        {
+          "food_id": "milk",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "木桌上的玻璃杯牛奶。"
+    },
+    {
+      "id": "G26-008",
+      "image_file": "g26-009-mushrooms.jpg",
+      "download_url": "https://images.pexels.com/photos/3466359/pexels-photo-3466359.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-photo-of-mushrooms-3466359/",
+      "author": "Fabian Wiktor",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "ingredient_handheld",
+      "image_sha256": "c1c934a93e20e45eac9bae8821861b321230e46ca3386af8b091c942721a59c1",
+      "image_bytes": 70154,
+      "expected_items": [
+        {
+          "food_id": "mushroom",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "手持鸡油菌；catalog 仅有 mushroom 单一食材 id（名称香菇），按目录 id 标注。"
+    },
+    {
+      "id": "G26-009",
+      "image_file": "g26-010-shrimp.jpg",
+      "download_url": "https://images.pexels.com/photos/10039785/pexels-photo-10039785.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-on-stacked-shrimps-10039785/",
+      "author": "Los Muertos Crew",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "seafood_closeup",
+      "image_sha256": "b751677ffa8b94dc9bc01bd05c9ea459a643a6a83c61ce9205b5a7a40c2191ae",
+      "image_bytes": 236530,
+      "expected_items": [
+        {
+          "food_id": "shrimp",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "堆叠熟虾；catalog 仅有 shrimp 单一食材 id（名称虾仁），按目录 id 标注。"
+    },
+    {
+      "id": "G26-010",
+      "image_file": "g26-011-noodles.jpg",
+      "download_url": "https://images.pexels.com/photos/7208700/pexels-photo-7208700.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/selective-focus-photo-of-a-takeout-box-with-noodles-7208700/",
+      "author": "Darina Belonogova",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "takeout_food",
+      "image_sha256": "fde70ee2e82f4ca94bd4e80fc4585e99baf9ea124507b57f518fdeb9b4a47fcc",
+      "image_bytes": 102006,
+      "expected_items": [
+        {
+          "food_id": "noodles",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "外卖盒中夹起的面条。"
+    },
+    {
+      "id": "G26-011",
+      "image_file": "g26-012-salmon.jpg",
+      "download_url": "https://images.pexels.com/photos/2597565/pexels-photo-2597565.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-photo-of-sliced-cooked-fish-2597565/",
+      "author": "Atlantic Ambience",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "cooked_fish",
+      "image_sha256": "09fe2cc2abd0e33f8c5f33199a0b9a88786776e22653c5203d4c04a7a2224687",
+      "image_bytes": 87063,
+      "expected_items": [
+        {
+          "food_id": "salmon",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "盘中的煎三文鱼排。"
+    },
+    {
+      "id": "G26-012",
+      "image_file": "g26-013-fridge-mixed.jpg",
+      "download_url": "https://images.pexels.com/photos/4443442/pexels-photo-4443442.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/assorted-fruits-and-vegetables-in-refrigerator-4443442/",
+      "author": "Polina Tankilevitch",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "fridge_interior",
+      "image_sha256": "28f605e78f06a3dbeaec6365d66c1f47961a29694e7acf39e09560cb8bb4a9e4",
+      "image_bytes": 94070,
+      "expected_items": [
+        {
+          "food_id": "apple",
+          "grams": null,
+          "note": ""
+        },
+        {
+          "food_id": "carrot",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "冰箱内清晰可见青苹果与胡萝卜；芹菜、黄瓜、柠檬、橙子、草莓、甜菜等不在 catalog，未计入 ground truth。"
+    },
+    {
+      "id": "G26-013",
+      "image_file": "g26-015-fridge-vegetables-2.jpg",
+      "download_url": "https://images.pexels.com/photos/4443433/pexels-photo-4443433.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/fruits-and-vegetable-in-the-fridge-4443433/",
+      "author": "Polina Tankilevitch",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "fridge_interior",
+      "image_sha256": "d1e171f8e76fbddce400b5fc1c351b11ae5377d47599fadda63a2b6db4dfb602",
+      "image_bytes": 170815,
+      "expected_items": [
+        {
+          "food_id": "apple",
+          "grams": null,
+          "note": ""
+        },
+        {
+          "food_id": "carrot",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "冰箱内清晰可见青苹果与胡萝卜；其余食材不在 catalog，未计入 ground truth。"
+    }
+  ]
+}

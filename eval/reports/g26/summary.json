@@ -1,0 +1,657 @@
+{
+  "eval_version": "p1-vision-image-eval-v1",
+  "schema_version": "g26-vision-eval-v1",
+  "dataset": {
+    "dataset_kind": "real_photo_pilot",
+    "asset_origin": "public_real_photo",
+    "ai_generated": false,
+    "accessed_date": "2026-12-17",
+    "cases_count": 13,
+    "scope_note": "G26 FR-E-11 真实公开照片试点集（13 张 Pexels 真实食物/冰箱照片），用于打通图片评测工具链与真模型真实评测；不是 50–100 张终版数据集，也不含 AI 生成图。",
+    "license_note": "各图片页标注 Pexels License / Free；仓库只登记来源页、作者、下载 URL、访问日期与 sha256，不把图片作为自有素材再分发；本地缓存目录 eval/cache 已 gitignore。",
+    "images_redistributed_in_repo": false
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "prompt_version": "vision-inventory-v1",
+    "vision_schema_version": "p1-vision-v1",
+    "confidence_threshold": 0.75
+  },
+  "case_status": {
+    "total_cases": 13,
+    "ok_cases": 7,
+    "api_error_cases": 0,
+    "schema_error_cases": 5,
+    "unknown_food_cases": 1,
+    "api_failure_rate": 0.0,
+    "schema_failure_rate": 0.3846,
+    "unknown_food_rate": 0.0769,
+    "invalid_output_rate": 0.4615
+  },
+  "food_metrics": {
+    "micro": {
+      "precision": 0.7778,
+      "recall": 0.4375,
+      "f1": 0.56,
+      "tp": 7,
+      "fp": 2,
+      "fn": 9
+    },
+    "macro_f1_expected_foods": 0.5139,
+    "exact_set_match_count": 6,
+    "exact_set_match_rate": 0.4615,
+    "per_food": [
+      {
+        "food_id": "apple",
+        "expected_count": 2,
+        "predicted_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "food_id": "broccoli",
+        "expected_count": 1,
+        "predicted_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "food_id": "carrot",
+        "expected_count": 3,
+        "predicted_count": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5
+      },
+      {
+        "food_id": "egg",
+        "expected_count": 2,
+        "predicted_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "food_id": "milk",
+        "expected_count": 1,
+        "predicted_count": 2,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      {
+        "food_id": "mushroom",
+        "expected_count": 1,
+        "predicted_count": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "noodles",
+        "expected_count": 1,
+        "predicted_count": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "oats",
+        "expected_count": 0,
+        "predicted_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "food_id": "rice",
+        "expected_count": 1,
+        "predicted_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "food_id": "salmon",
+        "expected_count": 1,
+        "predicted_count": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "shrimp",
+        "expected_count": 1,
+        "predicted_count": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "tofu",
+        "expected_count": 1,
+        "predicted_count": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "tomato",
+        "expected_count": 1,
+        "predicted_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "quantity_metrics": {
+    "status": "not_evaluated",
+    "labeled_items": 0,
+    "matched_items": 0,
+    "missing_prediction_items": 0,
+    "mape": null,
+    "mape_percent": null,
+    "note": "manifest has no verified grams ground truth; MAPE is not fabricated"
+  },
+  "confidence_metrics": {
+    "threshold": 0.75,
+    "predicted_items": 9,
+    "low_confidence_items": 0,
+    "low_confidence_rate": 0.0
+  },
+  "latency_ms": {
+    "count": 13,
+    "mean": 4370.3,
+    "median": 3828,
+    "p95": 7192,
+    "max": 7192
+  },
+  "human_correction": {
+    "status": "pending",
+    "reviewed_cases": 0,
+    "total_cases": 13,
+    "pending_cases": 13,
+    "corrected_cases": 0,
+    "human_correction_rate": null,
+    "item_added": 0,
+    "item_removed": 0,
+    "item_grams_changed": 0,
+    "tolerance_grams": 1.0,
+    "note": "human review has not been completed; correction rate is not measured"
+  },
+  "cases": [
+    {
+      "case_id": "G26-001",
+      "image_file": "g26-001-rice-egg-meal.jpg",
+      "scene": "meal_bowl",
+      "status": "schema_error",
+      "error": "invalid JSON from LLM: Expecting ',' delimiter: line 1 column 375 (char 374)",
+      "image_sha256": "cdc13e5ade5753f31d478f77d963cf4c9679e139bb3bc70f73a0862c49ec1be1",
+      "image_bytes": 476969,
+      "expected_items": [
+        {
+          "food_id": "rice",
+          "grams": null
+        },
+        {
+          "food_id": "egg",
+          "grams": null
+        }
+      ],
+      "predicted_items": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        "egg",
+        "rice"
+      ],
+      "exact_set_match": false,
+      "grams_checks": [],
+      "latency_ms": 5871,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-002",
+      "image_file": "g26-002-eggs-tray.jpg",
+      "scene": "egg_tray",
+      "status": "schema_error",
+      "error": "invalid JSON from LLM: Extra data: line 2 column 1 (char 59)",
+      "image_sha256": "536d11df0f98e347d3e85620b4b8ce9bbd842ac10a1f05c1e90d165768de77cf",
+      "image_bytes": 89318,
+      "expected_items": [
+        {
+          "food_id": "egg",
+          "grams": null
+        }
+      ],
+      "predicted_items": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        "egg"
+      ],
+      "exact_set_match": false,
+      "grams_checks": [],
+      "latency_ms": 3602,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-003",
+      "image_file": "g26-003-broccoli.jpg",
+      "scene": "vegetable_closeup",
+      "status": "schema_error",
+      "error": "invalid JSON from LLM: Expecting ',' delimiter: line 1 column 64 (char 63)",
+      "image_sha256": "b6b7bff34cf92ad3a1a09c096f93a774216acc6997f56567f670a2a7bc3367bc",
+      "image_bytes": 202848,
+      "expected_items": [
+        {
+          "food_id": "broccoli",
+          "grams": null
+        }
+      ],
+      "predicted_items": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        "broccoli"
+      ],
+      "exact_set_match": false,
+      "grams_checks": [],
+      "latency_ms": 3607,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-004",
+      "image_file": "g26-004-tomatoes.jpg",
+      "scene": "vegetable_closeup",
+      "status": "schema_error",
+      "error": "invalid JSON from LLM: Extra data: line 1 column 62 (char 61)",
+      "image_sha256": "dd6e4c589f74ee3294fd08cdb8c25efc4c3dea344ef45eb03f7ac2c946f49339",
+      "image_bytes": 92559,
+      "expected_items": [
+        {
+          "food_id": "tomato",
+          "grams": null
+        }
+      ],
+      "predicted_items": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        "tomato"
+      ],
+      "exact_set_match": false,
+      "grams_checks": [],
+      "latency_ms": 3001,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-005",
+      "image_file": "g26-005-carrots.jpg",
+      "scene": "vegetable_closeup",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "9c1cd8a4c75bddac30a3522bfd7409c9cd39b61ee55e22a8ade5a472d378b20b",
+      "image_bytes": 137142,
+      "expected_items": [
+        {
+          "food_id": "carrot",
+          "grams": null
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "carrot",
+          "grams": 1200.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "tp": [
+        "carrot"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_checks": [],
+      "latency_ms": 3728,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-006",
+      "image_file": "g26-006-tofu.jpg",
+      "scene": "ingredient_flatlay",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "ea6ac8d51fbcd10e299703a59dc385f8e6fcb132fdf4eeaee4ab7e5655aea4e2",
+      "image_bytes": 118494,
+      "expected_items": [
+        {
+          "food_id": "tofu",
+          "grams": null
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "milk",
+          "grams": 200.0,
+          "confidence": 0.9,
+          "requires_confirmation": false
+        },
+        {
+          "food_id": "oats",
+          "grams": 100.0,
+          "confidence": 0.9,
+          "requires_confirmation": false
+        },
+        {
+          "food_id": "tofu",
+          "grams": 300.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "tp": [
+        "tofu"
+      ],
+      "fp": [
+        "milk",
+        "oats"
+      ],
+      "fn": [],
+      "exact_set_match": false,
+      "grams_checks": [],
+      "latency_ms": 3828,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-007",
+      "image_file": "g26-008-milk.jpg",
+      "scene": "drink",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "e8f0b3440a7567b56cdc876c93c70315b5dddec86041ba9dae84304783c24e7d",
+      "image_bytes": 100026,
+      "expected_items": [
+        {
+          "food_id": "milk",
+          "grams": null
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "milk",
+          "grams": 250.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "tp": [
+        "milk"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_checks": [],
+      "latency_ms": 4353,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-008",
+      "image_file": "g26-009-mushrooms.jpg",
+      "scene": "ingredient_handheld",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "c1c934a93e20e45eac9bae8821861b321230e46ca3386af8b091c942721a59c1",
+      "image_bytes": 70154,
+      "expected_items": [
+        {
+          "food_id": "mushroom",
+          "grams": null
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "mushroom",
+          "grams": 100.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "tp": [
+        "mushroom"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_checks": [],
+      "latency_ms": 2788,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-009",
+      "image_file": "g26-010-shrimp.jpg",
+      "scene": "seafood_closeup",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "b751677ffa8b94dc9bc01bd05c9ea459a643a6a83c61ce9205b5a7a40c2191ae",
+      "image_bytes": 236530,
+      "expected_items": [
+        {
+          "food_id": "shrimp",
+          "grams": null
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "shrimp",
+          "grams": 1000.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "tp": [
+        "shrimp"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_checks": [],
+      "latency_ms": 3166,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-010",
+      "image_file": "g26-011-noodles.jpg",
+      "scene": "takeout_food",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "fde70ee2e82f4ca94bd4e80fc4585e99baf9ea124507b57f518fdeb9b4a47fcc",
+      "image_bytes": 102006,
+      "expected_items": [
+        {
+          "food_id": "noodles",
+          "grams": null
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "noodles",
+          "grams": 200.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "tp": [
+        "noodles"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_checks": [],
+      "latency_ms": 4766,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-011",
+      "image_file": "g26-012-salmon.jpg",
+      "scene": "cooked_fish",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "09fe2cc2abd0e33f8c5f33199a0b9a88786776e22653c5203d4c04a7a2224687",
+      "image_bytes": 87063,
+      "expected_items": [
+        {
+          "food_id": "salmon",
+          "grams": null
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "salmon",
+          "grams": 300.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "tp": [
+        "salmon"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_checks": [],
+      "latency_ms": 6005,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-012",
+      "image_file": "g26-013-fridge-mixed.jpg",
+      "scene": "fridge_interior",
+      "status": "schema_error",
+      "error": "invalid JSON from LLM: Expecting ',' delimiter: line 1 column 465 (char 464)",
+      "image_sha256": "28f605e78f06a3dbeaec6365d66c1f47961a29694e7acf39e09560cb8bb4a9e4",
+      "image_bytes": 94070,
+      "expected_items": [
+        {
+          "food_id": "apple",
+          "grams": null
+        },
+        {
+          "food_id": "carrot",
+          "grams": null
+        }
+      ],
+      "predicted_items": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        "apple",
+        "carrot"
+      ],
+      "exact_set_match": false,
+      "grams_checks": [],
+      "latency_ms": 4907,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "case_id": "G26-013",
+      "image_file": "g26-015-fridge-vegetables-2.jpg",
+      "scene": "fridge_interior",
+      "status": "unknown_food",
+      "error": "vision output references unknown food: beet, celery, cucumber, lemon, orange, strawberry",
+      "image_sha256": "d1e171f8e76fbddce400b5fc1c351b11ae5377d47599fadda63a2b6db4dfb602",
+      "image_bytes": 170815,
+      "expected_items": [
+        {
+          "food_id": "apple",
+          "grams": null
+        },
+        {
+          "food_id": "carrot",
+          "grams": null
+        }
+      ],
+      "predicted_items": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        "apple",
+        "carrot"
+      ],
+      "exact_set_match": false,
+      "grams_checks": [],
+      "latency_ms": 7192,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    }
+  ],
+  "invariants": {
+    "manifest_is_real_photo": true,
+    "all_images_hash_verified": true,
+    "all_cases_processed": true,
+    "passed": true
+  },
+  "caveats": [
+    "这是真实公开照片试点集，不是 50–100 张完整 FR-E-11 终版数据集，也没有企业现场基线 claim。",
+    "公开图片没有经称重验证的克重 ground truth；未标注克重时数量 MAPE 明确为未评估，不伪造数值。",
+    "人工修正率必须由人工填写 review CSV 后计算；未完成审核时保持 pending/null。",
+    "图片仅缓存在本地 gitignored 目录，仓库只提交来源清单、指纹、预测与汇总证据；许可以来源页标注的 Free/Pexels License 为准，不作为自有素材再分发。",
+    "评测复用生产 VISION_SYSTEM、build_vision_prompt、validate_image_upload 和 parse_vision_extraction，但单次采样的模型误差不在本报告中估计置信区间。"
+  ]
+}
