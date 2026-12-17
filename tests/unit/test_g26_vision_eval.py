@@ -156,13 +156,13 @@ def test_real_manifest_contract_and_known_catalog_foods() -> None:
     assert manifest.asset_origin == "public_real_photo"
     assert manifest.ai_generated is False
     assert manifest.accessed_date == "2026-12-17"
-    assert len(manifest.cases) == 13
-    assert len({case.id for case in manifest.cases}) == 13
-    assert len({case.image_file for case in manifest.cases}) == 13
+    assert len(manifest.cases) == 50
+    assert len({case.id for case in manifest.cases}) == 50
+    assert len({case.image_file for case in manifest.cases}) == 50
     for case in manifest.cases:
         assert case.page_url.startswith("https://www.pexels.com/photo/")
         assert case.download_url.startswith("https://images.pexels.com/photos/")
-        assert "Pexels License" in case.license
+        assert "Pexels License" in case.license or "CC0" in case.license
         assert case.author
         assert case.accessed_date == manifest.accessed_date
         assert len(case.image_sha256) == 64
