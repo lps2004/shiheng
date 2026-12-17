@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-17T06:35:04.681273+00:00",
+  "eval_version": "p1-public-reference-calibration-v1",
+  "command": "python -m shiheng.evaluation.g24_public_reference_eval --out-dir eval/reports/g24",
+  "inputs": {
+    "g24_public_sources.json": {
+      "sha256": "d1e6428ef706c95dbc9277aaa9fad5abca25296b7b069d688e1eec6beed670b3",
+      "bytes": 14332
+    }
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "336a0eb23faa139e0bb95bfe7589c1e84f351102107d574355065ee143c32427",
+      "bytes": 11983
+    },
+    "food_price_comparisons.csv": {
+      "sha256": "f0365bccf56da6e9dd8339e928c2bd5ea3ebeec1b68bd253e73e7f9ff6450eed",
+      "bytes": 1006
+    }
+  },
+  "notes": [
+    "Offline reproducible evaluation from the curated public source registry; no network or LLM call at runtime.",
+    "Public sources were accessed on 2026-12-17; the registry stores URL, publisher, date, quote and extracted values.",
+    "No fixture file is modified; comparisons are external order-of-magnitude references only, not real enterprise baseline or cost-saving claims.",
+    "summary.json and food_price_comparisons.csv are the evidence; manifest records input/output hashes."
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": "g24-public-reference-v1",
+  "accessed_date": "2026-12-17",
+  "scope_note": "公开网页资料仅作合成 canteen-800 fixture 的外部量级参考；不写入、不修改 fixture，不代表真实企业食堂经营数据，不用于真实降本或全局最优 claim。",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "食堂原材料采购价格公示（2026年4月）",
+      "publisher": "湖北经济学院后勤集团",
+      "category": "procurement_price",
+      "published_date": "2026-04",
+      "url": "https://hq.hbue.edu.cn/_upload/article/files/55/cb/f7f65da84a5a892344734d9c6942/d98b8998-7958-4d09-aeec-fa0228dc5681.pdf",
+      "accessed_date": "2026-12-17",
+      "quote": "一级早灿米 斤 2.30；一级优质东北米(长粒香) 斤 2.55；包子、馒头类面粉(七星) 袋(25kg) 95.00；鸡蛋 斤 4.20；鲜纯瘦猪肉 斤 11.70；鲜牛瓦沟 斤 36.40；鲜牛腿肉 斤 35.30；豆腐 斤 2.80；大白菜 斤 0.87；番茄 斤 2.42；土豆 斤 1.66；胡萝卜 斤 0.90；红薯 斤 2.76；菠菜 斤 2.12；西兰花 斤 2.92；香菇 斤 5.52；仔鸡(杀好清膛) 斤 9.40（食堂原材料采购价格公示 PDF 内表格）",
+      "food_prices": [
+        {"label": "一级早灿米", "fixture_food_id": "rice", "amount": 2.30, "unit": "cny_per_jin"},
+        {"label": "一级优质东北米(长粒香)", "fixture_food_id": "rice", "amount": 2.55, "unit": "cny_per_jin"},
+        {"label": "包子、馒头类面粉(七星)", "fixture_food_id": "noodles", "amount": 95.00, "unit": "cny_per_package", "package_kg": 25, "note": "公开品名为小麦粉，fixture 为 noodles（面条），加工形态不一致"},
+        {"label": "鸡蛋", "fixture_food_id": "egg", "amount": 4.20, "unit": "cny_per_jin"},
+        {"label": "鲜纯瘦猪肉", "fixture_food_id": "pork_loin", "amount": 11.70, "unit": "cny_per_jin", "note": "公开品名为纯瘦猪肉，fixture 为 pork_loin（里脊），部位口径不完全一致"},
+        {"label": "鲜牛瓦沟", "fixture_food_id": "beef", "amount": 36.40, "unit": "cny_per_jin"},
+        {"label": "鲜牛腿肉", "fixture_food_id": "beef", "amount": 35.30, "unit": "cny_per_jin"},
+        {"label": "豆腐", "fixture_food_id": "tofu", "amount": 2.80, "unit": "cny_per_jin"},
+        {"label": "大白菜", "fixture_food_id": "cabbage", "amount": 0.87, "unit": "cny_per_jin"},
+        {"label": "番茄", "fixture_food_id": "tomato", "amount": 2.42, "unit": "cny_per_jin"},
+        {"label": "土豆", "fixture_food_id": "potato", "amount": 1.66, "unit": "cny_per_jin"},
+        {"label": "胡萝卜", "fixture_food_id": "carrot", "amount": 0.90, "unit": "cny_per_jin"},
+        {"label": "红薯", "fixture_food_id": "sweet_potato", "amount": 2.76, "unit": "cny_per_jin"},
+        {"label": "菠菜", "fixture_food_id": "spinach", "amount": 2.12, "unit": "cny_per_jin"},
+        {"label": "西兰花", "fixture_food_id": "broccoli", "amount": 2.92, "unit": "cny_per_jin"},
+        {"label": "香菇", "fixture_food_id": "mushroom", "amount": 5.52, "unit": "cny_per_jin"},
+        {"label": "仔鸡(杀好清膛)", "fixture_food_id": "chicken_breast", "amount": 9.40, "unit": "cny_per_jin", "note": "公开品名为整鸡，fixture 为鸡胸肉，部位口径不一致"}
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "宜宾市校园餐食材价格监测表",
+      "publisher": "屏山县发展和改革局",
+      "category": "procurement_price",
+      "published_date": "2026-10-27",
+      "url": "http://www.ybps.gov.cn/zwgk/zdlyxxgk/shgysy/jgsf/202610/t20261027_2280163.html",
+      "accessed_date": "2026-12-17",
+      "note": "月报；采价日期 2026.10.25；本期均价",
+      "quote": "填报类型：月报；采价日期：2026.10.25；籼米 2.6 元/500克；面粉 2.6 元/500克；猪肉—精瘦肉 13 元/500克；牛肉—牛腩 36 元/500克；鸡肉 10 元/500克；鸡蛋 6 元/500克；大白菜 1.5 元/500克；西红柿 2 元/500克；土豆 1.5 元/500克；胡萝卜 3 元/500克；菠菜 6 元/500克；香菇 8 元/500克；豆腐 2.5 元/500克；食用盐 1 元/500克",
+      "food_prices": [
+        {"label": "籼米", "fixture_food_id": "rice", "amount": 2.6, "unit": "cny_per_500g"},
+        {"label": "面粉", "fixture_food_id": "noodles", "amount": 2.6, "unit": "cny_per_500g", "note": "公开品名为小麦粉，fixture 为 noodles（面条），加工形态不一致"},
+        {"label": "猪肉—精瘦肉", "fixture_food_id": "pork_loin", "amount": 13, "unit": "cny_per_500g"},
+        {"label": "牛肉—牛腩", "fixture_food_id": "beef", "amount": 36, "unit": "cny_per_500g"},
+        {"label": "鸡肉", "fixture_food_id": "chicken_breast", "amount": 10, "unit": "cny_per_500g", "note": "公开品名为白条鸡，fixture 为鸡胸肉，部位口径不一致"},
+        {"label": "鸡蛋", "fixture_food_id": "egg", "amount": 6, "unit": "cny_per_500g"},
+        {"label": "大白菜", "fixture_food_id": "cabbage", "amount": 1.5, "unit": "cny_per_500g"},
+        {"label": "西红柿", "fixture_food_id": "tomato", "amount": 2, "unit": "cny_per_500g"},
+        {"label": "土豆", "fixture_food_id": "potato", "amount": 1.5, "unit": "cny_per_500g"},
+        {"label": "胡萝卜", "fixture_food_id": "carrot", "amount": 3, "unit": "cny_per_500g"},
+        {"label": "菠菜", "fixture_food_id": "spinach", "amount": 6, "unit": "cny_per_500g"},
+        {"label": "香菇", "fixture_food_id": "mushroom", "amount": 8, "unit": "cny_per_500g"},
+        {"label": "豆腐", "fixture_food_id": "tofu", "amount": 2.5, "unit": "cny_per_500g"},
+        {"label": "食用盐", "fixture_food_id": "salt", "amount": 1, "unit": "cny_per_500g"}
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "江北区下属学校（幼儿园）食堂食品原材料供应价格表2026年11月抽检公示",
+      "publisher": "宁波市江北区教育局",
+      "category": "procurement_price",
+      "published_date": "2026-11-24",
+      "url": "https://www.nbjb.gov.cn/col/col1229741246/art/2026/art_9b0b9d6409264695a32c2eb832661273.html",
+      "accessed_date": "2026-12-17",
+      "note": "公示执行区间 2026-11-30 至 2026-12-06；使用下浮后核准价；肉食类下浮率 18%",
+      "quote": "鲜猪肉 精瘦肉 元/500克 基准价 13 下浮率 18% 核准价 10.66；鲜牛肉 牛腩 元/500克 基准价 42 下浮率 18% 核准价 34.44；牛肉 新鲜当日去骨统肉 元/500克 基准价 40 下浮率 18% 核准价 32.8",
+      "food_prices": [
+        {"label": "鲜猪肉 精瘦肉（核准价）", "fixture_food_id": "pork_loin", "amount": 10.66, "unit": "cny_per_500g"},
+        {"label": "鲜牛肉 牛腩（核准价）", "fixture_food_id": "beef", "amount": 34.44, "unit": "cny_per_500g"},
+        {"label": "牛肉 统肉（核准价）", "fixture_food_id": "beef", "amount": 32.8, "unit": "cny_per_500g"}
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "关于公布本周（10月19日至10月23日）教工食堂菜单的通知",
+      "publisher": "嘉兴南湖学院后勤服务中心",
+      "category": "menu_price",
+      "published_date": "2026-10-19",
+      "url": "https://hqfw.jxnhu.edu.cn/info/1178/3633.htm",
+      "accessed_date": "2026-12-17",
+      "quote": "早餐：白粥 0.3元、鲜肉包 1.5元、白煮蛋 0.8元、小馄饨 4元、汤面 5元；午餐：素菜 1至2元、小荤 3至4元、大荤 5至8元、大锅菜 3至10元、风味餐 12至20元、面档 12至18元、免费汤；晚餐：素菜 1至2元、半荤 3至4元、大荤 5至8元、面档 12至18元、免费汤",
+      "menu_prices": [
+        {"label": "早餐白粥", "category": "breakfast", "min_cny": 0.3, "max_cny": 0.3},
+        {"label": "早餐鲜肉包", "category": "breakfast", "min_cny": 1.5, "max_cny": 1.5},
+        {"label": "早餐白煮蛋", "category": "breakfast", "min_cny": 0.8, "max_cny": 0.8},
+        {"label": "早餐小馄饨", "category": "breakfast", "min_cny": 4, "max_cny": 4},
+        {"label": "早餐汤面", "category": "breakfast", "min_cny": 5, "max_cny": 5},
+        {"label": "午餐素菜", "category": "lunch", "min_cny": 1, "max_cny": 2},
+        {"label": "午餐小荤", "category": "lunch", "min_cny": 3, "max_cny": 4},
+        {"label": "午餐大荤", "category": "lunch", "min_cny": 5, "max_cny": 8},
+        {"label": "午餐大锅菜", "category": "lunch", "min_cny": 3, "max_cny": 10},
+        {"label": "午餐风味餐", "category": "lunch", "min_cny": 12, "max_cny": 20},
+        {"label": "午餐面档", "category": "lunch", "min_cny": 12, "max_cny": 18},
+        {"label": "午晚餐免费汤", "category": "lunch_dinner", "min_cny": 0, "max_cny": 0, "is_free": true}
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "省住建厅机关食堂服务合同",
+      "publisher": "湖北省住房和城乡建设厅",
+      "category": "menu_price",
+      "published_date": "2025-05-28",
+      "url": "http://zjt.hubei.gov.cn/zfxxgk/fdzdgknr/zfcg/jzcgmlbzcgssqk/202505/P020250528382658562381.pdf",
+      "accessed_date": "2026-12-17",
+      "quote": "日常工作日提供早、中、晚三餐；中晚餐：大荤7元，小荤4元，时令蔬菜、小炒菜2元，青菜1元；早餐每天服务品种不低于12个，中餐不低于12个，晚餐不低于8个；人员配置不少于18人",
+      "menu_prices": [
+        {"label": "机关食堂大荤", "category": "lunch_dinner", "min_cny": 7, "max_cny": 7},
+        {"label": "机关食堂小荤", "category": "lunch_dinner", "min_cny": 4, "max_cny": 4},
+        {"label": "机关食堂时令蔬菜/小炒菜", "category": "lunch_dinner", "min_cny": 2, "max_cny": 2},
+        {"label": "机关食堂青菜", "category": "lunch_dinner", "min_cny": 1, "max_cny": 1}
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "教院附小学生营养餐（午餐）带量食谱分析 2026年11月30日-12月4日",
+      "publisher": "北京教育学院附属海淀实验小学",
+      "category": "weighed_recipe",
+      "published_date": "2026-11-30",
+      "url": "https://jyfx.bjhdedu.cn/xwgk/202611/t20261130_97586.shtml",
+      "accessed_date": "2026-12-17",
+      "note": "6–11岁小学生午餐；仅作带量食谱结构/克重范围参考，与成人企业食堂不可直接等同",
+      "quote": "周一 海带红烧肉 瘦肉块70g、白菜40g、海带40g，米饭 大米80g；周二 大盘鸡 三黄鸡块100g、土豆块40g，木须肉 瘦肉片30g、鸡蛋30g、黄瓜60g、木耳10g，椒油圆白菜 圆白菜110g；周三 照烧肥牛 肥牛100g；周四 萝卜炖排骨 排骨100g、鸡蛋50g；周五 咖喱牛肉 牛肉块110g、瘦肉片50g；主食面粉30–50g、大米80g；备注午餐每人用油8–10克、用盐2克",
+      "portion_ranges": [
+        {"label": "主食谷物（大米80g；面粉30–50g）", "category": "grain", "min_grams": 30, "max_grams": 80},
+        {"label": "畜禽肉（瘦肉/鸡块/肥牛/排骨/牛肉/猪肉馅）", "category": "meat_fish", "min_grams": 20, "max_grams": 110},
+        {"label": "蛋类（鸡蛋30–50g）", "category": "egg", "min_grams": 30, "max_grams": 50},
+        {"label": "蔬菜菌菇（木耳10g、小白菜15g、番茄30g、土豆40–60g、蔬菜100–110g）", "category": "vegetable", "min_grams": 10, "max_grams": 110}
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "关于印发博山区中小学（幼儿园）推荐带量食谱的通知",
+      "publisher": "博山区人民政府（博山区教育和体育局）",
+      "category": "weighed_recipe",
+      "published_date": "2025-10-13",
+      "url": "http://www.boshan.gov.cn/gongkai/site_bsqjyhtyj/channel_c_5f9f6c5c03741cded2c00edc_n_1605681843.9116/doc_69291824ffede1f585c32bf7_7853526da3106f65ba73a3a6bb317ead.pdf",
+      "accessed_date": "2026-12-17",
+      "note": "初中周带量食谱（午餐）为主；仅作带量食谱结构/克重范围参考，与成人企业食堂不可直接等同",
+      "quote": "初中周带量食谱（午餐）：白菜粉条炖豆腐 白菜190g、粉条10g、豆腐50g；冬瓜炖丸子 冬瓜164g、猪肉20g、鸡胸脯20g；土豆炖牛肉 土豆150g、牛肉36g；西红柿炒鸡蛋 西红柿242g、鸡蛋14g；酱鸡腿 鸡腿60g；油麦菜/油菜木耳炒肉 油菜240g；馒头 小麦粉100–120g；大米粥 大米15g；牛奶200g、酸奶100g",
+      "portion_ranges": [
+        {"label": "主食谷物（小麦粉100–120g；大米15g）", "category": "grain", "min_grams": 15, "max_grams": 120},
+        {"label": "畜禽肉（猪肉/鸡胸20–25g、牛肉30–36g、鸡腿60g）", "category": "meat_fish", "min_grams": 20, "max_grams": 60},
+        {"label": "蛋类（西红柿炒鸡蛋 鸡蛋14g）", "category": "egg", "min_grams": 14, "max_grams": 14},
+        {"label": "蔬菜菌菇（胡萝卜8g至油菜240g）", "category": "vegetable", "min_grams": 8, "max_grams": 240},
+        {"label": "豆制品（豆腐50g）", "category": "tofu", "min_grams": 50, "max_grams": 50},
+        {"label": "奶类（牛奶200g、酸奶100g）", "category": "dairy", "min_grams": 100, "max_grams": 200}
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "关于进一步规范和加强高等学校学生食堂管理的意见",
+      "publisher": "湖南省教育厅等七部门",
+      "category": "policy",
+      "published_date": "2026-05-15",
+      "url": "https://www.hunan.gov.cn/hnszf/szf/hnzb_18/2026/202609/szfbmwj_98721_88_1urmmqrurrdbvpccutqhrmsteguugvmdqkupkguegktvspfmfnnccnmvnkhnueqhqrmcrunhkbqgcqshkecsrgbnercksgkvunnqqdpsgvgp/202605/t20260515_33978330.html",
+      "accessed_date": "2026-12-17",
+      "note": "高校学生食堂基本大伙口径，不是企业食堂法定标准；仅作食材预算与营业额换算的外部参考",
+      "quote": "合理确定用于采购食材的支出比例，基本大伙食材占比应不低于营业额的65%，确保供餐质量。严格执行明码标价制度，清晰标注单品饭菜价格。规范成本核算：直接成本主要包括食材（主辅料和调料）成本、能耗（水、电、气等）成本；间接成本主要包括人工成本、设备维修维护等。",
+      "policy_ratios": [
+        {"label": "基本大伙食材占比下限", "ratio": 0.65, "note": "基本大伙食材占比应不低于营业额的65%"}
+      ]
+    }
+  ]
+}

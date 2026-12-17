@@ -1,0 +1,416 @@
+{
+  "eval_version": "p1-public-reference-calibration-v1",
+  "schema_version": "g24-public-reference-v1",
+  "accessed_date": "2026-12-17",
+  "scope_note": "公开网页资料仅作合成 canteen-800 fixture 的外部量级参考；不写入、不修改 fixture，不代表真实企业食堂经营数据，不用于真实降本或全局最优 claim。",
+  "fixture": {
+    "canteen_id": "canteen-800",
+    "data_version": "canteen-fixture-2026.12",
+    "synthetic": true
+  },
+  "source_summary": {
+    "sources_total": 8,
+    "by_category": {
+      "menu_price": 2,
+      "policy": 1,
+      "procurement_price": 3,
+      "weighed_recipe": 2
+    },
+    "all_have_minimum_evidence": true,
+    "source_ids": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08"
+    ]
+  },
+  "food_price_comparisons": {
+    "description": "将公开采购价统一换算为 CNY/kg 后与 fixture 食材价格比较；factor = fixture / public，区间 [factor_low, factor_high] 仅做 0.5–3 倍数量级检查",
+    "mapped_foods": 16,
+    "all_within_half_to_3x": true,
+    "within_half_to_3x_count": 16,
+    "min_factor": 0.8333,
+    "max_factor": 2.7778,
+    "rows": [
+      {
+        "fixture_food_id": "beef",
+        "fixture_price_cny_per_kg": 70.0,
+        "public_min_cny_per_kg": 65.6,
+        "public_max_cny_per_kg": 72.8,
+        "points_count": 5,
+        "sources": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "factor_low": 0.9615,
+        "factor_high": 1.0671,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "broccoli",
+        "fixture_price_cny_per_kg": 12.0,
+        "public_min_cny_per_kg": 5.84,
+        "public_max_cny_per_kg": 5.84,
+        "points_count": 1,
+        "sources": [
+          "S01"
+        ],
+        "factor_low": 2.0548,
+        "factor_high": 2.0548,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "cabbage",
+        "fixture_price_cny_per_kg": 4.0,
+        "public_min_cny_per_kg": 1.74,
+        "public_max_cny_per_kg": 3.0,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 1.3333,
+        "factor_high": 2.2989,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "carrot",
+        "fixture_price_cny_per_kg": 5.0,
+        "public_min_cny_per_kg": 1.8,
+        "public_max_cny_per_kg": 6.0,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 0.8333,
+        "factor_high": 2.7778,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "chicken_breast",
+        "fixture_price_cny_per_kg": 28.0,
+        "public_min_cny_per_kg": 18.8,
+        "public_max_cny_per_kg": 20.0,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 1.4,
+        "factor_high": 1.4894,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "egg",
+        "fixture_price_cny_per_kg": 12.0,
+        "public_min_cny_per_kg": 8.4,
+        "public_max_cny_per_kg": 12.0,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 1.0,
+        "factor_high": 1.4286,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "mushroom",
+        "fixture_price_cny_per_kg": 20.0,
+        "public_min_cny_per_kg": 11.04,
+        "public_max_cny_per_kg": 16.0,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 1.25,
+        "factor_high": 1.8116,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "noodles",
+        "fixture_price_cny_per_kg": 8.0,
+        "public_min_cny_per_kg": 3.8,
+        "public_max_cny_per_kg": 5.2,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 1.5385,
+        "factor_high": 2.1053,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "pork_loin",
+        "fixture_price_cny_per_kg": 32.0,
+        "public_min_cny_per_kg": 21.32,
+        "public_max_cny_per_kg": 26.0,
+        "points_count": 3,
+        "sources": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "factor_low": 1.2308,
+        "factor_high": 1.5009,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "potato",
+        "fixture_price_cny_per_kg": 4.0,
+        "public_min_cny_per_kg": 3.0,
+        "public_max_cny_per_kg": 3.32,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 1.2048,
+        "factor_high": 1.3333,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "rice",
+        "fixture_price_cny_per_kg": 6.0,
+        "public_min_cny_per_kg": 4.6,
+        "public_max_cny_per_kg": 5.2,
+        "points_count": 3,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 1.1538,
+        "factor_high": 1.3043,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "salt",
+        "fixture_price_cny_per_kg": 3.0,
+        "public_min_cny_per_kg": 2.0,
+        "public_max_cny_per_kg": 2.0,
+        "points_count": 1,
+        "sources": [
+          "S02"
+        ],
+        "factor_low": 1.5,
+        "factor_high": 1.5,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "spinach",
+        "fixture_price_cny_per_kg": 10.0,
+        "public_min_cny_per_kg": 4.24,
+        "public_max_cny_per_kg": 12.0,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 0.8333,
+        "factor_high": 2.3585,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "sweet_potato",
+        "fixture_price_cny_per_kg": 5.0,
+        "public_min_cny_per_kg": 5.52,
+        "public_max_cny_per_kg": 5.52,
+        "points_count": 1,
+        "sources": [
+          "S01"
+        ],
+        "factor_low": 0.9058,
+        "factor_high": 0.9058,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "tofu",
+        "fixture_price_cny_per_kg": 8.0,
+        "public_min_cny_per_kg": 5.0,
+        "public_max_cny_per_kg": 5.6,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 1.4286,
+        "factor_high": 1.6,
+        "within_half_to_3x": true
+      },
+      {
+        "fixture_food_id": "tomato",
+        "fixture_price_cny_per_kg": 8.0,
+        "public_min_cny_per_kg": 4.0,
+        "public_max_cny_per_kg": 4.84,
+        "points_count": 2,
+        "sources": [
+          "S01",
+          "S02"
+        ],
+        "factor_low": 1.6529,
+        "factor_high": 2.0,
+        "within_half_to_3x": true
+      }
+    ]
+  },
+  "menu_price_context": {
+    "public": {
+      "public_menu_items_count": 16,
+      "positive_menu_items_count": 15,
+      "free_items": [
+        "午晚餐免费汤"
+      ],
+      "all_day_min_cny": 0.3,
+      "all_day_max_cny": 20.0,
+      "non_breakfast_min_cny": 1.0,
+      "non_breakfast_max_cny": 20.0,
+      "sources": [
+        "S04",
+        "S05"
+      ]
+    },
+    "fixture": {
+      "fixture_dish_raw_cost_min_cny": 0.36,
+      "fixture_dish_raw_cost_median_cny": 2.22,
+      "fixture_dish_raw_cost_max_cny": 10.75,
+      "dishes_count": 60
+    },
+    "note": "公开菜单售价与 fixture 单菜食材成本不是同一口径；这里只展示量级并列，不把两者当作直接可比或通过/失败判定"
+  },
+  "portion_overlap": {
+    "description": "fixture 每菜配方按食材类别汇总克重，与公开带量食谱观测范围（小学/初中午餐）比较；重叠仅说明量级不冲突，不是营养/合规验证",
+    "categories_count": 6,
+    "overlap_count": 5,
+    "rows": [
+      {
+        "category": "grain",
+        "fixture_min_grams": 25.0,
+        "fixture_max_grams": 100.0,
+        "public_min_grams": 15.0,
+        "public_max_grams": 120.0,
+        "overlap": true,
+        "overlap_grams": [
+          25.0,
+          100.0
+        ],
+        "public_sources": [
+          "S06",
+          "S07"
+        ]
+      },
+      {
+        "category": "meat_fish",
+        "fixture_min_grams": 30.0,
+        "fixture_max_grams": 120.0,
+        "public_min_grams": 20.0,
+        "public_max_grams": 110.0,
+        "overlap": true,
+        "overlap_grams": [
+          30.0,
+          110.0
+        ],
+        "public_sources": [
+          "S06",
+          "S07"
+        ]
+      },
+      {
+        "category": "egg",
+        "fixture_min_grams": 40.0,
+        "fixture_max_grams": 90.0,
+        "public_min_grams": 14.0,
+        "public_max_grams": 50.0,
+        "overlap": true,
+        "overlap_grams": [
+          40.0,
+          50.0
+        ],
+        "public_sources": [
+          "S06",
+          "S07"
+        ]
+      },
+      {
+        "category": "tofu",
+        "fixture_min_grams": 80.0,
+        "fixture_max_grams": 140.0,
+        "public_min_grams": 50.0,
+        "public_max_grams": 50.0,
+        "overlap": false,
+        "overlap_grams": null,
+        "public_sources": [
+          "S07"
+        ]
+      },
+      {
+        "category": "vegetable",
+        "fixture_min_grams": 30.0,
+        "fixture_max_grams": 230.0,
+        "public_min_grams": 8.0,
+        "public_max_grams": 240.0,
+        "overlap": true,
+        "overlap_grams": [
+          30.0,
+          230.0
+        ],
+        "public_sources": [
+          "S06",
+          "S07"
+        ]
+      },
+      {
+        "category": "dairy",
+        "fixture_min_grams": 40.0,
+        "fixture_max_grams": 250.0,
+        "public_min_grams": 100.0,
+        "public_max_grams": 200.0,
+        "overlap": true,
+        "overlap_grams": [
+          100.0,
+          200.0
+        ],
+        "public_sources": [
+          "S07"
+        ]
+      }
+    ]
+  },
+  "budget_context": {
+    "total_budget_cny": 380000.0,
+    "diner_count": 800,
+    "days": 28,
+    "daily_budget_per_diner_cny": 16.96,
+    "meal_budget_cny": {
+      "breakfast": 5.0,
+      "lunch": 7.0,
+      "dinner": 5.5
+    },
+    "meal_cap_sum_cny": 17.5,
+    "policy_ingredient_share_floor": 0.65,
+    "policy_source_ids": [
+      "S08"
+    ],
+    "implied_daily_revenue_floor_avg_cny": 26.1,
+    "implied_daily_revenue_floor_cap_cny": 26.92
+  },
+  "invariants": {
+    "sources_have_minimum_evidence": true,
+    "food_prices_all_within_half_to_3x": true,
+    "passed": true
+  },
+  "caveats": [
+    "公开资料来自不同地区、日期、单位与食堂类型，仅作合成 canteen-800 fixture 的外部量级参考，不是真实企业采购/经营数据。",
+    "公开采购价包含高校公示价、政府校园餐监测价与学校下浮核准价；合成 fixture 价格为内置示例价，地区、季节、部位、加工/包装与配送口径不同。",
+    "公开菜单售价与 fixture 单菜食材成本口径不同；65% 食材占比来自高校学生食堂基本大伙政策（湖南），不是企业食堂法定标准，仅作预算/营业额换算参考。",
+    "公开带量食谱来自小学/初中学生午餐，fixture 为成人企业食堂；克重叠/不重叠（如豆制品）属预期差异，不能当作营养/合规验证或校准通过结论。",
+    "G24 不修改 data/canteen、data/fixtures 或 G22/G23 接口与既有数字；不生成真实降本、真实企业基线或全局最优 claim。"
+  ]
+}
