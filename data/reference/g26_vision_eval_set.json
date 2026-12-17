@@ -4,8 +4,8 @@
   "asset_origin": "public_real_photo",
   "ai_generated": false,
   "accessed_date": "2026-12-17",
-  "scope_note": "G26 FR-E-11 真实公开照片评测集（50 张 Pexels 真实食物/冰箱照片），用于扩展图片评测工具链与真实模型评测样本；不含 AI 生成图，也没有人工称重克重真值。",
-  "license_note": "各图片页标注 Pexels License / Free（其中 1 张页面显示 Free to use (CC0)，上传者 Pixabay）；仓库只登记来源页、作者、下载 URL、访问日期与 sha256，不把图片作为自有素材再分发；本地缓存目录 eval/cache 已 gitignore。",
+  "scope_note": "G26 FR-E-11 真实公开照片评测集（100 张 Pexels 真实食物照片，达到 50–100 张要求上限），覆盖 24/25 个 catalog 食材；不含 AI 生成图，也没有人工称重克重真值。",
+  "license_note": "各图片页标注 Pexels License / Free（其中 1 张旧样本页面显示 Free to use (CC0)，上传者 Pixabay）；仓库只登记来源页、作者、下载 URL、访问日期与 sha256，不把图片作为自有素材再分发；本地缓存目录 eval/cache 已 gitignore。",
   "cases": [
     {
       "id": "G26-001",
@@ -1061,6 +1061,1016 @@
         }
       ],
       "annotation_note": "向玻璃碗中倒入橄榄油；橄榄不在 catalog，未计入 ground truth。"
+    },
+    {
+      "id": "G26-051",
+      "image_file": "g26-051-cabbage-market.jpg",
+      "download_url": "https://images.pexels.com/photos/41283383/pexels-photo-41283383.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/fresh-green-cabbages-piled-up-in-bali-market-41283383/",
+      "author": "YAUHENI BURAK",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_market",
+      "image_sha256": "bcce3c2d018f02830cc2887d804d4479483d94818d6de70f7a01f233b9be0123",
+      "image_bytes": 102333,
+      "expected_items": [
+        {
+          "food_id": "cabbage",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "市场成堆绿色圆白菜；页面标题 Fresh green cabbages in Bali market。"
+    },
+    {
+      "id": "G26-052",
+      "image_file": "g26-052-cabbage-pile.jpg",
+      "download_url": "https://images.pexels.com/photos/6316537/pexels-photo-6316537.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-shot-of-fresh-cabbages-6316537/",
+      "author": "Arina Krasnikova",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "083580e0a35955d03e7822c8262dbbbd535c8d49073d7507fee2dffb70f5a753",
+      "image_bytes": 112418,
+      "expected_items": [
+        {
+          "food_id": "cabbage",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "多颗圆白菜堆叠特写。"
+    },
+    {
+      "id": "G26-053",
+      "image_file": "g26-053-spinach-market.jpg",
+      "download_url": "https://images.pexels.com/photos/38571502/pexels-photo-38571502.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/fresh-organic-spinach-leaves-at-market-38571502/",
+      "author": "Engin Akyurt",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "5e394e7597b38a419101b39ab57e8a350de4611061dfb0aed126e3f59a1dd610",
+      "image_bytes": 336431,
+      "expected_items": [
+        {
+          "food_id": "spinach",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "成堆菠菜叶，带粉红色茎；页面标题 organic spinach leaves。"
+    },
+    {
+      "id": "G26-054",
+      "image_file": "g26-054-spinach-bunch.jpg",
+      "download_url": "https://images.pexels.com/photos/4506881/pexels-photo-4506881.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/spinach-leaves-on-a-gray-surface-4506881/",
+      "author": "Bogdan Krupin",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "cd453e12f26f395cc4e2b372bd9a071650504799e68c08beaec863dde7a1505a",
+      "image_bytes": 132965,
+      "expected_items": [
+        {
+          "food_id": "spinach",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "灰底上一小把菠菜叶；页面描述 spinach leaves。"
+    },
+    {
+      "id": "G26-055",
+      "image_file": "g26-055-broccoli-macro.jpg",
+      "download_url": "https://images.pexels.com/photos/7676044/pexels-photo-7676044.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/macro-shot-of-a-green-broccoli-7676044/",
+      "author": "Mikhail Nilov",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "cb3fb69cf493695bfe8e9e2603952bfc52b7f5c0afcf3bc1bce9f6ab47a58220",
+      "image_bytes": 288558,
+      "expected_items": [
+        {
+          "food_id": "broccoli",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "西兰花花球微距特写，画面仅见绿色花蕾。"
+    },
+    {
+      "id": "G26-056",
+      "image_file": "g26-056-broccoli-bowl.jpg",
+      "download_url": "https://images.pexels.com/photos/38802703/pexels-photo-38802703.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/fresh-broccoli-florets-in-a-bowl-38802703/",
+      "author": "umberto dez",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "358fe0face073785f6592d57eba6f46a8f1fbdda96ddfe11cfefc27e935fb5ad",
+      "image_bytes": 170649,
+      "expected_items": [
+        {
+          "food_id": "broccoli",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "碗中切分西兰花花朵。"
+    },
+    {
+      "id": "G26-057",
+      "image_file": "g26-057-carrots-stacked.jpg",
+      "download_url": "https://images.pexels.com/photos/41499025/pexels-photo-41499025.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-fresh-organic-carrots-41499025/",
+      "author": "John alexi",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "a62d2677601ba6e416d1aa342fb2119fae0e86d11d7aa07b86930c7a8d1c1116",
+      "image_bytes": 242381,
+      "expected_items": [
+        {
+          "food_id": "carrot",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "密集堆叠的胡萝卜。"
+    },
+    {
+      "id": "G26-058",
+      "image_file": "g26-058-tomatoes-market.jpg",
+      "download_url": "https://images.pexels.com/photos/36094858/pexels-photo-36094858.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-fresh-ripe-tomatoes-for-sale-36094858/",
+      "author": "Fagner Silva",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_market",
+      "image_sha256": "cbdee7ffa98c80d0df3cb76bd31678aae9dd12aadb884138cb0f8c976ed4b91c",
+      "image_bytes": 92230,
+      "expected_items": [
+        {
+          "food_id": "tomato",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "市场堆放成熟番茄，画面偏橙黄色品种。"
+    },
+    {
+      "id": "G26-059",
+      "image_file": "g26-059-cherry-tomatoes-basket.jpg",
+      "download_url": "https://images.pexels.com/photos/33749230/pexels-photo-33749230.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/fresh-cherry-tomatoes-in-white-wicker-basket-33749230/",
+      "author": "Sylwester Ficek",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_crate",
+      "image_sha256": "295460e1a6e8697d20932a8d52445bc466828706e50f20700faf6ce09387285e",
+      "image_bytes": 151654,
+      "expected_items": [
+        {
+          "food_id": "tomato",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "白藤篮中带藤樱桃番茄。"
+    },
+    {
+      "id": "G26-060",
+      "image_file": "g26-060-russet-potatoes.jpg",
+      "download_url": "https://images.pexels.com/photos/36400786/pexels-photo-36400786.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-fresh-russet-potatoes-in-a-pile-36400786/",
+      "author": "L. Lum",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "a207aa4985486d3371f304247d87b75b667a543fefca0d5d9e342aa43bebd1c0",
+      "image_bytes": 302377,
+      "expected_items": [
+        {
+          "food_id": "potato",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "带泥 russet 土豆堆特写。"
+    },
+    {
+      "id": "G26-061",
+      "image_file": "g26-061-yellow-potatoes.jpg",
+      "download_url": "https://images.pexels.com/photos/15428958/pexels-photo-15428958.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-lots-of-potatoes-15428958/",
+      "author": "Engin Akyurt",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "56e7b7df2b73a32ba10c063627b34a8a9415f4b63b3d28298642a942d20b01dc",
+      "image_bytes": 82665,
+      "expected_items": [
+        {
+          "food_id": "potato",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "带泥黄皮土豆堆特写。"
+    },
+    {
+      "id": "G26-062",
+      "image_file": "g26-062-sweet-potatoes-crate.jpg",
+      "download_url": "https://images.pexels.com/photos/7456548/pexels-photo-7456548.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/sweet-potatoes-in-a-crate-7456548/",
+      "author": "Kindel Media",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_crate",
+      "image_sha256": "d420080761afa84777c2330304efc1bfe8ccde525de700b72e992d71a92e1407",
+      "image_bytes": 87981,
+      "expected_items": [
+        {
+          "food_id": "sweet_potato",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "木箱中红薯特写。"
+    },
+    {
+      "id": "G26-063",
+      "image_file": "g26-063-sweet-potatoes-market.jpg",
+      "download_url": "https://images.pexels.com/photos/5199274/pexels-photo-5199274.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-photo-of-root-vegetables-5199274/",
+      "author": "Saulo Nulo",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_market",
+      "image_sha256": "f15735af15274625542220bb72e0e15c71382aac0f850ba980b41772fec88c70",
+      "image_bytes": 101054,
+      "expected_items": [
+        {
+          "food_id": "sweet_potato",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "市场摊位上带泥红薯堆。"
+    },
+    {
+      "id": "G26-064",
+      "image_file": "g26-064-sweet-potatoes-bowl.jpg",
+      "download_url": "https://images.pexels.com/photos/10822047/pexels-photo-10822047.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/sweet-potatoes-on-red-plastic-container-10822047/",
+      "author": "Katana",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "c7a939f7a9eea28f0eea0a51476055f8a014cf0d403a32b091b9fa76868b5a05",
+      "image_bytes": 106125,
+      "expected_items": [
+        {
+          "food_id": "sweet_potato",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "红盆中紫皮红薯；按 catalog sweet_potato 标注。"
+    },
+    {
+      "id": "G26-065",
+      "image_file": "g26-065-eggs-grid.jpg",
+      "download_url": "https://images.pexels.com/photos/4110225/pexels-photo-4110225.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/photo-of-brown-and-white-eggs-4110225/",
+      "author": "Polina Tankilevitch",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "egg_tray",
+      "image_sha256": "f0bb180ba5fb828bf66ed0aa0ce6f505ac67637dcd6004e200fe73f9dc108916",
+      "image_bytes": 65397,
+      "expected_items": [
+        {
+          "food_id": "egg",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "白底 12 枚鸡蛋（棕/白各 6 枚）排成网格。"
+    },
+    {
+      "id": "G26-066",
+      "image_file": "g26-066-eggs-carton.jpg",
+      "download_url": "https://images.pexels.com/photos/6845644/pexels-photo-6845644.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/a-tray-of-white-eggs-on-white-table-6845644/",
+      "author": "Tima Miroshnichenko",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "egg_tray",
+      "image_sha256": "e490f4be794b242311afe59d797b45d5696eb3cd2d2553fbbfda6c7fc7b7bae2",
+      "image_bytes": 63753,
+      "expected_items": [
+        {
+          "food_id": "egg",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "现代厨房台面上的纸盒鸡蛋。"
+    },
+    {
+      "id": "G26-067",
+      "image_file": "g26-067-eggs-basket.jpg",
+      "download_url": "https://images.pexels.com/photos/40207198/pexels-photo-40207198.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-brown-and-white-eggs-in-basket-40207198/",
+      "author": "Doğan Alpaslan Demir",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "egg_basket",
+      "image_sha256": "feb24819be8b4073823635b1c3f6e4d5f0e493c375579e7d51040752f42d0747",
+      "image_bytes": 63869,
+      "expected_items": [
+        {
+          "food_id": "egg",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "藤篮中棕白鸡蛋特写。"
+    },
+    {
+      "id": "G26-068",
+      "image_file": "g26-068-milk-glass-frothy.jpg",
+      "download_url": "https://images.pexels.com/photos/4324359/pexels-photo-4324359.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/a-glass-of-milk-on-a-white-surface-4324359/",
+      "author": "Engin Akyurt",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "drink",
+      "image_sha256": "2816bea06224f0db7231be2e1d1f51fb67ac2fe0883da9b40483245cf301c411",
+      "image_bytes": 41794,
+      "expected_items": [
+        {
+          "food_id": "milk",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "白底玻璃杯装牛奶，表面有奶泡。"
+    },
+    {
+      "id": "G26-069",
+      "image_file": "g26-069-milk-glass-dark.jpg",
+      "download_url": "https://images.pexels.com/photos/2198626/pexels-photo-2198626.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/grayscale-photography-of-glass-of-milk-2198626/",
+      "author": "Alexas Fotos",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "drink",
+      "image_sha256": "6a7590074aa3eca70d87972740b33a31f7404984f1b5e70eeb5c69e3de487fc0",
+      "image_bytes": 24643,
+      "expected_items": [
+        {
+          "food_id": "milk",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "黑底玻璃杯装牛奶。"
+    },
+    {
+      "id": "G26-070",
+      "image_file": "g26-070-milk-glass-white.jpg",
+      "download_url": "https://images.pexels.com/photos/16748187/pexels-photo-16748187.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/a-glass-of-milk-16748187/",
+      "author": "Khatia Kulishvili",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "drink",
+      "image_sha256": "4fb89420c3b48f83f7995a3968e71a771b86a4efb28d08946d765cbbcd31f0c1",
+      "image_bytes": 75332,
+      "expected_items": [
+        {
+          "food_id": "milk",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "白底简约玻璃杯装牛奶。"
+    },
+    {
+      "id": "G26-071",
+      "image_file": "g26-071-greek-yogurt-pecans.jpg",
+      "download_url": "https://images.pexels.com/photos/5620413/pexels-photo-5620413.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/yogurt-with-pecan-nuts-5620413/",
+      "author": "Amnah Mohammad",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "breakfast_bowl",
+      "image_sha256": "718b6cd6ad392d41dcbd830024ff2c8f29d7d5fb33b77e97b11d733f300aec09",
+      "image_bytes": 236442,
+      "expected_items": [
+        {
+          "food_id": "yogurt",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "原味酸奶配碧根果和蜂蜜；碧根果/蜂蜜不在 catalog，不计入 ground truth。"
+    },
+    {
+      "id": "G26-072",
+      "image_file": "g26-072-yogurt-granola-bowl.jpg",
+      "download_url": "https://images.pexels.com/photos/14408336/pexels-photo-14408336.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-a-bowl-of-cereal-14408336/",
+      "author": "Rahime Gül",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "breakfast_bowl",
+      "image_sha256": "5b77f48772b6039ed78b1986167c496ec6618e6e46c445167c29a5e9dfa40c51",
+      "image_bytes": 178996,
+      "expected_items": [
+        {
+          "food_id": "yogurt",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "酸奶碗配格兰诺拉、坚果与果干；配料不在 catalog，不计入 ground truth。"
+    },
+    {
+      "id": "G26-073",
+      "image_file": "g26-073-raw-chicken-breasts-white.jpg",
+      "download_url": "https://images.pexels.com/photos/5769376/pexels-photo-5769376.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/fresh-raw-chicken-meat-with-rosemary-toppings-on-white-surface-5769376/",
+      "author": "Leeloo The First",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "raw_poultry",
+      "image_sha256": "295625d65f090f4b5a65e3ca6f2221e86a12a29146228abc1ee299449ac92a04",
+      "image_bytes": 54163,
+      "expected_items": [
+        {
+          "food_id": "chicken_breast",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "白底生鸡胸肉配迷迭香与大蒜；香草/蒜不在 catalog，不计入。"
+    },
+    {
+      "id": "G26-074",
+      "image_file": "g26-074-raw-chicken-breast-board.jpg",
+      "download_url": "https://images.pexels.com/photos/24973403/pexels-photo-24973403.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/meat-on-a-cutting-boartd-24973403/",
+      "author": "ABHIJITH TS",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "raw_poultry",
+      "image_sha256": "bb570d550a2bdfcfa869e391e9e8d98bc34003afab6135737183d0a92b0283fb",
+      "image_bytes": 322779,
+      "expected_items": [
+        {
+          "food_id": "chicken_breast",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "木砧板与刀旁生鸡胸肉配香料；香料不计入。"
+    },
+    {
+      "id": "G26-075",
+      "image_file": "g26-075-raw-chicken-breasts-marble.jpg",
+      "download_url": "https://images.pexels.com/photos/6107735/pexels-photo-6107735.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/a-close-up-shot-of-chicken-breasts-on-a-marble-plate-6107735/",
+      "author": "alleksana",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "raw_poultry",
+      "image_sha256": "7d54e5fc6faa08686399ac6afc138dc9da0cd8b5ce9dc6394bf18a21f7305355",
+      "image_bytes": 129228,
+      "expected_items": [
+        {
+          "food_id": "chicken_breast",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "大理石面上多块生鸡胸肉配香草大蒜；香草/蒜不计入。"
+    },
+    {
+      "id": "G26-076",
+      "image_file": "g26-076-raw-beef-chunks-board.jpg",
+      "download_url": "https://images.pexels.com/photos/27743370/pexels-photo-27743370.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/a-plate-of-meat-on-a-table-with-a-knife-27743370/",
+      "author": "Gustavo Denuncio",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "raw_meat",
+      "image_sha256": "99e8721bf33ebfa3f1c3123e5bc1a426f57fa7452cc99aa8cd31159b4a2748c4",
+      "image_bytes": 157972,
+      "expected_items": [
+        {
+          "food_id": "beef",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "砧板上生牛肉块；按 catalog beef 标注，页面未细分部位。"
+    },
+    {
+      "id": "G26-077",
+      "image_file": "g26-077-raw-beef-oil-drizzle.jpg",
+      "download_url": "https://images.pexels.com/photos/34003515/pexels-photo-34003515.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/raw-beef-steak-with-olive-oil-drizzle-34003515/",
+      "author": "Nadin Sh",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "raw_meat",
+      "image_sha256": "1e38f094418fdd1b4c3e256668645df7246af0d72b6ecff919c5e0cca84aed90",
+      "image_bytes": 91877,
+      "expected_items": [
+        {
+          "food_id": "beef",
+          "grams": null,
+          "note": ""
+        },
+        {
+          "food_id": "oil",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "盘中捆线生牛肉块，上方手持油瓶正在淋油；页面描述 raw beef steak with olive oil drizzle。"
+    },
+    {
+      "id": "G26-078",
+      "image_file": "g26-078-raw-beef-steak-red-board.jpg",
+      "download_url": "https://images.pexels.com/photos/20187068/pexels-photo-20187068.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/beef-of-red-cutting-board-20187068/",
+      "author": "Boys in Bristol Photography",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "raw_meat",
+      "image_sha256": "ad59897595615e7b4b31c914b59ab15826cf192712806ca367c5ac18bbe16c8e",
+      "image_bytes": 152291,
+      "expected_items": [
+        {
+          "food_id": "beef",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "红色砧板上的两块生牛排。"
+    },
+    {
+      "id": "G26-079",
+      "image_file": "g26-079-raw-salmon-fillet-dark.jpg",
+      "download_url": "https://images.pexels.com/photos/3296279/pexels-photo-3296279.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/photo-of-sliced-salmon-3296279/",
+      "author": "cottonbro studio",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "raw_seafood",
+      "image_sha256": "0276b343e5ec21e6d860f09ee56426fa868e0401be0938a9504bba5da7ce1fd8",
+      "image_bytes": 329592,
+      "expected_items": [
+        {
+          "food_id": "salmon",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "深色背景上的生三文鱼柳。"
+    },
+    {
+      "id": "G26-080",
+      "image_file": "g26-080-salmon-fillets-tray.jpg",
+      "download_url": "https://images.pexels.com/photos/28161760/pexels-photo-28161760.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/a-close-up-of-a-tray-of-fish-28161760/",
+      "author": "Vladimir Sputnik",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "raw_seafood",
+      "image_sha256": "f2827e7fad30444e67a0d6767effe799ce040062ee6000b705cac428cdde089e",
+      "image_bytes": 133147,
+      "expected_items": [
+        {
+          "food_id": "salmon",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "托盘上的多块生三文鱼柳。"
+    },
+    {
+      "id": "G26-081",
+      "image_file": "g26-081-raw-shrimp-ice.jpg",
+      "download_url": "https://images.pexels.com/photos/33653815/pexels-photo-33653815.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/fresh-raw-shrimp-on-ice-at-seafood-market-33653815/",
+      "author": "Engin Akyurt",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "seafood_closeup",
+      "image_sha256": "298f8ceea97d7d04b0a41ba55c7222038b08d891f083ed819580792a9ea5fa75",
+      "image_bytes": 147039,
+      "expected_items": [
+        {
+          "food_id": "shrimp",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "冰上生虾（带头带壳整虾）；按 catalog 唯一虾类 food_id=shrimp 标注。"
+    },
+    {
+      "id": "G26-082",
+      "image_file": "g26-082-cooked-shrimp-bowl.jpg",
+      "download_url": "https://images.pexels.com/photos/14387795/pexels-photo-14387795.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/shrimps-in-bowl-on-table-14387795/",
+      "author": "Towfiqu barbhuiya",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "seafood_closeup",
+      "image_sha256": "88aa66065f176d8f1e2e7723e14ff1e4ec153de1924b1ea6affca8ff6ffccb2d",
+      "image_bytes": 128207,
+      "expected_items": [
+        {
+          "food_id": "shrimp",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "白碗中煮熟去壳虾仁。"
+    },
+    {
+      "id": "G26-083",
+      "image_file": "g26-083-raw-shrimp-blue-bowl.jpg",
+      "download_url": "https://images.pexels.com/photos/21771249/pexels-photo-21771249.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-a-bowl-of-raw-shrimps-21771249/",
+      "author": "Valeria Boltneva",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "seafood_closeup",
+      "image_sha256": "ecd615523b747d659ad900f8e837ef6bdf14f2ebd70dd89cb3ac7da5d6552545",
+      "image_bytes": 86817,
+      "expected_items": [
+        {
+          "food_id": "shrimp",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "蓝碗中生的去壳虾仁。"
+    },
+    {
+      "id": "G26-084",
+      "image_file": "g26-084-tofu-soy-sauce.jpg",
+      "download_url": "https://images.pexels.com/photos/4518604/pexels-photo-4518604.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/sliced-tofu-with-sesame-seeds-on-white-plate-4518604/",
+      "author": "Polina Tankilevitch",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "tofu_dish",
+      "image_sha256": "535845008981232454882a72aaa49a22f3c889b8f78e1990094454af80f60d98",
+      "image_bytes": 78336,
+      "expected_items": [
+        {
+          "food_id": "tofu",
+          "grams": null,
+          "note": ""
+        },
+        {
+          "food_id": "soy_sauce",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "盘上豆腐块淋酱油/生抽并撒芝麻，周围散落黄豆；芝麻与黄豆不在 catalog，不计入。"
+    },
+    {
+      "id": "G26-085",
+      "image_file": "g26-085-tofu-blocks-orange.jpg",
+      "download_url": "https://images.pexels.com/photos/11663140/pexels-photo-11663140.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/brown-bread-on-orange-background-11663140/",
+      "author": "Sabur Ahmed Jishan",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "ingredient_closeup",
+      "image_sha256": "6ed978f87aac6df704be0e70c8beda335f11680fda6b11acccee6ebeae57e8ba",
+      "image_bytes": 63904,
+      "expected_items": [
+        {
+          "food_id": "tofu",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "橙底上两块豆腐（白豆腐与压纹豆腐）；页面描述为 tofu blocks（页面 slug 误写 brown bread）。"
+    },
+    {
+      "id": "G26-086",
+      "image_file": "g26-086-sliced-tofu-marble.jpg",
+      "download_url": "https://images.pexels.com/photos/4518580/pexels-photo-4518580.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/sliced-tofu-on-white-ceramic-plate-4518580/",
+      "author": "Polina Tankilevitch",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "ingredient_closeup",
+      "image_sha256": "3e4110c9f2bab65d024f921799ea31c3b2fa87afc0720c9778504279c8d30611",
+      "image_bytes": 63147,
+      "expected_items": [
+        {
+          "food_id": "tofu",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "大理石面上白盘中的切块豆腐。"
+    },
+    {
+      "id": "G26-087",
+      "image_file": "g26-087-shiitake-market.jpg",
+      "download_url": "https://images.pexels.com/photos/39794339/pexels-photo-39794339.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-fresh-shiitake-mushrooms-on-display-39794339/",
+      "author": "Kushie In Vietnam",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_market",
+      "image_sha256": "30e8442dc495e190742bd2a581fe80fe177ee54de94b9254f0311c314d21871c",
+      "image_bytes": 142057,
+      "expected_items": [
+        {
+          "food_id": "mushroom",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "市场摊位上成堆新鲜香菇。"
+    },
+    {
+      "id": "G26-088",
+      "image_file": "g26-088-shiitake-closeup.jpg",
+      "download_url": "https://images.pexels.com/photos/34034738/pexels-photo-34034738.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-fresh-shiitake-mushrooms-pile-34034738/",
+      "author": "Daze Cat",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "vegetable_closeup",
+      "image_sha256": "1ad79f9bf4114cd44b95daebf6308e67c1038cf60eb6153c60eb6a3bea565f5e",
+      "image_bytes": 293468,
+      "expected_items": [
+        {
+          "food_id": "mushroom",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "新鲜香菇堆近景特写。"
+    },
+    {
+      "id": "G26-089",
+      "image_file": "g26-089-steamed-rice-steel-bowl.jpg",
+      "download_url": "https://images.pexels.com/photos/8956718/pexels-photo-8956718.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/a-white-rice-on-a-stainless-bowl-8956718/",
+      "author": "makafood",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "grain_bowl",
+      "image_sha256": "b0c7ded8fb25fc88fec039a5cf21f4ddc0e7c3af5ac6c56992386c0f1059c2e1",
+      "image_bytes": 74316,
+      "expected_items": [
+        {
+          "food_id": "rice",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "不锈钢碗中蒸熟白米饭。"
+    },
+    {
+      "id": "G26-090",
+      "image_file": "g26-090-steamed-rice-clay-pot.jpg",
+      "download_url": "https://images.pexels.com/photos/39983834/pexels-photo-39983834.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/freshly-cooked-rice-in-traditional-clay-pot-39983834/",
+      "author": "Jahra Tasfia Reza",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "grain_bowl",
+      "image_sha256": "a8cdd7a070c3d9e80cf55fa3de5fe8c3163ea9e1f18d83ea653bb7b577170ef5",
+      "image_bytes": 96163,
+      "expected_items": [
+        {
+          "food_id": "rice",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "陶锅装白米饭配木勺。"
+    },
+    {
+      "id": "G26-091",
+      "image_file": "g26-091-curly-instant-noodles.jpg",
+      "download_url": "https://images.pexels.com/photos/39007274/pexels-photo-39007274.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/close-up-of-curly-instant-noodles-39007274/",
+      "author": "Phuong Nguyen",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "dry_pasta",
+      "image_sha256": "b62899d0fa48b3cff2d4e3e03012e7b036d20fb4df1723c3d2a7e54e2e7024cf",
+      "image_bytes": 223070,
+      "expected_items": [
+        {
+          "food_id": "noodles",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "干卷曲方便面特写。"
+    },
+    {
+      "id": "G26-092",
+      "image_file": "g26-092-ramen-noodles-bowl.jpg",
+      "download_url": "https://images.pexels.com/photos/8108042/pexels-photo-8108042.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/flatlay-shot-of-pasta-on-white-ceramic-bowl-8108042/",
+      "author": "MART PRODUCTION",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "grain_bowl",
+      "image_sha256": "1a7f2fc97d61c37534c985d73fd4cabff8748ca52e940323731556df59529b71",
+      "image_bytes": 91695,
+      "expected_items": [
+        {
+          "food_id": "noodles",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "白碗中面条配筷子（页面描述 ramen noodles；slug 用 pasta）。"
+    },
+    {
+      "id": "G26-093",
+      "image_file": "g26-093-rolled-oats-pot.jpg",
+      "download_url": "https://images.pexels.com/photos/11112771/pexels-photo-11112771.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/black-pot-with-oats-11112771/",
+      "author": "Karyna Panchenko",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "grain_closeup",
+      "image_sha256": "841d239c20f98ce2e6071ed5dc6f0fe4d93fbf6fcf4e4f8781d30edb10ec1798",
+      "image_bytes": 135393,
+      "expected_items": [
+        {
+          "food_id": "oats",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "黑锅中燕麦片，周围麦穗不在 catalog，不计入。"
+    },
+    {
+      "id": "G26-094",
+      "image_file": "g26-094-oats-spoon-red.jpg",
+      "download_url": "https://images.pexels.com/photos/575822/pexels-photo-575822.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/spoonful-of-crackers-575822/",
+      "author": "Bruno Scramgnon",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "grain_closeup",
+      "image_sha256": "b14c6e2887cb54bb10b14b69fded37792b6fd96db2fc8996a61c5e59f032d19e",
+      "image_bytes": 97969,
+      "expected_items": [
+        {
+          "food_id": "oats",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "红底木勺燕麦片（页面 slug 写 crackers，描述与画面为 oats）。"
+    },
+    {
+      "id": "G26-095",
+      "image_file": "g26-095-apples-wooden-bowl.jpg",
+      "download_url": "https://images.pexels.com/photos/7333131/pexels-photo-7333131.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/apples-in-a-bowl-7333131/",
+      "author": "Evgeniy Alekseyev",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "fruit_bowl",
+      "image_sha256": "7022ee742b85252d992e4ca65f3e1c39a659864d5c9855f316016bedee74139b",
+      "image_bytes": 75450,
+      "expected_items": [
+        {
+          "food_id": "apple",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "木碗中红苹果俯拍。"
+    },
+    {
+      "id": "G26-096",
+      "image_file": "g26-096-two-bananas-wood.jpg",
+      "download_url": "https://images.pexels.com/photos/33203199/pexels-photo-33203199.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/fresh-yellow-bananas-on-wooden-surface-33203199/",
+      "author": "Mr. Pugo",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "fruit_closeup",
+      "image_sha256": "4bb8ae3b7597b1b0303a279bb886b848082d70b5f09f7f8c4374867189d0b26e",
+      "image_bytes": 57396,
+      "expected_items": [
+        {
+          "food_id": "banana",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "木桌上两根成熟香蕉。"
+    },
+    {
+      "id": "G26-097",
+      "image_file": "g26-097-oil-bottles.jpg",
+      "download_url": "https://images.pexels.com/photos/38490931/pexels-photo-38490931.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/elegant-olive-oil-bottles-on-rustic-wood-38490931/",
+      "author": "Serkan Dinç",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "seasoning_closeup",
+      "image_sha256": "66a167749321478a69c9eb06041c55a104f8f792e4518bd1b7defac1a5bb1bb3",
+      "image_bytes": 147346,
+      "expected_items": [
+        {
+          "food_id": "oil",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "木面上两瓶带金属嘴的深色玻璃瓶植物油（页面描述 olive oil bottles）；按 catalog oil 标注。"
+    },
+    {
+      "id": "G26-098",
+      "image_file": "g26-098-soy-sauce-bottles.jpg",
+      "download_url": "https://images.pexels.com/photos/40280677/pexels-photo-40280677.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/multiple-bottles-of-soy-sauce-on-yellow-background-40280677/",
+      "author": "CHINA YU",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "seasoning_closeup",
+      "image_sha256": "1325070ce4f6cc187a0d8cacc1c1181912b4d7f09cab2d206cab4b2972b31c97",
+      "image_bytes": 151266,
+      "expected_items": [
+        {
+          "food_id": "soy_sauce",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "黄底多瓶生抽/酱油，瓶身可见中文标签；按 soy_sauce 标注。"
+    },
+    {
+      "id": "G26-099",
+      "image_file": "g26-099-soy-sauce-pouring.jpg",
+      "download_url": "https://images.pexels.com/photos/40104203/pexels-photo-40104203.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/pouring-soy-sauce-into-white-dish-40104203/",
+      "author": "Caleb Oquendo",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "food_prep",
+      "image_sha256": "8e415251a666d157ef8eae3dfbf0a78ef8522664c84baf6fb5e400d5d7d64b22",
+      "image_bytes": 43822,
+      "expected_items": [
+        {
+          "food_id": "soy_sauce",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "手持瓶向小白碟倒酱油；背景餐具/食物虚化不计入。"
+    },
+    {
+      "id": "G26-100",
+      "image_file": "g26-100-coarse-salt.jpg",
+      "download_url": "https://images.pexels.com/photos/3693296/pexels-photo-3693296.jpeg?auto=compress&cs=tinysrgb&w=1024",
+      "page_url": "https://www.pexels.com/photo/salt-in-white-surface-3693296/",
+      "author": "Castorly Stock",
+      "license": "Pexels License (page shows Free)",
+      "accessed_date": "2026-12-17",
+      "scene": "seasoning_closeup",
+      "image_sha256": "9dfa2c00269f545fb81100ff2356f45fe9c273f78ab048d39ee9717ced509eaa",
+      "image_bytes": 44893,
+      "expected_items": [
+        {
+          "food_id": "salt",
+          "grams": null,
+          "note": ""
+        }
+      ],
+      "annotation_note": "黑白画面中散落的粗盐颗粒；仅标注 salt。"
     }
   ]
 }

@@ -696,7 +696,7 @@ def build_summary(
             "passed": True,
         },
         "caveats": [
-            "这是 50 张真实公开照片评测集（满足 FR-E-11 的 50–100 张最低规模要求），不是 100 张终版数据集，也没有企业现场基线 claim。",
+            "这是 100 张真实公开照片评测集（达到 FR-E-11 的 50–100 张要求上限），覆盖 24/25 个 catalog 食材（pork_loin 仍缺可靠公开图），也没有企业现场基线 claim。",
             "公开图片没有经称重验证的克重 ground truth；未标注克重时数量 MAPE 明确为未评估，不伪造数值。",
             "人工修正率必须由人工填写 review CSV 后计算；未完成审核时保持 pending/null。",
             "图片仅缓存在本地 gitignored 目录，仓库只提交来源清单、指纹、预测与汇总证据；许可以来源页标注的 Free/Pexels License 为准，不作为自有素材再分发。",

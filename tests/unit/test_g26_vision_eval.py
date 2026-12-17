@@ -156,9 +156,10 @@ def test_real_manifest_contract_and_known_catalog_foods() -> None:
     assert manifest.asset_origin == "public_real_photo"
     assert manifest.ai_generated is False
     assert manifest.accessed_date == "2026-12-17"
-    assert len(manifest.cases) == 50
-    assert len({case.id for case in manifest.cases}) == 50
-    assert len({case.image_file for case in manifest.cases}) == 50
+    assert len(manifest.cases) == 100
+    assert len({case.id for case in manifest.cases}) == 100
+    assert len({case.image_file for case in manifest.cases}) == 100
+    assert len({case.image_sha256 for case in manifest.cases}) == 100
     for case in manifest.cases:
         assert case.page_url.startswith("https://www.pexels.com/photo/")
         assert case.download_url.startswith("https://images.pexels.com/photos/")
@@ -171,6 +172,11 @@ def test_real_manifest_contract_and_known_catalog_foods() -> None:
         for item in case.expected_items:
             assert item.food_id in catalog.foods
             assert item.grams is None
+    covered_foods = {
+        item.food_id for case in manifest.cases for item in case.expected_items
+    }
+    assert len(covered_foods) == 24
+    assert "pork_loin" not in covered_foods
     # Explicitly ensure no AI-generated hero image from the earlier smoke test
     # leaked into the real-photo manifest.
     assert all("generated" not in case.image_file.lower() for case in manifest.cases)
