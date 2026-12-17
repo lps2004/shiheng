@@ -376,6 +376,7 @@ class CanteenReport(BaseModel):
     created_at: datetime
     report_version: str = "1.0"
     version: int = Field(default=1, ge=1)
+    objective_mode: Literal["feasible", "cost"] = "feasible"
     parent_report_id: str | None = None
     published_at: datetime | None = None
     locked: bool = False

@@ -31,6 +31,10 @@ from shiheng.canteen.adjustments import (
     snapshot_from_catalog,
 )
 from shiheng.canteen.catalog import CanteenCatalog
+from shiheng.canteen.comparison import (
+    CanteenBaselineComparison,
+    compare_report_with_baseline,
+)
 from shiheng.canteen.models import (
     AppliedAdjustment,
     CanteenParameterSnapshot,
@@ -119,9 +123,12 @@ class CanteenReportService:
         *,
         time_limit_s: float | None = None,
         should_cancel: Callable[[], bool] | None = None,
+        minimize_cost: bool | None = None,
     ) -> CanteenReport:
         self.ensure_canteen(canteen_id)
         limit = time_limit_s if time_limit_s is not None else self._default_time_limit_s
+        objective = self._minimize_cost if minimize_cost is None else minimize_cost
+        objective_mode: Literal["feasible", "cost"] = "cost" if objective else "feasible"
         if should_cancel is not None and should_cancel():
             raise TaskCancelled()
 
@@ -131,16 +138,25 @@ class CanteenReportService:
                 time_limit_s=limit,
                 workers=self._solver_workers,
                 seed=self._solve_seed,
-                stop_after_first_solution=True,
-                objective=self._minimize_cost,
+                stop_after_first_solution=not objective,
+                objective=objective,
             )
         except InfeasibleError as exc:
-            return self._store_conflict_report(exc, limit, should_cancel)
+            return self._store_conflict_report(
+                exc,
+                limit,
+                should_cancel,
+                objective_mode=objective_mode,
+            )
 
         if should_cancel is not None and should_cancel():
             raise TaskCancelled()
 
-        report = self._build_ok_report(self._catalog, result.draft)
+        report = self._build_ok_report(
+            self._catalog,
+            result.draft,
+            objective_mode=objective_mode,
+        )
         if should_cancel is not None and should_cancel():
             raise TaskCancelled()
         self._repository.add(report)
@@ -245,6 +261,8 @@ class CanteenReportService:
         base = plan.base_report
         adjusted = plan.adjusted
         limit = time_limit_s if time_limit_s is not None else self._default_time_limit_s
+        objective = self._minimize_cost
+        objective_mode: Literal["feasible", "cost"] = "cost" if objective else "feasible"
         if should_cancel is not None and should_cancel():
             raise TaskCancelled()
 
@@ -254,8 +272,8 @@ class CanteenReportService:
                 time_limit_s=limit,
                 workers=self._solver_workers,
                 seed=self._solve_seed,
-                stop_after_first_solution=True,
-                objective=self._minimize_cost,
+                stop_after_first_solution=not objective,
+                objective=objective,
                 dish_swaps=adjusted.dish_swaps,
             )
         except InfeasibleError as exc:
@@ -269,6 +287,7 @@ class CanteenReportService:
                 adjustments=adjusted.adjustments,
                 parameters=adjusted.parameters,
                 dish_swaps=adjusted.dish_swaps,
+                objective_mode=objective_mode,
             )
 
         if should_cancel is not None and should_cancel():
@@ -278,6 +297,7 @@ class CanteenReportService:
             adjusted.catalog,
             result.draft,
             version=plan.next_version,
+            objective_mode=objective_mode,
             parent_report_id=base.id,
             adjustments=adjusted.adjustments,
             parameters=adjusted.parameters,
@@ -294,6 +314,7 @@ class CanteenReportService:
         draft: CycleMenuDraft,
         *,
         version: int = 1,
+        objective_mode: Literal["feasible", "cost"] = "feasible",
         parent_report_id: str | None = None,
         adjustments: tuple[AppliedAdjustment, ...] = (),
         parameters: CanteenParameterSnapshot | None = None,
@@ -305,6 +326,7 @@ class CanteenReportService:
             draft,
             verification=verification,
             version=version,
+            objective_mode=objective_mode,
             parent_report_id=parent_report_id,
             adjustments=list(adjustments),
             parameters=parameters,
@@ -331,6 +353,7 @@ class CanteenReportService:
         *,
         catalog: CanteenCatalog | None = None,
         version: int = 1,
+        objective_mode: Literal["feasible", "cost"] = "feasible",
         parent_report_id: str | None = None,
         adjustments: tuple[AppliedAdjustment, ...] = (),
         parameters: CanteenParameterSnapshot | None = None,
@@ -366,6 +389,7 @@ class CanteenReportService:
             status="infeasible" if status == "infeasible" else "unknown",
             created_at=datetime.now(UTC),
             version=version,
+            objective_mode=objective_mode,
             parent_report_id=parent_report_id,
             adjustments=list(adjustments),
             parameters=(
@@ -396,6 +420,11 @@ class CanteenReportService:
         self.ensure_canteen(canteen_id)
         return self._repository.list_by_canteen(canteen_id)
 
+    def compare_with_baseline(self, report_id: str) -> CanteenBaselineComparison:
+        """Read-only FR-C-14/FR-E-12 comparison; never mutates the report."""
+        report = self.get(report_id)
+        return compare_report_with_baseline(self._catalog, report)
+
 
 @dataclass
 class _TaskRecord:
@@ -410,6 +439,7 @@ class _TaskRecord:
     kind: Literal["generate", "recalculate"] = "generate"
     source_report_id: str | None = None
     recalc_request: CanteenRecalculationRequest | None = None
+    minimize_cost: bool = False
     cancel_event: threading.Event = field(default_factory=threading.Event)
 
     def view(self) -> CanteenTaskView:
@@ -443,13 +473,14 @@ class CanteenTaskManager:
         self._tasks: dict[str, _TaskRecord] = {}
         self._lock = threading.Lock()
 
-    def start(self, canteen_id: str) -> CanteenTaskView:
+    def start(self, canteen_id: str, *, minimize_cost: bool = False) -> CanteenTaskView:
         self._service.ensure_canteen(canteen_id)
         task = _TaskRecord(
             id=f"ctask-{uuid.uuid4().hex[:8]}",
             canteen_id=canteen_id,
             status="queued",
             created_at=datetime.now(UTC),
+            minimize_cost=minimize_cost,
         )
         with self._lock:
             self._tasks[task.id] = task
@@ -482,13 +513,25 @@ class CanteenTaskManager:
         return task.view()
 
     def _run(self, task_id: str) -> None:
-        canteen_id = self._tasks[task_id].canteen_id
-        self._run_task(
-            task_id,
-            lambda should_cancel: self._service.generate(
-                canteen_id, should_cancel=should_cancel
-            ),
-        )
+        record = self._tasks[task_id]
+        canteen_id = record.canteen_id
+        minimize_cost = record.minimize_cost
+        if minimize_cost:
+
+            def run_cost_optimized(should_cancel: Callable[[], bool]) -> CanteenReport:
+                return self._service.generate(
+                    canteen_id,
+                    should_cancel=should_cancel,
+                    minimize_cost=True,
+                )
+
+            self._run_task(task_id, run_cost_optimized)
+            return
+
+        def run_default(should_cancel: Callable[[], bool]) -> CanteenReport:
+            return self._service.generate(canteen_id, should_cancel=should_cancel)
+
+        self._run_task(task_id, run_default)
 
     def _run_recalculation(
         self,
@@ -573,7 +616,7 @@ class CanteenTaskManager:
             if task.source_report_id is None or task.recalc_request is None:
                 raise ValidationError("recalculation task is missing its request")
             return self.start_recalculation(task.source_report_id, task.recalc_request)
-        return self.start(task.canteen_id)
+        return self.start(task.canteen_id, minimize_cost=task.minimize_cost)
 
     def shutdown(self) -> None:
         self._executor.shutdown(wait=False, cancel_futures=True)

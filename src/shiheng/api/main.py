@@ -130,6 +130,7 @@ def create_app(
         canteen_service = CanteenReportService(
             canteen_catalog,
             SqlAlchemyCanteenReportRepository(database),
+            default_time_limit_s=resolved.default_time_limit_s,
             solver_workers=resolved.solver_workers,
         )
         canteen_tasks = CanteenTaskManager(canteen_service)

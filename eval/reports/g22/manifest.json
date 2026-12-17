@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-17T03:57:27.729791+00:00",
+  "eval_version": "p1-canteen-baseline-eval-v1",
+  "command": "python -m shiheng.evaluation.g22_canteen_baseline_eval --out-dir eval/reports/g22",
+  "files": {
+    "summary.json": {
+      "sha256": "f1ddc348ea9389a0d9e97eaca732a2e310d6cf0156c37fb3529a32666bfbb3e7",
+      "bytes": 2152
+    },
+    "scenarios.csv": {
+      "sha256": "1a13fbd590ef4b5a1da8df864c2fa49b59a86b63bdef6f0d88c0371d03647a5c",
+      "bytes": 3923
+    }
+  },
+  "notes": [
+    "Deterministic local fixture probe: no LLM calls; embedder is HashingEmbeddingClient.",
+    "Report ids and CP-SAT time-limited cost results can vary on re-run; scenario rows record booleans/counts/costs rather than raw report ids.",
+    "summary.json and scenarios.csv are the evidence; manifest records their hashes."
+  ]
+}

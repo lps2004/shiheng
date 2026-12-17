@@ -1,8 +1,8 @@
-"""Canteen (B) endpoints: generation, PDF export, FR-C-12 recalculation and FR-C-11 release."""
+"""Canteen (B) endpoints: generation, PDF, recalculation, release and baseline comparison."""
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Response, status
 from pydantic import BaseModel
@@ -11,6 +11,7 @@ from shiheng.api.deps import ApiState, get_state
 from shiheng.api.pdf_response import export_response
 from shiheng.application.export_contracts import PDF_MEDIA_TYPE
 from shiheng.canteen.adjustments import CanteenRecalculationRequest
+from shiheng.canteen.comparison import CanteenBaselineComparison
 from shiheng.canteen.models import (
     CanteenReport,
     CanteenReportSummary,
@@ -120,8 +121,9 @@ def get_canteen(
 def start_canteen_report(
     canteen_id: str,
     state: Annotated[ApiState, Depends(get_state)],
+    objective: Literal["feasible", "cost"] = "feasible",
 ) -> CanteenTaskView:
-    return state.canteen_tasks.start(canteen_id)
+    return state.canteen_tasks.start(canteen_id, minimize_cost=objective == "cost")
 
 
 @router.get(
@@ -141,6 +143,18 @@ def get_canteen_report(
     state: Annotated[ApiState, Depends(get_state)],
 ) -> CanteenReport:
     return state.canteen_service.get(report_id)
+
+
+@router.get(
+    "/canteen-reports/{report_id}/baseline-comparison",
+    response_model=CanteenBaselineComparison,
+)
+def compare_canteen_report_with_baseline(
+    report_id: str,
+    state: Annotated[ApiState, Depends(get_state)],
+) -> CanteenBaselineComparison:
+    """Read-only FR-C-14/FR-E-12 comparison of a report against the rule baseline."""
+    return state.canteen_service.compare_with_baseline(report_id)
 
 
 @router.post(

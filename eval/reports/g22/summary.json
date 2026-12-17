@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-17T03:57:27.722644+00:00",
+  "eval_version": "p1-canteen-baseline-eval-v1",
+  "fixture": "built-in canteen fixture (canteen-800, 60 dishes), temporary SQLite, real FastAPI app; deterministic rule-cyclic-7day-v1 baseline vs objective=cost report, five price shocks, locked/locked-free read-only checks and rejected comparison paths",
+  "metrics": {
+    "scenarios_total": 10,
+    "scenarios_passed": 10,
+    "all_passed": true,
+    "baseline_cost_cents": 35926272,
+    "baseline_entries": 280,
+    "baseline_unique_dishes": 32,
+    "cost_report_cost_cents": 32058736,
+    "cost_report_solver_status": "feasible",
+    "cost_report_solve_ms": 5049,
+    "delta_cents": 3867536,
+    "savings_pct": 10.7652,
+    "sensitivity_min_savings_pct": 10.3453,
+    "sensitivity_max_savings_pct": 10.7652,
+    "cost_report_locked": true,
+    "reports_total": 4,
+    "rejected_count": 3
+  },
+  "limitations": [
+    "Synthetic fixture probe (built-in canteen-800 fixture, 60 dishes); the rule baseline is a deterministic 7-day cyclic heuristic (minimum dish count per meal, fixed rotation over nutrition-feasible combinations), not a real canteen menu, human menu or field experiment.",
+    "Nutrition equivalence means both menus pass the same 756 per-meal nutrient checks on identical standards, not identical nutrient totals inside the windows; no clinical or regulatory nutrition claim is made.",
+    "The cost-objective report uses OR-Tools CP-SAT with the configured 5 s time limit; solver_status may be feasible rather than proven optimal, and results can vary with hardware/thread budget.",
+    "Sensitivity rows only re-price the two fixed menus under deterministic food price shocks; they do not re-solve, re-optimize, or model demand/supply or packaging purchase rounding.",
+    "No frontend UI/visualization for baseline comparison was added; verification is FastAPI + temporary SQLite API/state assertions and independent arithmetic.",
+    "No account/authentication system exists: comparison is scoped by report_id resource scope and read-only; production access control was not verified."
+  ]
+}
