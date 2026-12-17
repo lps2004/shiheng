@@ -3,9 +3,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "../api";
 import { grams, money, shortId } from "../lib/format";
 import type {
+  CanteenObjectiveMode,
   CanteenRecalculationRequest,
   CanteenReport,
   CanteenTaskView,
+  FairnessView,
+  MenuCostProfile,
 } from "../types";
 
 const CANTEEN_ID = "canteen-800";
@@ -34,14 +37,44 @@ const CONFLICT_LABEL: Record<string, string> = {
   capacity: "产能",
   labor: "工时",
 };
+const OBJECTIVE_LABEL: Record<CanteenObjectiveMode, string> = {
+  feasible: "可行解",
+  cost: "成本最小化",
+};
+const BASELINE_SCENARIO_LABEL: Record<string, string> = {
+  all_plus_5pct: "全部食材 +5%",
+  all_minus_5pct: "全部食材 −5%",
+  protein_plus_10pct: "蛋白类 +10%",
+  vegetable_plus_10pct: "蔬菜类 +10%",
+  grain_plus_10pct: "谷物类 +10%",
+};
+const FAIRNESS_ROWS: { key: keyof FairnessView; label: string }[] = [
+  { key: "same_fixture_catalog", label: "同一 fixture 菜品目录" },
+  { key: "same_parameter_snapshot", label: "同一参数快照" },
+  { key: "same_meal_rules", label: "同一餐次规则" },
+  { key: "same_nutrition_standards", label: "同一营养标准" },
+  { key: "same_budget_limits", label: "同一预算上限" },
+  { key: "same_capacity_labor_limits", label: "同一产能 / 工时上限" },
+  { key: "same_repetition_cuisine_rules", label: "同一重复与菜系规则" },
+  { key: "same_diner_count_days", label: "同一人数与天数" },
+  { key: "both_independently_verified", label: "双方独立验证通过" },
+  { key: "nutrition_equivalent", label: "营养窗口等价" },
+];
 
-type Section = "menu" | "nutrition" | "capacity" | "packaging" | "constraints";
+type Section =
+  | "menu"
+  | "comparison"
+  | "nutrition"
+  | "capacity"
+  | "packaging"
+  | "constraints";
 type TaskKind = "generate" | "recalculate";
 
 interface TaskContext {
   taskId: string;
   originReportId: string | null;
   kind: TaskKind;
+  objective?: CanteenObjectiveMode;
 }
 
 interface Notice {
@@ -124,6 +157,22 @@ function buildRecalculationPayload(
   return { payload };
 }
 
+function formatRatio(value: number): string {
+  return `${(value * 100).toFixed(1)}%`;
+}
+
+function formatSignedPercent(value: number): string {
+  return `${value >= 0 ? "+" : "−"}${Math.abs(value).toFixed(2)}%`;
+}
+
+function formatSignedMoney(cents: number): string {
+  return `${cents >= 0 ? "+" : "−"}${money(Math.abs(cents))}`;
+}
+
+function profileSummary(profile: MenuCostProfile): string {
+  return `${profile.entries} 道次 · ${profile.unique_dishes} 个菜品 · 成本检查 ${profile.cost_checks} · 产能检查 ${profile.capacity_checks}`;
+}
+
 export default function CanteenReportPage() {
   const queryClient = useQueryClient();
   const [taskContext, setTaskContext] = useState<TaskContext | null>(null);
@@ -169,16 +218,18 @@ export default function CanteenReportPage() {
   });
 
   const start = useMutation({
-    mutationFn: () => api.startCanteenReport(CANTEEN_ID),
+    mutationFn: (objective: CanteenObjectiveMode) =>
+      api.startCanteenReport(CANTEEN_ID, objective),
     onMutate: () => {
       clearActionError();
       setNotice(null);
     },
-    onSuccess: (created) => {
+    onSuccess: (created, objective) => {
       setTaskContext({
         taskId: created.id,
         originReportId: selectedReportIdRef.current,
         kind: "generate",
+        objective,
       });
     },
     onError: (error) => {
@@ -302,7 +353,9 @@ export default function CanteenReportPage() {
           text:
             taskContext.kind === "recalculate"
               ? "重算完成，已切换到新版本。"
-              : "生成完成，已载入新报告。",
+              : taskContext.objective === "cost"
+                ? "成本目标报告生成完成，已载入新报告。"
+                : "生成完成，已载入新报告。",
         });
       }
     }
@@ -313,6 +366,10 @@ export default function CanteenReportPage() {
     (!currentTask ||
       currentTask.status === "queued" ||
       currentTask.status === "running");
+  const activeGenerateObjective: CanteenObjectiveMode | null =
+    running && taskContext?.kind === "generate"
+      ? (taskContext.objective ?? "feasible")
+      : null;
   const reportActionPending =
     publish.isPending || clone.isPending || recalculate.isPending;
   const actionsLocked = running || reportActionPending || start.isPending;
@@ -334,10 +391,10 @@ export default function CanteenReportPage() {
     setActionError(null);
   };
 
-  const handleGenerate = () => {
+  const handleGenerate = (objective: CanteenObjectiveMode) => {
     clearActionError();
     setNotice(null);
-    start.mutate();
+    start.mutate(objective);
   };
 
   const handlePublish = (targetId: string, note: string) => {
@@ -366,18 +423,20 @@ export default function CanteenReportPage() {
               {canteen.data?.diner_count ?? 800} 人 × {canteen.data?.days ?? 28} 天
             </p>
             <p className="workspace-subtitle">
-              菜单 / 营养 / 成本 / 产能 / 包装 / 约束；支持 PDF 导出、调参重算、发布锁定与克隆版本。合成 fixture。
+              菜单 / 营养 / 成本 / 产能 / 包装 / 约束；支持 PDF 导出、调参重算、发布锁定、克隆版本、成本目标生成与规则基线对比。合成 fixture。
             </p>
           </div>
           <div className="chip-row" style={{ marginTop: 0 }}>
             <span className="chip">合成数据</span>
             <span className="chip">CP-SAT + 独立 Verifier</span>
             <span className="chip">
-              {currentTask
-                ? TASK_LABEL[currentTask.status]
-                : taskContext
-                  ? "排队中"
-                  : "待生成"}
+              {start.isPending
+                ? "提交中…"
+                : currentTask
+                  ? TASK_LABEL[currentTask.status]
+                  : taskContext
+                    ? "排队中"
+                    : "待生成"}
             </span>
           </div>
         </div>
@@ -385,14 +444,23 @@ export default function CanteenReportPage() {
         <div className="canteen-actions">
           <button
             className="primary-button"
-            onClick={handleGenerate}
+            onClick={() => handleGenerate("feasible")}
             disabled={actionsLocked}
           >
-            {running
-              ? taskContext?.kind === "recalculate"
-                ? "重算进行中…"
-                : "求解中…"
-              : "生成 28 天报告"}
+            {running && taskContext?.kind === "recalculate"
+              ? "重算进行中…"
+              : activeGenerateObjective === "feasible"
+                ? "求解中…"
+                : "生成 28 天报告"}
+          </button>
+          <button
+            className="ghost-button"
+            onClick={() => handleGenerate("cost")}
+            disabled={actionsLocked}
+          >
+            {activeGenerateObjective === "cost"
+              ? "成本目标求解中…"
+              : "生成成本目标报告"}
           </button>
           {running ? (
             <button
@@ -548,6 +616,7 @@ function ReportToolbar({
   const [lunchHoursText, setLunchHoursText] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
 
+  const objectiveMode: CanteenObjectiveMode = report.objective_mode ?? "feasible";
   const isLocked = report.locked || report.published_at !== null;
   const releasable =
     report.status === "ok" && report.consistent && report.summary !== null;
@@ -594,6 +663,12 @@ function ReportToolbar({
               : "无调整"}
           </p>
           <p className="report-meta-line">
+            生成目标：<strong>{OBJECTIVE_LABEL[objectiveMode]}</strong>
+            {objectiveMode === "cost"
+              ? " · CP-SAT 成本目标（时限内可行解，非全局最优证明）"
+              : " · 未启用成本目标（成本差异仅作探索）"}
+          </p>
+          <p className="report-meta-line">
             发布状态：
             {isLocked ? (
               <>
@@ -613,6 +688,11 @@ function ReportToolbar({
             {isLocked ? "已发布并锁定" : "草稿"}
           </span>
           <span className="chip">v{report.version ?? 1}</span>
+          <span
+            className={`chip ${objectiveMode === "cost" ? "published" : ""}`}
+          >
+            {objectiveMode === "cost" ? "成本目标" : "可行解"}
+          </span>
         </div>
       </div>
 
@@ -860,6 +940,7 @@ function CanteenReportBody({
         {(
           [
             ["menu", "28 天菜单"],
+            ["comparison", "基线对比"],
             ["nutrition", "营养"],
             ["capacity", "产能 / 工时"],
             ["packaging", "采购包装"],
@@ -905,6 +986,10 @@ function CanteenReportBody({
             </article>
           ))}
         </div>
+      ) : null}
+
+      {section === "comparison" ? (
+        <BaselineComparisonPanel report={report} />
       ) : null}
 
       {section === "nutrition" ? (
@@ -1029,6 +1114,230 @@ function CanteenReportBody({
           </div>
         </div>
       ) : null}
+    </section>
+  );
+}
+
+function CostProfileCard({
+  title,
+  profile,
+}: {
+  title: string;
+  profile: MenuCostProfile;
+}) {
+  return (
+    <article className="comparison-card">
+      <span className="field-label">{title}</span>
+      <strong>{money(profile.total_cost_cents)}</strong>
+      <small>
+        预算使用 {formatRatio(profile.budget_utilization)} · 人均日成本{" "}
+        {money(profile.per_diner_day_cost_cents)}
+      </small>
+      <small>
+        营养 {profile.nutrition_passed}/{profile.nutrition_checks} · 独立验证{" "}
+        {profile.verified ? "通过" : "未通过"} · 违规 {profile.violation_count}
+      </small>
+      <small>{profileSummary(profile)}</small>
+    </article>
+  );
+}
+
+function BaselineComparisonPanel({ report }: { report: CanteenReport }) {
+  const comparison = useQuery({
+    queryKey: ["canteen-baseline-comparison", report.id],
+    queryFn: () => api.canteenBaselineComparison(report.id),
+    retry: false,
+    staleTime: 30_000,
+  });
+
+  if (comparison.isPending) {
+    return (
+      <div className="canteen-section" role="status">
+        正在加载规则基线对比…
+      </div>
+    );
+  }
+  if (comparison.isError) {
+    return (
+      <div className="canteen-section">
+        <div className="inline-error" role="alert">
+          {errorMessage(comparison.error)}
+        </div>
+        <div className="canteen-form-actions">
+          <button
+            type="button"
+            className="ghost-button"
+            onClick={() => void comparison.refetch()}
+            disabled={comparison.isFetching}
+          >
+            {comparison.isFetching ? "重试中…" : "重试"}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  const data = comparison.data;
+  if (!data) return null;
+  const isCostMode = data.candidate.objective_mode === "cost";
+  const candidateModeLabel = isCostMode ? "成本目标" : "可行解";
+  const fairnessRows = FAIRNESS_ROWS.map(({ key, label }) => ({
+    key,
+    label,
+    passed: data.fairness[key],
+  }));
+  const fairnessPassed = fairnessRows.filter((row) => row.passed).length;
+
+  return (
+    <section
+      className="canteen-section baseline-comparison"
+      aria-label="规则基线对比"
+    >
+      <div className="comparison-head">
+        <div>
+          <h3>规则基线对比</h3>
+          <p className="workspace-subtitle">
+            基线方法：{data.baseline_method} · 合成 fixture
+            7 天循环模板（不调用 CP-SAT、不做成本优化）。
+          </p>
+        </div>
+        <div className="chip-row" style={{ marginTop: 0 }}>
+          {data.synthetic ? <span className="chip">合成 fixture</span> : null}
+          <span className="chip">候选：{candidateModeLabel}</span>
+        </div>
+      </div>
+
+      <p
+        className={`comparison-mode-note ${isCostMode ? "" : "warn"}`}
+        role="note"
+      >
+        {isCostMode
+          ? "候选报告使用 CP-SAT 成本目标；时限内 feasible 解不构成全局最优证明，请结合报告的 solver_status 与口径说明理解结果。"
+          : "候选报告为可行解模式（未启用成本目标）；该差异属偶然，不做降本结论。建议生成成本目标报告后再做成本目标对比。"}
+      </p>
+
+      <div className="comparison-cards">
+        <CostProfileCard
+          title={`候选菜单（${candidateModeLabel}）`}
+          profile={data.candidate}
+        />
+        <CostProfileCard
+          title={`规则基线（${data.baseline_method}）`}
+          profile={data.baseline}
+        />
+        <article className="comparison-card comparison-delta-card">
+          <span className="field-label">
+            相对规则基线成本差（基线 − 候选）
+          </span>
+          <strong>{formatSignedMoney(data.delta_cents)}</strong>
+          <small>
+            相对基线差额比例 {formatSignedPercent(data.savings_pct)}（正值 =
+            候选低于基线）
+          </small>
+          <small>
+            敏感性区间 {formatSignedPercent(data.sensitivity_min_savings_pct)}{" "}
+            至 {formatSignedPercent(data.sensitivity_max_savings_pct)}
+          </small>
+        </article>
+      </div>
+
+      <div>
+        <div className="comparison-subhead">
+          <h4>公平性检查</h4>
+          <span className="chip">
+            {fairnessPassed}/{FAIRNESS_ROWS.length} 通过
+          </span>
+        </div>
+        <ul className="fairness-grid">
+          {fairnessRows.map((row) => (
+            <li
+              key={row.key}
+              className={`fairness-item ${row.passed ? "" : "fail"}`}
+            >
+              <span className="fairness-mark" aria-hidden="true">
+                {row.passed ? "✓" : "✗"}
+              </span>
+              <span>
+                {row.label}：{row.passed ? "通过" : "未通过"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div className="comparison-subhead">
+          <h4>价格敏感性（固定菜单重算，不重新求解）</h4>
+          <span className="chip">
+            敏感性区间{" "}
+            {formatSignedPercent(data.sensitivity_min_savings_pct)} 至{" "}
+            {formatSignedPercent(data.sensitivity_max_savings_pct)}
+          </span>
+        </div>
+        <div className="canteen-table-scroll">
+          <table className="canteen-table comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">价格情景</th>
+                <th scope="col">候选成本</th>
+                <th scope="col">基线成本</th>
+                <th scope="col">成本差（基线 − 候选）</th>
+                <th scope="col">差额比例</th>
+                <th scope="col">营养</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.sensitivity.map((row) => (
+                <tr key={row.scenario} title={row.description}>
+                  <td>
+                    {BASELINE_SCENARIO_LABEL[row.scenario] ?? row.scenario}
+                    <small className="comparison-factor">
+                      {" "}
+                      ×{row.factor.toFixed(2)}
+                    </small>
+                  </td>
+                  <td>{money(row.candidate_cost_cents)}</td>
+                  <td>{money(row.baseline_cost_cents)}</td>
+                  <td>{formatSignedMoney(row.delta_cents)}</td>
+                  <td>{formatSignedPercent(row.savings_pct)}</td>
+                  <td>{row.nutrition_unchanged ? "✓ 不变" : "✗ 变化"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h4>口径与边界</h4>
+        <ul className="comparison-caveat-list">
+          <li>
+            合成 canteen-800 fixture 规则基线实验：7 天循环模板启发式，不是真实食堂、人工菜单或现场实验。
+          </li>
+          <li>
+            营养等价指双方通过同一套每餐营养窗口检查（当前双方{" "}
+            {data.candidate.nutrition_passed}/{data.candidate.nutrition_checks}{" "}
+            与 {data.baseline.nutrition_passed}/
+            {data.baseline.nutrition_checks}），不是营养总量完全相同。
+          </li>
+          <li>成本为每份配方食材成本 × 人数，不含包装采购取整差异。</li>
+          <li>
+            敏感性仅对固定菜单按价格冲击重算，不重新求解、不优化、不改变菜品与营养。
+          </li>
+          <li>
+            {isCostMode
+              ? "成本目标使用 CP-SAT 时限求解；solver_status=feasible 不证明全局最优，结果可随硬件、线程预算与时限变化。"
+              : "可行解模式差异仅作探索，不构成降本结论。"}
+          </li>
+        </ul>
+        <details className="comparison-raw-caveats">
+          <summary>接口原始口径（{data.caveats.length} 条）</summary>
+          <ul>
+            {data.caveats.map((caveat, index) => (
+              <li key={index}>{caveat}</li>
+            ))}
+          </ul>
+        </details>
+      </div>
     </section>
   );
 }

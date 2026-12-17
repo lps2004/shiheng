@@ -440,6 +440,8 @@ export interface CanteenRecalculationRequest {
   capacities?: { meal_type: MealType; available_hours: number }[];
 }
 
+export type CanteenObjectiveMode = "feasible" | "cost";
+
 export interface CanteenReport {
   id: string;
   canteen_id: string;
@@ -448,6 +450,7 @@ export interface CanteenReport {
   created_at: string;
   report_version: string;
   version: number;
+  objective_mode: CanteenObjectiveMode;
   parent_report_id: string | null;
   published_at: string | null;
   locked: boolean;
@@ -468,4 +471,67 @@ export interface CanteenReport {
   consistency_checks: ConsistencyCheckView[];
   consistent: boolean;
   conflict_diagnosis: ConflictDiagnosis | null;
+}
+
+export interface MenuCostProfile {
+  source: string;
+  objective_mode: CanteenObjectiveMode | "rule";
+  total_cost_cents: number;
+  total_budget_cents: number;
+  budget_utilization: number;
+  per_diner_day_cost_cents: number;
+  nutrition_checks: number;
+  nutrition_passed: number;
+  nutrition_pass_rate: number;
+  verified: boolean;
+  violation_count: number;
+  cost_checks: number;
+  capacity_checks: number;
+  entries: number;
+  unique_dishes: number;
+}
+
+export interface FairnessView {
+  same_fixture_catalog: boolean;
+  same_parameter_snapshot: boolean;
+  same_meal_rules: boolean;
+  same_nutrition_standards: boolean;
+  same_budget_limits: boolean;
+  same_capacity_labor_limits: boolean;
+  same_repetition_cuisine_rules: boolean;
+  same_diner_count_days: boolean;
+  both_independently_verified: boolean;
+  nutrition_equivalent: boolean;
+}
+
+export interface PriceSensitivityRow {
+  scenario: string;
+  description: string;
+  scope: string;
+  factor: number;
+  candidate_cost_cents: number;
+  baseline_cost_cents: number;
+  delta_cents: number;
+  savings_pct: number;
+  candidate_nutrition_pass_rate: number;
+  baseline_nutrition_pass_rate: number;
+  nutrition_unchanged: boolean;
+}
+
+export interface CanteenBaselineComparison {
+  report_id: string | null;
+  canteen_id: string;
+  data_version: string;
+  synthetic: boolean;
+  baseline_method: string;
+  baseline_description: string;
+  candidate: MenuCostProfile;
+  baseline: MenuCostProfile;
+  delta_cents: number;
+  savings_pct: number;
+  fairness: FairnessView;
+  sensitivity: PriceSensitivityRow[];
+  sensitivity_min_savings_pct: number;
+  sensitivity_max_savings_pct: number;
+  caveats: string[];
 }

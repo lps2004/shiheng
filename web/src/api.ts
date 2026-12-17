@@ -1,6 +1,8 @@
 import type {
   AIRun,
+  CanteenBaselineComparison,
   CanteenDetail,
+  CanteenObjectiveMode,
   CanteenRecalculationRequest,
   CanteenReport,
   CanteenReportSummary,
@@ -92,8 +94,14 @@ export const api = {
   canteen: (id: string) => request<CanteenDetail>(`/canteens/${id}`),
   canteenReports: (canteenId: string) =>
     request<CanteenReportSummary[]>(`/canteens/${canteenId}/reports`),
-  startCanteenReport: (canteenId: string) =>
-    request<CanteenTaskView>(`/canteens/${canteenId}/reports`, { method: "POST" }),
+  startCanteenReport: (
+    canteenId: string,
+    objective: CanteenObjectiveMode = "feasible",
+  ) =>
+    request<CanteenTaskView>(
+      `/canteens/${canteenId}/reports${objective === "cost" ? "?objective=cost" : ""}`,
+      { method: "POST" },
+    ),
   canteenTask: (taskId: string) => request<CanteenTaskView>(`/canteen-tasks/${taskId}`),
   cancelCanteenTask: (taskId: string) =>
     request<CanteenTaskView>(`/canteen-tasks/${taskId}/cancel`, { method: "POST" }),
@@ -101,6 +109,10 @@ export const api = {
     request<CanteenTaskView>(`/canteen-tasks/${taskId}/retry`, { method: "POST" }),
   canteenReport: (reportId: string) =>
     request<CanteenReport>(`/canteen-reports/${reportId}`),
+  canteenBaselineComparison: (reportId: string) =>
+    request<CanteenBaselineComparison>(
+      `/canteen-reports/${reportId}/baseline-comparison`,
+    ),
   downloadCanteenReportPdf: (reportId: string) =>
     downloadPdf(`/canteen-reports/${reportId}/export.pdf`, reportId),
   recalculateCanteenReport: (

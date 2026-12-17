@@ -1,8 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import CanteenReportPage from "./CanteenReportPage";
 import type {
+  CanteenBaselineComparison,
   CanteenReport,
   CanteenReportSummary,
   CanteenTaskView,
@@ -41,6 +42,7 @@ const okReport: CanteenReport = {
   created_at: "2026-12-16T00:00:00Z",
   report_version: "1.0",
   version: 1,
+  objective_mode: "feasible",
   parent_report_id: null,
   published_at: null,
   locked: false,
@@ -162,6 +164,153 @@ function makeTask(overrides: Partial<CanteenTaskView> & { id: string }): Canteen
     report_id: null,
     error: null,
     ...overrides,
+  };
+}
+
+const costComparison: CanteenBaselineComparison = {
+  report_id: "creport-cost",
+  canteen_id: "canteen-800",
+  data_version: "canteen-fixture-2026.12",
+  synthetic: true,
+  baseline_method: "rule-cyclic-7day-v1",
+  baseline_description:
+    "Deterministic 7-day cyclic rule menu: minimum-dish nutrition-feasible meal combinations rotated by a fixed stride, repeated across the canteen cycle; no CP-SAT and no cost objective.",
+  candidate: {
+    source: "candidate",
+    objective_mode: "cost",
+    total_cost_cents: 32058736,
+    total_budget_cents: 38000000,
+    budget_utilization: 0.8437,
+    per_diner_day_cost_cents: 1431,
+    nutrition_checks: 756,
+    nutrition_passed: 756,
+    nutrition_pass_rate: 1,
+    verified: true,
+    violation_count: 0,
+    cost_checks: 84,
+    capacity_checks: 84,
+    entries: 280,
+    unique_dishes: 32,
+  },
+  baseline: {
+    source: "rule_baseline",
+    objective_mode: "rule",
+    total_cost_cents: 35926272,
+    total_budget_cents: 38000000,
+    budget_utilization: 0.9454,
+    per_diner_day_cost_cents: 1604,
+    nutrition_checks: 756,
+    nutrition_passed: 756,
+    nutrition_pass_rate: 1,
+    verified: true,
+    violation_count: 0,
+    cost_checks: 84,
+    capacity_checks: 84,
+    entries: 280,
+    unique_dishes: 32,
+  },
+  delta_cents: 3867536,
+  savings_pct: 10.7652,
+  fairness: {
+    same_fixture_catalog: true,
+    same_parameter_snapshot: true,
+    same_meal_rules: true,
+    same_nutrition_standards: true,
+    same_budget_limits: true,
+    same_capacity_labor_limits: true,
+    same_repetition_cuisine_rules: true,
+    same_diner_count_days: true,
+    both_independently_verified: true,
+    nutrition_equivalent: true,
+  },
+  sensitivity: [
+    {
+      scenario: "all_plus_5pct",
+      description: "All ingredient prices +5%",
+      scope: "all",
+      factor: 1.05,
+      candidate_cost_cents: 33661673,
+      baseline_cost_cents: 37722586,
+      delta_cents: 4060913,
+      savings_pct: 10.7652,
+      candidate_nutrition_pass_rate: 1,
+      baseline_nutrition_pass_rate: 1,
+      nutrition_unchanged: true,
+    },
+    {
+      scenario: "all_minus_5pct",
+      description: "All ingredient prices -5%",
+      scope: "all",
+      factor: 0.95,
+      candidate_cost_cents: 30455800,
+      baseline_cost_cents: 34129958,
+      delta_cents: 3674158,
+      savings_pct: 10.7652,
+      candidate_nutrition_pass_rate: 1,
+      baseline_nutrition_pass_rate: 1,
+      nutrition_unchanged: true,
+    },
+    {
+      scenario: "protein_plus_10pct",
+      description: "Protein ingredient prices +10%",
+      scope: "protein",
+      factor: 1.1,
+      candidate_cost_cents: 33400000,
+      baseline_cost_cents: 37000000,
+      delta_cents: 3600000,
+      savings_pct: 9.7297,
+      candidate_nutrition_pass_rate: 1,
+      baseline_nutrition_pass_rate: 1,
+      nutrition_unchanged: true,
+    },
+    {
+      scenario: "vegetable_plus_10pct",
+      description: "Vegetable ingredient prices +10%",
+      scope: "vegetable",
+      factor: 1.1,
+      candidate_cost_cents: 32200000,
+      baseline_cost_cents: 36000000,
+      delta_cents: 3800000,
+      savings_pct: 10.5556,
+      candidate_nutrition_pass_rate: 1,
+      baseline_nutrition_pass_rate: 1,
+      nutrition_unchanged: true,
+    },
+    {
+      scenario: "grain_plus_10pct",
+      description: "Grain ingredient prices +10%",
+      scope: "grain",
+      factor: 1.1,
+      candidate_cost_cents: 32058736,
+      baseline_cost_cents: 35926272,
+      delta_cents: 3867536,
+      savings_pct: 10.7652,
+      candidate_nutrition_pass_rate: 1,
+      baseline_nutrition_pass_rate: 1,
+      nutrition_unchanged: true,
+    },
+  ],
+  sensitivity_min_savings_pct: 9.7297,
+  sensitivity_max_savings_pct: 10.7652,
+  caveats: [
+    "Synthetic fixture comparison: deterministic rule baseline, not a real canteen menu.",
+    "Nutrition equivalence means both menus pass the same nutrient windows.",
+    "Costs exclude packaging purchase rounding differences.",
+    "Sensitivity rows re-price fixed menus only.",
+    "Cost objective is time-limited and not a proof of global optimality.",
+  ],
+};
+
+function makeComparison(
+  overrides: Partial<CanteenBaselineComparison> = {},
+): CanteenBaselineComparison {
+  return {
+    ...costComparison,
+    ...overrides,
+    candidate: { ...costComparison.candidate, ...(overrides.candidate ?? {}) },
+    baseline: { ...costComparison.baseline, ...(overrides.baseline ?? {}) },
+    fairness: { ...costComparison.fairness, ...(overrides.fairness ?? {}) },
+    sensitivity: overrides.sensitivity ?? costComparison.sensitivity,
   };
 }
 
@@ -742,5 +891,319 @@ describe("CanteenReportPage", () => {
     expect(
       screen.queryByRole("button", { name: "发布并锁定" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("generates a cost-objective report and renders the baseline comparison panel", async () => {
+    const costReport = makeReport({
+      id: "creport-cost",
+      objective_mode: "cost",
+      summary: {
+        ...okReport.summary!,
+        total_cost_cents: 32058736,
+        budget_utilization: 0.8437,
+        per_diner_day_cost_cents: 1431,
+      },
+    });
+    let started = false;
+    let historyCalls = 0;
+    let comparisonCalls = 0;
+    const startRequests: { url: string; method: string | undefined }[] = [];
+    const fetchMock = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const base = baseFetch(url, init);
+        if (base) return base;
+        if (
+          url.includes("/canteens/canteen-800/reports") &&
+          init?.method === "POST"
+        ) {
+          startRequests.push({ url, method: init.method });
+          started = true;
+          return jsonResponse(makeTask({ id: "ctask-cost" }), 202);
+        }
+        if (
+          url.endsWith("/canteens/canteen-800/reports") &&
+          !init?.method
+        ) {
+          historyCalls += 1;
+          return jsonResponse(started ? [makeSummary(costReport)] : []);
+        }
+        if (url.endsWith("/canteen-tasks/ctask-cost")) {
+          return jsonResponse(
+            makeTask({
+              id: "ctask-cost",
+              status: "succeeded",
+              report_id: "creport-cost",
+            }),
+          );
+        }
+        if (url.endsWith("/canteen-reports/creport-cost/baseline-comparison")) {
+          comparisonCalls += 1;
+          expect(init?.method ?? "GET").toBe("GET");
+          return jsonResponse(makeComparison({ report_id: "creport-cost" }));
+        }
+        if (url.endsWith("/canteen-reports/creport-cost")) {
+          return jsonResponse(costReport);
+        }
+        throw new Error(`unexpected url ${url}`);
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    renderPage();
+
+    await waitFor(() =>
+      expect(
+        screen.getByText("食堂 800 人 · 800 人 × 28 天"),
+      ).toBeInTheDocument(),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "生成成本目标报告" }),
+    );
+
+    await waitFor(() =>
+      expect(
+        screen.getByText("成本目标报告生成完成，已载入新报告。"),
+      ).toBeInTheDocument(),
+    );
+    expect(startRequests).toEqual([
+      {
+        url: expect.stringContaining(
+          "/canteens/canteen-800/reports?objective=cost",
+        ),
+        method: "POST",
+      },
+    ]);
+    expect(
+      screen.getByRole("heading", { name: "creport-cost" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/生成目标：/)).toHaveTextContent("成本最小化");
+    expect(screen.getByText("成本目标")).toBeInTheDocument();
+    expect(comparisonCalls).toBe(0);
+
+    fireEvent.click(screen.getByRole("button", { name: "基线对比" }));
+    const region = await screen.findByRole("region", {
+      name: "规则基线对比",
+    });
+    expect(comparisonCalls).toBe(1);
+    expect(
+      within(region).getByText(/基线方法：rule-cyclic-7day-v1/),
+    ).toBeInTheDocument();
+    expect(within(region).getByText("10/10 通过")).toBeInTheDocument();
+    expect(
+      within(region).getAllByText("+¥38675.36").length,
+    ).toBeGreaterThan(0);
+    expect(
+      within(region).getAllByText("¥320587.36").length,
+    ).toBeGreaterThan(0);
+    expect(
+      within(region).getAllByText("¥359262.72").length,
+    ).toBeGreaterThan(0);
+    expect(within(region).getAllByText("+10.77%").length).toBeGreaterThan(0);
+    expect(
+      within(region).getAllByText(/\+9\.73%/).length,
+    ).toBeGreaterThan(0);
+    expect(
+      within(region).getByText("价格敏感性（固定菜单重算，不重新求解）"),
+    ).toBeInTheDocument();
+    const table = within(region).getByRole("table");
+    expect(within(table).getAllByRole("row")).toHaveLength(6);
+    expect(within(table).getByText("全部食材 +5%")).toBeInTheDocument();
+    expect(within(table).getByText("谷物类 +10%")).toBeInTheDocument();
+    expect(
+      within(region).getByText(/候选报告使用 CP-SAT 成本目标/),
+    ).toBeInTheDocument();
+    expect(
+      within(region).getByText("接口原始口径（5 条）"),
+    ).toBeInTheDocument();
+    expect(historyCalls).toBeGreaterThanOrEqual(1);
+  });
+
+  it("shows the feasible-mode warning and recovers from a comparison error on retry", async () => {
+    let comparisonCalls = 0;
+    const feasibleComparison = makeComparison({
+      report_id: "creport-1",
+      candidate: {
+        ...costComparison.candidate,
+        objective_mode: "feasible",
+        total_cost_cents: 35173546,
+        budget_utilization: 0.9256,
+        per_diner_day_cost_cents: 1570,
+      },
+      delta_cents: 752726,
+      savings_pct: 2.0952,
+      sensitivity_min_savings_pct: 1.5,
+      sensitivity_max_savings_pct: 2.1,
+    });
+    const fetchMock = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const base = baseFetch(url, init);
+        if (base) return base;
+        if (
+          url.endsWith("/canteens/canteen-800/reports") &&
+          !init?.method
+        ) {
+          return jsonResponse([makeSummary(okReport)]);
+        }
+        if (url.endsWith("/canteen-reports/creport-1/baseline-comparison")) {
+          comparisonCalls += 1;
+          expect(init?.method ?? "GET").toBe("GET");
+          if (comparisonCalls === 1) {
+            return jsonResponse(
+              {
+                error: {
+                  code: "VALIDATION_ERROR",
+                  message: "报告参数与当前 fixture 快照不一致，不能做公平基线对比",
+                },
+              },
+              422,
+            );
+          }
+          return jsonResponse(feasibleComparison);
+        }
+        if (url.endsWith("/canteen-reports/creport-1")) {
+          return jsonResponse(okReport);
+        }
+        throw new Error(`unexpected url ${url}`);
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    renderPage();
+
+    fireEvent.click(
+      await screen.findByRole("button", { name: /creport-1 · 通过 · v1/ }),
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", { name: "creport-1" }),
+      ).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "基线对比" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "报告参数与当前 fixture 快照不一致，不能做公平基线对比",
+    );
+    expect(comparisonCalls).toBe(1);
+    fireEvent.click(screen.getByRole("button", { name: "重试" }));
+
+    const region = await screen.findByRole("region", {
+      name: "规则基线对比",
+    });
+    expect(comparisonCalls).toBe(2);
+    expect(within(region).getByText("候选：可行解")).toBeInTheDocument();
+    expect(
+      within(region).getByText(
+        /候选报告为可行解模式（未启用成本目标）；该差异属偶然，不做降本结论/,
+      ),
+    ).toBeInTheDocument();
+    expect(within(region).getByText("10/10 通过")).toBeInTheDocument();
+    expect(within(region).getAllByText(/\+2\.10%/).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("keeps comparison results bound to the selected report when an earlier comparison resolves late", async () => {
+    const reportA = makeReport({ id: "creport-a", objective_mode: "cost" });
+    const reportB = makeReport({ id: "creport-b", objective_mode: "cost" });
+    let resolveA: ((response: Response) => void) | null = null;
+    const pendingA = new Promise<Response>((resolve) => {
+      resolveA = resolve;
+    });
+    const comparisonB = makeComparison({
+      report_id: "creport-b",
+      candidate: {
+        ...costComparison.candidate,
+        total_cost_cents: 10000000,
+      },
+      baseline: {
+        ...costComparison.baseline,
+        total_cost_cents: 12000000,
+      },
+      delta_cents: 2000000,
+      savings_pct: 16.6667,
+      sensitivity_min_savings_pct: 4.56,
+      sensitivity_max_savings_pct: 16.6667,
+    });
+    const reports: Record<string, CanteenReport> = {
+      "creport-a": reportA,
+      "creport-b": reportB,
+    };
+    const comparisonUrls: string[] = [];
+    const fetchMock = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const base = baseFetch(url, init);
+        if (base) return base;
+        if (
+          url.endsWith("/canteens/canteen-800/reports") &&
+          !init?.method
+        ) {
+          return jsonResponse([makeSummary(reportA), makeSummary(reportB)]);
+        }
+        if (url.endsWith("/canteen-reports/creport-a/baseline-comparison")) {
+          comparisonUrls.push(url);
+          return pendingA;
+        }
+        if (url.endsWith("/canteen-reports/creport-b/baseline-comparison")) {
+          comparisonUrls.push(url);
+          return jsonResponse(comparisonB);
+        }
+        const reportMatch = /\/canteen-reports\/([^/]+)$/.exec(url);
+        if (reportMatch && (!init?.method || init.method === "GET")) {
+          const found = reports[reportMatch[1]];
+          if (found) return jsonResponse(found);
+        }
+        throw new Error(`unexpected url ${url}`);
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    renderPage();
+
+    fireEvent.click(
+      await screen.findByRole("button", { name: /creport-a · 通过 · v1/ }),
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", { name: "creport-a" }),
+      ).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "基线对比" }));
+    await waitFor(() => expect(resolveA).not.toBeNull());
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /creport-b · 通过 · v1/ }),
+    );
+    const regionB = await screen.findByRole("region", {
+      name: "规则基线对比",
+    });
+    expect(
+      await within(regionB).findByText("+¥20000.00"),
+    ).toBeInTheDocument();
+    expect(
+      within(regionB).getAllByText(/\+16\.67%/).length,
+    ).toBeGreaterThan(0);
+
+    resolveA!(
+      jsonResponse(
+        makeComparison({
+          report_id: "creport-a",
+          delta_cents: 9900000,
+          savings_pct: 99.99,
+          sensitivity_min_savings_pct: 99.99,
+          sensitivity_max_savings_pct: 99.99,
+        }),
+      ),
+    );
+    await waitFor(() =>
+      expect(screen.queryByText("+¥99000.00")).not.toBeInTheDocument(),
+    );
+    expect(
+      screen.getByRole("heading", { name: "creport-b" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("+¥20000.00")).toBeInTheDocument();
+    expect(screen.queryByText("+99.99%")).not.toBeInTheDocument();
+    expect(comparisonUrls).toEqual([
+      expect.stringContaining("/canteen-reports/creport-a/baseline-comparison"),
+      expect.stringContaining("/canteen-reports/creport-b/baseline-comparison"),
+    ]);
   });
 });

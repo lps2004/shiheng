@@ -37,6 +37,14 @@ test.describe("食堂 · 28 天报告全流程（真实浏览器）", () => {
     const history = page.locator(".canteen-history .history-item");
     await expect(history.first()).toContainText("· 通过");
     await history.first().click();
+    const feasibleRegion = page.getByRole("region", { name: "规则基线对比" });
+    await page.getByRole("button", { name: "基线对比" }).click();
+    await expect(feasibleRegion).toBeVisible({ timeout: 30_000 });
+    await expect(feasibleRegion).toContainText("rule-cyclic-7day-v1");
+    await expect(feasibleRegion).toContainText("候选：可行解");
+    await expect(feasibleRegion).toContainText("不做降本结论");
+    await expect(feasibleRegion.getByText("10/10 通过")).toBeVisible();
+    await expect(feasibleRegion.locator("table tbody tr")).toHaveCount(5);
     await page.getByRole("button", { name: "28 天菜单" }).click();
     await expect(page.locator(".canteen-menu-grid .day-card")).toHaveCount(28);
   });
@@ -117,5 +125,36 @@ test.describe("食堂 · 28 天报告全流程（真实浏览器）", () => {
     await history.click();
     await expect(page.getByText("756/756")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText("28 天成本")).toBeVisible();
+  });
+
+  test("生成成本目标报告并查看规则基线对比 / 敏感性 / 口径边界", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "食堂 · 28 天报告" }).click();
+
+    await page.getByRole("button", { name: "生成成本目标报告" }).click();
+    await expect(
+      page.getByText("成本目标报告生成完成，已载入新报告。"),
+    ).toBeVisible({ timeout: 150_000 });
+    await expect(
+      page.locator(".report-meta-line", { hasText: "生成目标：" }),
+    ).toContainText("成本最小化");
+    await expect(page.locator(".chip", { hasText: "成本目标" })).toBeVisible();
+
+    await page.getByRole("button", { name: "基线对比" }).click();
+    const region = page.getByRole("region", { name: "规则基线对比" });
+    await expect(region).toBeVisible({ timeout: 30_000 });
+    await expect(region).toContainText("rule-cyclic-7day-v1");
+    await expect(region).toContainText("合成 fixture");
+    await expect(region).toContainText("候选：成本目标");
+    await expect(region).toContainText("时限内 feasible 解不构成全局最优证明");
+    await expect(region.locator(".comparison-card")).toHaveCount(3);
+    await expect(region.getByText("10/10 通过")).toBeVisible();
+    await expect(region.locator("table tbody tr")).toHaveCount(5);
+    await expect(region).toContainText("全部食材 +5%");
+    await expect(region).toContainText("谷物类 +10%");
+    await expect(region).toContainText("口径与边界");
+    await expect(region.locator(".comparison-raw-caveats summary")).toContainText(
+      "接口原始口径",
+    );
   });
 });
