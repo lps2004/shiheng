@@ -29,7 +29,7 @@ import tempfile
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
@@ -66,7 +66,7 @@ def _wait_task(client: TestClient, task_id: str) -> dict[str, Any]:
     for _ in range(300):
         response = client.get(f"/api/v1/canteen-tasks/{task_id}")
         assert response.status_code == 200, response.text
-        payload = response.json()
+        payload = cast(dict[str, Any], response.json())
         if payload["status"] in {"succeeded", "failed", "cancelled"}:
             return payload
         time.sleep(0.1)
@@ -89,7 +89,7 @@ def _recalculate(
     if task.get("status") == "succeeded" and task.get("report_id"):
         report_resp = client.get(f"/api/v1/canteen-reports/{task['report_id']}")
         if report_resp.status_code == 200:
-            report = report_resp.json()
+            report = cast(dict[str, Any], report_resp.json())
     return response, task, report
 
 

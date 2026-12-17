@@ -29,7 +29,7 @@ import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
@@ -68,7 +68,7 @@ def _wait_task(client: TestClient, task_id: str) -> dict[str, Any]:
     for _ in range(300):
         response = client.get(f"/api/v1/canteen-tasks/{task_id}")
         assert response.status_code == 200, response.text
-        payload = response.json()
+        payload = cast(dict[str, Any], response.json())
         if payload["status"] in {"succeeded", "failed", "cancelled"}:
             return payload
         time.sleep(0.1)
@@ -91,7 +91,7 @@ def _recalculate(
     if task.get("status") == "succeeded" and task.get("report_id"):
         report_resp = client.get(f"/api/v1/canteen-reports/{task['report_id']}")
         if report_resp.status_code == 200:
-            report = report_resp.json()
+            report = cast(dict[str, Any], report_resp.json())
     return response, task, report
 
 
@@ -127,19 +127,19 @@ def _standard(
     meal_type: str,
     nutrient: str,
 ) -> dict[str, Any]:
-    parameters = report["parameters"]
+    parameters = cast(dict[str, Any], report["parameters"])
+    standards = cast(list[dict[str, Any]], parameters["standards"])
     return next(
         item
-        for item in parameters["standards"]
+        for item in standards
         if item["meal_type"] == meal_type and item["nutrient"] == nutrient
     )
 
 
 def _capacity(report: dict[str, Any], meal_type: str) -> dict[str, Any]:
-    parameters = report["parameters"]
-    return next(
-        item for item in parameters["capacities"] if item["meal_type"] == meal_type
-    )
+    parameters = cast(dict[str, Any], report["parameters"])
+    capacities = cast(list[dict[str, Any]], parameters["capacities"])
+    return next(item for item in capacities if item["meal_type"] == meal_type)
 
 
 def run_evaluation() -> tuple[dict[str, Any], list[dict[str, Any]]]:
