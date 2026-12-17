@@ -1,0 +1,1220 @@
+{
+  "eval_version": "p1-external-supplement-eval-v1",
+  "report_schema_version": "g29-external-supplement-v1",
+  "external_registry": {
+    "manifest_path": "data/reference/g29_external_sources.json",
+    "external_datasets_count": 4,
+    "used_dataset_ids": [
+      "nutrition5k"
+    ],
+    "public_canteen_sources_count": 5,
+    "unresolved_real_data_ids": [
+      "enterprise_canteen_baseline",
+      "human_review_g26_g28"
+    ],
+    "note": "公开称重数据集已用于 G29 外部子集；公共食堂采购/菜单仅作参考；真实企业基线与人工逐张审核不能由联网搜索替代，仍保持未评估/待人工。"
+  },
+  "weighed_external_dataset": {
+    "manifest_path": "data/reference/g29_nutrition5k_weighed_subset.json",
+    "source_name": "Nutrition5k",
+    "source_url": "https://github.com/google-research-datasets/Nutrition5k",
+    "paper_url": "https://arxiv.org/abs/2103.03375",
+    "license": "CC BY 4.0",
+    "dataset_kind": "public_weighed_single_ingredient_subset",
+    "asset_origin": "public_real_photo_with_measured_mass",
+    "ai_generated": false,
+    "accessed_date": "2026-12-17",
+    "cases_count": 20,
+    "scope_note": "G29 外部称重补充评测：从 Nutrition5k 5,006 个真实餐盘中按确定性规则选取 10 类 catalog 食材 ×2 个单食材餐盘（共 20 张 overhead RGB 实拍图），元数据提供逐食材真实克重；仅作独立外部子集，不修改 G26/G28，不等同企业食堂现场或冰箱库存照片。",
+    "selection_rule": "单食材餐盘（len(ingredients)==1）、食材名精确映射到 catalog food_id、30g <= 克重 <= 800g、属于 Nutrition5k overhead depth 分割（depth_train_ids/depth_test_ids 并集），每个 food_id 取 dish_id 字典序前 2 个；人工看图排除 tofu（盘内可见未记入元数据的配菜），以 yogurt 替换。",
+    "license_note": "Nutrition5k 数据在 CC BY 4.0 许可下发布；仓库仅登记来源 URL、元数据、sha256 与预测/汇总证据，图片缓存位于 gitignored eval/cache/g29_external，不随仓库分发。",
+    "images_redistributed_in_repo": false
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "prompt_version": "vision-inventory-v1",
+    "vision_schema_version": "p1-vision-v1",
+    "confidence_threshold": 0.75,
+    "call_policy": "single_call_per_image_no_retry"
+  },
+  "case_status": {
+    "total_cases": 20,
+    "ok_cases": 20,
+    "api_error_cases": 0,
+    "schema_error_cases": 0,
+    "unknown_food_cases": 0,
+    "api_failure_rate": 0.0,
+    "schema_failure_rate": 0.0,
+    "unknown_food_rate": 0.0,
+    "invalid_output_rate": 0.0,
+    "ignored_unknown_food_cases": 0,
+    "ignored_unknown_food_ids_total": 0
+  },
+  "food_metrics": {
+    "micro": {
+      "precision": 0.9474,
+      "recall": 0.9,
+      "f1": 0.9231,
+      "tp": 18,
+      "fp": 1,
+      "fn": 2
+    },
+    "macro_f1_expected_foods": 0.88,
+    "exact_set_match_count": 18,
+    "exact_set_match_rate": 0.9,
+    "per_food": [
+      {
+        "food_id": "apple",
+        "expected_count": 2,
+        "predicted_count": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "broccoli",
+        "expected_count": 2,
+        "predicted_count": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "carrot",
+        "expected_count": 2,
+        "predicted_count": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "egg",
+        "expected_count": 2,
+        "predicted_count": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "mushroom",
+        "expected_count": 2,
+        "predicted_count": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "potato",
+        "expected_count": 2,
+        "predicted_count": 3,
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      {
+        "food_id": "rice",
+        "expected_count": 2,
+        "predicted_count": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "sweet_potato",
+        "expected_count": 2,
+        "predicted_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "food_id": "tomato",
+        "expected_count": 2,
+        "predicted_count": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "food_id": "yogurt",
+        "expected_count": 2,
+        "predicted_count": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "quantity_metrics": {
+    "status": "evaluated_matched_only",
+    "labeled_cases": 20,
+    "matched_cases": 18,
+    "unmatched_cases": 2,
+    "coverage_rate": 0.9,
+    "mape_percent_matched_only": 184.07,
+    "mae_grams_matched_only": 115.333,
+    "median_ape_percent_matched_only": 83.5,
+    "max_ape_percent_matched_only": 1462.5,
+    "note": "MAPE/MAE only over cases where the expected single food_id appears in predicted items; missing/wrong-food cases are reported via unmatched_cases and coverage_rate instead of being hidden or assigned an arbitrary imputed error"
+  },
+  "confidence_metrics": {
+    "threshold": 0.75,
+    "predicted_items": 19,
+    "low_confidence_items": 0,
+    "low_confidence_rate": 0.0
+  },
+  "latency_ms": {
+    "mean": 5001.1,
+    "median": 4818.5,
+    "p95": 6205,
+    "max": 9394,
+    "samples": 20
+  },
+  "pork_loin_supplement": {
+    "manifest_path": "data/reference/g29_pork_loin_public_images.json",
+    "dataset_kind": "public_real_photo_supplement",
+    "asset_origin": "public_real_photo",
+    "ai_generated": false,
+    "accessed_date": "2026-12-17",
+    "cases_count": 2,
+    "scope_note": "G29 pork_loin 公开真图补充：两张独立来源的生猪肉里脊照片，仅补 G26/G28 未覆盖的 pork_loin 类别；不修改 G26/G28 报告，无称重克重真值，不等同企业现场。",
+    "license_note": "两张均来自 Wikimedia Commons（PD-user 公有领域 / CC BY-SA 3.0 或 GFDL）；仓库只登记来源页、作者、许可、下载镜像 URL、sha256 与预测证据，图片仅缓存 gitignored eval/cache/g29_external，不随仓库分发。",
+    "images_redistributed_in_repo": false,
+    "case_status": {
+      "total_cases": 2,
+      "ok_cases": 2,
+      "api_error_cases": 0,
+      "schema_error_cases": 0,
+      "unknown_food_cases": 0,
+      "api_failure_rate": 0.0,
+      "schema_failure_rate": 0.0,
+      "unknown_food_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "ignored_unknown_food_cases": 0,
+      "ignored_unknown_food_ids_total": 0
+    },
+    "food_metrics": {
+      "micro": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "tp": 1,
+        "fp": 1,
+        "fn": 1
+      },
+      "macro_f1_expected_foods": 0.6667,
+      "exact_set_match_count": 1,
+      "exact_set_match_rate": 0.5,
+      "per_food": [
+        {
+          "food_id": "pork_loin",
+          "expected_count": 2,
+          "predicted_count": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "food_id": "salmon",
+          "expected_count": 0,
+          "predicted_count": 1,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ]
+    },
+    "confidence_metrics": {
+      "threshold": 0.75,
+      "predicted_items": 2,
+      "low_confidence_items": 0,
+      "low_confidence_rate": 0.0
+    },
+    "quantity_metrics": {
+      "status": "not_evaluated",
+      "mape": null,
+      "labeled_items": 0,
+      "note": "Wikimedia Commons 公开图没有称重克重真值; MAPE 不伪造"
+    },
+    "human_correction": {
+      "status": "pending",
+      "reviewed_cases": 0,
+      "total_cases": 2,
+      "pending_cases": 2,
+      "human_correction_rate": null,
+      "note": "未进行人工逐张审核; 不以模型或搜索冒充人工审核"
+    },
+    "cases": [
+      {
+        "subset": "pork_loin_public",
+        "case_id": "G29-P-001",
+        "image_file": "g29-p-001-pork-loin-julo.jpg",
+        "scene": "raw_pork_tenderloin_board",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "b801ef5c6b93c7408a983a49b98db3e14a4feb9cd5a8460816bd7a675b4c7a25",
+        "image_bytes": 135861,
+        "expected_items": [
+          {
+            "food_id": "pork_loin",
+            "grams": null
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "pork_loin",
+            "name": "猪里脊",
+            "grams": 1000.0,
+            "confidence": 0.95,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "pork_loin"
+        ],
+        "fp": [],
+        "fn": [],
+        "exact_set_match": true,
+        "grams_check": null,
+        "latency_ms": 3262,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      },
+      {
+        "subset": "pork_loin_public",
+        "case_id": "G29-P-002",
+        "image_file": "g29-p-002-pork-loin-rainer.jpg",
+        "scene": "raw_pork_tenderloin_plate",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "62e5ce5c5e0927ca6d3b89f8bfb09b1ee55816563303d86887179c197ef57f2a",
+        "image_bytes": 73416,
+        "expected_items": [
+          {
+            "food_id": "pork_loin",
+            "grams": null
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "salmon",
+            "name": "三文鱼",
+            "grams": 300.0,
+            "confidence": 0.95,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [],
+        "fp": [
+          "salmon"
+        ],
+        "fn": [
+          "pork_loin"
+        ],
+        "exact_set_match": false,
+        "grams_check": null,
+        "latency_ms": 2758,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      }
+    ]
+  },
+  "human_correction": {
+    "status": "not_claimed",
+    "reviewed_cases": 0,
+    "total_cases": 20,
+    "human_correction_rate": null,
+    "note": "G29 使用公开数据自带称重真值做外部评测, 未进行人工逐张审核, 不计算人工修正率; G26/G28 的人工审核仍为 pending"
+  },
+  "cases": [
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-001",
+      "image_file": "g29-w-001-apple.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "3547a00bf900d1bded456484cba84bc6ee15269e841f2544c33e3e11755e79f7",
+      "image_bytes": 423612,
+      "expected_items": [
+        {
+          "food_id": "apple",
+          "grams": 143.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "apple",
+          "name": "苹果",
+          "grams": 150.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "apple"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "apple",
+        "expected_grams": 143.0,
+        "predicted_grams": 150.0,
+        "absolute_error_grams": 7.0,
+        "ape_percent": 4.9
+      },
+      "latency_ms": 4513,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-002",
+      "image_file": "g29-w-002-apple.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "564777f6a8bedb1fea84ce52c8c354664f2a9857ce26eab0f70f8944e38896d5",
+      "image_bytes": 422727,
+      "expected_items": [
+        {
+          "food_id": "apple",
+          "grams": 142.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "apple",
+          "name": "苹果",
+          "grams": 150.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "apple"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "apple",
+        "expected_grams": 142.0,
+        "predicted_grams": 150.0,
+        "absolute_error_grams": 8.0,
+        "ape_percent": 5.63
+      },
+      "latency_ms": 6205,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-003",
+      "image_file": "g29-w-003-broccoli.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "3400226ec39a69615efd4d6a31bc7c0f24954449fc93de671026ce691d523078",
+      "image_bytes": 418618,
+      "expected_items": [
+        {
+          "food_id": "broccoli",
+          "grams": 63.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "broccoli",
+          "name": "西兰花",
+          "grams": 120.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "broccoli"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "broccoli",
+        "expected_grams": 63.0,
+        "predicted_grams": 120.0,
+        "absolute_error_grams": 57.0,
+        "ape_percent": 90.48
+      },
+      "latency_ms": 4858,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-004",
+      "image_file": "g29-w-004-broccoli.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "4eb810b867a6e3b6052571413b89cacc47612e7427f2e4f2b40b11ccee279648",
+      "image_bytes": 514579,
+      "expected_items": [
+        {
+          "food_id": "broccoli",
+          "grams": 51.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "broccoli",
+          "name": "西兰花",
+          "grams": 150.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "broccoli"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "broccoli",
+        "expected_grams": 51.0,
+        "predicted_grams": 150.0,
+        "absolute_error_grams": 99.0,
+        "ape_percent": 194.12
+      },
+      "latency_ms": 4108,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-005",
+      "image_file": "g29-w-005-carrot.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "bdbce98163efedf3bd099fae76a5182c6dd53dfa6c8cb5e12006e524e984b27e",
+      "image_bytes": 410430,
+      "expected_items": [
+        {
+          "food_id": "carrot",
+          "grams": 60.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "carrot",
+          "name": "胡萝卜",
+          "grams": 120.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "carrot"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "carrot",
+        "expected_grams": 60.0,
+        "predicted_grams": 120.0,
+        "absolute_error_grams": 60.0,
+        "ape_percent": 100.0
+      },
+      "latency_ms": 4459,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-006",
+      "image_file": "g29-w-006-carrot.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "f4fb49f062d6711bf04034af888c02fea1e45a276a45e036a4cb5a70fb3304ae",
+      "image_bytes": 414834,
+      "expected_items": [
+        {
+          "food_id": "carrot",
+          "grams": 85.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "carrot",
+          "name": "胡萝卜",
+          "grams": 200.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "carrot"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "carrot",
+        "expected_grams": 85.0,
+        "predicted_grams": 200.0,
+        "absolute_error_grams": 115.0,
+        "ape_percent": 135.29
+      },
+      "latency_ms": 5993,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-007",
+      "image_file": "g29-w-007-egg.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "1823b9eedca9c3f2ac4b599bc0b7da690896ca83e9d915775b2e5ff4cd6641c9",
+      "image_bytes": 456122,
+      "expected_items": [
+        {
+          "food_id": "egg",
+          "grams": 124.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "egg",
+          "name": "鸡蛋",
+          "grams": 200.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "egg"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "egg",
+        "expected_grams": 124.0,
+        "predicted_grams": 200.0,
+        "absolute_error_grams": 76.0,
+        "ape_percent": 61.29
+      },
+      "latency_ms": 4618,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-008",
+      "image_file": "g29-w-008-egg.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "e229a0ff4c048b4f8790443d23d0c2a3f535de08408aad086f44974f9a6dae07",
+      "image_bytes": 581550,
+      "expected_items": [
+        {
+          "food_id": "egg",
+          "grams": 383.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "egg",
+          "name": "鸡蛋",
+          "grams": 200.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "egg"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "egg",
+        "expected_grams": 383.0,
+        "predicted_grams": 200.0,
+        "absolute_error_grams": 183.0,
+        "ape_percent": 47.78
+      },
+      "latency_ms": 5732,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-009",
+      "image_file": "g29-w-009-mushroom.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "1c4463c96cab3d35f7ece3762ddecb75cec93c7f2ecc69b2ac9ef5e3c1c79dd8",
+      "image_bytes": 429832,
+      "expected_items": [
+        {
+          "food_id": "mushroom",
+          "grams": 55.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "mushroom",
+          "name": "香菇",
+          "grams": 100.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "mushroom"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "mushroom",
+        "expected_grams": 55.0,
+        "predicted_grams": 100.0,
+        "absolute_error_grams": 45.0,
+        "ape_percent": 81.82
+      },
+      "latency_ms": 4834,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-010",
+      "image_file": "g29-w-010-mushroom.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "456e5fd2c613bcb9901aa3901e440f8e38b564f50ccaaec2903d8a7a946be918",
+      "image_bytes": 338555,
+      "expected_items": [
+        {
+          "food_id": "mushroom",
+          "grams": 54.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "mushroom",
+          "name": "香菇",
+          "grams": 100.0,
+          "confidence": 0.9,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "mushroom"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "mushroom",
+        "expected_grams": 54.0,
+        "predicted_grams": 100.0,
+        "absolute_error_grams": 46.0,
+        "ape_percent": 85.19
+      },
+      "latency_ms": 5316,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-011",
+      "image_file": "g29-w-011-potato.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "e9f871b0ce18eec6d26bc7d9cdeab2e7bd14463b0ebee5aee240357bca74137a",
+      "image_bytes": 413700,
+      "expected_items": [
+        {
+          "food_id": "potato",
+          "grams": 71.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "potato",
+          "name": "土豆",
+          "grams": 200.0,
+          "confidence": 0.9,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "potato"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "potato",
+        "expected_grams": 71.0,
+        "predicted_grams": 200.0,
+        "absolute_error_grams": 129.0,
+        "ape_percent": 181.69
+      },
+      "latency_ms": 9394,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-012",
+      "image_file": "g29-w-012-potato.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "f42c4fda17600bad52d317df744cde27539f8538acc5d9f9b8fd65c121355c85",
+      "image_bytes": 420909,
+      "expected_items": [
+        {
+          "food_id": "potato",
+          "grams": 115.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "potato",
+          "name": "土豆",
+          "grams": 200.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "potato"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "potato",
+        "expected_grams": 115.0,
+        "predicted_grams": 200.0,
+        "absolute_error_grams": 85.0,
+        "ape_percent": 73.91
+      },
+      "latency_ms": 5297,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-013",
+      "image_file": "g29-w-013-rice.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "82592f5a52727066ba0674ec34c0686edb4eea206d4dd404599c17cc42ec0beb",
+      "image_bytes": 420306,
+      "expected_items": [
+        {
+          "food_id": "rice",
+          "grams": 32.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "rice",
+          "name": "大米",
+          "grams": 500.0,
+          "confidence": 0.9,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "rice"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "rice",
+        "expected_grams": 32.0,
+        "predicted_grams": 500.0,
+        "absolute_error_grams": 468.0,
+        "ape_percent": 1462.5
+      },
+      "latency_ms": 4200,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-014",
+      "image_file": "g29-w-014-rice.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "7796c554e2dd169345dde9175fdbaa6edd56c4336593bcca9b2d683ff06b6feb",
+      "image_bytes": 431548,
+      "expected_items": [
+        {
+          "food_id": "rice",
+          "grams": 79.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "rice",
+          "name": "大米",
+          "grams": 500.0,
+          "confidence": 0.9,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "rice"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "rice",
+        "expected_grams": 79.0,
+        "predicted_grams": 500.0,
+        "absolute_error_grams": 421.0,
+        "ape_percent": 532.91
+      },
+      "latency_ms": 4803,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-015",
+      "image_file": "g29-w-015-yogurt.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "d49e75c5b24e11c567c0efa3a7346227d7e3846a236395b0b42086af26e69f5d",
+      "image_bytes": 451492,
+      "expected_items": [
+        {
+          "food_id": "yogurt",
+          "grams": 149.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "yogurt",
+          "name": "原味酸奶",
+          "grams": 300.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "yogurt"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "yogurt",
+        "expected_grams": 149.0,
+        "predicted_grams": 300.0,
+        "absolute_error_grams": 151.0,
+        "ape_percent": 101.34
+      },
+      "latency_ms": 4863,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-016",
+      "image_file": "g29-w-016-yogurt.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "1c04853ab5e6288e5c8786abfeca6ee0cfad105b705ed1ec263318c135d9e0f3",
+      "image_bytes": 442629,
+      "expected_items": [
+        {
+          "food_id": "yogurt",
+          "grams": 149.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "yogurt",
+          "name": "原味酸奶",
+          "grams": 200.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "yogurt"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "yogurt",
+        "expected_grams": 149.0,
+        "predicted_grams": 200.0,
+        "absolute_error_grams": 51.0,
+        "ape_percent": 34.23
+      },
+      "latency_ms": 5516,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-017",
+      "image_file": "g29-w-017-tomato.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "c74c39c73c4ad0951d733ab6081dedcb4329271f3ebc0723f2c0f6143cc12822",
+      "image_bytes": 432174,
+      "expected_items": [
+        {
+          "food_id": "tomato",
+          "grams": 61.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "tomato",
+          "name": "番茄",
+          "grams": 100.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "tomato"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "tomato",
+        "expected_grams": 61.0,
+        "predicted_grams": 100.0,
+        "absolute_error_grams": 39.0,
+        "ape_percent": 63.93
+      },
+      "latency_ms": 3989,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-018",
+      "image_file": "g29-w-018-tomato.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "e09b5ae105797237b3c58979edcec1076ccf485e7792718f94f96b14fdf6bc67",
+      "image_bytes": 429245,
+      "expected_items": [
+        {
+          "food_id": "tomato",
+          "grams": 64.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "tomato",
+          "name": "番茄",
+          "grams": 100.0,
+          "confidence": 0.95,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [
+        "tomato"
+      ],
+      "fp": [],
+      "fn": [],
+      "exact_set_match": true,
+      "grams_check": {
+        "food_id": "tomato",
+        "expected_grams": 64.0,
+        "predicted_grams": 100.0,
+        "absolute_error_grams": 36.0,
+        "ape_percent": 56.25
+      },
+      "latency_ms": 3559,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-019",
+      "image_file": "g29-w-019-sweet_potato.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "3b9b71721f203924b7cd488434432ea00b6c3d299632ac8d45cb1ee9e764413c",
+      "image_bytes": 425921,
+      "expected_items": [
+        {
+          "food_id": "sweet_potato",
+          "grams": 80.0
+        }
+      ],
+      "predicted_items": [],
+      "unknown_food_ids": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        "sweet_potato"
+      ],
+      "exact_set_match": false,
+      "grams_check": {
+        "food_id": "sweet_potato",
+        "expected_grams": 80.0,
+        "predicted_grams": null,
+        "absolute_error_grams": null,
+        "ape_percent": null
+      },
+      "latency_ms": 3947,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    },
+    {
+      "subset": "nutrition5k_weighed",
+      "case_id": "G29-W-020",
+      "image_file": "g29-w-020-sweet_potato.png",
+      "scene": "overhead_single_ingredient",
+      "status": "ok",
+      "error": null,
+      "image_sha256": "0f5efe5b443197aafd7595eb3e76c97b55d9d8258fd0cd50bc4d675c647acfb9",
+      "image_bytes": 422349,
+      "expected_items": [
+        {
+          "food_id": "sweet_potato",
+          "grams": 94.0
+        }
+      ],
+      "predicted_items": [
+        {
+          "food_id": "potato",
+          "name": "土豆",
+          "grams": 150.0,
+          "confidence": 0.8,
+          "requires_confirmation": false
+        }
+      ],
+      "unknown_food_ids": [],
+      "tp": [],
+      "fp": [
+        "potato"
+      ],
+      "fn": [
+        "sweet_potato"
+      ],
+      "exact_set_match": false,
+      "grams_check": {
+        "food_id": "sweet_potato",
+        "expected_grams": 94.0,
+        "predicted_grams": null,
+        "absolute_error_grams": null,
+        "ape_percent": null
+      },
+      "latency_ms": 3819,
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "openai_compatible"
+    }
+  ],
+  "invariants": {
+    "weighed_manifest_is_real_measured_data": true,
+    "pork_loin_manifest_is_real_photo": true,
+    "all_images_hash_verified": true,
+    "all_cases_processed": true,
+    "single_call_per_image": true,
+    "passed": true
+  },
+  "comparison_note": "G29 是独立外部补充评测, 不修改 G26/G28 报告. Nutrition5k 单食材餐盘为俯视固定机位且菜式偏西式, 与 G26/G28 生活照片及企业库存拍照存在域差异; 数量指标仅在预测命中预期 food_id 时计算 MAPE/MAE 并同时报告覆盖率, 不能当作企业现场准确率或人工修正率.",
+  "caveats": [
+    "G29 外部称重子集来自 Nutrition5k CC BY 4.0 公开数据, 20 张单食材餐盘覆盖 10 类 catalog 食材, 非 G26/G28 的 100 张照片.",
+    "Nutrition5k 是 Google 食堂俯视餐盘数据, 域差异明显; MAPE 仅在预测命中同一 food_id 的样本上计算, 未命中样本通过 coverage_rate/unmatched_cases 明示, 不作企业现场结论.",
+    "pork_loin 仅补充 2 张 Wikimedia Commons 生猪肉里脊公开真图, 无称重克重真值, 不计数量 MAPE.",
+    "公开食堂采购/带量菜单只能作为公共食堂参考, 无法替代真实企业历史消耗与现场降本实验; 人工逐张审核仍待真实 reviewer.",
+    "图片仅缓存在本地 gitignored 目录 eval/cache/g29_external, 仓库只提交来源清单/指纹/预测与汇总证据."
+  ]
+}

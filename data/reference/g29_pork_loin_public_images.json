@@ -1,0 +1,45 @@
+{
+  "schema_version": "g29-pork-loin-public-images-v1",
+  "dataset_kind": "public_real_photo_supplement",
+  "asset_origin": "public_real_photo",
+  "ai_generated": false,
+  "accessed_date": "2026-12-17",
+  "scope_note": "G29 pork_loin 公开真图补充：两张独立来源的生猪肉里脊照片，仅补 G26/G28 未覆盖的 pork_loin 类别；不修改 G26/G28 报告，无称重克重真值，不等同企业现场。",
+  "license_note": "两张均来自 Wikimedia Commons（PD-user 公有领域 / CC BY-SA 3.0 或 GFDL）；仓库只登记来源页、作者、许可、下载镜像 URL、sha256 与预测证据，图片仅缓存 gitignored eval/cache/g29_external，不随仓库分发。",
+  "cases": [
+    {
+      "id": "G29-P-001",
+      "image_file": "g29-p-001-pork-loin-julo.jpg",
+      "download_url": "https://aka.doubaocdn.com/l/lVUxSWipKN",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Poledwiczka_wieprzowa.JPG",
+      "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Poledwiczka_wieprzowa.JPG",
+      "author": "Julo",
+      "license": "Public domain (PD-user; author released worldwide)",
+      "retrieval_note": "本地直连 Wikimedia upload 超时（连接重置/超时），使用搜索结果镜像的 800x600 预览 JPEG 计算 sha256 并缓存；照片来源页与公有领域声明见 Wikimedia Commons。",
+      "scene": "raw_pork_tenderloin_board",
+      "annotation_note": "三整条生猪里脊（polędwiczki wieprzowe / Schweinefilets）放在木砧板上，无烹饪、无其他肉类混入；适合作为 pork_loin 可靠公开真图。",
+      "image_sha256": "b801ef5c6b93c7408a983a49b98db3e14a4feb9cd5a8460816bd7a675b4c7a25",
+      "image_bytes": 135861,
+      "width": 800,
+      "height": 600,
+      "expected_food_id": "pork_loin"
+    },
+    {
+      "id": "G29-P-002",
+      "image_file": "g29-p-002-pork-loin-rainer.jpg",
+      "download_url": "https://aka.doubaocdn.com/l/RE9yirNe1S",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Schweinefilet-1.jpg",
+      "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Schweinefilet-1.jpg",
+      "author": "Rainer Zenz",
+      "license": "CC BY-SA 3.0 / GFDL (Wikimedia Commons)",
+      "retrieval_note": "本地直连 Wikimedia upload 超时，使用搜索结果镜像的 960x536 预览 JPEG 计算 sha256 并缓存；照片来源页与许可/署名信息见 Wikimedia Commons。",
+      "scene": "raw_pork_tenderloin_plate",
+      "annotation_note": "白盘上的生猪里脊（Schweinefilet / pork fillet），生肉、无调味配菜；作为 pork_loin 第二张独立来源公开真图。",
+      "image_sha256": "62e5ce5c5e0927ca6d3b89f8bfb09b1ee55816563303d86887179c197ef57f2a",
+      "image_bytes": 73416,
+      "width": 960,
+      "height": 536,
+      "expected_food_id": "pork_loin"
+    }
+  ]
+}

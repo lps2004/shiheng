@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-12-17T15:05:04.081533+00:00",
+  "eval_version": "p1-external-supplement-eval-v1",
+  "report_schema_version": "g29-external-supplement-v1",
+  "command": "python -m shiheng.evaluation.g29_external_supplement_eval --weighed-manifest C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g29_nutrition5k_weighed_subset.json --pork-loin-manifest C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g29_pork_loin_public_images.json --external-sources C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g29_external_sources.json --images-dir C:/Users/lps/Desktop/项目/食衡/shiheng/eval/cache/g29_external --out-dir eval/reports/g29",
+  "client": {
+    "provider": "openai_compatible",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "confidence_threshold": 0.75
+  },
+  "inputs": {
+    "g29_nutrition5k_weighed_subset.json": {
+      "sha256": "b48dc05f0726384e74badcedc508ea6833fbbbd7c11d18688b200587b82262e7",
+      "bytes": 17357
+    },
+    "g29_pork_loin_public_images.json": {
+      "sha256": "54f831fe784dbc4a03f6cdaa98936fbf3b64e44009c7f3b58f481131956e1cb0",
+      "bytes": 2919
+    },
+    "g29_external_sources.json": {
+      "sha256": "0ee35997d9cb96e78f675d5f140b9c2f69cee61fac2be3db6395c0f24ebcb2e4",
+      "bytes": 8215
+    },
+    "images/g29-w-001-apple.png": {
+      "sha256": "3547a00bf900d1bded456484cba84bc6ee15269e841f2544c33e3e11755e79f7",
+      "bytes": 423612
+    },
+    "images/g29-w-002-apple.png": {
+      "sha256": "564777f6a8bedb1fea84ce52c8c354664f2a9857ce26eab0f70f8944e38896d5",
+      "bytes": 422727
+    },
+    "images/g29-w-003-broccoli.png": {
+      "sha256": "3400226ec39a69615efd4d6a31bc7c0f24954449fc93de671026ce691d523078",
+      "bytes": 418618
+    },
+    "images/g29-w-004-broccoli.png": {
+      "sha256": "4eb810b867a6e3b6052571413b89cacc47612e7427f2e4f2b40b11ccee279648",
+      "bytes": 514579
+    },
+    "images/g29-w-005-carrot.png": {
+      "sha256": "bdbce98163efedf3bd099fae76a5182c6dd53dfa6c8cb5e12006e524e984b27e",
+      "bytes": 410430
+    },
+    "images/g29-w-006-carrot.png": {
+      "sha256": "f4fb49f062d6711bf04034af888c02fea1e45a276a45e036a4cb5a70fb3304ae",
+      "bytes": 414834
+    },
+    "images/g29-w-007-egg.png": {
+      "sha256": "1823b9eedca9c3f2ac4b599bc0b7da690896ca83e9d915775b2e5ff4cd6641c9",
+      "bytes": 456122
+    },
+    "images/g29-w-008-egg.png": {
+      "sha256": "e229a0ff4c048b4f8790443d23d0c2a3f535de08408aad086f44974f9a6dae07",
+      "bytes": 581550
+    },
+    "images/g29-w-009-mushroom.png": {
+      "sha256": "1c4463c96cab3d35f7ece3762ddecb75cec93c7f2ecc69b2ac9ef5e3c1c79dd8",
+      "bytes": 429832
+    },
+    "images/g29-w-010-mushroom.png": {
+      "sha256": "456e5fd2c613bcb9901aa3901e440f8e38b564f50ccaaec2903d8a7a946be918",
+      "bytes": 338555
+    },
+    "images/g29-w-011-potato.png": {
+      "sha256": "e9f871b0ce18eec6d26bc7d9cdeab2e7bd14463b0ebee5aee240357bca74137a",
+      "bytes": 413700
+    },
+    "images/g29-w-012-potato.png": {
+      "sha256": "f42c4fda17600bad52d317df744cde27539f8538acc5d9f9b8fd65c121355c85",
+      "bytes": 420909
+    },
+    "images/g29-w-013-rice.png": {
+      "sha256": "82592f5a52727066ba0674ec34c0686edb4eea206d4dd404599c17cc42ec0beb",
+      "bytes": 420306
+    },
+    "images/g29-w-014-rice.png": {
+      "sha256": "7796c554e2dd169345dde9175fdbaa6edd56c4336593bcca9b2d683ff06b6feb",
+      "bytes": 431548
+    },
+    "images/g29-w-015-yogurt.png": {
+      "sha256": "d49e75c5b24e11c567c0efa3a7346227d7e3846a236395b0b42086af26e69f5d",
+      "bytes": 451492
+    },
+    "images/g29-w-016-yogurt.png": {
+      "sha256": "1c04853ab5e6288e5c8786abfeca6ee0cfad105b705ed1ec263318c135d9e0f3",
+      "bytes": 442629
+    },
+    "images/g29-w-017-tomato.png": {
+      "sha256": "c74c39c73c4ad0951d733ab6081dedcb4329271f3ebc0723f2c0f6143cc12822",
+      "bytes": 432174
+    },
+    "images/g29-w-018-tomato.png": {
+      "sha256": "e09b5ae105797237b3c58979edcec1076ccf485e7792718f94f96b14fdf6bc67",
+      "bytes": 429245
+    },
+    "images/g29-w-019-sweet_potato.png": {
+      "sha256": "3b9b71721f203924b7cd488434432ea00b6c3d299632ac8d45cb1ee9e764413c",
+      "bytes": 425921
+    },
+    "images/g29-w-020-sweet_potato.png": {
+      "sha256": "0f5efe5b443197aafd7595eb3e76c97b55d9d8258fd0cd50bc4d675c647acfb9",
+      "bytes": 422349
+    },
+    "images/g29-p-001-pork-loin-julo.jpg": {
+      "sha256": "b801ef5c6b93c7408a983a49b98db3e14a4feb9cd5a8460816bd7a675b4c7a25",
+      "bytes": 135861
+    },
+    "images/g29-p-002-pork-loin-rainer.jpg": {
+      "sha256": "62e5ce5c5e0927ca6d3b89f8bfb09b1ee55816563303d86887179c197ef57f2a",
+      "bytes": 73416
+    }
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "65d8e68d096784eb6a3c7d2f17d55aca80abde9921964ba0e92d8f0af376db76",
+      "bytes": 35919
+    },
+    "predictions.csv": {
+      "sha256": "d7dae6536fb9eec519d2c00e8475067519c8a990e3d49090c6d71885535906b1",
+      "bytes": 7970
+    }
+  },
+  "notes": [
+    "Independent G29 external supplement; G26/G28 reports remain unchanged.",
+    "Nutrition5k measured subset: 20 single-ingredient overhead dishes across 10 catalog foods with public dish metadata grams.",
+    "Wikimedia Commons pork_loin supplement: 2 raw pork tenderloin photos with source page, author, license and retrieval note.",
+    "Single NVIDIA free API call per image with production prompt/parser; no retries.",
+    "Images live only in gitignored eval/cache/g29_external; summary.json and predictions.csv are evidence."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": "g29-external-sources-v1",
+  "accessed_date": "2026-12-17",
+  "scope_note": "G29 联网补充检索登记：区分可直接用于外部评测的真实称重公开数据、只能作为公共食堂参考的采购/菜单公开资料，以及无法通过联网搜索替代的真实企业基线与人工审核缺口。",
+  "external_datasets": [
+    {
+      "id": "nutrition5k",
+      "name": "Nutrition5k",
+      "source_url": "https://github.com/google-research-datasets/Nutrition5k",
+      "paper_url": "https://arxiv.org/abs/2103.03375",
+      "download_url": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset.tar.gz",
+      "license": "CC BY 4.0",
+      "scale": "5,006 个真实餐盘；约 3,500 张 overhead RGB-D；逐食材克重、总质量与营养",
+      "real_weighing_ground_truth": true,
+      "catalog_overlap": "存在 white rice、apple、broccoli、carrot、scrambled eggs、mushroom、potatoes、yogurt、cherry tomatoes、sweet potato 等单食材餐盘；没有标注猪里脊部位（仅泛称 pork）。",
+      "used_by_g29": true,
+      "usage_note": "G29 按确定性规则抽取 10 类 catalog 食材 ×2 个单食材 overhead 餐盘（20 张）做独立外部称重补充评测；全量 tar.gz 约 181.4 GB，未下载。",
+      "limitations": "加州 Google 食堂西式餐盘、俯视固定机位、单食材/混合菜与冰箱库存照片域差异明显；只作外部补充，不替代 G26/G28 或企业现场评测。"
+    },
+    {
+      "id": "ecustfd",
+      "name": "ECUSTFD",
+      "source_url": "https://github.com/Liang-yc/ECUSTFD-resized-",
+      "paper_url": "https://arxiv.org/abs/1705.07632",
+      "download_url": "http://pan.baidu.com/s/1o8qDnXC",
+      "license": "未在论文中确认可再分发许可",
+      "scale": "2,978 张图、19 类单食物；顶视/侧视 + 一元硬币校准 + 电子秤称重与体积",
+      "real_weighing_ground_truth": true,
+      "catalog_overlap": "apple、banana、egg、tomato 等少量重叠；不含 pork_loin。",
+      "used_by_g29": false,
+      "usage_note": "已联网确认存在与规模；下载托管在百度网盘且许可未核清，未纳入仓库或自动评测。",
+      "limitations": "受控室内单食物、以烘焙/水果为主；下载可达性或许可不适合直接作为可复现实验输入。"
+    },
+    {
+      "id": "flic",
+      "name": "FLIC",
+      "source_url": "https://www.mdpi.com/2076-3417/16/11/5465",
+      "paper_url": "https://iris.unisr.it/retrieve/c2e2ce48-1ce0-45a1-97de-ae9515ba72ea/Piccoli%20et%20al-2026-Applied%20Sciences%20(Switzerland)-VoR.pdf",
+      "download_url": "https://drive.google.com/drive/folders/1IGCjr7y-_zsZfHTsL4CyxdkspTp8Uhnt",
+      "license": "论文未确认数据集再分发许可",
+      "scale": "401 对完整/剩饭餐盘图像（802 张 640x480），36 类语义分割，餐盘物理称重",
+      "real_weighing_ground_truth": true,
+      "catalog_overlap": "面向食堂剩饭质量估算（first/second course、side dish、bread），不是当前 25 类 catalog 食材克重识别。",
+      "used_by_g29": false,
+      "usage_note": "已登记为真实食堂称重数据集来源；任务定义与当前视觉库存识别不同，许可未核清，未纳入 G29 自动评测。",
+      "limitations": "意大利儿童夏令营食堂剩饭场景；不能直接改造成 pork_loin 或库存照片称重真值。"
+    },
+    {
+      "id": "simplefood45",
+      "name": "SimpleFood45",
+      "source_url": "https://huggingface.co/datasets/purdueviperlab/SimpleFood45",
+      "paper_url": "https://arxiv.org/abs/2404.12257",
+      "download_url": "https://lorenz.ecn.purdue.edu/~gvinod/simplefood45/",
+      "license": "未确认",
+      "scale": "论文摘要称 45 类食物；正文/数据集表指向 12 类食物、513 张图像；含体积、重量与能量真值",
+      "real_weighing_ground_truth": true,
+      "catalog_overlap": "以苹果、玉米、炸鸡等单食物为主，部分可与 catalog 重叠；不含 pork_loin。",
+      "used_by_g29": false,
+      "usage_note": "论文与来源已确认；本地访问 Hugging Face 超时、Purdue 站点证书过期，未下载，未纳入自动评测。",
+      "limitations": "受控棋盘格参考、单食物份量估计任务；名称/类别数量口径在论文摘要与正文间存在差异，需下载后核验。"
+    }
+  ],
+  "public_canteen_sources": [
+    {
+      "id": "SY-TIEXI-2026",
+      "institution": "沈阳市铁西区城市管理局",
+      "title": "食堂食材杂品采购及运营服务招标",
+      "source_url": "http://ggzy.shenyang.gov.cn/zfcgzb/218347.jhtml",
+      "date": "2026-10-27",
+      "data_type": "公开采购招标（预算、约 170 人、自助早午餐、周菜单轮换、结算参考沈阳菜篮子集市零售价 82%）",
+      "can_support": "公共食堂采购与菜单轮换规范参考",
+      "cannot_support": "企业历史消耗、真实采购台账、现场降本实验"
+    },
+    {
+      "id": "SY-SHENBEI-2025",
+      "institution": "沈阳市沈北新区教育局",
+      "title": "机关食堂餐饮委托经营采购",
+      "source_url": "http://ggzy.ln.gov.cn/jyfb/sys/zfcg_162531/fscg_162544/jzxcsgg_162552/202508/t20250820_5472107.html",
+      "date": "2025-08-20",
+      "data_type": "公开采购（年预算 457,776 元，90+27 人，餐标补贴 15 元 + 自费 2 元，22 天/月，部分菜单示例）",
+      "can_support": "公共机构食堂餐标与菜品结构外部参考",
+      "cannot_support": "企业基线、真实消耗/浪费量、降本效果"
+    },
+    {
+      "id": "ZS-SWJ-2026",
+      "institution": "中山市商务局",
+      "title": "2026 年机关饭堂综合服务采购",
+      "source_url": "https://www.zs.gov.cn/swj/gggs/content/post_2599703.html",
+      "date": "2026-04-14",
+      "data_type": "公开采购（食材预算 ≤35 万元、后勤 ≤12 万元、约 150 人、2026-04-14 至 2027-04-13、周菜谱审核）",
+      "can_support": "公共食堂预算/服务期/菜单审核流程参考",
+      "cannot_support": "企业实际消耗、真实成本台账、现场实验"
+    },
+    {
+      "id": "JP-CHANGRUI-2026",
+      "institution": "贵州锦屏昌瑞公司食堂",
+      "title": "2026 年 12 月食堂食材供货竞价公告",
+      "source_url": "https://www.jinping.gov.cn/xwzx/tzgg/202611/t20261120_91124186.html",
+      "date": "2026-11-20",
+      "data_type": "公开食材供货竞价（猪肉/牛肉/水产/鸡鸭/大米/油蛋/时蔬，无固定采购量据实结算，附菜品采购清单及拦标价）",
+      "can_support": "公共/公司食堂采购品类、拦标价与据实结算方式参考",
+      "cannot_support": "企业历史菜单/消耗/浪费/降本实验数据"
+    },
+    {
+      "id": "FX-JIJIAN-2026",
+      "institution": "阜新市纪检监察综合保障中心",
+      "title": "食堂委托管理服务采购",
+      "source_url": "https://www.ggzy.gov.cn/information/deal/html/a/210000/0201/20260409/0021fd550577a4cd4f50a46ecd6a44f615c6.html",
+      "date": "2026-04-09",
+      "data_type": "公开采购（含按天、按克/人的早餐 5 元/午餐 18 元带量菜单，如鱿鱼 280g+尖椒 20g、肉 100g+洋葱 50g+胡萝卜 10g）",
+      "can_support": "公共机构带量菜单克重口径参考",
+      "cannot_support": "企业真实消耗/剩饭称重、降本现场实验"
+    }
+  ],
+  "unresolved_real_data": [
+    {
+      "id": "enterprise_canteen_baseline",
+      "status": "not_obtainable_by_web_search",
+      "note": "联网只能找到公共机构/公司食堂公开招标、菜单与拦标价，无法获得某家真实企业历史采购台账、实际消耗/浪费与同期对照；G22/G24 仍只能标注合成 fixture 与公开量级参考，不能冒充真实企业基线或现场降本。"
+    },
+    {
+      "id": "human_review_g26_g28",
+      "status": "requires_human_reviewer",
+      "note": "G26/G28 的逐张人工审核与人工修正率必须由真实人工 reviewer 完成；联网搜索/模型代理不能替代人工审核，继续保持 pending/null；G29 外部称重评测使用公开物理称重真值，不是人工修正率。"
+    }
+  ]
+}
