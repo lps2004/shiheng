@@ -497,3 +497,104 @@ def test_load_persisted_inventory_applies_confirmed_lots_once_and_ignores_pendin
         lot.food_id == "egg" and lot.grams == 999
         for lot in restored_catalog.household("h1").inventory
     )
+
+
+def test_parse_vision_extraction_extracts_first_object_and_closes_truncated_brackets() -> None:
+    body = '{"items":[{"food_id":"apple","grams":180,"confidence":0.98}]}'
+    for text in (
+        body + "}",
+        body + "\n```",
+        body + '\n```json\n{"items":[{"food_id":"banana","grams":100,"confidence":0.9}]}\n```',
+        body + "\n" + body,
+    ):
+        parsed = parse_vision_extraction(text)
+        assert [(i.food_id, i.grams, i.confidence) for i in parsed.items] == [
+            ("apple", 180.0, 0.98)
+        ]
+    truncated_one = body[:-1]
+    truncated_two = body[:-2]
+    assert parse_vision_extraction(truncated_one).items[0].food_id == "apple"
+    assert parse_vision_extraction(truncated_two).items[0].food_id == "apple"
+
+
+def test_parse_vision_extraction_keeps_strict_schema_for_malformed_or_bad_values() -> None:
+    for text in (
+        "not json",
+        '{"items":[{"food_id":"apple" "grams":180,"confidence":0.98}]}',
+        '{"items":[{"food_id":"apple","grams":180',
+        '{"items":[{"food_id":"apple","grams":180,"confidence":0.98},]}',
+        '{"items":[{"food_id":"apple","grams":0,"confidence":0.0}]}',
+        '{"items":[{"food_id":"apple","grams":100,"confidence":0.9,"extra":1}]}',
+    ):
+        with pytest.raises(AIOutputInvalidError):
+            parse_vision_extraction(text)
+
+
+def test_analyze_filters_unknown_foods_into_warning_and_only_keeps_known_items() -> None:
+    catalog = _catalog()
+    before = _inventory_grams(catalog)
+    service, repo, runs, _ = _service(
+        catalog,
+        [
+            '{"items":['
+            '{"food_id":"apple","grams":150,"confidence":0.9},'
+            '{"food_id":"dragon_fruit","grams":200,"confidence":0.9},'
+            '{"food_id":"apple","grams":50,"confidence":0.6},'
+            '{"food_id":"avocado","grams":100,"confidence":0.8}'
+            ']} trailing text'
+        ],
+    )
+    draft = service.analyze("h1", _upload(), now=NOW)
+    assert draft.status == "awaiting_confirmation"
+    assert [(i.food_id, i.grams, i.confidence) for i in draft.items] == [
+        ("apple", 200.0, 0.6)
+    ]
+    assert draft.unknown_food_ids == ["avocado", "dragon_fruit"]
+    assert repo.drafts[draft.id] == draft
+    assert len(runs.runs) == 1
+    assert runs.runs[0].output["unknown_food_ids"] == ["avocado", "dragon_fruit"]
+    assert runs.runs[0].output["items"][0]["food_id"] == "apple"
+    assert _inventory_grams(catalog) == before
+
+
+def test_analyze_rejects_all_unknown_foods_without_creating_draft_or_run() -> None:
+    catalog = _catalog()
+    before = _inventory_grams(catalog)
+    service, repo, runs, _ = _service(
+        catalog,
+        [
+            json.dumps(
+                {
+                    "items": [
+                        {"food_id": "avocado", "grams": 100, "confidence": 0.9},
+                        {"food_id": "lime", "grams": 50, "confidence": 0.8},
+                    ]
+                }
+            )
+        ],
+    )
+    with pytest.raises(AIOutputInvalidError, match="no known catalog foods"):
+        service.analyze("h1", _upload(), now=NOW)
+    assert repo.drafts == {}
+    assert runs.runs == []
+    assert _inventory_grams(catalog) == before
+
+
+def test_old_draft_payload_without_unknown_food_ids_defaults_to_empty() -> None:
+    payload = InventoryPhotoDraft(
+        id="vinv-old",
+        household_id="h1",
+        status="awaiting_confirmation",
+        provider="fake",
+        model="fixture-vision-v1",
+        confidence_threshold=0.75,
+        latency_ms=1,
+        image_sha256="a" * 64,
+        image_mime="image/png",
+        image_bytes=1,
+        items=[],
+        created_at=NOW,
+    ).model_dump(mode="json")
+    payload.pop("unknown_food_ids")
+    restored = InventoryPhotoDraft.model_validate(payload)
+    assert restored.unknown_food_ids == []

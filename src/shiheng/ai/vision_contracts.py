@@ -78,6 +78,7 @@ class InventoryPhotoDraft(BaseModel):
     image_mime: ImageMime
     image_bytes: int = Field(gt=0)
     items: list[InventoryDraftItem] = Field(default_factory=list, max_length=20)
+    unknown_food_ids: list[str] = Field(default_factory=list, max_length=20)
     created_at: datetime
     resolved_at: datetime | None = None
 

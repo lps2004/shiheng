@@ -599,3 +599,61 @@ def test_confirmed_lots_survive_restart_and_are_not_reapplied_on_second_boot() -
             ) == 20300.0
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+def test_analyze_filters_unknown_foods_and_returns_persisted_warning() -> None:
+    fake = FakeVisionClient(
+        [
+            '{"items":['
+            '{"food_id":"rice","grams":300,"confidence":0.9},'
+            '{"food_id":"lime","grams":50,"confidence":0.8},'
+            '{"food_id":"egg","grams":100,"confidence":0.9}'
+            ']} trailing duplicate {"items":[]}'
+        ]
+    )
+    with _app_client(vision=fake) as client:
+        baseline = _inventory(client)
+        response = client.post(
+            "/api/v1/households/h1/inventory-photos/analyze",
+            json=_upload_payload(),
+        )
+        assert response.status_code == 201, response.text
+        draft = response.json()
+        assert draft["status"] == "awaiting_confirmation"
+        assert draft["unknown_food_ids"] == ["lime"]
+        assert [(item["food_id"], item["grams"]) for item in draft["items"]] == [
+            ("egg", 100.0),
+            ("rice", 300.0),
+        ]
+        detail = client.get(f"/api/v1/households/h1/inventory-photos/{draft['id']}")
+        assert detail.status_code == 200
+        assert detail.json() == draft
+        listed = client.get("/api/v1/households/h1/inventory-photos")
+        assert listed.status_code == 200
+        assert listed.json()[0]["unknown_food_ids"] == ["lime"]
+
+        state = client.app.state.api_state  # type: ignore[attr-defined]
+        with state.database.session() as session:
+            runs = session.scalars(select(AIRunRow)).all()
+        assert len(runs) == 1
+        assert runs[0].output["unknown_food_ids"] == ["lime"]
+        assert [item["food_id"] for item in runs[0].output["items"]] == ["egg", "rice"]
+        assert _inventory(client) == baseline
+
+        confirmed = client.post(
+            f"/api/v1/households/h1/inventory-photos/{draft['id']}/confirm",
+            json={
+                "items": [
+                    {"food_id": "egg", "grams": 100},
+                    {"food_id": "rice", "grams": 300},
+                ]
+            },
+        )
+        assert confirmed.status_code == 200, confirmed.text
+        after = _inventory(client)
+        assert sum(
+            float(lot["grams"]) for lot in after if lot["food_id"] == "rice"
+        ) == 20300.0
+        assert not any(
+            lot["food_id"] == "lime" or float(lot["grams"]) == 50.0 for lot in after
+        )

@@ -12,13 +12,14 @@ from __future__ import annotations
 import base64
 import binascii
 import hashlib
+import json
 from datetime import UTC, datetime
+from typing import Any
 from uuid import uuid4
 
 from pydantic import ValidationError as PydanticValidationError
 
 from shiheng.ai.contracts import AIRun
-from shiheng.ai.parsing import parse_json_object
 from shiheng.ai.ports import VisionClient
 from shiheng.ai.vision_contracts import (
     ALLOWED_IMAGE_MIME,
@@ -92,12 +93,117 @@ def validate_image_upload(
     return data
 
 
+def _close_truncated_json_object(candidate: str) -> str | None:
+    """Close only missing trailing brackets when the rest of JSON is balanced."""
+    stack: list[str] = []
+    in_string = False
+    escaped = False
+    for char in candidate:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            stack.append("}")
+        elif char == "[":
+            stack.append("]")
+        elif char in "}]":
+            if not stack or stack[-1] != char:
+                return None
+            stack.pop()
+    if in_string or not stack:
+        return None
+    return candidate + "".join(reversed(stack))
+
+
+def _parse_vision_json_object(text: str) -> dict[str, Any]:
+    cleaned = text.strip()
+    start = cleaned.find("{")
+    if start == -1:
+        raise AIOutputInvalidError("LLM response does not contain a JSON object")
+    decoder = json.JSONDecoder()
+    try:
+        payload, _ = decoder.raw_decode(cleaned, start)
+    except json.JSONDecodeError as exc:
+        repaired = _close_truncated_json_object(cleaned[start:])
+        if repaired is None:
+            raise AIOutputInvalidError(f"invalid JSON from LLM: {exc}") from exc
+        try:
+            payload = json.loads(repaired)
+        except json.JSONDecodeError as repaired_exc:
+            raise AIOutputInvalidError(
+                f"invalid JSON from LLM: {repaired_exc}"
+            ) from repaired_exc
+        if payload is None:
+            raise AIOutputInvalidError(f"invalid JSON from LLM: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise AIOutputInvalidError("LLM JSON must be an object")
+    return payload
+
+
 def parse_vision_extraction(text: str) -> VisionExtraction:
-    payload = parse_json_object(text)
+    payload = _parse_vision_json_object(text)
     try:
         return VisionExtraction.model_validate(payload)
     except PydanticValidationError as exc:
         raise AIOutputInvalidError(f"invalid vision JSON output: {exc}") from exc
+
+
+def aggregate_vision_extraction(
+    extraction: VisionExtraction,
+    catalog: Catalog,
+    *,
+    confidence_threshold: float = DEFAULT_CONFIDENCE_THRESHOLD,
+) -> tuple[list[InventoryDraftItem], list[str]]:
+    """Filter unknown catalog ids, merge known foods, and return draft items.
+
+    An individual unknown food id is ignored (recorded for caller visibility)
+    instead of rejecting the whole draft; an output whose items are all
+    unknown still fails, and an empty extraction remains an empty draft.
+    """
+    unknown_food_ids = sorted(
+        {item.food_id for item in extraction.items if item.food_id not in catalog.foods}
+    )
+    aggregated: dict[str, tuple[float, float]] = {}
+    known_item_count = 0
+    for item in extraction.items:
+        if item.food_id not in catalog.foods:
+            continue
+        known_item_count += 1
+        previous = aggregated.get(item.food_id)
+        if previous is None:
+            aggregated[item.food_id] = (item.grams, item.confidence)
+        else:
+            grams = previous[0] + item.grams
+            if grams > 5000:
+                raise AIOutputInvalidError(
+                    f"vision output grams exceed 5000 for food: {item.food_id}"
+                )
+            aggregated[item.food_id] = (grams, min(previous[1], item.confidence))
+    if extraction.items and known_item_count == 0:
+        raise AIOutputInvalidError(
+            "vision output contains no known catalog foods: "
+            + ", ".join(unknown_food_ids)
+        )
+    result: list[InventoryDraftItem] = []
+    for food_id, (grams, confidence) in sorted(aggregated.items()):
+        rounded_confidence = round(confidence, 4)
+        result.append(
+            InventoryDraftItem(
+                food_id=food_id,
+                name=catalog.food(food_id).name,
+                grams=round(grams, 3),
+                confidence=rounded_confidence,
+                requires_confirmation=rounded_confidence < confidence_threshold,
+            )
+        )
+    return result, unknown_food_ids
 
 
 class InventoryPhotoService:
@@ -164,7 +270,11 @@ class InventoryPhotoService:
             user=build_vision_prompt(self._catalog),
         )
         extraction = parse_vision_extraction(response.text)
-        items = self._draft_items(extraction)
+        items, unknown_food_ids = aggregate_vision_extraction(
+            extraction,
+            self._catalog,
+            confidence_threshold=self._confidence_threshold,
+        )
         created_at = now or datetime.now(UTC)
         draft = InventoryPhotoDraft(
             id=f"vinv-{uuid4().hex[:12]}",
@@ -180,6 +290,7 @@ class InventoryPhotoService:
             image_mime=upload.mime_type,
             image_bytes=len(image_bytes),
             items=items,
+            unknown_food_ids=unknown_food_ids,
             created_at=created_at,
         )
         self._repository.add_draft(draft)
@@ -202,6 +313,7 @@ class InventoryPhotoService:
                     "items": [
                         item.model_dump(mode="json") for item in draft.items
                     ],
+                    "unknown_food_ids": draft.unknown_food_ids,
                 },
                 created_at=created_at,
             )
@@ -310,38 +422,3 @@ class InventoryPhotoService:
                 f"inventory photo draft was already resolved: {draft_id}"
             )
         return updated
-
-    # ---------------------------------------------------------------- internal
-    def _draft_items(self, extraction: VisionExtraction) -> list[InventoryDraftItem]:
-        aggregated: dict[str, tuple[float, float]] = {}
-        for item in extraction.items:
-            try:
-                food = self._catalog.food(item.food_id)
-            except NotFoundError as exc:
-                raise AIOutputInvalidError(
-                    f"vision output references unknown food: {item.food_id}"
-                ) from exc
-            previous = aggregated.get(food.id)
-            if previous is None:
-                aggregated[food.id] = (item.grams, item.confidence)
-            else:
-                grams = previous[0] + item.grams
-                if grams > 5000:
-                    raise AIOutputInvalidError(
-                        f"vision output grams exceed 5000 for food: {food.id}"
-                    )
-                aggregated[food.id] = (grams, min(previous[1], item.confidence))
-        result: list[InventoryDraftItem] = []
-        for food_id, (grams, confidence) in sorted(aggregated.items()):
-            rounded_confidence = round(confidence, 4)
-            result.append(
-                InventoryDraftItem(
-                    food_id=food_id,
-                    name=self._catalog.food(food_id).name,
-                    grams=round(grams, 3),
-                    confidence=rounded_confidence,
-                    requires_confirmation=rounded_confidence
-                    < self._confidence_threshold,
-                )
-            )
-        return result

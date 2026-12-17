@@ -40,6 +40,7 @@ const pendingDraft: InventoryPhotoDraft = {
       requires_confirmation: false,
     },
   ],
+  unknown_food_ids: [],
   created_at: "2026-12-17T08:00:00Z",
   resolved_at: null,
 };
@@ -438,5 +439,27 @@ describe("InventoryPhotoPanel", () => {
 
     rerenderHousehold("h1");
     expect(await screen.findByText("待确认草稿")).toBeInTheDocument();
+  });
+
+  it("shows a warning for ignored unknown catalog foods without hiding known items", async () => {
+    const draftWithUnknown: InventoryPhotoDraft = {
+      ...pendingDraft,
+      unknown_food_ids: ["avocado", "dragon_fruit"],
+    };
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.endsWith("/households/h1/inventory-photos") && (!init?.method || init.method === "GET")) {
+        return jsonResponse([draftWithUnknown]);
+      }
+      throw new Error(`unexpected request ${init?.method ?? "GET"} ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    renderPanel();
+
+    expect(await screen.findByText("待确认草稿")).toBeInTheDocument();
+    expect(screen.getByText(/已忽略 2 项食材库外食材：avocado、dragon_fruit/)).toBeInTheDocument();
+    expect(screen.getByText("大米")).toBeInTheDocument();
+    expect(screen.getByText("鸡蛋")).toBeInTheDocument();
+    expect(screen.queryByText("avocado")).not.toBeInTheDocument();
   });
 });

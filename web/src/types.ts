@@ -58,6 +58,7 @@ export interface InventoryPhotoDraft {
   image_mime: "image/jpeg" | "image/png" | "image/webp";
   image_bytes: number;
   items: InventoryDraftItem[];
+  unknown_food_ids: string[];
   created_at: string;
   resolved_at: string | null;
 }

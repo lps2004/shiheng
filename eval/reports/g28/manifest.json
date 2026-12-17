@@ -1,0 +1,434 @@
+{
+  "generated_at": "2026-12-17T14:11:06.850791+00:00",
+  "eval_version": "p1-vision-robustness-eval-v1",
+  "report_schema_version": "g28-vision-robustness-v1",
+  "command": "python -m shiheng.evaluation.g28_vision_eval --manifest data/reference/g26_vision_eval_set.json --images-dir eval/cache/g26_pilot --out-dir eval/reports/g28",
+  "client": {
+    "provider": "openai_compatible",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "confidence_threshold": 0.75
+  },
+  "inputs": {
+    "g26_vision_eval_set.json": {
+      "sha256": "8c232fb0595ab5c402eebfbbf1bc7b1c7451482a8bf4b99715e74b403f9e224d",
+      "bytes": 84150
+    },
+    "images/g26-001-rice-egg-meal.jpg": {
+      "sha256": "cdc13e5ade5753f31d478f77d963cf4c9679e139bb3bc70f73a0862c49ec1be1",
+      "bytes": 476969
+    },
+    "images/g26-002-eggs-tray.jpg": {
+      "sha256": "536d11df0f98e347d3e85620b4b8ce9bbd842ac10a1f05c1e90d165768de77cf",
+      "bytes": 89318
+    },
+    "images/g26-003-broccoli.jpg": {
+      "sha256": "b6b7bff34cf92ad3a1a09c096f93a774216acc6997f56567f670a2a7bc3367bc",
+      "bytes": 202848
+    },
+    "images/g26-004-tomatoes.jpg": {
+      "sha256": "dd6e4c589f74ee3294fd08cdb8c25efc4c3dea344ef45eb03f7ac2c946f49339",
+      "bytes": 92559
+    },
+    "images/g26-005-carrots.jpg": {
+      "sha256": "9c1cd8a4c75bddac30a3522bfd7409c9cd39b61ee55e22a8ade5a472d378b20b",
+      "bytes": 137142
+    },
+    "images/g26-006-tofu.jpg": {
+      "sha256": "ea6ac8d51fbcd10e299703a59dc385f8e6fcb132fdf4eeaee4ab7e5655aea4e2",
+      "bytes": 118494
+    },
+    "images/g26-008-milk.jpg": {
+      "sha256": "e8f0b3440a7567b56cdc876c93c70315b5dddec86041ba9dae84304783c24e7d",
+      "bytes": 100026
+    },
+    "images/g26-009-mushrooms.jpg": {
+      "sha256": "c1c934a93e20e45eac9bae8821861b321230e46ca3386af8b091c942721a59c1",
+      "bytes": 70154
+    },
+    "images/g26-010-shrimp.jpg": {
+      "sha256": "b751677ffa8b94dc9bc01bd05c9ea459a643a6a83c61ce9205b5a7a40c2191ae",
+      "bytes": 236530
+    },
+    "images/g26-011-noodles.jpg": {
+      "sha256": "fde70ee2e82f4ca94bd4e80fc4585e99baf9ea124507b57f518fdeb9b4a47fcc",
+      "bytes": 102006
+    },
+    "images/g26-012-salmon.jpg": {
+      "sha256": "09fe2cc2abd0e33f8c5f33199a0b9a88786776e22653c5203d4c04a7a2224687",
+      "bytes": 87063
+    },
+    "images/g26-013-fridge-mixed.jpg": {
+      "sha256": "28f605e78f06a3dbeaec6365d66c1f47961a29694e7acf39e09560cb8bb4a9e4",
+      "bytes": 94070
+    },
+    "images/g26-015-fridge-vegetables-2.jpg": {
+      "sha256": "d1e171f8e76fbddce400b5fc1c351b11ae5377d47599fadda63a2b6db4dfb602",
+      "bytes": 170815
+    },
+    "images/g26-016-potatoes.jpg": {
+      "sha256": "ed8e9594a8aa485228ec3c545dc381f62c201d28ccaa9f537b98ac113fa3272d",
+      "bytes": 149527
+    },
+    "images/g26-017-red-apples.jpg": {
+      "sha256": "fb6b3da2c57ed03a11a68682e7e6c5c4f1d3c49542b3603351d4f3ddb4d4cfbf",
+      "bytes": 69509
+    },
+    "images/g26-018-apples-bowl.jpg": {
+      "sha256": "05ea09393666568df0bb6d4b5bf29c56e6119c9c20ed96bc5655e84f1eff186d",
+      "bytes": 177334
+    },
+    "images/g26-019-red-apple.jpg": {
+      "sha256": "7d69e71dedc9625c1e7c630599d61725f6509b10e58a588b915e75f12c7206c9",
+      "bytes": 71135
+    },
+    "images/g26-020-beef.jpg": {
+      "sha256": "663458d4721fd2df3b9a09f6e6707252b6d980badbfb3fa9ce988f1492628988",
+      "bytes": 77699
+    },
+    "images/g26-021-beef-board.jpg": {
+      "sha256": "6585123130870f03b1578d7e566951039c6e08782cad55fdf1b434bfcbc2f0c0",
+      "bytes": 138751
+    },
+    "images/g26-022-chicken-breast.jpg": {
+      "sha256": "6142183f707d8d8537248b15b02092a00a66f88deb0e0234671ff3d7ea9f69d3",
+      "bytes": 63366
+    },
+    "images/g26-023-oats.jpg": {
+      "sha256": "ff508eeac156489e5ef18b283a0724970ca3ac12b6266d0fd8145f5dcd6f84f2",
+      "bytes": 399884
+    },
+    "images/g26-024-oatmeal-bowl.jpg": {
+      "sha256": "ef76f453d469aad531b7cb31bfeb0e54999239a7f285183fd6dcac2832e7f88a",
+      "bytes": 110720
+    },
+    "images/g26-025-rice-bowl.jpg": {
+      "sha256": "d8a0571ea52599caa0066fe60ece175757f86252dd400419baa2b9309a58b0ae",
+      "bytes": 91735
+    },
+    "images/g26-026-pasta-dry.jpg": {
+      "sha256": "2cfd0af44ea73e082e5f3c304caead9494042d5dca178b3974b27b75214da434",
+      "bytes": 24443
+    },
+    "images/g26-027-pasta-pack.jpg": {
+      "sha256": "066123976e7cec7fb42fe6067170a8c61405e4d25c509a861a9367c5932039a1",
+      "bytes": 71017
+    },
+    "images/g26-028-pasta-pot.jpg": {
+      "sha256": "722b6ced5f86499982d8a3175b6174d39393043183b69c395046dd6e9f4bde0f",
+      "bytes": 93970
+    },
+    "images/g26-029-pasta-dish.jpg": {
+      "sha256": "32aa2d34af3daeb13068c4db53c4718519bac75ae99f08929bcf5192fb294820",
+      "bytes": 82806
+    },
+    "images/g26-030-whole-salmon.jpg": {
+      "sha256": "f29cf1029dbfeae19de8eb61ca860257f1fb58fe8775977ce277ec960312bc71",
+      "bytes": 213439
+    },
+    "images/g26-031-salmon-steak.jpg": {
+      "sha256": "5218619fb3e1e9504b194f86b7511be251ca3fbb9bed499d2e3f715639468cf6",
+      "bytes": 85968
+    },
+    "images/g26-032-shrimp-platter.jpg": {
+      "sha256": "46e32317ea7b3c0728a40da25954c16ca09220412442e2f37745674e5c3a07ec",
+      "bytes": 117467
+    },
+    "images/g26-033-carrots-closeup.jpg": {
+      "sha256": "a2f7c58a491bfaf15e84d0957d3507c655154c67e04afa01e2c26119b43e9e4b",
+      "bytes": 82002
+    },
+    "images/g26-034-carrots-crate.jpg": {
+      "sha256": "3ac290fcf8bedbf47b230dc37215dcf171b0dea468e5b2cc930d793caa5ce06e",
+      "bytes": 256206
+    },
+    "images/g26-035-salad-bowl.jpg": {
+      "sha256": "4119602d837cb4d71c883fc84ce7b29938855ff60755a657565a08551018d4b1",
+      "bytes": 66232
+    },
+    "images/g26-036-tomatoes-sliced.jpg": {
+      "sha256": "608da35f29b032fa07d07cb2fffd7d29e34f1a6c6f0649315d96e65f00f79cb8",
+      "bytes": 253130
+    },
+    "images/g26-037-tomato.jpg": {
+      "sha256": "3d7472018b959ade7d57f36ed993d81691809f49c79c182d5579484e68211b41",
+      "bytes": 48727
+    },
+    "images/g26-038-tofu-soy-sauce.jpg": {
+      "sha256": "dd48bbf84db53bd8250794c33c9e280aa057b43b8b9e30cf2c63e9c7724c7b3f",
+      "bytes": 165973
+    },
+    "images/g26-039-vegetable-basket.jpg": {
+      "sha256": "d50b6f0b4fdb3fac64bb282adb22957b690043f5ce27ee00ec3c0ddc4c160f2f",
+      "bytes": 160223
+    },
+    "images/g26-040-eggs-carrots.jpg": {
+      "sha256": "4f9fb25c50812ae6bf489f91b36e9964d3abcc5d50545e72812a41799d080f45",
+      "bytes": 272394
+    },
+    "images/g26-041-cutting-carrots.jpg": {
+      "sha256": "ca0271ce8134cd0bee7dd92e7da9d7f9d81540ef35b2415a170d5a3aa5d9b3e9",
+      "bytes": 131083
+    },
+    "images/g26-042-bananas-pattern.jpg": {
+      "sha256": "f9a42e580c1955c50cdbaabc19f5986518a90fc0735459c3a6add5a9b11516af",
+      "bytes": 79007
+    },
+    "images/g26-043-bananas-bunch.jpg": {
+      "sha256": "c5bf10c70dcb7a699f70484f4a3cca6f77dcfe2e18140d6f366f6e54a5324e35",
+      "bytes": 68263
+    },
+    "images/g26-044-fridge-tomatoes.jpg": {
+      "sha256": "640cc7127eed565b3b5306ce5a08a5333dc2adb493ea14185b2c92389932d466",
+      "bytes": 64664
+    },
+    "images/g26-045-milk-glass.jpg": {
+      "sha256": "b432f963dccb59e2447ec7b23d0796ac1ffb8b3f005eb6bb4d633969c4aa21ab",
+      "bytes": 82014
+    },
+    "images/g26-046-milk-pouring.jpg": {
+      "sha256": "2857e4f24a2909280eab295f3652140e8aa2d028ce5a715ca42f82db430d53d4",
+      "bytes": 50524
+    },
+    "images/g26-047-pink-salt.jpg": {
+      "sha256": "5ff660d45ea93db413e20a2a8a7bb2293e55a8dbaa010d9842fb11b6eafb397e",
+      "bytes": 201695
+    },
+    "images/g26-048-eggs-tray.jpg": {
+      "sha256": "5d2e0e892f7155d14f9952b345ffdc5757d4e3d8d337e9528900ee9f44da94e3",
+      "bytes": 46907
+    },
+    "images/g26-049-yogurt.jpg": {
+      "sha256": "767ca568ca6a8d131542bbcdf9576b3f00035ed03be2cb15b71b572cb20d34af",
+      "bytes": 34665
+    },
+    "images/g26-050-washing-tomato.jpg": {
+      "sha256": "16748bdb4d7740a13816fee8fe677345e0c8c8e5def9685f13ff9ac5b6dc9055",
+      "bytes": 117558
+    },
+    "images/g26-051-heirloom-tomatoes.jpg": {
+      "sha256": "c2a9aa752275d3b61a03b56f0b1f7d27dfb7ee4a73be0c52559f4b3dd2b8edcd",
+      "bytes": 216803
+    },
+    "images/g26-052-olive-oil.jpg": {
+      "sha256": "df98dbfc6686b56b6e3b3bdf19f4f1634500db0e348bf257e566dfdfa71937ad",
+      "bytes": 87358
+    },
+    "images/g26-051-cabbage-market.jpg": {
+      "sha256": "bcce3c2d018f02830cc2887d804d4479483d94818d6de70f7a01f233b9be0123",
+      "bytes": 102333
+    },
+    "images/g26-052-cabbage-pile.jpg": {
+      "sha256": "083580e0a35955d03e7822c8262dbbbd535c8d49073d7507fee2dffb70f5a753",
+      "bytes": 112418
+    },
+    "images/g26-053-spinach-market.jpg": {
+      "sha256": "5e394e7597b38a419101b39ab57e8a350de4611061dfb0aed126e3f59a1dd610",
+      "bytes": 336431
+    },
+    "images/g26-054-spinach-bunch.jpg": {
+      "sha256": "cd453e12f26f395cc4e2b372bd9a071650504799e68c08beaec863dde7a1505a",
+      "bytes": 132965
+    },
+    "images/g26-055-broccoli-macro.jpg": {
+      "sha256": "cb3fb69cf493695bfe8e9e2603952bfc52b7f5c0afcf3bc1bce9f6ab47a58220",
+      "bytes": 288558
+    },
+    "images/g26-056-broccoli-bowl.jpg": {
+      "sha256": "358fe0face073785f6592d57eba6f46a8f1fbdda96ddfe11cfefc27e935fb5ad",
+      "bytes": 170649
+    },
+    "images/g26-057-carrots-stacked.jpg": {
+      "sha256": "a62d2677601ba6e416d1aa342fb2119fae0e86d11d7aa07b86930c7a8d1c1116",
+      "bytes": 242381
+    },
+    "images/g26-058-tomatoes-market.jpg": {
+      "sha256": "cbdee7ffa98c80d0df3cb76bd31678aae9dd12aadb884138cb0f8c976ed4b91c",
+      "bytes": 92230
+    },
+    "images/g26-059-cherry-tomatoes-basket.jpg": {
+      "sha256": "295460e1a6e8697d20932a8d52445bc466828706e50f20700faf6ce09387285e",
+      "bytes": 151654
+    },
+    "images/g26-060-russet-potatoes.jpg": {
+      "sha256": "a207aa4985486d3371f304247d87b75b667a543fefca0d5d9e342aa43bebd1c0",
+      "bytes": 302377
+    },
+    "images/g26-061-yellow-potatoes.jpg": {
+      "sha256": "56e7b7df2b73a32ba10c063627b34a8a9415f4b63b3d28298642a942d20b01dc",
+      "bytes": 82665
+    },
+    "images/g26-062-sweet-potatoes-crate.jpg": {
+      "sha256": "d420080761afa84777c2330304efc1bfe8ccde525de700b72e992d71a92e1407",
+      "bytes": 87981
+    },
+    "images/g26-063-sweet-potatoes-market.jpg": {
+      "sha256": "f15735af15274625542220bb72e0e15c71382aac0f850ba980b41772fec88c70",
+      "bytes": 101054
+    },
+    "images/g26-064-sweet-potatoes-bowl.jpg": {
+      "sha256": "c7a939f7a9eea28f0eea0a51476055f8a014cf0d403a32b091b9fa76868b5a05",
+      "bytes": 106125
+    },
+    "images/g26-065-eggs-grid.jpg": {
+      "sha256": "f0bb180ba5fb828bf66ed0aa0ce6f505ac67637dcd6004e200fe73f9dc108916",
+      "bytes": 65397
+    },
+    "images/g26-066-eggs-carton.jpg": {
+      "sha256": "e490f4be794b242311afe59d797b45d5696eb3cd2d2553fbbfda6c7fc7b7bae2",
+      "bytes": 63753
+    },
+    "images/g26-067-eggs-basket.jpg": {
+      "sha256": "feb24819be8b4073823635b1c3f6e4d5f0e493c375579e7d51040752f42d0747",
+      "bytes": 63869
+    },
+    "images/g26-068-milk-glass-frothy.jpg": {
+      "sha256": "2816bea06224f0db7231be2e1d1f51fb67ac2fe0883da9b40483245cf301c411",
+      "bytes": 41794
+    },
+    "images/g26-069-milk-glass-dark.jpg": {
+      "sha256": "6a7590074aa3eca70d87972740b33a31f7404984f1b5e70eeb5c69e3de487fc0",
+      "bytes": 24643
+    },
+    "images/g26-070-milk-glass-white.jpg": {
+      "sha256": "4fb89420c3b48f83f7995a3968e71a771b86a4efb28d08946d765cbbcd31f0c1",
+      "bytes": 75332
+    },
+    "images/g26-071-greek-yogurt-pecans.jpg": {
+      "sha256": "718b6cd6ad392d41dcbd830024ff2c8f29d7d5fb33b77e97b11d733f300aec09",
+      "bytes": 236442
+    },
+    "images/g26-072-yogurt-granola-bowl.jpg": {
+      "sha256": "5b77f48772b6039ed78b1986167c496ec6618e6e46c445167c29a5e9dfa40c51",
+      "bytes": 178996
+    },
+    "images/g26-073-raw-chicken-breasts-white.jpg": {
+      "sha256": "295625d65f090f4b5a65e3ca6f2221e86a12a29146228abc1ee299449ac92a04",
+      "bytes": 54163
+    },
+    "images/g26-074-raw-chicken-breast-board.jpg": {
+      "sha256": "bb570d550a2bdfcfa869e391e9e8d98bc34003afab6135737183d0a92b0283fb",
+      "bytes": 322779
+    },
+    "images/g26-075-raw-chicken-breasts-marble.jpg": {
+      "sha256": "7d54e5fc6faa08686399ac6afc138dc9da0cd8b5ce9dc6394bf18a21f7305355",
+      "bytes": 129228
+    },
+    "images/g26-076-raw-beef-chunks-board.jpg": {
+      "sha256": "99e8721bf33ebfa3f1c3123e5bc1a426f57fa7452cc99aa8cd31159b4a2748c4",
+      "bytes": 157972
+    },
+    "images/g26-077-raw-beef-oil-drizzle.jpg": {
+      "sha256": "1e38f094418fdd1b4c3e256668645df7246af0d72b6ecff919c5e0cca84aed90",
+      "bytes": 91877
+    },
+    "images/g26-078-raw-beef-steak-red-board.jpg": {
+      "sha256": "ad59897595615e7b4b31c914b59ab15826cf192712806ca367c5ac18bbe16c8e",
+      "bytes": 152291
+    },
+    "images/g26-079-raw-salmon-fillet-dark.jpg": {
+      "sha256": "0276b343e5ec21e6d860f09ee56426fa868e0401be0938a9504bba5da7ce1fd8",
+      "bytes": 329592
+    },
+    "images/g26-080-salmon-fillets-tray.jpg": {
+      "sha256": "f2827e7fad30444e67a0d6767effe799ce040062ee6000b705cac428cdde089e",
+      "bytes": 133147
+    },
+    "images/g26-081-raw-shrimp-ice.jpg": {
+      "sha256": "298f8ceea97d7d04b0a41ba55c7222038b08d891f083ed819580792a9ea5fa75",
+      "bytes": 147039
+    },
+    "images/g26-082-cooked-shrimp-bowl.jpg": {
+      "sha256": "88aa66065f176d8f1e2e7723e14ff1e4ec153de1924b1ea6affca8ff6ffccb2d",
+      "bytes": 128207
+    },
+    "images/g26-083-raw-shrimp-blue-bowl.jpg": {
+      "sha256": "ecd615523b747d659ad900f8e837ef6bdf14f2ebd70dd89cb3ac7da5d6552545",
+      "bytes": 86817
+    },
+    "images/g26-084-tofu-soy-sauce.jpg": {
+      "sha256": "535845008981232454882a72aaa49a22f3c889b8f78e1990094454af80f60d98",
+      "bytes": 78336
+    },
+    "images/g26-085-tofu-blocks-orange.jpg": {
+      "sha256": "6ed978f87aac6df704be0e70c8beda335f11680fda6b11acccee6ebeae57e8ba",
+      "bytes": 63904
+    },
+    "images/g26-086-sliced-tofu-marble.jpg": {
+      "sha256": "3e4110c9f2bab65d024f921799ea31c3b2fa87afc0720c9778504279c8d30611",
+      "bytes": 63147
+    },
+    "images/g26-087-shiitake-market.jpg": {
+      "sha256": "30e8442dc495e190742bd2a581fe80fe177ee54de94b9254f0311c314d21871c",
+      "bytes": 142057
+    },
+    "images/g26-088-shiitake-closeup.jpg": {
+      "sha256": "1ad79f9bf4114cd44b95daebf6308e67c1038cf60eb6153c60eb6a3bea565f5e",
+      "bytes": 293468
+    },
+    "images/g26-089-steamed-rice-steel-bowl.jpg": {
+      "sha256": "b0c7ded8fb25fc88fec039a5cf21f4ddc0e7c3af5ac6c56992386c0f1059c2e1",
+      "bytes": 74316
+    },
+    "images/g26-090-steamed-rice-clay-pot.jpg": {
+      "sha256": "a8cdd7a070c3d9e80cf55fa3de5fe8c3163ea9e1f18d83ea653bb7b577170ef5",
+      "bytes": 96163
+    },
+    "images/g26-091-curly-instant-noodles.jpg": {
+      "sha256": "b62899d0fa48b3cff2d4e3e03012e7b036d20fb4df1723c3d2a7e54e2e7024cf",
+      "bytes": 223070
+    },
+    "images/g26-092-ramen-noodles-bowl.jpg": {
+      "sha256": "1a7f2fc97d61c37534c985d73fd4cabff8748ca52e940323731556df59529b71",
+      "bytes": 91695
+    },
+    "images/g26-093-rolled-oats-pot.jpg": {
+      "sha256": "841d239c20f98ce2e6071ed5dc6f0fe4d93fbf6fcf4e4f8781d30edb10ec1798",
+      "bytes": 135393
+    },
+    "images/g26-094-oats-spoon-red.jpg": {
+      "sha256": "b14c6e2887cb54bb10b14b69fded37792b6fd96db2fc8996a61c5e59f032d19e",
+      "bytes": 97969
+    },
+    "images/g26-095-apples-wooden-bowl.jpg": {
+      "sha256": "7022ee742b85252d992e4ca65f3e1c39a659864d5c9855f316016bedee74139b",
+      "bytes": 75450
+    },
+    "images/g26-096-two-bananas-wood.jpg": {
+      "sha256": "4bb8ae3b7597b1b0303a279bb886b848082d70b5f09f7f8c4374867189d0b26e",
+      "bytes": 57396
+    },
+    "images/g26-097-oil-bottles.jpg": {
+      "sha256": "66a167749321478a69c9eb06041c55a104f8f792e4518bd1b7defac1a5bb1bb3",
+      "bytes": 147346
+    },
+    "images/g26-098-soy-sauce-bottles.jpg": {
+      "sha256": "1325070ce4f6cc187a0d8cacc1c1181912b4d7f09cab2d206cab4b2972b31c97",
+      "bytes": 151266
+    },
+    "images/g26-099-soy-sauce-pouring.jpg": {
+      "sha256": "8e415251a666d157ef8eae3dfbf0a78ef8522664c84baf6fb5e400d5d7d64b22",
+      "bytes": 43822
+    },
+    "images/g26-100-coarse-salt.jpg": {
+      "sha256": "9dfa2c00269f545fb81100ff2356f45fe9c273f78ab048d39ee9717ced509eaa",
+      "bytes": 44893
+    }
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "35d0d1e72923284d34cc27ed1387d7e84ed4122e3fb1c0fea06fc6622ac494b7",
+      "bytes": 112767
+    },
+    "predictions.csv": {
+      "sha256": "3698092dd5304fbbf8abe8d81332e0bdc27029cb96fa6b702770911add2e6263",
+      "bytes": 37214
+    }
+  },
+  "notes": [
+    "Same 100-photo manifest and local cached images as G26; G26 report remains unchanged.",
+    "Single NVIDIA free API call per image with production prompt/upload guardrails; no retries.",
+    "Uses G28 production parser/aggregation (first JSON object extraction, missing closing bracket closure, unknown catalog id filtering).",
+    "human_review_template.csv is not fabricated; human correction stays pending/null.",
+    "summary.json and predictions.csv are evidence; manifest.json records input/output hashes."
+  ]
+}

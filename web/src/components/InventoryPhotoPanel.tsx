@@ -479,6 +479,12 @@ export default function InventoryPhotoPanel({ householdId }: { householdId: stri
               置信度阈值 {Math.round(currentDraft.confidence_threshold * 100)}%。
               只有下方勾选并确认的食材会写入库存。
             </p>
+            {currentDraft.unknown_food_ids.length > 0 ? (
+              <p className="inventory-empty inventory-unknown-warning" role="note">
+                已忽略 {currentDraft.unknown_food_ids.length} 项食材库外食材：
+                {currentDraft.unknown_food_ids.join("、")}。如需纳入库存，请重新拍照或手动添加。
+              </p>
+            ) : null}
 
             {currentDraft.items.length === 0 ? (
               <p className="inventory-empty">
