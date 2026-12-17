@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T06:35:04.681273+00:00",
+  "generated_at": "2026-12-17T06:58:37.635884+00:00",
   "eval_version": "p1-public-reference-calibration-v1",
   "command": "python -m shiheng.evaluation.g24_public_reference_eval --out-dir eval/reports/g24",
   "inputs": {
@@ -10,8 +10,8 @@
   },
   "files": {
     "summary.json": {
-      "sha256": "336a0eb23faa139e0bb95bfe7589c1e84f351102107d574355065ee143c32427",
-      "bytes": 11983
+      "sha256": "d97559dd8ba0d574830b0a3a6762cde646c3bd3bd06d387a84b741ebc11bbc2c",
+      "bytes": 11992
     },
     "food_price_comparisons.csv": {
       "sha256": "f0365bccf56da6e9dd8339e928c2bd5ea3ebeec1b68bd253e73e7f9ff6450eed",
