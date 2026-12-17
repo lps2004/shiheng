@@ -108,11 +108,13 @@ class OpenAICompatibleVisionClient:
         model: str = "qwen2.5vl:7b",
         timeout_s: float = 90.0,
         api_key: str = "ollama",
+        disable_thinking: bool = False,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.timeout_s = timeout_s
         self._api_key = api_key
+        self._disable_thinking = disable_thinking
 
     def analyze(
         self,
@@ -126,29 +128,32 @@ class OpenAICompatibleVisionClient:
     ) -> VisionResponse:
         started = time.perf_counter()
         encoded = base64.b64encode(image_bytes).decode("ascii")
+        request_body: dict[str, Any] = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system},
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": user},
+                        {
+                            "type": "image_url",
+                            "image_url": {"url": f"data:{mime_type};base64,{encoded}"},
+                        },
+                    ],
+                },
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "stream": False,
+        }
+        if self._disable_thinking:
+            request_body["chat_template_kwargs"] = {"enable_thinking": False}
         try:
             response = httpx.post(
                 f"{self.base_url}/chat/completions",
                 headers={"Authorization": f"Bearer {self._api_key}"},
-                json={
-                    "model": self.model,
-                    "messages": [
-                        {"role": "system", "content": system},
-                        {
-                            "role": "user",
-                            "content": [
-                                {"type": "text", "text": user},
-                                {
-                                    "type": "image_url",
-                                    "image_url": {"url": f"data:{mime_type};base64,{encoded}"},
-                                },
-                            ],
-                        },
-                    ],
-                    "temperature": temperature,
-                    "max_tokens": max_tokens,
-                    "stream": False,
-                },
+                json=request_body,
                 timeout=self.timeout_s,
             )
         except httpx.HTTPError as exc:

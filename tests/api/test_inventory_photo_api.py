@@ -10,10 +10,12 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
+from shiheng.ai.embeddings import HashingEmbeddingClient
 from shiheng.ai.fake import FakeVisionClient
 from shiheng.api.config import Settings
 from shiheng.api.main import create_app
@@ -469,6 +471,74 @@ def test_unconfirmed_draft_does_not_enter_plan_and_confirmed_stock_does() -> Non
             800 - float(after["stock_used_g"])  # type: ignore[arg-type]
         )
         assert float(after["purchase_g"]) <= float(before["purchase_g"])  # type: ignore[arg-type]
+
+
+def test_app_wires_configured_nvidia_vision_gateway(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    captured: dict[str, object] = {}
+    model = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+
+    def fake_post(url: str, **kwargs: object) -> httpx.Response:
+        captured["url"] = url
+        captured.update(kwargs)
+        return httpx.Response(
+            200,
+            json={
+                "model": model,
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "items": [
+                                        {
+                                            "food_id": "rice",
+                                            "grams": 300,
+                                            "confidence": 0.9,
+                                        }
+                                    ]
+                                }
+                            )
+                        }
+                    }
+                ],
+            },
+            request=httpx.Request("POST", url),
+        )
+
+    monkeypatch.setattr("shiheng.ai.ollama.httpx.post", fake_post)
+    temp_dir = Path(tempfile.mkdtemp(prefix="shiheng-g25-nvidia-", dir=Path("tests")))
+    try:
+        settings = _settings(
+            temp_dir,
+            vision_base_url="https://integrate.api.nvidia.com/v1",
+            vision_model=model,
+            vision_timeout_s=45.0,
+            vision_api_key="nvapi-test-key",
+            vision_disable_thinking=True,
+        )
+        app = create_app(settings, embedder=HashingEmbeddingClient())
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/households/h1/inventory-photos/analyze",
+                json=_upload_payload(),
+            )
+            assert response.status_code == 201, response.text
+            draft = response.json()
+        assert draft["provider"] == "openai_compatible"
+        assert draft["model"] == model
+        assert draft["items"][0]["food_id"] == "rice"
+        assert draft["items"][0]["grams"] == 300.0
+        assert captured["url"] == "https://integrate.api.nvidia.com/v1/chat/completions"
+        assert captured["headers"] == {"Authorization": "Bearer nvapi-test-key"}
+        assert captured["timeout"] == 45.0
+        payload = captured["json"]
+        assert isinstance(payload, dict)
+        assert payload["model"] == model
+        assert payload["chat_template_kwargs"] == {"enable_thinking": False}
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
 
 
 def test_confirmed_lots_survive_restart_and_are_not_reapplied_on_second_boot() -> None:

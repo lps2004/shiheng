@@ -134,6 +134,8 @@ def create_app(
             base_url=resolved.vision_base_url,
             model=resolved.vision_model,
             timeout_s=resolved.vision_timeout_s,
+            api_key=resolved.vision_api_key,
+            disable_thinking=resolved.vision_disable_thinking,
         )
         inventory_photo_service = InventoryPhotoService(
             catalog,
