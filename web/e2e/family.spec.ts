@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test.describe("家庭 · 一周计划（真实浏览器）", () => {
@@ -60,5 +61,82 @@ test.describe("家庭 · 一周计划（真实浏览器）", () => {
       page.locator(".ai-block").filter({ hasText: "改进结果" }).locator(".chip").first(),
     ).toContainText(/已生成新版本|保留原计划/);
     await expect(page.getByText(/新计划|保留原计划/).first()).toBeVisible();
+  });
+
+  test("G27 显式口味反馈、计划 PDF 下载、只读分享链接与公开页闭环", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/");
+    await page.locator(".sidebar").getByRole("button", { name: "生成本周计划" }).click();
+    await expect(page.getByText("已通过 Verifier")).toBeVisible({ timeout: 60_000 });
+
+    // 口味反馈：对当前计划第一道菜记录喜欢 → 删除 → 再记录太麻烦 → 清空档案。
+    await expect(page.getByRole("heading", { name: "口味反馈与偏好" })).toBeVisible();
+    const firstRecipe = page.locator(".feedback-recipe").first();
+    await expect(firstRecipe).toBeVisible();
+    const recipeName = (await firstRecipe.locator("strong").innerText()).trim();
+    await firstRecipe.getByRole("button", { name: "喜欢", exact: true }).click();
+    await expect(page.getByText(`已记录「${recipeName}」：喜欢，将作为下次生成计划的软偏好。`)).toBeVisible();
+    await expect(page.getByText("共 1 条反馈")).toBeVisible();
+
+    await page.getByRole("button", { name: `删除对${recipeName}的反馈` }).click();
+    await expect(page.getByText(/已删除对.*的一条反馈，偏好档案已重算。/)).toBeVisible();
+    await expect(page.getByText("共 0 条反馈")).toBeVisible();
+
+    await firstRecipe.getByRole("button", { name: "太麻烦" }).click();
+    await expect(page.getByText(`已记录「${recipeName}」：太麻烦，将作为下次生成计划的软偏好。`)).toBeVisible();
+    await page.getByRole("button", { name: "清空偏好档案" }).click();
+    await page.getByRole("button", { name: "确认清空" }).click();
+    await expect(page.getByText("偏好档案已清空，后续计划不再使用这些反馈。")).toBeVisible();
+    await expect(page.getByText("共 0 条反馈")).toBeVisible();
+
+    // 家庭计划 PDF 下载：检查建议文件名与真实 PDF 头部。
+    const [planDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator(".family-tool-panel", { hasText: "导出与只读分享" }).getByRole("button", { name: "下载 PDF" }).click(),
+    ]);
+    expect(planDownload.suggestedFilename()).toMatch(/\.pdf$/);
+    const planPath = await planDownload.path();
+    expect(planPath).toBeTruthy();
+    const planHead = (await readFile(planPath!)).subarray(0, 5).toString("latin1");
+    expect(planHead).toBe("%PDF-");
+
+    // 创建只读分享链接并复制/读取 URL。
+    const sharePanel = page.locator(".family-tool-panel", { hasText: "导出与只读分享" });
+    await sharePanel.getByRole("button", { name: "生成只读分享链接" }).click();
+    await expect(page.getByText("新分享链接（仅本次显示）")).toBeVisible();
+    const shareUrl = await sharePanel.getByRole("textbox", { name: "只读分享链接" }).inputValue();
+    expect(shareUrl).toContain("/shared/plans/");
+
+    // 独立公开只读页：不加载主应用框架，只展示白名单菜单/采购摘要，并可下载公开 PDF。
+    const publicPage = await context.newPage();
+    await publicPage.goto(shareUrl);
+    await expect(publicPage).toHaveTitle("食衡 · 只读共享计划");
+    await expect(publicPage.getByText("只读共享计划", { exact: true })).toBeVisible();
+    await expect(publicPage.getByRole("heading", { name: "每日菜单" })).toBeVisible();
+    await expect(publicPage.locator(".shared-plan-board .day-card")).toHaveCount(7);
+    await expect(publicPage.getByRole("heading", { name: "采购摘要" })).toBeVisible();
+    await expect(publicPage.locator(".sidebar")).toHaveCount(0);
+    await expect(publicPage.locator(".topbar")).toHaveCount(0);
+    await expect(publicPage.getByText("当前计划")).toHaveCount(0);
+
+    const [sharedDownload] = await Promise.all([
+      publicPage.waitForEvent("download"),
+      publicPage.getByRole("button", { name: "下载 PDF" }).click(),
+    ]);
+    expect(sharedDownload.suggestedFilename()).toMatch(/\.pdf$/);
+    const sharedPath = await sharedDownload.path();
+    expect(sharedPath).toBeTruthy();
+    expect((await readFile(sharedPath!)).subarray(0, 5).toString("latin1")).toBe("%PDF-");
+
+    // 撤销分享链接后公开页立即失效，不泄露后端具体错误。
+    await sharePanel.locator(".share-link-row").getByRole("button", { name: /撤销/ }).first().click();
+    await expect(page.getByText("分享链接已撤销，旧链接不可再访问。")).toBeVisible();
+    await expect(sharePanel.locator(".share-link-row .chip")).toContainText("已撤销");
+    await publicPage.reload();
+    await expect(publicPage.getByRole("heading", { name: "分享链接不可用或已失效" })).toBeVisible();
+    await expect(publicPage.getByText(/请联系分享者重新生成只读链接/)).toBeVisible();
+    await publicPage.close();
   });
 });

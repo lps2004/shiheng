@@ -14,6 +14,9 @@ import type {
   ConstraintDraft,
   CritiqueResult,
   ExplanationResult,
+  FeedbackEvent,
+  FeedbackResponse,
+  FeedbackSignal,
   HouseholdDetail,
   HouseholdSummary,
   ImprovementResult,
@@ -23,8 +26,12 @@ import type {
   InventoryPhotoUpload,
   Plan,
   PlanSummary,
+  PreferenceProfile,
   RagAnswer,
   Recipe,
+  SharedPlanView,
+  ShareLinkCreated,
+  ShareLinkSummary,
 } from "./types";
 
 const API_BASE = "/api/v1";
@@ -58,7 +65,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
-async function downloadPdf(path: string, reportId: string): Promise<DownloadedFile> {
+async function downloadPdf(path: string, fallbackFilename: string): Promise<DownloadedFile> {
   const response = await fetch(`${API_BASE}${path}`, {
     headers: { Accept: "application/pdf" },
   });
@@ -68,7 +75,7 @@ async function downloadPdf(path: string, reportId: string): Promise<DownloadedFi
   const match = /filename="?([^";]+)"?/i.exec(disposition);
   return {
     blob,
-    filename: match?.[1] ?? `shiheng-canteen-report-${reportId}.pdf`,
+    filename: match?.[1] ?? fallbackFilename,
   };
 }
 
@@ -143,7 +150,49 @@ export const api = {
       `/canteen-reports/${reportId}/baseline-comparison`,
     ),
   downloadCanteenReportPdf: (reportId: string) =>
-    downloadPdf(`/canteen-reports/${reportId}/export.pdf`, reportId),
+    downloadPdf(`/canteen-reports/${reportId}/export.pdf`, `shiheng-canteen-report-${reportId}.pdf`),
+  downloadPlanPdf: (planId: string) =>
+    downloadPdf(`/plans/${encodeURIComponent(planId)}/export.pdf`, `shiheng-plan-${planId}.pdf`),
+  downloadSharedPlanPdf: (token: string) =>
+    downloadPdf(
+      `/shared/plans/${encodeURIComponent(token)}/export.pdf`,
+      "shiheng-shared-plan.pdf",
+    ),
+  feedback: (householdId: string) =>
+    request<FeedbackEvent[]>(`/households/${encodeURIComponent(householdId)}/feedback`),
+  addFeedback: (householdId: string, recipeId: string, signal: FeedbackSignal) =>
+    request<FeedbackResponse>(`/households/${encodeURIComponent(householdId)}/feedback`, {
+      method: "POST",
+      body: JSON.stringify({ recipe_id: recipeId, signal }),
+    }),
+  deleteFeedback: (householdId: string, eventId: string) =>
+    request<PreferenceProfile>(
+      `/households/${encodeURIComponent(householdId)}/feedback/${encodeURIComponent(eventId)}`,
+      { method: "DELETE" },
+    ),
+  preferenceProfile: (householdId: string) =>
+    request<PreferenceProfile>(
+      `/households/${encodeURIComponent(householdId)}/preference-profile`,
+    ),
+  clearPreferenceProfile: (householdId: string) =>
+    request<PreferenceProfile>(
+      `/households/${encodeURIComponent(householdId)}/preference-profile`,
+      { method: "DELETE" },
+    ),
+  planShareLinks: (planId: string) =>
+    request<ShareLinkSummary[]>(`/plans/${encodeURIComponent(planId)}/share-links`),
+  createPlanShareLink: (planId: string, expiresInDays: number) =>
+    request<ShareLinkCreated>(`/plans/${encodeURIComponent(planId)}/share-links`, {
+      method: "POST",
+      body: JSON.stringify({ expires_in_days: expiresInDays }),
+    }),
+  revokeShareLink: (householdId: string, shareId: string) =>
+    request<ShareLinkSummary>(
+      `/households/${encodeURIComponent(householdId)}/share-links/${encodeURIComponent(shareId)}`,
+      { method: "DELETE" },
+    ),
+  sharedPlan: (token: string) =>
+    request<SharedPlanView>(`/shared/plans/${encodeURIComponent(token)}`),
   recalculateCanteenReport: (
     reportId: string,
     payload: CanteenRecalculationRequest,

@@ -603,3 +603,81 @@ export interface CanteenBaselineComparison {
   sensitivity_max_savings_pct: number;
   caveats: string[];
 }
+
+export type FeedbackSignal = "like" | "dislike" | "too_troublesome";
+
+export interface FeedbackEvent {
+  id: string;
+  household_id: string;
+  recipe_id: string;
+  signal: FeedbackSignal;
+  weight: number;
+  created_at: string;
+}
+
+export interface PreferenceProfile {
+  household_id: string;
+  schema_version: string;
+  revision: number;
+  recipe_weights: Record<string, number>;
+  signal_counts: Record<FeedbackSignal, number>;
+  total_events: number;
+  source: "explicit_feedback";
+  sensitive_inference: false;
+  signal_weights: Record<FeedbackSignal, number>;
+  updated_at: string | null;
+}
+
+export interface FeedbackResponse {
+  event: FeedbackEvent;
+  profile: PreferenceProfile;
+}
+
+export type ShareStatus = "active" | "expired" | "revoked";
+
+export interface ShareLinkSummary {
+  id: string;
+  plan_id: string;
+  status: ShareStatus;
+  created_at: string;
+  expires_at: string;
+  revoked_at: string | null;
+}
+
+export interface ShareLinkCreated {
+  link: ShareLinkSummary;
+  token: string;
+  public_path: string;
+}
+
+export interface SharedPlanItem {
+  meal: MealType;
+  slot: SlotType;
+  recipe_name: string;
+  servings: number;
+  cost_cny: number;
+}
+
+export interface SharedPlanDay {
+  day: number;
+  items: SharedPlanItem[];
+}
+
+export interface SharedGroceryItem {
+  name: string;
+  category: string;
+  purchase_g: number;
+  pack_count: number;
+  pack_size_g: number;
+  cost_cny: number;
+}
+
+export interface SharedPlanView {
+  schema_version: string;
+  plan_version: number;
+  currency: string;
+  total_cost_cny: number;
+  days: SharedPlanDay[];
+  grocery: SharedGroceryItem[];
+  expires_at: string;
+}

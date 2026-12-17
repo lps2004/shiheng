@@ -8,11 +8,20 @@ import HouseholdSidebar from "./components/HouseholdSidebar";
 import IntakePage from "./components/IntakePage";
 import InventoryPhotoPanel from "./components/InventoryPhotoPanel";
 import PlanBoard from "./components/PlanBoard";
+import PreferencePanel from "./components/PreferencePanel";
 import RagAskPage from "./components/RagAskPage";
+import ShareExportPanel from "./components/ShareExportPanel";
+import SharedPlanPage from "./components/SharedPlanPage";
 import SummaryStats from "./components/SummaryStats";
 import TopBar, { type AppView } from "./components/TopBar";
+import { sharedTokenFromPath } from "./lib/share";
 
 export default function App() {
+  const sharedToken = sharedTokenFromPath(window.location.pathname);
+  return sharedToken ? <SharedPlanPage token={sharedToken} /> : <FamilyApp />;
+}
+
+function FamilyApp() {
   const queryClient = useQueryClient();
   const [view, setView] = useState<AppView>("family");
   const [householdId, setHouseholdId] = useState("h1");
@@ -156,6 +165,21 @@ export default function App() {
               <GroceryPanel grocery={currentPlan.grocery} />
             </div>
           ) : null}
+
+          {currentPlan ? (
+            <ShareExportPanel
+              key={`share-${currentPlan.id}`}
+              planId={currentPlan.id}
+              householdId={householdId}
+            />
+          ) : null}
+
+          <PreferencePanel
+            key={`feedback-${householdId}`}
+            householdId={householdId}
+            recipes={recipes.data ?? []}
+            plan={currentPlan}
+          />
 
           <InventoryPhotoPanel householdId={householdId} />
         </section>
