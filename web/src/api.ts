@@ -1,6 +1,7 @@
 import type {
   AIRun,
   CanteenDetail,
+  CanteenRecalculationRequest,
   CanteenReport,
   CanteenReportSummary,
   CanteenSummary,
@@ -22,26 +23,47 @@ import type {
 
 const API_BASE = "/api/v1";
 
+export interface DownloadedFile {
+  blob: Blob;
+  filename: string;
+}
+
+async function responseError(response: Response): Promise<Error> {
+  let message = `请求失败（HTTP ${response.status}）`;
+  try {
+    const body = (await response.json()) as {
+      detail?: string;
+      error?: { message?: string };
+    };
+    if (body.error?.message) message = body.error.message;
+    else if (body.detail) message = body.detail;
+  } catch {
+    // keep the status message
+  }
+  return new Error(message);
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
     ...init,
   });
-  if (!response.ok) {
-    let message = `请求失败（HTTP ${response.status}）`;
-    try {
-      const body = (await response.json()) as {
-        detail?: string;
-        error?: { message?: string };
-      };
-      if (body.error?.message) message = body.error.message;
-      else if (body.detail) message = body.detail;
-    } catch {
-      // keep the status message
-    }
-    throw new Error(message);
-  }
+  if (!response.ok) throw await responseError(response);
   return (await response.json()) as T;
+}
+
+async function downloadPdf(path: string, reportId: string): Promise<DownloadedFile> {
+  const response = await fetch(`${API_BASE}${path}`, {
+    headers: { Accept: "application/pdf" },
+  });
+  if (!response.ok) throw await responseError(response);
+  const blob = await response.blob();
+  const disposition = response.headers.get("Content-Disposition") ?? "";
+  const match = /filename="?([^";]+)"?/i.exec(disposition);
+  return {
+    blob,
+    filename: match?.[1] ?? `shiheng-canteen-report-${reportId}.pdf`,
+  };
 }
 
 export const api = {
@@ -79,6 +101,27 @@ export const api = {
     request<CanteenTaskView>(`/canteen-tasks/${taskId}/retry`, { method: "POST" }),
   canteenReport: (reportId: string) =>
     request<CanteenReport>(`/canteen-reports/${reportId}`),
+  downloadCanteenReportPdf: (reportId: string) =>
+    downloadPdf(`/canteen-reports/${reportId}/export.pdf`, reportId),
+  recalculateCanteenReport: (
+    reportId: string,
+    payload: CanteenRecalculationRequest,
+  ) =>
+    request<CanteenTaskView>(`/canteen-reports/${reportId}/recalculate`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  publishCanteenReport: (reportId: string, note: string) => {
+    const trimmed = note.trim();
+    return request<CanteenReport>(`/canteen-reports/${reportId}/publish`, {
+      method: "POST",
+      body: JSON.stringify(trimmed ? { note: trimmed } : {}),
+    });
+  },
+  cloneCanteenReport: (reportId: string) =>
+    request<CanteenReport>(`/canteen-reports/${reportId}/clone`, {
+      method: "POST",
+    }),
   askGuideline: (question: string) =>
     request<RagAnswer>("/rag/ask", {
       method: "POST",

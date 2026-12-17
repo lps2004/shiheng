@@ -714,6 +714,100 @@ button {
   gap: 0.2rem;
 }
 
+.history-item-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.chip.published {
+  color: var(--green);
+  background: var(--green-soft);
+  border-color: #b9d3c5;
+}
+
+.chip.draft {
+  color: var(--muted);
+  background: var(--paper);
+}
+
+.report-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.report-heading h3 {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.report-meta-line {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.link-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.action-notice {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.78rem;
+}
+
+.report-actions {
+  padding-top: 0.15rem;
+}
+
+.canteen-action-panel {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-strong);
+}
+
+.canteen-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem;
+}
+
+.canteen-field {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.canteen-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
 .canteen-stats {
   padding: 0;
 }
@@ -805,6 +899,68 @@ button {
 
   .canteen-layout .workspace-header {
     flex-direction: column;
+  }
+
+  .report-heading {
+    flex-direction: column;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  .topbar,
+  .canteen-history,
+  .canteen-actions,
+  .canteen-tabs,
+  .canteen-action-panel,
+  .canteen-report-toolbar .chip-row,
+  .action-notice,
+  .inline-error {
+    display: none !important;
+  }
+
+  .canteen-layout {
+    display: block;
+    padding: 0;
+  }
+
+  .canteen-layout .panel {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .canteen-report-toolbar {
+    margin-bottom: 4mm;
+  }
+
+  .canteen-report-body {
+    gap: 4mm;
+  }
+
+  .canteen-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3mm;
+  }
+
+  .day-card,
+  .canteen-table tr,
+  .issue {
+    break-inside: avoid;
+  }
+
+  .canteen-table {
+    font-size: 8.5pt;
   }
 }
 

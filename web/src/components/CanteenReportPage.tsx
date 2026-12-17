@@ -1,8 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "../api";
-import { grams, money } from "../lib/format";
-import type { CanteenReport, CanteenTaskView } from "../types";
+import { grams, money, shortId } from "../lib/format";
+import type {
+  CanteenRecalculationRequest,
+  CanteenReport,
+  CanteenTaskView,
+} from "../types";
 
 const CANTEEN_ID = "canteen-800";
 const MEAL_LABEL: Record<string, string> = {
@@ -32,12 +36,112 @@ const CONFLICT_LABEL: Record<string, string> = {
 };
 
 type Section = "menu" | "nutrition" | "capacity" | "packaging" | "constraints";
+type TaskKind = "generate" | "recalculate";
+
+interface TaskContext {
+  taskId: string;
+  originReportId: string | null;
+  kind: TaskKind;
+}
+
+interface Notice {
+  reportId: string;
+  text: string;
+}
+
+interface ActionError {
+  reportId: string | null;
+  message: string;
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : "操作失败，请稍后重试";
+}
+
+function formatTimestamp(value: string | null): string {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleString("zh-CN", { hour12: false });
+}
+
+function triggerDownload(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.rel = "noopener";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function currentBudgetLabel(report: CanteenReport): string {
+  if (report.parameters?.total_budget_cny) {
+    return `${report.parameters.total_budget_cny} 元`;
+  }
+  if (report.summary) {
+    return `${(report.summary.total_budget_cents / 100).toFixed(2)} 元`;
+  }
+  return "—";
+}
+
+function currentLunchHours(report: CanteenReport): number | null {
+  const lunch = report.parameters?.capacities?.find(
+    (item) => item.meal_type === "lunch",
+  );
+  return lunch?.available_hours ?? null;
+}
+
+function buildRecalculationPayload(
+  budgetText: string,
+  hoursText: string,
+): { payload?: CanteenRecalculationRequest; error?: string } {
+  const payload: CanteenRecalculationRequest = {};
+  const budget = budgetText.trim();
+  if (budget) {
+    if (!/^\d+(\.\d{1,2})?$/.test(budget)) {
+      return { error: "总预算需为大于 0 的金额（最多两位小数）。" };
+    }
+    const amount = Number(budget);
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 1_000_000_000) {
+      return { error: "总预算需大于 0 且不超过 1000000000 元。" };
+    }
+    payload.budget = { total_budget_cny: budget };
+  }
+  const hours = hoursText.trim();
+  if (hours) {
+    const value = Number(hours);
+    if (!Number.isFinite(value) || value <= 0 || value > 24) {
+      return { error: "午餐可用工时需为大于 0 且不超过 24 的小时数。" };
+    }
+    payload.capacities = [{ meal_type: "lunch", available_hours: value }];
+  }
+  if (!payload.budget && !payload.capacities) {
+    return { error: "请至少填写一项调整（总预算或午餐可用工时）。" };
+  }
+  return { payload };
+}
 
 export default function CanteenReportPage() {
   const queryClient = useQueryClient();
-  const [taskId, setTaskId] = useState<string | null>(null);
+  const [taskContext, setTaskContext] = useState<TaskContext | null>(null);
   const [reportId, setReportId] = useState<string | null>(null);
   const [section, setSection] = useState<Section>("menu");
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const [actionError, setActionError] = useState<ActionError | null>(null);
+  const selectedReportIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    selectedReportIdRef.current = reportId;
+  }, [reportId]);
+
+  const clearActionError = () => setActionError(null);
+  const showActionError = (targetId: string | null, error: unknown) => {
+    if (selectedReportIdRef.current === targetId) {
+      setActionError({ reportId: targetId, message: errorMessage(error) });
+    }
+  };
 
   const canteen = useQuery({
     queryKey: ["canteen", CANTEEN_ID],
@@ -48,9 +152,9 @@ export default function CanteenReportPage() {
     queryFn: () => api.canteenReports(CANTEEN_ID),
   });
   const task = useQuery({
-    queryKey: ["canteen-task", taskId],
-    queryFn: () => api.canteenTask(taskId!),
-    enabled: Boolean(taskId),
+    queryKey: ["canteen-task", taskContext?.taskId],
+    queryFn: () => api.canteenTask(taskContext!.taskId),
+    enabled: Boolean(taskContext),
     refetchInterval: (query) => {
       const status = query.state.data?.status;
       return status && ["succeeded", "failed", "cancelled"].includes(status)
@@ -66,38 +170,190 @@ export default function CanteenReportPage() {
 
   const start = useMutation({
     mutationFn: () => api.startCanteenReport(CANTEEN_ID),
+    onMutate: () => {
+      clearActionError();
+      setNotice(null);
+    },
     onSuccess: (created) => {
-      setTaskId(created.id);
+      setTaskContext({
+        taskId: created.id,
+        originReportId: selectedReportIdRef.current,
+        kind: "generate",
+      });
+    },
+    onError: (error) => {
+      showActionError(selectedReportIdRef.current, error);
     },
   });
 
   const cancel = useMutation({
-    mutationFn: () => api.cancelCanteenTask(taskId!),
-    onSuccess: (updated) => {
-      queryClient.setQueryData(["canteen-task", taskId], updated);
+    mutationFn: (id: string) => api.cancelCanteenTask(id),
+    onMutate: () => {
+      clearActionError();
+    },
+    onSuccess: (updated, id) => {
+      queryClient.setQueryData(["canteen-task", id], updated);
+    },
+    onError: (error) => {
+      showActionError(selectedReportIdRef.current, error);
     },
   });
 
-  const currentTask: CanteenTaskView | undefined = task.data;
+  const pdf = useMutation({
+    mutationFn: (targetId: string) => api.downloadCanteenReportPdf(targetId),
+    onMutate: () => {
+      clearActionError();
+    },
+    onSuccess: ({ blob, filename }) => {
+      triggerDownload(blob, filename);
+    },
+    onError: (error, targetId) => {
+      showActionError(targetId, error);
+    },
+  });
+
+  const publish = useMutation({
+    mutationFn: ({ reportId: targetId, note }: { reportId: string; note: string }) =>
+      api.publishCanteenReport(targetId, note),
+    onMutate: () => {
+      clearActionError();
+      setNotice(null);
+    },
+    onSuccess: (updated, variables) => {
+      queryClient.setQueryData(["canteen-report", variables.reportId], updated);
+      void queryClient.invalidateQueries({
+        queryKey: ["canteen-reports", CANTEEN_ID],
+      });
+      if (selectedReportIdRef.current === variables.reportId) {
+        setNotice({
+          reportId: variables.reportId,
+          text: "已发布并锁定；后续修改请先克隆为新版本。",
+        });
+      }
+    },
+    onError: (error, variables) => {
+      showActionError(variables.reportId, error);
+    },
+  });
+
+  const clone = useMutation({
+    mutationFn: (targetId: string) => api.cloneCanteenReport(targetId),
+    onMutate: () => {
+      clearActionError();
+      setNotice(null);
+    },
+    onSuccess: (created, targetId) => {
+      queryClient.setQueryData(["canteen-report", created.id], created);
+      void queryClient.invalidateQueries({
+        queryKey: ["canteen-reports", CANTEEN_ID],
+      });
+      if (selectedReportIdRef.current === targetId) {
+        setReportId(created.id);
+        setNotice({
+          reportId: created.id,
+          text: `已克隆为 v${created.version}（未锁定）；可继续调整重算或发布。`,
+        });
+      }
+    },
+    onError: (error, targetId) => {
+      showActionError(targetId, error);
+    },
+  });
+
+  const recalculate = useMutation({
+    mutationFn: ({
+      reportId: targetId,
+      payload,
+    }: {
+      reportId: string;
+      payload: CanteenRecalculationRequest;
+    }) => api.recalculateCanteenReport(targetId, payload),
+    onMutate: () => {
+      clearActionError();
+      setNotice(null);
+    },
+    onSuccess: (created, variables) => {
+      setTaskContext({
+        taskId: created.id,
+        originReportId: variables.reportId,
+        kind: "recalculate",
+      });
+    },
+    onError: (error, variables) => {
+      showActionError(variables.reportId, error);
+    },
+  });
+
+  const currentTask: CanteenTaskView | undefined =
+    task.data?.id === taskContext?.taskId ? task.data : undefined;
 
   useEffect(() => {
     const finished = task.data;
-    if (finished?.status === "succeeded" && finished.report_id) {
-      setReportId(finished.report_id);
-      void queryClient.invalidateQueries({ queryKey: ["canteen-reports", CANTEEN_ID] });
+    if (!finished || !taskContext || finished.id !== taskContext.taskId) return;
+    if (finished.status === "succeeded" && finished.report_id) {
+      const nextReportId = finished.report_id;
+      void queryClient.invalidateQueries({
+        queryKey: ["canteen-reports", CANTEEN_ID],
+      });
+      if (selectedReportIdRef.current === taskContext.originReportId) {
+        setReportId(nextReportId);
+        setNotice({
+          reportId: nextReportId,
+          text:
+            taskContext.kind === "recalculate"
+              ? "重算完成，已切换到新版本。"
+              : "生成完成，已载入新报告。",
+        });
+      }
     }
-  }, [task.data, queryClient]);
+  }, [task.data, taskContext, queryClient]);
 
   const running =
-    currentTask?.status === "queued" || currentTask?.status === "running";
+    Boolean(taskContext) &&
+    (!currentTask ||
+      currentTask.status === "queued" ||
+      currentTask.status === "running");
+  const reportActionPending =
+    publish.isPending || clone.isPending || recalculate.isPending;
+  const actionsLocked = running || reportActionPending || start.isPending;
   const currentReport: CanteenReport | undefined = report.data;
   const errorText =
     canteen.error?.message ??
     history.error?.message ??
-    start.error?.message ??
-    cancel.error?.message ??
     report.error?.message ??
+    (actionError && actionError.reportId === reportId
+      ? actionError.message
+      : null) ??
     currentTask?.error;
+  const currentNotice =
+    notice && notice.reportId === reportId ? notice.text : null;
+
+  const selectReport = (id: string) => {
+    setReportId(id);
+    setNotice(null);
+    setActionError(null);
+  };
+
+  const handleGenerate = () => {
+    clearActionError();
+    setNotice(null);
+    start.mutate();
+  };
+
+  const handlePublish = (targetId: string, note: string) => {
+    publish.mutate({ reportId: targetId, note });
+  };
+
+  const handleClone = (targetId: string) => {
+    clone.mutate(targetId);
+  };
+
+  const handleRecalculate = (
+    targetId: string,
+    payload: CanteenRecalculationRequest,
+  ) => {
+    recalculate.mutate({ reportId: targetId, payload });
+  };
 
   return (
     <main className="canteen-layout">
@@ -106,17 +362,22 @@ export default function CanteenReportPage() {
           <div>
             <h2>食堂 · 28 天菜单报告</h2>
             <p className="workspace-title">
-              {canteen.data?.name ?? "食堂 800 人"} · {canteen.data?.diner_count ?? 800} 人 × {canteen.data?.days ?? 28} 天
+              {canteen.data?.name ?? "食堂 800 人"} ·{" "}
+              {canteen.data?.diner_count ?? 800} 人 × {canteen.data?.days ?? 28} 天
             </p>
             <p className="workspace-subtitle">
-              P0 只出只读报告：菜单 / 营养 / 成本 / 产能 / 包装 / 约束。合成 fixture，不发布、不锁餐。
+              菜单 / 营养 / 成本 / 产能 / 包装 / 约束；支持 PDF 导出、调参重算、发布锁定与克隆版本。合成 fixture。
             </p>
           </div>
           <div className="chip-row" style={{ marginTop: 0 }}>
             <span className="chip">合成数据</span>
             <span className="chip">CP-SAT + 独立 Verifier</span>
             <span className="chip">
-              {currentTask ? TASK_LABEL[currentTask.status] : "待生成"}
+              {currentTask
+                ? TASK_LABEL[currentTask.status]
+                : taskContext
+                  ? "排队中"
+                  : "待生成"}
             </span>
           </div>
         </div>
@@ -124,15 +385,19 @@ export default function CanteenReportPage() {
         <div className="canteen-actions">
           <button
             className="primary-button"
-            onClick={() => start.mutate()}
-            disabled={running || start.isPending}
+            onClick={handleGenerate}
+            disabled={actionsLocked}
           >
-            {running ? "求解中…" : "生成 28 天报告"}
+            {running
+              ? taskContext?.kind === "recalculate"
+                ? "重算进行中…"
+                : "求解中…"
+              : "生成 28 天报告"}
           </button>
           {running ? (
             <button
               className="ghost-button"
-              onClick={() => cancel.mutate()}
+              onClick={() => taskContext && cancel.mutate(taskContext.taskId)}
               disabled={cancel.isPending}
             >
               取消任务
@@ -141,32 +406,57 @@ export default function CanteenReportPage() {
           {currentTask && !running ? (
             <span className="ai-meta">
               任务 {currentTask.id} · {TASK_LABEL[currentTask.status]}
+              {taskContext?.originReportId
+                ? ` · 来源 ${shortId(taskContext.originReportId)}`
+                : ""}
             </span>
           ) : null}
         </div>
 
-        {errorText ? <div className="inline-error">{errorText}</div> : null}
+        {errorText ? (
+          <div className="inline-error" role="alert">
+            {errorText}
+          </div>
+        ) : null}
       </section>
 
       <section className="panel canteen-history">
         <h2>报告历史</h2>
         <div className="history-list">
           {(history.data ?? []).length === 0 ? (
-            <p className="workspace-subtitle">还没有报告，点击上方“生成 28 天报告”。</p>
+            <p className="workspace-subtitle">
+              还没有报告，点击上方“生成 28 天报告”。
+            </p>
           ) : (
             (history.data ?? []).map((row) => (
               <button
                 key={row.id}
                 className={`history-item ${row.id === reportId ? "active" : ""}`}
-                onClick={() => setReportId(row.id)}
+                onClick={() => selectReport(row.id)}
               >
-                <span>
-                  {row.id} · {row.status === "ok" ? "通过" : row.status === "infeasible" ? "无解" : "未证明"}
+                <span className="history-item-main">
+                  <span>
+                    {row.id} ·{" "}
+                    {row.status === "ok"
+                      ? "通过"
+                      : row.status === "infeasible"
+                        ? "无解"
+                        : "未证明"}{" "}
+                    · v{row.version ?? 1}
+                  </span>
+                  <span
+                    className={`chip ${row.locked ? "published" : "draft"}`}
+                  >
+                    {row.locked ? "已发布" : "草稿"}
+                  </span>
                 </span>
                 <small>
                   {row.total_cost_cents != null
                     ? `${money(row.total_cost_cents)} / ${money(row.total_budget_cents ?? 0)}`
                     : new Date(row.created_at).toLocaleString()}
+                  {row.parent_report_id
+                    ? ` · 父 ${shortId(row.parent_report_id)}`
+                    : ""}
                 </small>
               </button>
             ))
@@ -175,15 +465,36 @@ export default function CanteenReportPage() {
       </section>
 
       {currentReport ? (
-        currentReport.status === "ok" && currentReport.summary ? (
-          <CanteenReportBody
+        <>
+          <ReportToolbar
+            key={currentReport.id}
             report={currentReport}
-            section={section}
-            onSection={setSection}
+            busy={actionsLocked}
+            taskRunning={running}
+            pdfPending={pdf.isPending}
+            publishPending={publish.isPending}
+            clonePending={clone.isPending}
+            recalcPending={recalculate.isPending}
+            notice={currentNotice}
+            onDownloadPdf={() => pdf.mutate(currentReport.id)}
+            onPrint={() => window.print()}
+            onPublish={(note) => handlePublish(currentReport.id, note)}
+            onClone={() => handleClone(currentReport.id)}
+            onRecalculate={(payload) =>
+              handleRecalculate(currentReport.id, payload)
+            }
+            onOpenReport={selectReport}
           />
-        ) : (
-          <ConflictBody report={currentReport} />
-        )
+          {currentReport.status === "ok" && currentReport.summary ? (
+            <CanteenReportBody
+              report={currentReport}
+              section={section}
+              onSection={setSection}
+            />
+          ) : (
+            <ConflictBody report={currentReport} />
+          )}
+        </>
       ) : (
         <section className="panel">
           <div className="empty-state">
@@ -199,6 +510,308 @@ export default function CanteenReportPage() {
   );
 }
 
+function ReportToolbar({
+  report,
+  busy,
+  taskRunning,
+  pdfPending,
+  publishPending,
+  clonePending,
+  recalcPending,
+  notice,
+  onDownloadPdf,
+  onPrint,
+  onPublish,
+  onClone,
+  onRecalculate,
+  onOpenReport,
+}: {
+  report: CanteenReport;
+  busy: boolean;
+  taskRunning: boolean;
+  pdfPending: boolean;
+  publishPending: boolean;
+  clonePending: boolean;
+  recalcPending: boolean;
+  notice: string | null;
+  onDownloadPdf: () => void;
+  onPrint: () => void;
+  onPublish: (note: string) => void;
+  onClone: () => void;
+  onRecalculate: (payload: CanteenRecalculationRequest) => void;
+  onOpenReport: (id: string) => void;
+}) {
+  const [publishOpen, setPublishOpen] = useState(false);
+  const [publishNote, setPublishNote] = useState("");
+  const [recalcOpen, setRecalcOpen] = useState(false);
+  const [budgetText, setBudgetText] = useState("");
+  const [lunchHoursText, setLunchHoursText] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const isLocked = report.locked || report.published_at !== null;
+  const releasable =
+    report.status === "ok" && report.consistent && report.summary !== null;
+  const lunchHours = currentLunchHours(report);
+
+  const submitPublish = (event: FormEvent) => {
+    event.preventDefault();
+    onPublish(publishNote);
+  };
+
+  const submitRecalc = (event: FormEvent) => {
+    event.preventDefault();
+    const result = buildRecalculationPayload(budgetText, lunchHoursText);
+    if (result.error || !result.payload) {
+      setFormError(result.error ?? "请检查调整内容。");
+      return;
+    }
+    setFormError(null);
+    onRecalculate(result.payload);
+  };
+
+  return (
+    <section className="panel canteen-report-toolbar" aria-label="报告操作">
+      <div className="report-heading">
+        <div>
+          <h3>{report.id}</h3>
+          <p className="report-meta-line">
+            修订 v{report.version ?? 1}
+            {report.parent_report_id ? (
+              <>
+                {" · 父报告 "}
+                <button
+                  type="button"
+                  className="link-button"
+                  onClick={() => onOpenReport(report.parent_report_id!)}
+                >
+                  {shortId(report.parent_report_id)}
+                </button>
+              </>
+            ) : null}
+            {" · "}
+            {(report.adjustments ?? []).length > 0
+              ? `调整 ${report.adjustments.length} 项`
+              : "无调整"}
+          </p>
+          <p className="report-meta-line">
+            发布状态：
+            {isLocked ? (
+              <>
+                <strong>已发布并锁定</strong> · 发布时间{" "}
+                {formatTimestamp(report.published_at)}
+                {report.publication_note
+                  ? ` · 备注：${report.publication_note}`
+                  : ""}
+              </>
+            ) : (
+              "草稿（未发布）"
+            )}
+          </p>
+        </div>
+        <div className="chip-row" style={{ marginTop: 0 }}>
+          <span className={`chip ${isLocked ? "published" : "draft"}`}>
+            {isLocked ? "已发布并锁定" : "草稿"}
+          </span>
+          <span className="chip">v{report.version ?? 1}</span>
+        </div>
+      </div>
+
+      {notice ? (
+        <p className="action-notice" role="status">
+          {notice}
+        </p>
+      ) : null}
+
+      <div className="canteen-actions report-actions">
+        <button
+          className="ghost-button"
+          onClick={onDownloadPdf}
+          disabled={pdfPending}
+        >
+          {pdfPending ? "导出中…" : "下载 PDF"}
+        </button>
+        <button className="ghost-button" onClick={onPrint}>
+          打印当前视图
+        </button>
+        {releasable ? (
+          isLocked ? (
+            <>
+              <button
+                className="primary-button"
+                onClick={onClone}
+                disabled={busy || clonePending}
+              >
+                {clonePending ? "克隆中…" : "克隆为新版本"}
+              </button>
+              <span className="ai-meta">
+                已锁定：如需调整，请先克隆为新版本
+              </span>
+            </>
+          ) : (
+            <>
+              <button
+                className="ghost-button"
+                onClick={onClone}
+                disabled={busy || clonePending}
+              >
+                {clonePending ? "克隆中…" : "克隆为新版本"}
+              </button>
+              <button
+                className="ghost-button"
+                onClick={() => {
+                  setPublishOpen(false);
+                  setRecalcOpen((open) => !open);
+                }}
+                aria-expanded={recalcOpen}
+                disabled={busy}
+              >
+                调整并重算
+              </button>
+              <button
+                className="primary-button"
+                onClick={() => {
+                  setRecalcOpen(false);
+                  setPublishOpen((open) => !open);
+                }}
+                aria-expanded={publishOpen}
+                disabled={busy}
+              >
+                发布并锁定
+              </button>
+            </>
+          )
+        ) : (
+          <span className="ai-meta">
+            该报告不是一致可行报告，仅支持查看与 PDF 导出
+          </span>
+        )}
+      </div>
+
+      {!isLocked && releasable && recalcOpen ? (
+        <form
+          className="canteen-action-panel"
+          aria-label="调整并重算"
+          onSubmit={submitRecalc}
+        >
+          <div className="field-head">
+            <span className="field-label">调整并重算</span>
+            <span className="field-hint">
+              至少填写一项；生成新的未锁定版本，父报告不变
+            </span>
+          </div>
+          <div className="canteen-form-grid">
+            <label className="canteen-field">
+              <span className="field-label">总预算（元）</span>
+              <input
+                className="text-input"
+                inputMode="decimal"
+                value={budgetText}
+                onChange={(event) => {
+                  setBudgetText(event.target.value);
+                  setFormError(null);
+                }}
+                placeholder={`当前 ${currentBudgetLabel(report)}`}
+                disabled={busy}
+              />
+              <span className="field-hint">留空则继承当前预算</span>
+            </label>
+            <label className="canteen-field">
+              <span className="field-label">午餐可用工时（小时）</span>
+              <input
+                className="text-input"
+                inputMode="decimal"
+                value={lunchHoursText}
+                onChange={(event) => {
+                  setLunchHoursText(event.target.value);
+                  setFormError(null);
+                }}
+                placeholder={
+                  lunchHours != null ? `当前 ${lunchHours} 小时` : "例如 9"
+                }
+                disabled={busy}
+              />
+              <span className="field-hint">0–24，留空则继承当前工时</span>
+            </label>
+          </div>
+          {formError ? (
+            <div className="inline-error" role="alert">
+              {formError}
+            </div>
+          ) : null}
+          <div className="canteen-form-actions">
+            <button
+              type="submit"
+              className="primary-button"
+              disabled={busy || recalcPending}
+            >
+              {taskRunning
+                ? "重算中…"
+                : recalcPending
+                  ? "提交中…"
+                  : "开始重算"}
+            </button>
+            <button
+              type="button"
+              className="ghost-button"
+              onClick={() => {
+                setRecalcOpen(false);
+                setFormError(null);
+              }}
+              disabled={busy}
+            >
+              取消
+            </button>
+          </div>
+        </form>
+      ) : null}
+
+      {!isLocked && releasable && publishOpen ? (
+        <form
+          className="canteen-action-panel"
+          aria-label="发布并锁定"
+          onSubmit={submitPublish}
+        >
+          <div>
+            <label className="field-label" htmlFor="canteen-publish-note">
+              发布备注（可选）
+            </label>
+            <p className="field-hint" id="canteen-publish-note-hint">
+              最多 200 字；发布即锁定，不可再修改或重算，只能克隆新版本。
+            </p>
+          </div>
+          <input
+            id="canteen-publish-note"
+            className="text-input"
+            value={publishNote}
+            maxLength={200}
+            onChange={(event) => setPublishNote(event.target.value)}
+            placeholder="例如：复核通过，归档 2026-12"
+            aria-describedby="canteen-publish-note-hint"
+            disabled={busy}
+          />
+          <div className="canteen-form-actions">
+            <button
+              type="submit"
+              className="primary-button"
+              disabled={busy || publishPending}
+            >
+              {publishPending ? "发布中…" : "确认发布并锁定"}
+            </button>
+            <button
+              type="button"
+              className="ghost-button"
+              onClick={() => setPublishOpen(false)}
+              disabled={publishPending}
+            >
+              取消
+            </button>
+          </div>
+        </form>
+      ) : null}
+    </section>
+  );
+}
+
 function CanteenReportBody({
   report,
   section,
@@ -211,12 +824,15 @@ function CanteenReportBody({
   const summary = report.summary!;
   const failedNutrition = report.nutrition_checks.filter((c) => !c.passed);
   return (
-    <section className="panel">
+    <section className="panel canteen-report-body">
       <div className="stats-row canteen-stats">
         <div className="stat">
           <span>28 天成本</span>
           <strong>{money(summary.total_cost_cents)}</strong>
-          <small>预算 {money(summary.total_budget_cents)} · 使用率 {(summary.budget_utilization * 100).toFixed(1)}%</small>
+          <small>
+            预算 {money(summary.total_budget_cents)} · 使用率{" "}
+            {(summary.budget_utilization * 100).toFixed(1)}%
+          </small>
         </div>
         <div className="stat">
           <span>营养达标</span>
@@ -234,7 +850,8 @@ function CanteenReportBody({
           <span>采购 / 浪费</span>
           <strong>{summary.packaging_packs} 包</strong>
           <small>
-            浪费 {grams(summary.waste_g)}（{(summary.waste_rate * 100).toFixed(2)}%）
+            浪费 {grams(summary.waste_g)}（
+            {(summary.waste_rate * 100).toFixed(2)}%）
           </small>
         </div>
       </div>
@@ -272,7 +889,9 @@ function CanteenReportBody({
                   <div className="meal-label">{MEAL_LABEL[meal.meal]}</div>
                   {meal.dishes.map((dish) => (
                     <div key={dish.dish_id} className="slot-row">
-                      <span className="slot-label">{SLOT_LABEL[dish.slot]}</span>
+                      <span className="slot-label">
+                        {SLOT_LABEL[dish.slot]}
+                      </span>
                       <span className="slot-name">
                         {dish.name}
                         <em className="cuisine-tag">
@@ -297,7 +916,10 @@ function CanteenReportBody({
           {failedNutrition.length > 0 ? (
             <div className="constraint-list">
               {failedNutrition.slice(0, 50).map((c) => (
-                <div key={`${c.day}-${c.meal}-${c.nutrient}`} className="issue">
+                <div
+                  key={`${c.day}-${c.meal}-${c.nutrient}`}
+                  className="issue"
+                >
                   <strong>
                     第 {c.day} 天 · {MEAL_LABEL[c.meal]} · {c.nutrient}
                   </strong>
@@ -388,12 +1010,16 @@ function CanteenReportBody({
           <p className="workspace-subtitle">
             独立 Verifier 违规 {report.violations.length} 项；报告一致性检查{" "}
             {report.consistency_checks.filter((c) => c.passed).length}/
-            {report.consistency_checks.length} 通过（{report.consistent ? "一致" : "不一致"}）；求解耗时{" "}
-            {report.solve_ms} ms，状态 {report.solver_status}。
+            {report.consistency_checks.length} 通过（
+            {report.consistent ? "一致" : "不一致"}）；求解耗时 {report.solve_ms}{" "}
+            ms，状态 {report.solver_status}。
           </p>
           <div className="constraint-list">
             {report.consistency_checks.map((check) => (
-              <div key={check.name} className={`issue ${check.passed ? "" : "bad"}`}>
+              <div
+                key={check.name}
+                className={`issue ${check.passed ? "" : "bad"}`}
+              >
                 <strong>
                   {check.passed ? "✓" : "✗"} {check.name}
                 </strong>
@@ -410,7 +1036,7 @@ function CanteenReportBody({
 function ConflictBody({ report }: { report: CanteenReport }) {
   const diagnosis = report.conflict_diagnosis;
   return (
-    <section className="panel">
+    <section className="panel canteen-report-body">
       <div className="workspace-header">
         <div>
           <h2>无可行菜单</h2>
@@ -441,8 +1067,8 @@ function ConflictBody({ report }: { report: CanteenReport }) {
               {diagnosis.probes.map((probe) => (
                 <div key={String(probe.relax)} className="issue">
                   <strong>
-                    {CONFLICT_LABEL[String(probe.relax)] ?? String(probe.relax)} ·{" "}
-                    {String(probe.result)}
+                    {CONFLICT_LABEL[String(probe.relax)] ?? String(probe.relax)}{" "}
+                    · {String(probe.result)}
                   </strong>
                   <p>
                     {String(probe.wall_ms ?? "")} ms

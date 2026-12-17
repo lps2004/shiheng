@@ -295,6 +295,8 @@ export interface CanteenTaskView {
   id: string;
   canteen_id: string;
   status: "queued" | "running" | "succeeded" | "failed" | "cancelled";
+  kind?: "generate" | "recalculate";
+  source_report_id?: string | null;
   created_at: string;
   started_at: string | null;
   finished_at: string | null;
@@ -307,6 +309,11 @@ export interface CanteenReportSummary {
   canteen_id: string;
   status: "ok" | "infeasible" | "unknown";
   created_at: string;
+  version: number;
+  parent_report_id: string | null;
+  published_at: string | null;
+  locked: boolean;
+  publication_note: string | null;
   total_cost_cents: number | null;
   total_budget_cents: number | null;
   budget_utilization: number | null;
@@ -408,6 +415,31 @@ export interface CanteenViolation {
   meal: string | null;
 }
 
+export interface CanteenCapacitySnapshot {
+  meal_type: MealType;
+  max_servings_per_hour: number;
+  available_hours: number;
+  labor_count: number;
+}
+
+export interface CanteenParameterSnapshot {
+  total_budget_cny: string;
+  budget_per_meal_cny: Record<string, string>;
+  standards: Record<string, unknown>[];
+  capacities: CanteenCapacitySnapshot[];
+}
+
+export interface CanteenAppliedAdjustment {
+  kind: string;
+  summary: string;
+  [key: string]: unknown;
+}
+
+export interface CanteenRecalculationRequest {
+  budget?: { total_budget_cny: string };
+  capacities?: { meal_type: MealType; available_hours: number }[];
+}
+
 export interface CanteenReport {
   id: string;
   canteen_id: string;
@@ -415,6 +447,13 @@ export interface CanteenReport {
   status: "ok" | "infeasible" | "unknown";
   created_at: string;
   report_version: string;
+  version: number;
+  parent_report_id: string | null;
+  published_at: string | null;
+  locked: boolean;
+  publication_note: string | null;
+  adjustments: CanteenAppliedAdjustment[];
+  parameters: CanteenParameterSnapshot | null;
   data_version: string;
   synthetic: boolean;
   solver_status: string;
