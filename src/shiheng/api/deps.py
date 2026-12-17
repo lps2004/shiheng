@@ -10,6 +10,7 @@ from shiheng.ai.intake import IntakeService
 from shiheng.ai.preference import PreferenceService
 from shiheng.ai.rag import RagService
 from shiheng.ai.service import PlanInsightService
+from shiheng.ai.vision import InventoryPhotoService
 from shiheng.api.config import Settings
 from shiheng.application.canteen_report_export import CanteenReportExportService
 from shiheng.application.canteen_report_service import (
@@ -40,6 +41,7 @@ class ApiState:
     canteen_export: CanteenReportExportService
     canteen_tasks: CanteenTaskManager
     rag: RagService
+    inventory_photos: InventoryPhotoService
 
 
 def get_state(request: Request) -> ApiState:
@@ -75,6 +77,10 @@ def get_export(request: Request) -> PlanExportService:
 
 def get_rag(request: Request) -> RagService:
     return get_state(request).rag
+
+
+def get_inventory_photos(request: Request) -> InventoryPhotoService:
+    return get_state(request).inventory_photos
 
 
 def get_catalog(request: Request) -> Catalog:

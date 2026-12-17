@@ -22,13 +22,14 @@ from shiheng.ai.embeddings import (
     ResilientEmbedder,
 )
 from shiheng.ai.intake import IntakeService
-from shiheng.ai.ollama import OllamaChatClient
-from shiheng.ai.ports import EmbeddingClient, LLMClient
+from shiheng.ai.ollama import OllamaChatClient, OpenAICompatibleVisionClient
+from shiheng.ai.ports import EmbeddingClient, LLMClient, VisionClient
 from shiheng.ai.preference import PreferenceService
 from shiheng.ai.preference_contracts import PreferenceWeights
 from shiheng.ai.rag import RagService
 from shiheng.ai.retrieval import GuidelineIndex
 from shiheng.ai.service import PlanInsightService
+from shiheng.ai.vision import InventoryPhotoService
 from shiheng.api.config import Settings
 from shiheng.api.deps import ApiState
 from shiheng.api.errors import install_exception_handlers
@@ -38,6 +39,7 @@ from shiheng.api.routers import (
     catalog,
     health,
     intake,
+    inventory_photos,
     plans,
     preferences,
     rag,
@@ -60,6 +62,9 @@ from shiheng.infrastructure.canteen_report_repository import (
 from shiheng.infrastructure.db import Database
 from shiheng.infrastructure.guideline_repository import SqlAlchemyGuidelineRepository
 from shiheng.infrastructure.household_repository import SqlAlchemyHouseholdRepository
+from shiheng.infrastructure.inventory_photo_repository import (
+    SqlAlchemyInventoryPhotoRepository,
+)
 from shiheng.infrastructure.plan_repository import SqlAlchemyPlanRepository
 from shiheng.infrastructure.preference_repository import SqlAlchemyPreferenceRepository
 from shiheng.infrastructure.share_link_repository import SqlAlchemyShareLinkRepository
@@ -69,6 +74,7 @@ def create_app(
     settings: Settings | None = None,
     llm: LLMClient | None = None,
     embedder: EmbeddingClient | None = None,
+    vision: VisionClient | None = None,
 ) -> FastAPI:
     resolved = settings or Settings.from_env()
 
@@ -124,6 +130,20 @@ def create_app(
             llm_client,
         )
         intake_service.load_persisted_households()
+        vision_client = vision or OpenAICompatibleVisionClient(
+            base_url=resolved.vision_base_url,
+            model=resolved.vision_model,
+            timeout_s=resolved.vision_timeout_s,
+        )
+        inventory_photo_service = InventoryPhotoService(
+            catalog,
+            SqlAlchemyInventoryPhotoRepository(database),
+            ai_run_repository,
+            vision_client,
+            confidence_threshold=resolved.vision_confidence_threshold,
+            max_image_bytes=resolved.vision_max_image_bytes,
+        )
+        inventory_photo_service.load_persisted_inventory()
         canteen_catalog = load_canteen_catalog(
             resolved.canteen_dir, resolved.catalog_dir
         )
@@ -175,6 +195,7 @@ def create_app(
             canteen_export=canteen_export,
             canteen_tasks=canteen_tasks,
             rag=rag_service,
+            inventory_photos=inventory_photo_service,
         )
         try:
             yield
@@ -205,6 +226,7 @@ def create_app(
     app.include_router(share_links.router)
     app.include_router(canteen.router)
     app.include_router(rag.router)
+    app.include_router(inventory_photos.router)
     return app
 
 

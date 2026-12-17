@@ -9,6 +9,10 @@ from shiheng.ai.contracts import AIRun
 from shiheng.ai.preference_contracts import FeedbackEvent, PreferenceProfile
 from shiheng.ai.retrieval_contracts import GuidelineChunk
 from shiheng.ai.tools.contracts import ToolCallRecord
+from shiheng.ai.vision_contracts import (
+    InventoryLotRecord,
+    InventoryPhotoDraft,
+)
 from shiheng.application.share_contracts import ShareLink
 from shiheng.catalog.models import Household
 from shiheng.planning.models import Plan
@@ -107,3 +111,23 @@ class GuidelineRepository(Protocol):
         model: str,
         limit: int,
     ) -> list[tuple[str, float]]: ...
+
+
+class InventoryPhotoRepository(Protocol):
+    """Persistence port for inventory photo drafts and confirmed photo lots."""
+
+    def add_draft(self, draft: InventoryPhotoDraft) -> None: ...
+
+    def get_draft(self, draft_id: str) -> InventoryPhotoDraft | None: ...
+
+    def list_drafts(self, household_id: str) -> list[InventoryPhotoDraft]: ...
+
+    def discard_draft(self, draft: InventoryPhotoDraft) -> bool: ...
+
+    def confirm_draft(
+        self,
+        draft: InventoryPhotoDraft,
+        lots: list[InventoryLotRecord],
+    ) -> bool: ...
+
+    def list_lots(self, household_id: str | None = None) -> list[InventoryLotRecord]: ...

@@ -24,6 +24,12 @@ class NotFoundError(DomainError):
     code = "NOT_FOUND"
 
 
+class ConflictError(DomainError):
+    """State conflict, e.g. confirming an already resolved draft."""
+
+    code = "CONFLICT"
+
+
 @dataclass(frozen=True)
 class Violation:
     code: str

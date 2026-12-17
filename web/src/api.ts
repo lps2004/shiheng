@@ -10,6 +10,7 @@ import type {
   CanteenTaskView,
   ClarifyPayload,
   CommitResult,
+  ConfirmInventoryPhotoRequest,
   ConstraintDraft,
   CritiqueResult,
   ExplanationResult,
@@ -17,6 +18,9 @@ import type {
   HouseholdSummary,
   ImprovementResult,
   IntakeResult,
+  InventoryPhotoConfirmResponse,
+  InventoryPhotoDraft,
+  InventoryPhotoUpload,
   Plan,
   PlanSummary,
   RagAnswer,
@@ -71,6 +75,31 @@ async function downloadPdf(path: string, reportId: string): Promise<DownloadedFi
 export const api = {
   households: () => request<HouseholdSummary[]>("/households"),
   household: (id: string) => request<HouseholdDetail>(`/households/${id}`),
+  analyzeInventoryPhoto: (householdId: string, payload: InventoryPhotoUpload) =>
+    request<InventoryPhotoDraft>(`/households/${householdId}/inventory-photos/analyze`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  inventoryPhotos: (householdId: string) =>
+    request<InventoryPhotoDraft[]>(`/households/${householdId}/inventory-photos`),
+  inventoryPhoto: (householdId: string, draftId: string) =>
+    request<InventoryPhotoDraft>(
+      `/households/${householdId}/inventory-photos/${draftId}`,
+    ),
+  confirmInventoryPhoto: (
+    householdId: string,
+    draftId: string,
+    payload: ConfirmInventoryPhotoRequest,
+  ) =>
+    request<InventoryPhotoConfirmResponse>(
+      `/households/${householdId}/inventory-photos/${draftId}/confirm`,
+      { method: "POST", body: JSON.stringify(payload) },
+    ),
+  discardInventoryPhoto: (householdId: string, draftId: string) =>
+    request<InventoryPhotoDraft>(
+      `/households/${householdId}/inventory-photos/${draftId}/discard`,
+      { method: "POST" },
+    ),
   recipes: () => request<Recipe[]>("/recipes"),
   history: (householdId: string) =>
     request<PlanSummary[]>(`/households/${householdId}/plans`),

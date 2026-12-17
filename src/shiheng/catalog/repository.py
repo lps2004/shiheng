@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,7 @@ from pydantic import ValidationError as PydanticValidationError
 from shiheng.catalog.models import (
     FoodItem,
     Household,
+    InventoryLot,
     Nutrients,
     PriceEntry,
     Recipe,
@@ -95,6 +97,26 @@ class Catalog:
                     f"household {household.id} inventory references unknown food {lot.food_id}"
                 )
         self.households[household.id] = household
+
+    def add_inventory_lots(
+        self, household_id: str, lots: Sequence[InventoryLot]
+    ) -> None:
+        """Append confirmed inventory lots to an in-memory household snapshot.
+
+        The fixture files are never modified; confirmed photo lots are persisted
+        separately and re-applied on startup by the application service.
+        """
+        household = self.household(household_id)
+        if not lots:
+            return
+        for lot in lots:
+            if lot.food_id not in self.foods:
+                raise ValidationError(
+                    f"household {household_id} inventory references unknown food {lot.food_id}"
+                )
+        self.households[household_id] = household.model_copy(
+            update={"inventory": [*household.inventory, *lots]}
+        )
 
     def recipe_allergens(self, recipe_id: str) -> frozenset[str]:
         return self.recipe(recipe_id).allergens(self.foods)

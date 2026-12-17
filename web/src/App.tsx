@@ -6,6 +6,7 @@ import CanteenReportPage from "./components/CanteenReportPage";
 import GroceryPanel from "./components/GroceryPanel";
 import HouseholdSidebar from "./components/HouseholdSidebar";
 import IntakePage from "./components/IntakePage";
+import InventoryPhotoPanel from "./components/InventoryPhotoPanel";
 import PlanBoard from "./components/PlanBoard";
 import RagAskPage from "./components/RagAskPage";
 import SummaryStats from "./components/SummaryStats";
@@ -155,6 +156,8 @@ export default function App() {
               <GroceryPanel grocery={currentPlan.grocery} />
             </div>
           ) : null}
+
+          <InventoryPhotoPanel householdId={householdId} />
         </section>
 
         <AiRail planId={currentPlan?.id ?? null} onImproved={handleImproved} />

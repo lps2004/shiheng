@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from shiheng.shared.errors import (
     AIUnavailableError,
     CanteenVerificationFailedError,
+    ConflictError,
     DomainError,
     InfeasibleError,
     NotFoundError,
@@ -19,7 +20,7 @@ from shiheng.shared.errors import (
 def _status_for(error: DomainError) -> int:
     if isinstance(error, NotFoundError):
         return 404
-    if isinstance(error, InfeasibleError):
+    if isinstance(error, (InfeasibleError, ConflictError)):
         return 409
     if isinstance(error, ValidationError):
         return 422

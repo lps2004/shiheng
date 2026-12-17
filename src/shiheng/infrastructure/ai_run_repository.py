@@ -13,7 +13,9 @@ from shiheng.infrastructure.orm import AIRunRow
 
 _MAX_RUNS = 200
 
-RunKind = Literal["critique", "explanation", "improvement", "understanding", "rag", "judge"]
+RunKind = Literal[
+    "critique", "explanation", "improvement", "understanding", "rag", "judge", "vision"
+]
 
 
 def _to_run(row: AIRunRow) -> AIRun:

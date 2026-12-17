@@ -36,6 +36,11 @@ class Settings:
     embedding_base_url: str | None = None
     embedding_model: str = "bge-m3"
     embedding_timeout_s: float = 30.0
+    vision_base_url: str = "http://localhost:11434/v1"
+    vision_model: str = "qwen2.5vl:7b"
+    vision_timeout_s: float = 90.0
+    vision_confidence_threshold: float = 0.75
+    vision_max_image_bytes: int = 5 * 1024 * 1024
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -70,4 +75,13 @@ class Settings:
             embedding_base_url=os.getenv("SHIHENG_EMBEDDING_BASE_URL", llm_base_url),
             embedding_model=os.getenv("SHIHENG_EMBEDDING_MODEL", "bge-m3"),
             embedding_timeout_s=float(os.getenv("SHIHENG_EMBEDDING_TIMEOUT_S", "30.0")),
+            vision_base_url=os.getenv("SHIHENG_VISION_BASE_URL", llm_base_url),
+            vision_model=os.getenv("SHIHENG_VISION_MODEL", "qwen2.5vl:7b"),
+            vision_timeout_s=float(os.getenv("SHIHENG_VISION_TIMEOUT_S", "90.0")),
+            vision_confidence_threshold=float(
+                os.getenv("SHIHENG_VISION_CONFIDENCE_THRESHOLD", "0.75")
+            ),
+            vision_max_image_bytes=int(
+                os.getenv("SHIHENG_VISION_MAX_IMAGE_BYTES", str(5 * 1024 * 1024))
+            ),
         )

@@ -18,6 +18,13 @@ export interface Member {
   diet_pattern: string;
 }
 
+export interface InventoryLot {
+  food_id: string;
+  grams: number;
+  expires_in_days: number;
+  note?: string | null;
+}
+
 export interface HouseholdDetail {
   id: string;
   name: string;
@@ -26,6 +33,67 @@ export interface HouseholdDetail {
   equipment: string[];
   max_cook_minutes: number;
   currency: string;
+  inventory: InventoryLot[];
+}
+
+export interface InventoryDraftItem {
+  food_id: string;
+  name: string;
+  grams: number;
+  confidence: number;
+  requires_confirmation: boolean;
+}
+
+export interface InventoryPhotoDraft {
+  id: string;
+  household_id: string;
+  schema_version: string;
+  status: "awaiting_confirmation" | "confirmed" | "discarded";
+  provider: string;
+  model: string;
+  prompt_version: string;
+  confidence_threshold: number;
+  latency_ms: number;
+  image_sha256: string;
+  image_mime: "image/jpeg" | "image/png" | "image/webp";
+  image_bytes: number;
+  items: InventoryDraftItem[];
+  created_at: string;
+  resolved_at: string | null;
+}
+
+export interface InventoryPhotoUpload {
+  filename: string;
+  mime_type: "image/jpeg" | "image/png" | "image/webp";
+  image_base64: string;
+}
+
+export interface ConfirmInventoryItem {
+  food_id: string;
+  grams: number;
+  expires_in_days: number;
+  acknowledge_low_confidence: boolean;
+}
+
+export interface ConfirmInventoryPhotoRequest {
+  items: ConfirmInventoryItem[];
+}
+
+export interface InventoryLotRecord {
+  id: string;
+  household_id: string;
+  draft_id: string;
+  food_id: string;
+  name: string;
+  grams: number;
+  expires_in_days: number;
+  source: "photo";
+  created_at: string;
+}
+
+export interface InventoryPhotoConfirmResponse {
+  draft: InventoryPhotoDraft;
+  added_lots: InventoryLotRecord[];
 }
 
 export interface Recipe {

@@ -121,6 +121,7 @@ class AIRun(BaseModel):
         "understanding",
         "rag",
         "judge",
+        "vision",
     ]
     provider: str = Field(min_length=1)
     model: str = Field(min_length=1)
