@@ -113,6 +113,16 @@ class GuidelineRepository(Protocol):
     ) -> list[tuple[str, float]]: ...
 
 
+class ObjectStorage(Protocol):
+    """Raw object storage port for uploaded photos and generated artifacts."""
+
+    def put(self, key: str, data: bytes, *, content_type: str) -> None: ...
+
+    def get(self, key: str) -> bytes | None: ...
+
+    def delete(self, key: str) -> None: ...
+
+
 class InventoryPhotoRepository(Protocol):
     """Persistence port for inventory photo drafts and confirmed photo lots."""
 

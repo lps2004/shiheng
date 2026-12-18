@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import contextlib
 import hashlib
 import json
 from datetime import UTC, datetime
@@ -34,15 +35,26 @@ from shiheng.ai.vision_contracts import (
     InventoryPhotoUpload,
     VisionExtraction,
 )
-from shiheng.application.ports import AIRunRepository, InventoryPhotoRepository
+from shiheng.application.ports import (
+    AIRunRepository,
+    InventoryPhotoRepository,
+    ObjectStorage,
+)
 from shiheng.catalog.models import InventoryLot
 from shiheng.catalog.repository import Catalog
 from shiheng.shared.errors import (
     AIOutputInvalidError,
     ConflictError,
     NotFoundError,
+    StorageUnavailableError,
     ValidationError,
 )
+
+_IMAGE_EXTENSIONS = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+}
 
 VISION_SYSTEM = (
     "你是食衡的库存拍照识别器.只识别图片中可见的食材种类与数量,"
@@ -218,6 +230,7 @@ class InventoryPhotoService:
         *,
         confidence_threshold: float = DEFAULT_CONFIDENCE_THRESHOLD,
         max_image_bytes: int = 5 * 1024 * 1024,
+        object_storage: ObjectStorage | None = None,
     ) -> None:
         if not 0.0 <= confidence_threshold <= 1.0:
             raise ValueError("confidence_threshold must be between 0 and 1")
@@ -229,7 +242,19 @@ class InventoryPhotoService:
         self._vision = vision
         self._confidence_threshold = confidence_threshold
         self._max_image_bytes = max_image_bytes
+        self._object_storage = object_storage
         self._inventory_loaded = False
+
+    @staticmethod
+    def _image_object_key(draft_id: str, mime_type: str) -> str:
+        return f"inventory-photos/{draft_id}.{_IMAGE_EXTENSIONS[mime_type]}"
+
+    def _discard_stored_image(self, key: str | None) -> None:
+        """Best-effort cleanup for a failed analyze that stored bytes first."""
+        if key is None or self._object_storage is None:
+            return
+        with contextlib.suppress(StorageUnavailableError):
+            self._object_storage.delete(key)
 
     # ------------------------------------------------------------- lifecycle
     def load_persisted_inventory(self) -> None:
@@ -263,13 +288,26 @@ class InventoryPhotoService:
         self._catalog.household(household_id)
         image_bytes = validate_image_upload(upload, max_bytes=self._max_image_bytes)
         image_sha256 = hashlib.sha256(image_bytes).hexdigest()
-        response = self._vision.analyze(
-            image_bytes=image_bytes,
-            mime_type=upload.mime_type,
-            system=VISION_SYSTEM,
-            user=build_vision_prompt(self._catalog),
-        )
-        extraction = parse_vision_extraction(response.text)
+        draft_id = f"vinv-{uuid4().hex[:12]}"
+        object_key: str | None = None
+        if self._object_storage is not None:
+            object_key = self._image_object_key(draft_id, upload.mime_type)
+            self._object_storage.put(
+                object_key,
+                image_bytes,
+                content_type=upload.mime_type,
+            )
+        try:
+            response = self._vision.analyze(
+                image_bytes=image_bytes,
+                mime_type=upload.mime_type,
+                system=VISION_SYSTEM,
+                user=build_vision_prompt(self._catalog),
+            )
+            extraction = parse_vision_extraction(response.text)
+        except Exception:
+            self._discard_stored_image(object_key)
+            raise
         items, unknown_food_ids = aggregate_vision_extraction(
             extraction,
             self._catalog,
@@ -277,7 +315,7 @@ class InventoryPhotoService:
         )
         created_at = now or datetime.now(UTC)
         draft = InventoryPhotoDraft(
-            id=f"vinv-{uuid4().hex[:12]}",
+            id=draft_id,
             household_id=household_id,
             schema_version=VISION_SCHEMA_VERSION,
             status="awaiting_confirmation",
@@ -289,11 +327,16 @@ class InventoryPhotoService:
             image_sha256=image_sha256,
             image_mime=upload.mime_type,
             image_bytes=len(image_bytes),
+            image_object_key=object_key,
             items=items,
             unknown_food_ids=unknown_food_ids,
             created_at=created_at,
         )
-        self._repository.add_draft(draft)
+        try:
+            self._repository.add_draft(draft)
+        except Exception:
+            self._discard_stored_image(object_key)
+            raise
         self._ai_runs.add(
             AIRun(
                 id=f"run-{uuid4().hex[:12]}",
@@ -330,6 +373,22 @@ class InventoryPhotoService:
         if draft is None or draft.household_id != household_id:
             raise NotFoundError(f"unknown inventory photo draft: {draft_id}")
         return draft
+
+    def get_image(self, household_id: str, draft_id: str) -> tuple[bytes, str]:
+        """Read the original uploaded image, enforcing household scope and checksum."""
+        draft = self.get_draft(household_id, draft_id)
+        if draft.image_object_key is None:
+            raise NotFoundError(f"inventory photo image is not stored: {draft_id}")
+        if self._object_storage is None:
+            raise StorageUnavailableError("object storage is not configured")
+        data = self._object_storage.get(draft.image_object_key)
+        if data is None:
+            raise NotFoundError(f"inventory photo image object is missing: {draft_id}")
+        if hashlib.sha256(data).hexdigest() != draft.image_sha256:
+            raise StorageUnavailableError(
+                "stored inventory photo image failed checksum verification"
+            )
+        return data, draft.image_mime
 
     def confirm(
         self,
@@ -421,4 +480,5 @@ class InventoryPhotoService:
             raise ConflictError(
                 f"inventory photo draft was already resolved: {draft_id}"
             )
+        self._discard_stored_image(draft.image_object_key)
         return updated

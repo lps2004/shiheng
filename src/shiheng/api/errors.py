@@ -12,6 +12,7 @@ from shiheng.shared.errors import (
     DomainError,
     InfeasibleError,
     NotFoundError,
+    StorageUnavailableError,
     ValidationError,
     VerificationFailedError,
 )
@@ -24,7 +25,7 @@ def _status_for(error: DomainError) -> int:
         return 409
     if isinstance(error, ValidationError):
         return 422
-    if isinstance(error, AIUnavailableError):
+    if isinstance(error, (AIUnavailableError, StorageUnavailableError)):
         return 503
     if isinstance(error, (VerificationFailedError, CanteenVerificationFailedError)):
         return 500

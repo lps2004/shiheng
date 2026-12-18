@@ -77,6 +77,7 @@ class InventoryPhotoDraft(BaseModel):
     image_sha256: str = Field(min_length=64, max_length=64)
     image_mime: ImageMime
     image_bytes: int = Field(gt=0)
+    image_object_key: str | None = Field(default=None, min_length=1, max_length=512)
     items: list[InventoryDraftItem] = Field(default_factory=list, max_length=20)
     unknown_food_ids: list[str] = Field(default_factory=list, max_length=20)
     created_at: datetime

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
+from fastapi.responses import Response
 
 from shiheng.ai.vision import InventoryPhotoService
 from shiheng.ai.vision_contracts import (
@@ -52,6 +53,27 @@ def get_inventory_photo(
     photos: Annotated[InventoryPhotoService, Depends(get_inventory_photos)],
 ) -> InventoryPhotoDraft:
     return photos.get_draft(household_id, draft_id)
+
+
+@router.get(
+    "/households/{household_id}/inventory-photos/{draft_id}/image",
+    response_class=Response,
+    responses={200: {"content": {"image/*": {}}}},
+)
+def get_inventory_photo_image(
+    household_id: str,
+    draft_id: str,
+    photos: Annotated[InventoryPhotoService, Depends(get_inventory_photos)],
+) -> Response:
+    content, media_type = photos.get_image(household_id, draft_id)
+    return Response(
+        content=content,
+        media_type=media_type,
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
 
 @router.post(

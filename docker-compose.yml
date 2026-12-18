@@ -15,6 +15,18 @@ services:
       timeout: 3s
       retries: 20
 
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    environment:
+      MINIO_ROOT_USER: shiheng
+      MINIO_ROOT_PASSWORD: shiheng-minio-secret
+    command: server /data --console-address ":9001"
+    ports:
+      - "9002:9000"
+      - "9003:9001"
+    volumes:
+      - miniodata:/data
+
   api:
     build: .
     environment:
@@ -27,6 +39,12 @@ services:
       SHIHENG_LLM_BASE_URL: http://host.docker.internal:11434/v1
       SHIHENG_LLM_MODEL: qwen2.5:7b
       SHIHENG_LLM_TIMEOUT_S: "120"
+      SHIHENG_OBJECT_STORAGE_BACKEND: minio
+      SHIHENG_MINIO_ENDPOINT: minio:9000
+      SHIHENG_MINIO_ACCESS_KEY: shiheng
+      SHIHENG_MINIO_SECRET_KEY: shiheng-minio-secret
+      SHIHENG_MINIO_BUCKET: shiheng
+      SHIHENG_MINIO_SECURE: "false"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
@@ -34,6 +52,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      minio:
+        condition: service_started
     command: >
       sh -c "alembic upgrade head &&
              uvicorn shiheng.api.main:app --host 0.0.0.0 --port 8000"
@@ -59,3 +79,4 @@ services:
 
 volumes:
   pgdata:
+  miniodata:

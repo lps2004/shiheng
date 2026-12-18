@@ -43,6 +43,12 @@ class Settings:
     vision_disable_thinking: bool = False
     vision_confidence_threshold: float = 0.75
     vision_max_image_bytes: int = 5 * 1024 * 1024
+    object_storage_backend: str = "disabled"
+    minio_endpoint: str = "localhost:9000"
+    minio_access_key: str = "shiheng"
+    minio_secret_key: str = "shiheng-minio-secret"
+    minio_bucket: str = "shiheng"
+    minio_secure: bool = False
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -88,4 +94,14 @@ class Settings:
             vision_max_image_bytes=int(
                 os.getenv("SHIHENG_VISION_MAX_IMAGE_BYTES", str(5 * 1024 * 1024))
             ),
+            object_storage_backend=os.getenv(
+                "SHIHENG_OBJECT_STORAGE_BACKEND", "disabled"
+            ).strip().lower(),
+            minio_endpoint=os.getenv("SHIHENG_MINIO_ENDPOINT", "localhost:9000"),
+            minio_access_key=os.getenv("SHIHENG_MINIO_ACCESS_KEY", "shiheng"),
+            minio_secret_key=os.getenv(
+                "SHIHENG_MINIO_SECRET_KEY", "shiheng-minio-secret"
+            ),
+            minio_bucket=os.getenv("SHIHENG_MINIO_BUCKET", "shiheng"),
+            minio_secure=_env_bool("SHIHENG_MINIO_SECURE", False),
         )

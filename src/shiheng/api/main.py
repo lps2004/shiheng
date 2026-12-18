@@ -52,6 +52,7 @@ from shiheng.application.canteen_report_service import (
 )
 from shiheng.application.plan_export import PlanExportService
 from shiheng.application.planning_service import PlanningService
+from shiheng.application.ports import ObjectStorage
 from shiheng.application.share_service import PlanShareService
 from shiheng.canteen.catalog import load_canteen_catalog
 from shiheng.catalog.repository import Catalog
@@ -65,9 +66,32 @@ from shiheng.infrastructure.household_repository import SqlAlchemyHouseholdRepos
 from shiheng.infrastructure.inventory_photo_repository import (
     SqlAlchemyInventoryPhotoRepository,
 )
+from shiheng.infrastructure.object_storage import MinioObjectStorage
 from shiheng.infrastructure.plan_repository import SqlAlchemyPlanRepository
 from shiheng.infrastructure.preference_repository import SqlAlchemyPreferenceRepository
 from shiheng.infrastructure.share_link_repository import SqlAlchemyShareLinkRepository
+
+
+def _resolve_object_storage(
+    settings: Settings,
+    injected: ObjectStorage | None,
+) -> ObjectStorage | None:
+    if injected is not None:
+        return injected
+    backend = settings.object_storage_backend.strip().lower()
+    if backend in {"", "disabled", "none"}:
+        return None
+    if backend != "minio":
+        raise ValueError(f"unsupported object storage backend: {backend}")
+    storage = MinioObjectStorage(
+        endpoint=settings.minio_endpoint,
+        access_key=settings.minio_access_key,
+        secret_key=settings.minio_secret_key,
+        bucket=settings.minio_bucket,
+        secure=settings.minio_secure,
+    )
+    storage.ensure_bucket(attempts=20, delay_s=0.5)
+    return storage
 
 
 def create_app(
@@ -75,6 +99,7 @@ def create_app(
     llm: LLMClient | None = None,
     embedder: EmbeddingClient | None = None,
     vision: VisionClient | None = None,
+    object_storage: ObjectStorage | None = None,
 ) -> FastAPI:
     resolved = settings or Settings.from_env()
 
@@ -144,6 +169,7 @@ def create_app(
             vision_client,
             confidence_threshold=resolved.vision_confidence_threshold,
             max_image_bytes=resolved.vision_max_image_bytes,
+            object_storage=_resolve_object_storage(resolved, object_storage),
         )
         inventory_photo_service.load_persisted_inventory()
         canteen_catalog = load_canteen_catalog(

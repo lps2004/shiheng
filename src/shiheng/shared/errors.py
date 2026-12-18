@@ -104,3 +104,9 @@ class GuardrailBlockedError(DomainError):
     """Raised when input guardrails refuse a request before any LLM call."""
 
     code = "GUARDRAIL_BLOCKED"
+
+
+class StorageUnavailableError(DomainError):
+    """Raised when configured object storage cannot complete an operation."""
+
+    code = "STORAGE_UNAVAILABLE"
