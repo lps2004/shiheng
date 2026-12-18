@@ -16,7 +16,8 @@ services:
       retries: 20
 
   minio:
-    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    # MinIO 官方镜像于 2026-09 从 Docker Hub/Quay 下架；Pigsty 维护的 drop-in 社区镜像，接口/启动命令兼容。
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     environment:
       MINIO_ROOT_USER: shiheng
       MINIO_ROOT_PASSWORD: shiheng-minio-secret
