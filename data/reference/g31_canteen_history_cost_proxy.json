@@ -1,0 +1,50 @@
+{
+  "schema_version": "g31-canteen-history-cost-proxy-v1",
+  "dataset_kind": "published_aggregate_longitudinal_workplace_canteen_proxy",
+  "proxy_status": "temporary_proxy_in_use_until_enterprise_data",
+  "real_data_status": "pending",
+  "source_name": "Introducing digital tools for sustainable food supply management: Tackling food loss and waste in industrial canteens (Principato et al., 2023, Journal of Industrial Ecology)",
+  "source_url": "https://onlinelibrary.wiley.com/doi/10.1111/jiec.13391",
+  "doi": "https://doi.org/10.1111/jiec.13391",
+  "supporting_information_url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fjiec.13391&file=jiec13391-sup-0002-SuppInfoS2.xlsx",
+  "license_note": "Wiley 论文与 Supporting Information 版权归原作者/出版社；G31 仅记录论文公开聚合数字并注明引用，不分发 SI 原始每日数据（下载返回 HTTP 403）。",
+  "accessed_date": "2026-12-18",
+  "evidence_kind": "published_aggregate_only",
+  "raw_data_access": {
+    "supporting_information_s2_xlsx": "http_403_blocked_not_downloaded",
+    "sciencebdb_photo_waste_dataset_doi": "https://doi.org/10.57760/sciencedb.17978",
+    "sciencebdb_access": "restricted_access_not_downloaded",
+    "note": "Wiley SI S2 xlsx 直接下载 HTTP 403；科学数据银行拍照编码食物浪费数据集为限制性获取，均未取得原始数据。"
+  },
+  "enterprise_context": "Italian food production company workplace canteen operated by Felsinea Ristorazione; approximately 490 meals served per working day",
+  "intervention": "Winnow digital food-waste measurement and management tool (daily measurement, review, targeted interventions)",
+  "study_period": {
+    "start_date": "2018-04-09",
+    "end_date": "2019-12-21"
+  },
+  "published_values": {
+    "meals_served_per_day_approx": 490,
+    "approximate_cost_per_meal_eur": 5.0,
+    "baseline_daily_waste_kg_approx": 50.0,
+    "year_2018_average_daily_waste_kg": 37.37,
+    "year_2019_average_daily_waste_kg": 30.52,
+    "study_period_excluding_baseline_total_waste_kg": 12581.91,
+    "study_period_excluding_baseline_average_daily_waste_kg": 33.2,
+    "monthly_average_waste_2018_kg": 670.06,
+    "monthly_average_waste_2019_kg": 587.6,
+    "waste_percent_of_sales_baseline": 2.9,
+    "waste_percent_of_sales_dec_2018": 1.2,
+    "waste_percent_of_sales_dec_2019": 0.6,
+    "plate_waste_kg_per_cover_2018_with_baseline": 0.0526,
+    "plate_waste_kg_per_cover_2019": 0.0235,
+    "preparation_waste_kg_per_cover_2018_with_baseline": 0.0424,
+    "preparation_waste_kg_per_cover_2019": 0.0124,
+    "preparation_waste_reduction_percent_reported": 35.0,
+    "plate_share_of_total_waste_percent": 67.45,
+    "preparation_share_of_total_waste_percent": 24.15,
+    "ghg_kg_co2e_per_cover_baseline": 0.202,
+    "ghg_kg_co2e_per_cover_2018": 0.165,
+    "ghg_kg_co2e_per_cover_2019": 0.14
+  },
+  "usage_boundary": "仅临时替代真实企业食堂历史消耗/成本与现场降本：意大利单企业职工食堂公开聚合值，非中国/食衡企业、非原始每日台账、非审计财务、非因果对照实验；派生每日浪费成本仅为约 490 餐/日 × 5 欧元/餐 × waste% of sales 的示意算术值，不能写进真实企业验收或降本 claim。"
+}

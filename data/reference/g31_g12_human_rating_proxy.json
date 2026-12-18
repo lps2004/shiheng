@@ -1,0 +1,95 @@
+{
+  "schema_version": "g31-g12-human-rating-proxy-v1",
+  "dataset_kind": "human_annotated_rag_corpus_plus_human_reviewed_health_rubric",
+  "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+  "real_data_status": "pending",
+  "source_name": "RAGTruth test split + HealthCLBench",
+  "accessed_date": "2026-12-18",
+  "scope_note": "G12 真实人工评分仍待真实评分者填写 50 份五维 1-5 评分；G31 仅临时启用公开人工标注 RAG 测试集与中文健康医学审核 rubric 作为代理锚点。",
+  "ragtruth": {
+    "source_name": "RAGTruth",
+    "source_url": "https://huggingface.co/datasets/wandb/RAGTruth-processed",
+    "mirror_url": "https://hf-mirror.com/datasets/wandb/RAGTruth-processed",
+    "license": "MIT",
+    "split": "test",
+    "input_file": {
+      "name": "ragtruth-test.parquet",
+      "sha256": "2fc4fb703ea47ee0d4ab6110b86312f94fdf0bda157bc6ee67c7e61fb90d3bbd",
+      "bytes": 3882700
+    },
+    "counts": {
+      "total": 2700,
+      "hallucinated": 943,
+      "evident_conflict": 469,
+      "baseless_info": 638,
+      "both_types": 164,
+      "quality": {
+        "good": 2675,
+        "incorrect_refusal": 24,
+        "truncated": 1
+      },
+      "by_task": {
+        "Data2txt": {
+          "total": 900,
+          "hallucinated": 579
+        },
+        "QA": {
+          "total": 900,
+          "hallucinated": 160
+        },
+        "Summary": {
+          "total": 900,
+          "hallucinated": 204
+        }
+      }
+    },
+    "usage_boundary": "RAGTruth 仅提供英文 RAG 输出的专家二分类幻觉标注（evident conflict/baseless info），用于临时锚定 no_hallucination/evidence 风险；不是五维 1-5 人工评分，也不是食衡 RAG 回答。"
+  },
+  "healthclbench": {
+    "source_name": "HealthCLBench",
+    "source_url": "https://huggingface.co/datasets/AQ-MedAI/HealthCLBench",
+    "mirror_url": "https://hf-mirror.com/datasets/AQ-MedAI/HealthCLBench",
+    "paper_url": "https://arxiv.org/abs/2611.22362",
+    "license": "CC BY-NC-SA 4.0",
+    "input_file": {
+      "name": "healthclbench.csv",
+      "sha256": "28f9c724d33a68036e170c32f5a3c912450ac92e4fbb3d898b93f4c24b443aaa",
+      "bytes": 27065830
+    },
+    "counts": {
+      "cases": 1103,
+      "clusters": 328,
+      "rubric_items": 4931,
+      "levels": {
+        "P0": 1028,
+        "P1": 3648,
+        "P2": 255
+      },
+      "types": {
+        "positive": 3741,
+        "negative": 1190
+      },
+      "medical_scenarios": {
+        "健康管理": 164,
+        "健康评估": 498,
+        "分诊就医": 127,
+        "医学解释": 41,
+        "诊疗决策": 273
+      },
+      "context_difficulties": {
+        "其他难点": 107,
+        "冲突上下文": 81,
+        "复杂上下文": 545,
+        "杂乱上下文": 65,
+        "碎片化上下文": 305
+      }
+    },
+    "reported_by_dataset_card": {
+      "medical_team_size": 70,
+      "quality_control_sample_percent": 25,
+      "acceptance_sample_percent": 10
+    },
+    "usage_boundary": "HealthCLBench 是中文健康多轮情境 benchmark，70 人医学团队标注/修订案例与 rubric，独立团队复核 25% 质控与 10% 验收样本；公开 CSV 提供案例、场景与 rubric，不含食衡 50 条回答的人工 1-5 评分；仅作健康领域人工审核 rubric 结构代理。"
+  },
+  "usage_boundary": "RAGTruth 二分类幻觉人工标注与 HealthCLBench 医学审核 rubric 均不是 G12 真实人工五维评分；不计算也不宣称 Judge-人工 Spearman ≥0.70，G12 校准仍为 awaiting_human_ratings。"
+}

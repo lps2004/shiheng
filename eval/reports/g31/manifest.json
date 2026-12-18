@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-18T02:29:58.237156+00:00",
+  "eval_version": "p1-public-proxy-pack-v1",
+  "report_schema_version": "g31-public-proxy-pack-v1",
+  "command": "python -m shiheng.evaluation.g31_public_proxy_pack run --sources C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g31_public_proxy_sources.json --canteen C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g31_canteen_history_cost_proxy.json --human-review C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g31_human_review_proxy.json --g12 C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g31_g12_human_rating_proxy.json --household C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g31_household_feedback_proxy.json --out-dir eval/reports/g31",
+  "inputs": {
+    "g31_public_proxy_sources.json": {
+      "sha256": "b5f2e60bb811a64cfba433994aee556f7682156160de53045675b73414594e03",
+      "bytes": 8897
+    },
+    "g31_canteen_history_cost_proxy.json": {
+      "sha256": "95da07431894996b7b7c29a5437c04fad40644056b45e35d279b30fafe8d8a7f",
+      "bytes": 3269
+    },
+    "g31_human_review_proxy.json": {
+      "sha256": "db9a8a6d43754ce7b99af5498925d719430f976e5b8666596316579515756308",
+      "bytes": 3100
+    },
+    "g31_g12_human_rating_proxy.json": {
+      "sha256": "ef839959691b65ef4343caa45a9f9c8eac9185bfb3a036931c97d4c71b532eeb",
+      "bytes": 3651
+    },
+    "g31_household_feedback_proxy.json": {
+      "sha256": "39a1c2d66a746ec2e18b56105b3e572fe212f2e606e223f1e3b4753fd94a838e",
+      "bytes": 1802
+    }
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+      "bytes": 22942
+    }
+  },
+  "notes": [
+    "Independent G31 temporary public-proxy pack; G12/G26/G28/G29/G30 reports remain unchanged.",
+    "All four gaps use temporary public proxies and remain pending real enterprise/human/user data.",
+    "No human correction rate, G12 Spearman, enterprise baseline, or household link-share metric is invented."
+  ]
+}

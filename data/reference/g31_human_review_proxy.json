@@ -1,0 +1,111 @@
+{
+  "schema_version": "g31-human-review-proxy-v1",
+  "dataset_kind": "human_validated_per_image_food_annotation_reference",
+  "proxy_status": "temporary_proxy_in_use_until_human_review",
+  "real_data_status": "pending",
+  "source_name": "January Food Benchmark (JFB)",
+  "source_url": "https://github.com/January-ai/food-scan-benchmarks",
+  "archive_url": "https://january-food-image-dataset-public.s3.amazonaws.com/food-scan-benchmark-dataset.tar.gz",
+  "license": "MIT (repository license; no separate dataset license file observed)",
+  "accessed_date": "2026-12-18",
+  "acquisition_note": "G31 通过 S3 Range 请求流式解压 tar.gz，仅提取首个目标 annotation CSV food_scan_bench_v1.csv（778,803 bytes），未下载 237.9 MB 图片归档。",
+  "input_file": {
+    "name": "food_scan_bench_v1.csv",
+    "sha256": "2d5f968c4ee12e26b578e80cf58b1e0a67bc4979103d4ee98d8ec607dd4d6a58",
+    "bytes": 778803
+  },
+  "scope_note": "JFB 1,000 张真实食物图片的人工校验最终标注（meal/ingredients/macros）仅作 G26/G28 人工逐张审核的临时参考包；不含 AI 原始输出或人工修正记录。",
+  "summary": {
+    "dataset_rows": 1000,
+    "human_validated_images": 1000,
+    "human_validated_rate": 1.0,
+    "image_id_unique_count": 1000,
+    "meal_name_unique_count": 831,
+    "num_ingredients": {
+      "mean": 5.05,
+      "median": 5.0,
+      "min": 1,
+      "max": 15,
+      "p25": 4.0,
+      "p75": 6.0
+    },
+    "total_calories": {
+      "mean": 480.01,
+      "median": 452.85,
+      "min": 36.0,
+      "max": 2428.7
+    },
+    "macros_mean": {
+      "carbs": 40.89,
+      "protein": 27.25,
+      "fat": 23.42
+    },
+    "ingredient_mentions": 5052,
+    "unique_ingredient_names": 877,
+    "top_ingredients": [
+      {
+        "name": "olive oil",
+        "count": 136
+      },
+      {
+        "name": "lettuce",
+        "count": 127
+      },
+      {
+        "name": "cheese",
+        "count": 114
+      },
+      {
+        "name": "tomato",
+        "count": 109
+      },
+      {
+        "name": "avocado",
+        "count": 78
+      },
+      {
+        "name": "chicken",
+        "count": 71
+      },
+      {
+        "name": "carrots",
+        "count": 68
+      },
+      {
+        "name": "onion",
+        "count": 67
+      },
+      {
+        "name": "cucumber",
+        "count": 66
+      },
+      {
+        "name": "butter",
+        "count": 60
+      },
+      {
+        "name": "mushrooms",
+        "count": 60
+      },
+      {
+        "name": "white rice",
+        "count": 55
+      },
+      {
+        "name": "chicken breast",
+        "count": 54
+      },
+      {
+        "name": "ham",
+        "count": 53
+      },
+      {
+        "name": "egg",
+        "count": 52
+      }
+    ],
+    "correction_flags_available": false,
+    "human_correction_rate": null
+  },
+  "usage_boundary": "仅临时替代“人工逐张审核参考集”；不是 G26/G28 人工修正率，不回填 G26/G28 报告，也不代表中国食堂或真实冰箱场景。"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "g31-household-feedback-proxy-v1",
+  "dataset_kind": "public_recipe_user_interaction_feedback_proxy",
+  "proxy_status": "temporary_proxy_in_use_until_real_household_data",
+  "real_data_status": "pending",
+  "source_name": "Food.com Recipes and User Interactions (public mirror subset peterpeeterspeter/recipe-interactions)",
+  "source_url": "https://cseweb.ucsd.edu/~jmcauley/datasets.html",
+  "mirror_url": "https://hf-mirror.com/datasets/peterpeeterspeter/recipe-interactions",
+  "license_note": "原数据来自 UCSD/Kaggle Food.com research dataset；HF 镜像卡未声明单独许可，G31 仅保留派生统计与指纹，不再分发原始交互行，仅作非商业研究代理。",
+  "accessed_date": "2026-12-18",
+  "input_file": {
+    "name": "recipe-interactions-train.parquet",
+    "sha256": "0c1ea0a292126b6bbcf4f26358282b8aee206eabbe81c5ee53459c2439be1f1f",
+    "bytes": 14120045
+  },
+  "scope_note": "G31 用公开 Food.com 用户-菜谱 1-5 星与交互记录临时替代家庭反馈/参与；评分 0 表示无星级评论（不当作 0 分），数据不是食衡家庭，也没有分享链接事件。",
+  "counts": {
+    "interactions": 698901,
+    "unique_users": 25076,
+    "unique_recipes": 160901,
+    "date_min": "2000-02-25",
+    "date_max": "2018-12-19",
+    "rating_distribution": {
+      "0": 16957,
+      "1": 3341,
+      "2": 6852,
+      "3": 25781,
+      "4": 127402,
+      "5": 518568
+    },
+    "user_interactions": {
+      "mean": 27.87,
+      "median": 6.0,
+      "p95": 92.0,
+      "max": 6437
+    }
+  },
+  "usage_boundary": "仅作家庭反馈与使用活跃度的公开行为代理；不能替代真实家庭口味反馈、分享链接访问/复制/转化数据，share_usage_events 仍为 null。"
+}

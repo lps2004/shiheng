@@ -1,0 +1,479 @@
+{
+  "eval_version": "p1-public-proxy-pack-v1",
+  "report_schema_version": "g31-public-proxy-pack-v1",
+  "temporary_proxy_policy": {
+    "mode": "temporary_public_proxy_first_then_enterprise_or_human_replacement",
+    "real_data_replacement_required": true,
+    "claims_boundary": "G31 仅临时启用公开替代数据，后期仍须用真实企业数据/真实人工审核/真实人工评分/真实家庭数据替换；不得把 G31 临时代理写成真实验收结果，不改写 G12/G26/G28/G29/G30 原报告。"
+  },
+  "public_proxy_sources": {
+    "manifest_path": "data/reference/g31_public_proxy_sources.json",
+    "proxy_datasets_count": 5,
+    "used_dataset_ids": [
+      "food_com_recipe_interactions",
+      "healthclbench",
+      "january_food_benchmark",
+      "principato_2023_industrial_canteen",
+      "ragtruth"
+    ],
+    "considered_not_used_ids": [
+      "foodsense",
+      "sciencebdb_photo_coded_food_waste",
+      "wiley_supporting_information_s2_raw_xlsx"
+    ],
+    "gaps": {
+      "enterprise_canteen_history_cost_field_reduction": {
+        "proxy_status": "temporary_proxy_in_use_until_enterprise_data",
+        "real_data_status": "pending",
+        "temporary_proxy_dataset_ids": [
+          "principato_2023_industrial_canteen"
+        ],
+        "note": "先用论文公开的两年度企业食堂 waste/成本/干预聚合值作临时代理；仍需真实企业历史消耗/成本台账与现场降本对照实验。"
+      },
+      "human_review_g26_g28": {
+        "proxy_status": "temporary_proxy_in_use_until_human_review",
+        "real_data_status": "pending",
+        "temporary_proxy_dataset_ids": [
+          "january_food_benchmark"
+        ],
+        "note": "先用 JFB 1,000 张人工校验最终标注作人工审核参考包；G26/G28 逐张人工修正率仍需真实人工 reviewer，保持 pending/null。"
+      },
+      "g12_human_ratings": {
+        "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+        "real_data_status": "pending",
+        "temporary_proxy_dataset_ids": [
+          "ragtruth",
+          "healthclbench"
+        ],
+        "note": "先用 RAGTruth 人工幻觉标注与 HealthCLBench 医学审核 rubric 作临时锚点；G12 50 份五维 1-5 真实人工评分与 Spearman 仍 pending/null。"
+      },
+      "real_household_feedback_share": {
+        "proxy_status": "temporary_proxy_in_use_until_real_household_data",
+        "real_data_status": "pending",
+        "temporary_proxy_dataset_ids": [
+          "food_com_recipe_interactions"
+        ],
+        "note": "先用 Food.com 用户-菜谱交互作家庭反馈/参与代理；真实家庭反馈与分享链接使用数据仍 pending，公开数据无分享事件。"
+      }
+    },
+    "temporary_proxy_policy": "G31 联网检索并为四类剩余 P1 真实数据缺口临时启用公开替代数据：企业食堂纵向干预公开聚合值（Principato 2023）、January Food Benchmark 人工校验标注、RAGTruth 人工幻觉标注 + HealthCLBench 医学审核 rubric、Food.com 用户-菜谱交互。全部仅供临时外部代理与后续人工/企业数据替换，不伪造真实企业基线、真实人工审核/评分或真实家庭分享使用。"
+  },
+  "gaps": {
+    "enterprise_canteen_history_cost_field_reduction": {
+      "status": "temporary_proxy_in_use_until_enterprise_data",
+      "real_data_status": "pending",
+      "proxy_type": "published_aggregate_longitudinal_workplace_canteen_proxy",
+      "source_name": "Introducing digital tools for sustainable food supply management: Tackling food loss and waste in industrial canteens (Principato et al., 2023, Journal of Industrial Ecology)",
+      "source_url": "https://onlinelibrary.wiley.com/doi/10.1111/jiec.13391",
+      "doi": "https://doi.org/10.1111/jiec.13391",
+      "supporting_information_url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fjiec.13391&file=jiec13391-sup-0002-SuppInfoS2.xlsx",
+      "license_note": "Wiley 论文与 Supporting Information 版权归原作者/出版社；G31 仅记录论文公开聚合数字并注明引用，不分发 SI 原始每日数据（下载返回 HTTP 403）。",
+      "accessed_date": "2026-12-18",
+      "evidence_kind": "published_aggregate_only",
+      "raw_data_access": {
+        "supporting_information_s2_xlsx": "http_403_blocked_not_downloaded",
+        "sciencebdb_photo_waste_dataset_doi": "https://doi.org/10.57760/sciencedb.17978",
+        "sciencebdb_access": "restricted_access_not_downloaded",
+        "note": "Wiley SI S2 xlsx 直接下载 HTTP 403；科学数据银行拍照编码食物浪费数据集为限制性获取，均未取得原始数据。"
+      },
+      "enterprise_context": "Italian food production company workplace canteen operated by Felsinea Ristorazione; approximately 490 meals served per working day",
+      "intervention": "Winnow digital food-waste measurement and management tool (daily measurement, review, targeted interventions)",
+      "study_period": {
+        "start_date": "2018-04-09",
+        "end_date": "2019-12-21"
+      },
+      "published_values": {
+        "meals_served_per_day_approx": 490,
+        "approximate_cost_per_meal_eur": 5.0,
+        "baseline_daily_waste_kg_approx": 50.0,
+        "year_2018_average_daily_waste_kg": 37.37,
+        "year_2019_average_daily_waste_kg": 30.52,
+        "study_period_excluding_baseline_total_waste_kg": 12581.91,
+        "study_period_excluding_baseline_average_daily_waste_kg": 33.2,
+        "monthly_average_waste_2018_kg": 670.06,
+        "monthly_average_waste_2019_kg": 587.6,
+        "waste_percent_of_sales_baseline": 2.9,
+        "waste_percent_of_sales_dec_2018": 1.2,
+        "waste_percent_of_sales_dec_2019": 0.6,
+        "plate_waste_kg_per_cover_2018_with_baseline": 0.0526,
+        "plate_waste_kg_per_cover_2019": 0.0235,
+        "preparation_waste_kg_per_cover_2018_with_baseline": 0.0424,
+        "preparation_waste_kg_per_cover_2019": 0.0124,
+        "preparation_waste_reduction_percent_reported": 35.0,
+        "plate_share_of_total_waste_percent": 67.45,
+        "preparation_share_of_total_waste_percent": 24.15,
+        "ghg_kg_co2e_per_cover_baseline": 0.202,
+        "ghg_kg_co2e_per_cover_2018": 0.165,
+        "ghg_kg_co2e_per_cover_2019": 0.14
+      },
+      "derived_metrics": {
+        "daily_waste_reduction_2019_vs_2018_percent": 18.33,
+        "daily_waste_reduction_2019_vs_baseline_percent": 38.96,
+        "waste_to_sales_relative_reduction_dec_2019_vs_baseline_percent": 79.31,
+        "plate_waste_per_cover_reduction_percent": 55.32,
+        "preparation_waste_per_cover_reduction_percent": 70.75,
+        "illustrative_daily_meal_sales_eur": 2450.0,
+        "illustrative_daily_waste_cost_baseline_eur": 71.05,
+        "illustrative_daily_waste_cost_dec_2019_eur": 14.7,
+        "illustrative_daily_waste_cost_reduction_eur": 56.35,
+        "illustrative_relative_cost_reduction_percent": 79.31
+      },
+      "usage_boundary": "仅临时替代真实企业食堂历史消耗/成本与现场降本：意大利单企业职工食堂公开聚合值，非中国/食衡企业、非原始每日台账、非审计财务、非因果对照实验；派生每日浪费成本仅为约 490 餐/日 × 5 欧元/餐 × waste% of sales 的示意算术值，不能写进真实企业验收或降本 claim。"
+    },
+    "human_review_g26_g28": {
+      "status": "temporary_proxy_in_use_until_human_review",
+      "real_data_status": "pending",
+      "proxy_type": "human_validated_per_image_food_annotation_reference",
+      "source_name": "January Food Benchmark (JFB)",
+      "source_url": "https://github.com/January-ai/food-scan-benchmarks",
+      "archive_url": "https://january-food-image-dataset-public.s3.amazonaws.com/food-scan-benchmark-dataset.tar.gz",
+      "license": "MIT (repository license; no separate dataset license file observed)",
+      "accessed_date": "2026-12-18",
+      "input_file": {
+        "name": "food_scan_bench_v1.csv",
+        "sha256": "2d5f968c4ee12e26b578e80cf58b1e0a67bc4979103d4ee98d8ec607dd4d6a58",
+        "bytes": 778803
+      },
+      "summary": {
+        "dataset_rows": 1000,
+        "human_validated_images": 1000,
+        "human_validated_rate": 1.0,
+        "image_id_unique_count": 1000,
+        "meal_name_unique_count": 831,
+        "num_ingredients": {
+          "mean": 5.05,
+          "median": 5.0,
+          "min": 1,
+          "max": 15,
+          "p25": 4.0,
+          "p75": 6.0
+        },
+        "total_calories": {
+          "mean": 480.01,
+          "median": 452.85,
+          "min": 36.0,
+          "max": 2428.7
+        },
+        "macros_mean": {
+          "carbs": 40.89,
+          "protein": 27.25,
+          "fat": 23.42
+        },
+        "ingredient_mentions": 5052,
+        "unique_ingredient_names": 877,
+        "top_ingredients": [
+          {
+            "name": "olive oil",
+            "count": 136
+          },
+          {
+            "name": "lettuce",
+            "count": 127
+          },
+          {
+            "name": "cheese",
+            "count": 114
+          },
+          {
+            "name": "tomato",
+            "count": 109
+          },
+          {
+            "name": "avocado",
+            "count": 78
+          },
+          {
+            "name": "chicken",
+            "count": 71
+          },
+          {
+            "name": "carrots",
+            "count": 68
+          },
+          {
+            "name": "onion",
+            "count": 67
+          },
+          {
+            "name": "cucumber",
+            "count": 66
+          },
+          {
+            "name": "butter",
+            "count": 60
+          },
+          {
+            "name": "mushrooms",
+            "count": 60
+          },
+          {
+            "name": "white rice",
+            "count": 55
+          },
+          {
+            "name": "chicken breast",
+            "count": 54
+          },
+          {
+            "name": "ham",
+            "count": 53
+          },
+          {
+            "name": "egg",
+            "count": 52
+          }
+        ],
+        "correction_flags_available": false,
+        "human_correction_rate": null
+      },
+      "human_correction_rate": null,
+      "usage_boundary": "仅临时替代“人工逐张审核参考集”；不是 G26/G28 人工修正率，不回填 G26/G28 报告，也不代表中国食堂或真实冰箱场景。"
+    },
+    "g12_human_ratings": {
+      "status": "temporary_proxy_in_use_until_human_ratings",
+      "real_data_status": "pending",
+      "proxy_type": "human_annotated_rag_corpus_plus_human_reviewed_health_rubric",
+      "source_name": "RAGTruth test split + HealthCLBench",
+      "accessed_date": "2026-12-18",
+      "scope_note": "G12 真实人工评分仍待真实评分者填写 50 份五维 1-5 评分；G31 仅临时启用公开人工标注 RAG 测试集与中文健康医学审核 rubric 作为代理锚点。",
+      "ragtruth": {
+        "source_name": "RAGTruth",
+        "source_url": "https://huggingface.co/datasets/wandb/RAGTruth-processed",
+        "mirror_url": "https://hf-mirror.com/datasets/wandb/RAGTruth-processed",
+        "license": "MIT",
+        "split": "test",
+        "input_file": {
+          "name": "ragtruth-test.parquet",
+          "sha256": "2fc4fb703ea47ee0d4ab6110b86312f94fdf0bda157bc6ee67c7e61fb90d3bbd",
+          "bytes": 3882700
+        },
+        "counts": {
+          "total": 2700,
+          "hallucinated": 943,
+          "evident_conflict": 469,
+          "baseless_info": 638,
+          "both_types": 164,
+          "quality": {
+            "good": 2675,
+            "incorrect_refusal": 24,
+            "truncated": 1
+          },
+          "by_task": {
+            "Data2txt": {
+              "total": 900,
+              "hallucinated": 579
+            },
+            "QA": {
+              "total": 900,
+              "hallucinated": 160
+            },
+            "Summary": {
+              "total": 900,
+              "hallucinated": 204
+            }
+          }
+        },
+        "derived": {
+          "human_hallucination_rate_percent": 34.93,
+          "by_task_hallucination": {
+            "Data2txt": {
+              "total": 900,
+              "hallucinated": 579,
+              "hallucination_rate_percent": 64.33
+            },
+            "QA": {
+              "total": 900,
+              "hallucinated": 160,
+              "hallucination_rate_percent": 17.78
+            },
+            "Summary": {
+              "total": 900,
+              "hallucinated": 204,
+              "hallucination_rate_percent": 22.67
+            }
+          }
+        },
+        "usage_boundary": "RAGTruth 仅提供英文 RAG 输出的专家二分类幻觉标注（evident conflict/baseless info），用于临时锚定 no_hallucination/evidence 风险；不是五维 1-5 人工评分，也不是食衡 RAG 回答。"
+      },
+      "healthclbench": {
+        "source_name": "HealthCLBench",
+        "source_url": "https://huggingface.co/datasets/AQ-MedAI/HealthCLBench",
+        "mirror_url": "https://hf-mirror.com/datasets/AQ-MedAI/HealthCLBench",
+        "paper_url": "https://arxiv.org/abs/2611.22362",
+        "license": "CC BY-NC-SA 4.0",
+        "input_file": {
+          "name": "healthclbench.csv",
+          "sha256": "28f9c724d33a68036e170c32f5a3c912450ac92e4fbb3d898b93f4c24b443aaa",
+          "bytes": 27065830
+        },
+        "counts": {
+          "cases": 1103,
+          "clusters": 328,
+          "rubric_items": 4931,
+          "levels": {
+            "P0": 1028,
+            "P1": 3648,
+            "P2": 255
+          },
+          "types": {
+            "positive": 3741,
+            "negative": 1190
+          },
+          "medical_scenarios": {
+            "健康管理": 164,
+            "健康评估": 498,
+            "分诊就医": 127,
+            "医学解释": 41,
+            "诊疗决策": 273
+          },
+          "context_difficulties": {
+            "其他难点": 107,
+            "冲突上下文": 81,
+            "复杂上下文": 545,
+            "杂乱上下文": 65,
+            "碎片化上下文": 305
+          }
+        },
+        "reported_by_dataset_card": {
+          "medical_team_size": 70,
+          "quality_control_sample_percent": 25,
+          "acceptance_sample_percent": 10
+        },
+        "derived": {
+          "criteria_level_share_percent": {
+            "P0": 20.85,
+            "P1": 73.98,
+            "P2": 5.17
+          },
+          "negative_criteria_rate_percent": 24.13
+        },
+        "usage_boundary": "HealthCLBench 是中文健康多轮情境 benchmark，70 人医学团队标注/修订案例与 rubric，独立团队复核 25% 质控与 10% 验收样本；公开 CSV 提供案例、场景与 rubric，不含食衡 50 条回答的人工 1-5 评分；仅作健康领域人工审核 rubric 结构代理。"
+      },
+      "real_human_calibration": {
+        "status": "awaiting_human_ratings",
+        "overall_spearman": null,
+        "overall_passed": null
+      },
+      "usage_boundary": "RAGTruth 二分类幻觉人工标注与 HealthCLBench 医学审核 rubric 均不是 G12 真实人工五维评分；不计算也不宣称 Judge-人工 Spearman ≥0.70，G12 校准仍为 awaiting_human_ratings。"
+    },
+    "real_household_feedback_share": {
+      "status": "temporary_proxy_in_use_until_real_household_data",
+      "real_data_status": "pending",
+      "proxy_type": "public_recipe_user_interaction_feedback_proxy",
+      "source_name": "Food.com Recipes and User Interactions (public mirror subset peterpeeterspeter/recipe-interactions)",
+      "source_url": "https://cseweb.ucsd.edu/~jmcauley/datasets.html",
+      "mirror_url": "https://hf-mirror.com/datasets/peterpeeterspeter/recipe-interactions",
+      "license_note": "原数据来自 UCSD/Kaggle Food.com research dataset；HF 镜像卡未声明单独许可，G31 仅保留派生统计与指纹，不再分发原始交互行，仅作非商业研究代理。",
+      "accessed_date": "2026-12-18",
+      "input_file": {
+        "name": "recipe-interactions-train.parquet",
+        "sha256": "0c1ea0a292126b6bbcf4f26358282b8aee206eabbe81c5ee53459c2439be1f1f",
+        "bytes": 14120045
+      },
+      "counts": {
+        "interactions": 698901,
+        "unique_users": 25076,
+        "unique_recipes": 160901,
+        "date_min": "2000-02-25",
+        "date_max": "2018-12-19",
+        "rating_distribution": {
+          "0": 16957,
+          "1": 3341,
+          "2": 6852,
+          "3": 25781,
+          "4": 127402,
+          "5": 518568
+        },
+        "user_interactions": {
+          "mean": 27.87,
+          "median": 6.0,
+          "p95": 92.0,
+          "max": 6437
+        }
+      },
+      "derived": {
+        "valid_rating_count": 681944,
+        "no_star_rating_count": 16957,
+        "positive_4_5_count": 645970,
+        "five_star_count": 518568,
+        "valid_rating_mean_recomputed": 4.688,
+        "positive_4_5_rate_percent": 94.72,
+        "five_star_rate_percent": 76.04,
+        "no_star_rating_row_rate_percent": 2.43,
+        "share_usage_events": null
+      },
+      "share_usage_events": null,
+      "usage_boundary": "仅作家庭反馈与使用活跃度的公开行为代理；不能替代真实家庭口味反馈、分享链接访问/复制/转化数据，share_usage_events 仍为 null。"
+    }
+  },
+  "real_data_gaps": {
+    "enterprise_canteen_history_cost_field_reduction": {
+      "status": "pending",
+      "temporary_proxy_active": true,
+      "note": "仅用论文公开聚合值作临时外部代理；仍需真实企业历史消耗/成本台账与现场降本对照实验，不能把意大利单企业食堂聚合值当作食衡企业基线。"
+    },
+    "human_review_g26_g28": {
+      "status": "pending",
+      "temporary_proxy_active": true,
+      "note": "JFB 1,000 张人工校验最终标注可作参考包，但没有 G26/G28 输出的逐张人工审核修正记录；G26/G28 人工修正率仍 pending/null。"
+    },
+    "g12_human_ratings": {
+      "status": "pending",
+      "temporary_proxy_active": true,
+      "note": "RAGTruth 人工幻觉标注与 HealthCLBench 医学审核 rubric 可作临时代理锚点；仍需真实评分者填写 G12 50 份五维 1-5 人工评分，Spearman 仍为 null。"
+    },
+    "real_household_feedback_share": {
+      "status": "pending",
+      "temporary_proxy_active": true,
+      "note": "Food.com 用户-菜谱交互可作反馈/参与代理；仍需真实家庭反馈与分享链接使用数据，公开数据没有分享链接事件。"
+    },
+    "existing_reports": {
+      "status": "unchanged",
+      "note": "G12 校准仍 awaiting_human_ratings，G26/G28 的 MAPE 仍 not_evaluated/null、人工修正率仍 pending/null；G29/G30 报告保持原样。"
+    }
+  },
+  "existing_reports_status": {
+    "g12": {
+      "file": "eval/reports/g12/judge_calibration.json",
+      "status": "awaiting_human_ratings",
+      "overall_spearman": null,
+      "overall_passed": null,
+      "sha256": "42efc13f05020d49c7076d9feb5c1836637f6e678d66fa8b11cc2df690fde4ce"
+    },
+    "g26": {
+      "file": "eval/reports/g26/summary.json",
+      "human_correction_status": "pending",
+      "human_correction_rate": null,
+      "quantity_status": "not_evaluated",
+      "mape": null,
+      "sha256": "5f123401c362a1ea0375383d9d2039102032ead2f79c7137636cb1fff78443b4"
+    },
+    "g28": {
+      "file": "eval/reports/g28/summary.json",
+      "human_correction_status": "pending",
+      "human_correction_rate": null,
+      "quantity_status": "not_evaluated",
+      "mape": null,
+      "sha256": "35d0d1e72923284d34cc27ed1387d7e84ed4122e3fb1c0fea06fc6622ac494b7"
+    },
+    "all_pending": true
+  },
+  "invariants": {
+    "all_four_gaps_have_temporary_public_proxy": true,
+    "real_enterprise_data_not_claimed": true,
+    "real_human_ratings_not_claimed": true,
+    "real_human_review_correction_rate_not_claimed": true,
+    "real_household_feedback_share_not_claimed": true,
+    "existing_g12_g26_g28_reports_remain_pending": true,
+    "passed": true
+  },
+  "comparison_note": "G31 对应四类真实数据缺口各启用一个临时公开代理：意大利企业食堂公开聚合值（非中国/非食衡企业、非原始每日台账）、JFB 1,000 张人工校验最终标注（非 G26/G28 人工修正记录）、RAGTruth 2,700 条人工幻觉标注 + HealthCLBench 4,931 条医学审核 rubric（非 G12 五维 1-5 人工评分）、Food.com 698,901 条用户-菜谱交互（非真实家庭、无分享链接事件）。所有代理均标注 temporary_proxy_in_use_until_*，真实数据缺口仍 pending。",
+  "caveats": [
+    "意大利企业食堂数据仅取自论文公开聚合值（2018-04-09 至 2019-12-21，约 490 餐/日、餐价约 5 欧元、Winnow 工具干预）；Wiley Supporting Information S2 xlsx 返回 HTTP 403 未能下载，未取得或重算原始每日台账；科学数据银行拍照编码食物浪费数据集（DOI 10.57760/sciencedb.17978）为限制性获取未下载。",
+    "食堂派生成本为“约 490 餐/日 × 5 欧元/餐 × waste% of sales”的示意算术值（baseline 约 71.05 欧元/日 → 2019-12 约 14.70 欧元/日），不是企业审计财务或真实采购节省；单企业/单国家/两年观察，不能外推为食衡企业基线或因果降本。",
+    "JFB 1,000 张图均为人工校验后的最终标注（meal/ingredients/macros），公开 CSV 不含 AI 原始输出、修改前后配对或逐图修正标记；human_correction_rate 仍为 null，不能回填 G26/G28 人工修正率或 MAPE。",
+    "RAGTruth 为英文 RAG 测试集二分类幻觉人工标注（943/2,700=34.93%；evident conflict 469、baseless 638、both 164），不是 1-5 五维评分，也不是食衡 50 条 RAG 回答；HealthCLBench 为中文健康多轮 70 人医学团队审核 rubric（1,103 例/328 簇/4,931 条，CC BY-NC-SA 4.0 非商用），公开 CSV 无个人逐样本 1-5 评分；G12 Spearman 与 passed 仍为 null。",
+    "Food.com 镜像子集 698,901 条交互（25,076 用户/160,901 菜谱，评分 0 表示无星级评论，非真实 0 分）；仅有 1-5 星与用户-菜谱交互，无分享链接/点击/转化事件，且不是食衡家庭用户；分享使用指标仍为 null。",
+    "G31 原始缓存位于 gitignored eval/cache/g31_external，仓库只提交来源登记、派生参考 JSON、报告 summary/manifest 与测试；所有代理仅作临时过渡，真实数据到位后必须重新运行并替换。"
+  ]
+}
