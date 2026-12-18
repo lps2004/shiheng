@@ -1,0 +1,107 @@
+{
+  "schema_version": "g37-public-raw-proxy-sources-v1",
+  "pack_version": "g37-public-raw-proxy-followup-v1",
+  "scope_note": "G37 public raw/microdata follow-up for the four still-pending P1 real-data gaps. This round downloads and aggregates CrowdRAG-25 raw individual human RAG judgments, inspects the official DFood-TJ Chinese measured-weight meal dataset datasheet, and inspects FoodBD repository file metadata. No Shiheng enterprise ledger, per-image human audit, G12 human rating of Shiheng answers, or household share event is fabricated; all four real_data_status values stay pending.",
+  "proxy_datasets_count": 3,
+  "used_dataset_ids": [
+    "crowdrag25_human_rag_judgments_2025",
+    "dfood_tj_human_verified_chinese_meals_2026",
+    "foodbd_double_annotated_meals_2025"
+  ],
+  "considered_not_used": [
+    {
+      "id": "cn_food_waste_survey_2025",
+      "reason": "Food Waste Behavior Survey Dataset based on Photo Coding Method (ScienceDB DOI 10.57760/sciencedb.17978; 722 students and 16,976 cafeteria meal records with spending and waste) is a student-canteen survey with restricted access, not an open enterprise ledger; not downloaded."
+    },
+    {
+      "id": "foodaps_household_food_acquisition",
+      "reason": "USDA FoodAPS public-use data covers household food acquisition and purchase events, not meal-plan share-link usage or family feedback; not downloaded or used as a substitute event log."
+    },
+    {
+      "id": "mealrec_user_meal_interactions",
+      "reason": "MealRec (1,575 users, 3,817 meals, 46,767 user-meal interactions from Allrecipes) covers restaurant meal recommendation interactions, not household share-link events or family feedback."
+    },
+    {
+      "id": "pust_cafeteria_food_image_2026",
+      "reason": "PUST Cafeteria Food Image Dataset (Mendeley DOI 10.17632/fn6yhzjz83.2; 720 real meal photos, 2 annotators cross-checked, CC BY 4.0) is human double annotation of raw photos, not per-image correction of G26/G28 model outputs; file download was also blocked by Cloudflare, so only repository metadata was inspected."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "enterprise_canteen_history_cost_field_reduction",
+      "proxy_status": "temporary_proxy_in_use_until_enterprise_data",
+      "real_data_status": "pending",
+      "g31_existing_proxy_dataset_ids": [
+        "principato_2023_industrial_canteen"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "latvia_school_plate_waste_2023",
+        "orr_goossens_2024_corporate_canteen"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "google_corporate_dining_social_norms_2025",
+        "uk_worksite_cafeteria_vegetarian_rct_2026"
+      ],
+      "g37_added_proxy_dataset_ids": [],
+      "search_outcome": "no_new_public_primary_enterprise_ledger_found",
+      "note": "G37 searched public repositories and literature for an open raw enterprise canteen procurement/cost ledger or audited field cost-reduction record, and found no new primary dataset. G36 workplace field-study aggregates remain the active proxy; the enterprise baseline and cost-reduction gap stays pending."
+    },
+    {
+      "id": "human_review_g26_g28",
+      "proxy_status": "temporary_proxy_in_use_until_human_review",
+      "real_data_status": "pending",
+      "g31_existing_proxy_dataset_ids": [
+        "january_food_benchmark"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "foodnextdb_ewr_2025"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "myfoodrepo_273_human_corrections_2022"
+      ],
+      "g37_added_proxy_dataset_ids": [
+        "dfood_tj_human_verified_chinese_meals_2026",
+        "foodbd_double_annotated_meals_2025"
+      ],
+      "search_outcome": "added_chinese_human_verified_and_double_annotated_meal_metadata",
+      "note": "DFood-TJ provides Chinese hospital-meal photos with actual measured food weights and hospital nutrition-department verification plus 3,932 manually segmented images; FoodBD provides 3,523 meal photos, 12,575 polygon annotations, ~30% second-annotator cross-checking and 1,837 expert-reviewed nutrition records. Neither is a per-image manual audit of Shiheng G26/G28 outputs, and neither exposes correction flags or a human correction rate."
+    },
+    {
+      "id": "g12_human_ratings",
+      "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+      "real_data_status": "pending",
+      "g31_existing_proxy_dataset_ids": [
+        "ragtruth",
+        "healthclbench"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "summeval_human_annotations"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "helpsteer2_human_ratings_2024"
+      ],
+      "g37_added_proxy_dataset_ids": [
+        "crowdrag25_human_rag_judgments_2025"
+      ],
+      "search_outcome": "downloaded_raw_individual_rag_human_judgments",
+      "note": "CrowdRAG-25 raw individual votes were downloaded from the official repository: 1,352 pair questionnaires, 65 topics, 975 unique response pairs, 420 workers and 47,320 pairwise human judgments across seven RAG utility dimensions. It is RAG-specific raw human evidence, but pairwise rather than G12's pointwise 1-5 scores and not ratings of Shiheng's 50 RAG answers, so G12 judge calibration stays awaiting_human_ratings with Spearman=null."
+    },
+    {
+      "id": "real_household_feedback_share",
+      "proxy_status": "temporary_proxy_in_use_until_real_household_data",
+      "real_data_status": "pending",
+      "g31_existing_proxy_dataset_ids": [
+        "food_com_recipe_interactions"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "olio_food_sharing_2020"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "foodsharing_de_platform_2025"
+      ],
+      "g37_added_proxy_dataset_ids": [],
+      "search_outcome": "no_new_public_household_share_or_feedback_event_log_found",
+      "note": "G37 searched public household surveys and recipe/meal interaction datasets, but found no public event log of Shiheng-style family read-only share-link visits or private household plan feedback. G33/G36 proxies remain active; share_usage_events_for_shiheng and household_feedback_events_for_shiheng stay null."
+    }
+  ]
+}

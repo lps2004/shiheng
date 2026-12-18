@@ -1,0 +1,509 @@
+{
+  "eval_version": "p1-public-raw-proxy-followup-v1",
+  "report_schema_version": "g37-public-raw-proxy-followup-v1",
+  "generated_at": "2026-12-18T07:41:08.459599+00:00",
+  "temporary_proxy_policy": {
+    "mode": "public_raw_evidence_first_then_real_enterprise_or_human_replacement",
+    "real_data_replacement_required": true,
+    "claims_boundary": "G37 新增公开原始人工 RAG 评分聚合与中国人可验证餐食/双标注餐食数据元数据, 四类真实数据缺口仍保持 real_data_status=pending; 不改写 G12/G26/G28/G31/G33/G36 原报告, 不把公开代理写成真实验收结果, 不虚构人工修正率/G12 Spearman/企业台账/家庭分享事件。"
+  },
+  "public_proxy_sources": {
+    "schema_version": "g37-public-raw-proxy-sources-v1",
+    "pack_version": "g37-public-raw-proxy-followup-v1",
+    "scope_note": "G37 public raw/microdata follow-up for the four still-pending P1 real-data gaps. This round downloads and aggregates CrowdRAG-25 raw individual human RAG judgments, inspects the official DFood-TJ Chinese measured-weight meal dataset datasheet, and inspects FoodBD repository file metadata. No Shiheng enterprise ledger, per-image human audit, G12 human rating of Shiheng answers, or household share event is fabricated; all four real_data_status values stay pending.",
+    "proxy_datasets_count": 3,
+    "used_dataset_ids": [
+      "crowdrag25_human_rag_judgments_2025",
+      "dfood_tj_human_verified_chinese_meals_2026",
+      "foodbd_double_annotated_meals_2025"
+    ],
+    "considered_not_used": [
+      {
+        "id": "cn_food_waste_survey_2025",
+        "reason": "Food Waste Behavior Survey Dataset based on Photo Coding Method (ScienceDB DOI 10.57760/sciencedb.17978; 722 students and 16,976 cafeteria meal records with spending and waste) is a student-canteen survey with restricted access, not an open enterprise ledger; not downloaded."
+      },
+      {
+        "id": "foodaps_household_food_acquisition",
+        "reason": "USDA FoodAPS public-use data covers household food acquisition and purchase events, not meal-plan share-link usage or family feedback; not downloaded or used as a substitute event log."
+      },
+      {
+        "id": "mealrec_user_meal_interactions",
+        "reason": "MealRec (1,575 users, 3,817 meals, 46,767 user-meal interactions from Allrecipes) covers restaurant meal recommendation interactions, not household share-link events or family feedback."
+      },
+      {
+        "id": "pust_cafeteria_food_image_2026",
+        "reason": "PUST Cafeteria Food Image Dataset (Mendeley DOI 10.17632/fn6yhzjz83.2; 720 real meal photos, 2 annotators cross-checked, CC BY 4.0) is human double annotation of raw photos, not per-image correction of G26/G28 model outputs; file download was also blocked by Cloudflare, so only repository metadata was inspected."
+      }
+    ],
+    "considered_not_used_ids": [
+      "cn_food_waste_survey_2025",
+      "foodaps_household_food_acquisition",
+      "mealrec_user_meal_interactions",
+      "pust_cafeteria_food_image_2026"
+    ],
+    "gaps": {
+      "enterprise_canteen_history_cost_field_reduction": {
+        "proxy_status": "temporary_proxy_in_use_until_enterprise_data",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "principato_2023_industrial_canteen"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "latvia_school_plate_waste_2023",
+          "orr_goossens_2024_corporate_canteen"
+        ],
+        "g36_added_proxy_dataset_ids": [
+          "google_corporate_dining_social_norms_2025",
+          "uk_worksite_cafeteria_vegetarian_rct_2026"
+        ],
+        "g37_added_proxy_dataset_ids": [],
+        "search_outcome": "no_new_public_primary_enterprise_ledger_found",
+        "note": "G37 searched public repositories and literature for an open raw enterprise canteen procurement/cost ledger or audited field cost-reduction record, and found no new primary dataset. G36 workplace field-study aggregates remain the active proxy; the enterprise baseline and cost-reduction gap stays pending."
+      },
+      "human_review_g26_g28": {
+        "proxy_status": "temporary_proxy_in_use_until_human_review",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "january_food_benchmark"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "foodnextdb_ewr_2025"
+        ],
+        "g36_added_proxy_dataset_ids": [
+          "myfoodrepo_273_human_corrections_2022"
+        ],
+        "g37_added_proxy_dataset_ids": [
+          "dfood_tj_human_verified_chinese_meals_2026",
+          "foodbd_double_annotated_meals_2025"
+        ],
+        "search_outcome": "added_chinese_human_verified_and_double_annotated_meal_metadata",
+        "note": "DFood-TJ provides Chinese hospital-meal photos with actual measured food weights and hospital nutrition-department verification plus 3,932 manually segmented images; FoodBD provides 3,523 meal photos, 12,575 polygon annotations, ~30% second-annotator cross-checking and 1,837 expert-reviewed nutrition records. Neither is a per-image manual audit of Shiheng G26/G28 outputs, and neither exposes correction flags or a human correction rate."
+      },
+      "g12_human_ratings": {
+        "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "ragtruth",
+          "healthclbench"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "summeval_human_annotations"
+        ],
+        "g36_added_proxy_dataset_ids": [
+          "helpsteer2_human_ratings_2024"
+        ],
+        "g37_added_proxy_dataset_ids": [
+          "crowdrag25_human_rag_judgments_2025"
+        ],
+        "search_outcome": "downloaded_raw_individual_rag_human_judgments",
+        "note": "CrowdRAG-25 raw individual votes were downloaded from the official repository: 1,352 pair questionnaires, 65 topics, 975 unique response pairs, 420 workers and 47,320 pairwise human judgments across seven RAG utility dimensions. It is RAG-specific raw human evidence, but pairwise rather than G12's pointwise 1-5 scores and not ratings of Shiheng's 50 RAG answers, so G12 judge calibration stays awaiting_human_ratings with Spearman=null."
+      },
+      "real_household_feedback_share": {
+        "proxy_status": "temporary_proxy_in_use_until_real_household_data",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "food_com_recipe_interactions"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "olio_food_sharing_2020"
+        ],
+        "g36_added_proxy_dataset_ids": [
+          "foodsharing_de_platform_2025"
+        ],
+        "g37_added_proxy_dataset_ids": [],
+        "search_outcome": "no_new_public_household_share_or_feedback_event_log_found",
+        "note": "G37 searched public household surveys and recipe/meal interaction datasets, but found no public event log of Shiheng-style family read-only share-link visits or private household plan feedback. G33/G36 proxies remain active; share_usage_events_for_shiheng and household_feedback_events_for_shiheng stay null."
+      }
+    }
+  },
+  "gaps": {
+    "enterprise_canteen_history_cost_field_reduction": {
+      "status": "temporary_proxy_in_use_until_enterprise_data",
+      "real_data_status": "pending",
+      "proxy_type": "prior_worksite_field_study_aggregates_unchanged",
+      "g37_added_proxy_dataset_ids": [],
+      "search_outcome": "no_new_public_primary_enterprise_ledger_found",
+      "evidence": {
+        "new_g37_public_enterprise_ledger_found": false,
+        "enterprise_canteen_history_or_cost_for_shiheng": null,
+        "field_cost_reduction_for_shiheng": null
+      },
+      "note": "G37 searched public repositories and literature for an open raw enterprise canteen procurement/cost ledger or audited field cost-reduction record, and found no new primary dataset. G36 workplace field-study aggregates remain the active proxy; the enterprise baseline and cost-reduction gap stays pending."
+    },
+    "human_review_g26_g28": {
+      "status": "temporary_proxy_in_use_until_human_review",
+      "real_data_status": "pending",
+      "proxy_type": "human_verified_measured_weight_and_double_annotated_meal_metadata",
+      "g37_added_proxy_dataset_ids": [
+        "dfood_tj_human_verified_chinese_meals_2026",
+        "foodbd_double_annotated_meals_2025"
+      ],
+      "search_outcome": "added_chinese_human_verified_and_double_annotated_meal_metadata",
+      "evidence": {
+        "dfood_tj": {
+          "dataset_id": "dfood_tj_human_verified_chinese_meals_2026",
+          "access_kind": "official_dataset_datasheet_metadata_only",
+          "reported": {
+            "hospital_meal_images": 3280,
+            "hospitalized_diabetic_patients": 91,
+            "food_types_in_nutrition_set": 101,
+            "manual_segmentation_images": 3932,
+            "food_weight_actually_measured": true,
+            "hospital_nutrition_department_verified": true,
+            "manual_polygon_annotations": true
+          },
+          "derived": {
+            "images_per_patient_approx": 36.04,
+            "dataset_size_gb_decimal": 26.2,
+            "dataset_size_gib": 24.4,
+            "human_correction_rate": null,
+            "correction_flags_available": false
+          }
+        },
+        "foodbd": {
+          "dataset_id": "foodbd_double_annotated_meals_2025",
+          "access_kind": "official_repository_api_metadata_only",
+          "reported": {
+            "meal_images": 3523,
+            "food_classes": 67,
+            "polygon_annotations": 12575,
+            "expert_nutrition_reviewed_images": 1837,
+            "second_annotator_cross_check_percent_approx": 30.0,
+            "discrepancies_resolved_by_discussion_and_expert_input": true
+          },
+          "repository_metadata": {
+            "total_files": 7054,
+            "jpg_files": 3523,
+            "annotation_txt_files": 3523,
+            "csv_files": 2,
+            "metadata_csv_filename": "FoodBD_Meta_data.csv",
+            "metadata_csv_bytes": 277480,
+            "nutrition_csv_filename": "MealNutrition1837_All.csv",
+            "nutrition_csv_bytes": 79610,
+            "total_bytes": 365112103,
+            "raw_file_download_blocked_by_cloudflare": true
+          },
+          "derived": {
+            "polygon_annotations_per_image": 3.57,
+            "cross_checked_images_approx": 1057,
+            "expert_nutrition_reviewed_percent": 52.14,
+            "repository_files": 7054,
+            "repository_bytes": 365112103,
+            "human_correction_rate": null,
+            "correction_flags_available": false
+          }
+        },
+        "combined": {
+          "human_correction_rate": null,
+          "correction_flags_available": false,
+          "is_per_image_audit_of_g26_g28_outputs": false
+        }
+      },
+      "reference_file": "data/reference/g37_human_verified_meal_proxy.json",
+      "note": "DFood-TJ provides Chinese hospital-meal photos with actual measured food weights and hospital nutrition-department verification plus 3,932 manually segmented images; FoodBD provides 3,523 meal photos, 12,575 polygon annotations, ~30% second-annotator cross-checking and 1,837 expert-reviewed nutrition records. Neither is a per-image manual audit of Shiheng G26/G28 outputs, and neither exposes correction flags or a human correction rate."
+    },
+    "g12_human_ratings": {
+      "status": "temporary_proxy_in_use_until_human_ratings",
+      "real_data_status": "pending",
+      "proxy_type": "raw_individual_human_pairwise_rag_utility_judgments",
+      "g37_added_proxy_dataset_ids": [
+        "crowdrag25_human_rag_judgments_2025"
+      ],
+      "search_outcome": "downloaded_raw_individual_rag_human_judgments",
+      "evidence": {
+        "dataset_id": "crowdrag25_human_rag_judgments_2025",
+        "access_kind": "raw_individual_records_downloaded_and_aggregated",
+        "raw_file": {
+          "filename": "ratings.jsonl.gz",
+          "bytes": 726948,
+          "sha256": "37c13dad214b05cffbe5c4d8ea99ab86ec0b5d3161c121056f7c8e4dacbda3f1"
+        },
+        "counts": {
+          "questionnaires": 1352,
+          "topics": 65,
+          "unique_response_pairs": 975,
+          "reverse_pair_extra_rows": 377,
+          "workers_unique": 420,
+          "worker_slots": 6760,
+          "workers_per_questionnaire": 5,
+          "judgments_per_dimension": 6760,
+          "total_judgments": 47320,
+          "dimensions": 7
+        },
+        "per_dimension": {
+          "correctness_topical": {
+            "votes": {
+              "a": 2303,
+              "n": 2030,
+              "b": 2427
+            },
+            "vote_pct": {
+              "a": 34.07,
+              "n": 30.03,
+              "b": 35.9
+            },
+            "gold": {
+              "a": 458,
+              "n": 378,
+              "b": 516
+            },
+            "gold_pct": {
+              "a": 33.88,
+              "n": 27.96,
+              "b": 38.17
+            },
+            "unanimous_rows": 119,
+            "unanimous_pct": 8.8,
+            "mean_largest_vote_share_pct": 62.96,
+            "gold_vote_match_pct": 59.64,
+            "gold_in_plurality_pct": 87.65,
+            "mean_pairwise_rater_agreement_pct": 42.57,
+            "krippendorff_alpha_nominal": 0.1363
+          },
+          "coherence_logical": {
+            "votes": {
+              "a": 2552,
+              "n": 1714,
+              "b": 2494
+            },
+            "vote_pct": {
+              "a": 37.75,
+              "n": 25.36,
+              "b": 36.89
+            },
+            "gold": {
+              "a": 539,
+              "n": 302,
+              "b": 511
+            },
+            "gold_pct": {
+              "a": 39.87,
+              "n": 22.34,
+              "b": 37.8
+            },
+            "unanimous_rows": 116,
+            "unanimous_pct": 8.58,
+            "mean_largest_vote_share_pct": 63.95,
+            "gold_vote_match_pct": 60.34,
+            "gold_in_plurality_pct": 86.76,
+            "mean_pairwise_rater_agreement_pct": 43.63,
+            "krippendorff_alpha_nominal": 0.1421
+          },
+          "coherence_stylistic": {
+            "votes": {
+              "a": 1861,
+              "n": 2841,
+              "b": 2058
+            },
+            "vote_pct": {
+              "a": 27.53,
+              "n": 42.03,
+              "b": 30.44
+            },
+            "gold": {
+              "a": 387,
+              "n": 567,
+              "b": 398
+            },
+            "gold_pct": {
+              "a": 28.62,
+              "n": 41.94,
+              "b": 29.44
+            },
+            "unanimous_rows": 61,
+            "unanimous_pct": 4.51,
+            "mean_largest_vote_share_pct": 60.56,
+            "gold_vote_match_pct": 56.26,
+            "gold_in_plurality_pct": 83.95,
+            "mean_pairwise_rater_agreement_pct": 39.25,
+            "krippendorff_alpha_nominal": 0.0724
+          },
+          "coverage_broad": {
+            "votes": {
+              "a": 2211,
+              "n": 2244,
+              "b": 2305
+            },
+            "vote_pct": {
+              "a": 32.71,
+              "n": 33.2,
+              "b": 34.1
+            },
+            "gold": {
+              "a": 437,
+              "n": 449,
+              "b": 466
+            },
+            "gold_pct": {
+              "a": 32.32,
+              "n": 33.21,
+              "b": 34.47
+            },
+            "unanimous_rows": 163,
+            "unanimous_pct": 12.06,
+            "mean_largest_vote_share_pct": 65.43,
+            "gold_vote_match_pct": 62.91,
+            "gold_in_plurality_pct": 89.2,
+            "mean_pairwise_rater_agreement_pct": 46.09,
+            "krippendorff_alpha_nominal": 0.1912
+          },
+          "coverage_deep": {
+            "votes": {
+              "a": 2318,
+              "n": 1966,
+              "b": 2476
+            },
+            "vote_pct": {
+              "a": 34.29,
+              "n": 29.08,
+              "b": 36.63
+            },
+            "gold": {
+              "a": 468,
+              "n": 371,
+              "b": 513
+            },
+            "gold_pct": {
+              "a": 34.62,
+              "n": 27.44,
+              "b": 37.94
+            },
+            "unanimous_rows": 171,
+            "unanimous_pct": 12.65,
+            "mean_largest_vote_share_pct": 65.19,
+            "gold_vote_match_pct": 62.72,
+            "gold_in_plurality_pct": 90.09,
+            "mean_pairwise_rater_agreement_pct": 45.74,
+            "krippendorff_alpha_nominal": 0.1824
+          },
+          "consistency_internal": {
+            "votes": {
+              "a": 2001,
+              "n": 2570,
+              "b": 2189
+            },
+            "vote_pct": {
+              "a": 29.6,
+              "n": 38.02,
+              "b": 32.38
+            },
+            "gold": {
+              "a": 402,
+              "n": 443,
+              "b": 507
+            },
+            "gold_pct": {
+              "a": 29.73,
+              "n": 32.77,
+              "b": 37.5
+            },
+            "unanimous_rows": 79,
+            "unanimous_pct": 5.84,
+            "mean_largest_vote_share_pct": 60.62,
+            "gold_vote_match_pct": 56.69,
+            "gold_in_plurality_pct": 84.47,
+            "mean_pairwise_rater_agreement_pct": 39.84,
+            "krippendorff_alpha_nominal": 0.0927
+          },
+          "quality_overall": {
+            "votes": {
+              "a": 3268,
+              "n": 0,
+              "b": 3492
+            },
+            "vote_pct": {
+              "a": 48.34,
+              "n": 0.0,
+              "b": 51.66
+            },
+            "gold": {
+              "a": 657,
+              "n": 0,
+              "b": 695
+            },
+            "gold_pct": {
+              "a": 48.59,
+              "n": 0.0,
+              "b": 51.41
+            },
+            "unanimous_rows": 265,
+            "unanimous_pct": 19.6,
+            "mean_largest_vote_share_pct": 74.59,
+            "gold_vote_match_pct": 71.55,
+            "gold_in_plurality_pct": 86.76,
+            "mean_pairwise_rater_agreement_pct": 58.51,
+            "krippendorff_alpha_nominal": 0.1692
+          }
+        },
+        "derived": {
+          "mean_pairwise_rater_agreement_pct": 45.09,
+          "mean_krippendorff_alpha_nominal": 0.1409,
+          "min_krippendorff_alpha_nominal": 0.0724,
+          "max_krippendorff_alpha_nominal": 0.1912,
+          "quality_overall_krippendorff_alpha_nominal": 0.1692,
+          "raw_judgments_accounted_for": 47320,
+          "g12_spearman_with_real_answers": null,
+          "g12_calibration_status_preserved": "awaiting_human_ratings"
+        }
+      },
+      "reference_file": "data/reference/g37_g12_crowdrag_proxy.json",
+      "note": "CrowdRAG-25 raw individual votes were downloaded from the official repository: 1,352 pair questionnaires, 65 topics, 975 unique response pairs, 420 workers and 47,320 pairwise human judgments across seven RAG utility dimensions. It is RAG-specific raw human evidence, but pairwise rather than G12's pointwise 1-5 scores and not ratings of Shiheng's 50 RAG answers, so G12 judge calibration stays awaiting_human_ratings with Spearman=null."
+    },
+    "real_household_feedback_share": {
+      "status": "temporary_proxy_in_use_until_real_household_data",
+      "real_data_status": "pending",
+      "proxy_type": "prior_food_sharing_platform_aggregates_unchanged",
+      "g37_added_proxy_dataset_ids": [],
+      "search_outcome": "no_new_public_household_share_or_feedback_event_log_found",
+      "evidence": {
+        "new_g37_public_household_share_event_log_found": false,
+        "share_usage_events_for_shiheng": null,
+        "household_feedback_events_for_shiheng": null
+      },
+      "note": "G37 searched public household surveys and recipe/meal interaction datasets, but found no public event log of Shiheng-style family read-only share-link visits or private household plan feedback. G33/G36 proxies remain active; share_usage_events_for_shiheng and household_feedback_events_for_shiheng stay null."
+    }
+  },
+  "upstream_reports": {
+    "g12_judge_calibration": {
+      "path": "eval/reports/g12/judge_calibration.json",
+      "sha256": "42efc13f05020d49c7076d9feb5c1836637f6e678d66fa8b11cc2df690fde4ce",
+      "bytes": 1261
+    },
+    "g26_summary": {
+      "path": "eval/reports/g26/summary.json",
+      "sha256": "5f123401c362a1ea0375383d9d2039102032ead2f79c7137636cb1fff78443b4",
+      "bytes": 98365
+    },
+    "g28_summary": {
+      "path": "eval/reports/g28/summary.json",
+      "sha256": "35d0d1e72923284d34cc27ed1387d7e84ed4122e3fb1c0fea06fc6622ac494b7",
+      "bytes": 112767
+    },
+    "g31_summary": {
+      "path": "eval/reports/g31/summary.json",
+      "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+      "bytes": 22942
+    },
+    "g33_summary": {
+      "path": "eval/reports/g33/summary.json",
+      "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+      "bytes": 18575
+    },
+    "g36_summary": {
+      "path": "eval/reports/g36/summary.json",
+      "sha256": "c73b10977433019053869fb3cd3ff51dc4181f5ba9848f3e5ba757dc4ac4b9e7",
+      "bytes": 22779
+    },
+    "g36_manifest": {
+      "path": "eval/reports/g36/manifest.json",
+      "sha256": "0a2876d6e7d4c28cfb02548283e17e6d860186d1bc92fcf3091d2d12c808b75b",
+      "bytes": 2579
+    }
+  },
+  "notes": [
+    "Independent G37 public raw/microdata follow-up; G12/G26/G28/G31/G33/G36 reports remain unchanged.",
+    "All four gaps still require real enterprise, human reviewer/rater, or household data.",
+    "CrowdRAG-25 raw individual votes were downloaded and aggregated locally; DFood-TJ and FoodBD were inspected via official datasheet/API metadata only because their raw files are very large or Cloudflare-gated.",
+    "No cost savings, human correction rate, G12 Spearman, or household share event is invented."
+  ]
+}

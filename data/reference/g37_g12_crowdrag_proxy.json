@@ -1,0 +1,272 @@
+{
+  "schema_version": "g37-g12-crowdrag-proxy-v1",
+  "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+  "real_data_status": "pending",
+  "scope_note": "G37 temporary public raw-data proxy for G12 human rating calibration. CrowdRAG-25 raw individual human pairwise judgments were downloaded from the official Webis repository and aggregated here; they are not human pointwise 1-5 ratings of Shiheng's 50 RAG answers and provide no paired Shiheng judge correlation.",
+  "source": {
+    "dataset_id": "crowdrag25_human_rag_judgments_2025",
+    "title": "CrowdRAG-25: The Crowd RAG Corpus 2025",
+    "paper_title": "The Viability of Crowdsourcing for RAG Evaluation",
+    "paper_url": "https://arxiv.org/abs/2504.15689",
+    "venue": "SIGIR '25",
+    "doi": "10.1145/3726302.3730093",
+    "zenodo_url": "https://zenodo.org/records/14748980",
+    "github_url": "https://github.com/webis-de/sigir25-rag-crowdsourcing",
+    "data_file_url": "https://raw.githubusercontent.com/webis-de/sigir25-rag-crowdsourcing/main/data/artifacts/ratings.jsonl.gz",
+    "license": "CC BY 4.0",
+    "published": "2025-07",
+    "study_kind": "pairwise human utility judgments of RAG responses",
+    "access_kind": "raw_individual_records_downloaded_and_aggregated",
+    "raw_file": {
+      "filename": "ratings.jsonl.gz",
+      "bytes": 726948,
+      "sha256": "37c13dad214b05cffbe5c4d8ea99ab86ec0b5d3161c121056f7c8e4dacbda3f1"
+    },
+    "reported": {
+      "topics": 65,
+      "response_pairs_questionnaires": 1352,
+      "unique_response_pairs": 975,
+      "human_written_responses": 903,
+      "llm_generated_responses": 903,
+      "human_writers": 34,
+      "crowd_judges": 420,
+      "pairwise_human_judgments": 47320,
+      "pairwise_llm_judgments": 10556,
+      "dimensions": 7
+    },
+    "raw_derived": {
+      "questionnaires": 1352,
+      "topics": 65,
+      "unique_response_pairs": 975,
+      "reverse_pair_extra_rows": 377,
+      "workers_unique": 420,
+      "worker_slots": 6760,
+      "workers_per_questionnaire": 5,
+      "judgments_per_dimension": 6760,
+      "total_judgments": 47320,
+      "dimensions": [
+        "correctness_topical",
+        "coherence_logical",
+        "coherence_stylistic",
+        "coverage_broad",
+        "coverage_deep",
+        "consistency_internal",
+        "quality_overall"
+      ],
+      "per_dimension": {
+        "correctness_topical": {
+          "votes": {
+            "a": 2303,
+            "n": 2030,
+            "b": 2427
+          },
+          "vote_pct": {
+            "a": 34.07,
+            "n": 30.03,
+            "b": 35.9
+          },
+          "gold": {
+            "a": 458,
+            "n": 378,
+            "b": 516
+          },
+          "gold_pct": {
+            "a": 33.88,
+            "n": 27.96,
+            "b": 38.17
+          },
+          "unanimous_rows": 119,
+          "unanimous_pct": 8.8,
+          "mean_largest_vote_share_pct": 62.96,
+          "gold_vote_match_pct": 59.64,
+          "gold_in_plurality_pct": 87.65,
+          "mean_pairwise_rater_agreement_pct": 42.57,
+          "krippendorff_alpha_nominal": 0.1363
+        },
+        "coherence_logical": {
+          "votes": {
+            "a": 2552,
+            "n": 1714,
+            "b": 2494
+          },
+          "vote_pct": {
+            "a": 37.75,
+            "n": 25.36,
+            "b": 36.89
+          },
+          "gold": {
+            "a": 539,
+            "n": 302,
+            "b": 511
+          },
+          "gold_pct": {
+            "a": 39.87,
+            "n": 22.34,
+            "b": 37.8
+          },
+          "unanimous_rows": 116,
+          "unanimous_pct": 8.58,
+          "mean_largest_vote_share_pct": 63.95,
+          "gold_vote_match_pct": 60.34,
+          "gold_in_plurality_pct": 86.76,
+          "mean_pairwise_rater_agreement_pct": 43.63,
+          "krippendorff_alpha_nominal": 0.1421
+        },
+        "coherence_stylistic": {
+          "votes": {
+            "a": 1861,
+            "n": 2841,
+            "b": 2058
+          },
+          "vote_pct": {
+            "a": 27.53,
+            "n": 42.03,
+            "b": 30.44
+          },
+          "gold": {
+            "a": 387,
+            "n": 567,
+            "b": 398
+          },
+          "gold_pct": {
+            "a": 28.62,
+            "n": 41.94,
+            "b": 29.44
+          },
+          "unanimous_rows": 61,
+          "unanimous_pct": 4.51,
+          "mean_largest_vote_share_pct": 60.56,
+          "gold_vote_match_pct": 56.26,
+          "gold_in_plurality_pct": 83.95,
+          "mean_pairwise_rater_agreement_pct": 39.25,
+          "krippendorff_alpha_nominal": 0.0724
+        },
+        "coverage_broad": {
+          "votes": {
+            "a": 2211,
+            "n": 2244,
+            "b": 2305
+          },
+          "vote_pct": {
+            "a": 32.71,
+            "n": 33.2,
+            "b": 34.1
+          },
+          "gold": {
+            "a": 437,
+            "n": 449,
+            "b": 466
+          },
+          "gold_pct": {
+            "a": 32.32,
+            "n": 33.21,
+            "b": 34.47
+          },
+          "unanimous_rows": 163,
+          "unanimous_pct": 12.06,
+          "mean_largest_vote_share_pct": 65.43,
+          "gold_vote_match_pct": 62.91,
+          "gold_in_plurality_pct": 89.2,
+          "mean_pairwise_rater_agreement_pct": 46.09,
+          "krippendorff_alpha_nominal": 0.1912
+        },
+        "coverage_deep": {
+          "votes": {
+            "a": 2318,
+            "n": 1966,
+            "b": 2476
+          },
+          "vote_pct": {
+            "a": 34.29,
+            "n": 29.08,
+            "b": 36.63
+          },
+          "gold": {
+            "a": 468,
+            "n": 371,
+            "b": 513
+          },
+          "gold_pct": {
+            "a": 34.62,
+            "n": 27.44,
+            "b": 37.94
+          },
+          "unanimous_rows": 171,
+          "unanimous_pct": 12.65,
+          "mean_largest_vote_share_pct": 65.19,
+          "gold_vote_match_pct": 62.72,
+          "gold_in_plurality_pct": 90.09,
+          "mean_pairwise_rater_agreement_pct": 45.74,
+          "krippendorff_alpha_nominal": 0.1824
+        },
+        "consistency_internal": {
+          "votes": {
+            "a": 2001,
+            "n": 2570,
+            "b": 2189
+          },
+          "vote_pct": {
+            "a": 29.6,
+            "n": 38.02,
+            "b": 32.38
+          },
+          "gold": {
+            "a": 402,
+            "n": 443,
+            "b": 507
+          },
+          "gold_pct": {
+            "a": 29.73,
+            "n": 32.77,
+            "b": 37.5
+          },
+          "unanimous_rows": 79,
+          "unanimous_pct": 5.84,
+          "mean_largest_vote_share_pct": 60.62,
+          "gold_vote_match_pct": 56.69,
+          "gold_in_plurality_pct": 84.47,
+          "mean_pairwise_rater_agreement_pct": 39.84,
+          "krippendorff_alpha_nominal": 0.0927
+        },
+        "quality_overall": {
+          "votes": {
+            "a": 3268,
+            "n": 0,
+            "b": 3492
+          },
+          "vote_pct": {
+            "a": 48.34,
+            "n": 0.0,
+            "b": 51.66
+          },
+          "gold": {
+            "a": 657,
+            "n": 0,
+            "b": 695
+          },
+          "gold_pct": {
+            "a": 48.59,
+            "n": 0.0,
+            "b": 51.41
+          },
+          "unanimous_rows": 265,
+          "unanimous_pct": 19.6,
+          "mean_largest_vote_share_pct": 74.59,
+          "gold_vote_match_pct": 71.55,
+          "gold_in_plurality_pct": 86.76,
+          "mean_pairwise_rater_agreement_pct": 58.51,
+          "krippendorff_alpha_nominal": 0.1692
+        }
+      }
+    },
+    "g12_calibration_status_preserved": "awaiting_human_ratings",
+    "g12_spearman_with_real_answers": null,
+    "caveats": [
+      "RAG-specific pairwise human judgments, not general assistant-response ratings.",
+      "Pairwise A/N/B preference judgments, not G12's pointwise 1-5 scores on clarity/actionability/evidence_support/conciseness/no_hallucination.",
+      "Not human ratings of Shiheng's 50 RAG answers; no paired Shiheng judge scores exist, so G12 Spearman stays null.",
+      "quality_overall is forced binary A/B (no N votes), while the other six dimensions allow A/N/B.",
+      "Raw individual votes were downloaded and aggregated locally; no raw records are redistributed in the repository."
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-18T07:41:08.459599+00:00",
+  "eval_version": "p1-public-raw-proxy-followup-v1",
+  "report_schema_version": "g37-public-raw-proxy-followup-v1",
+  "command": "python -m shiheng.evaluation.g37_public_raw_proxy run",
+  "inputs": {
+    "g37_public_raw_proxy_sources.json": {
+      "sha256": "1e926dd65d0dda6f2092f94e3cec01afe38a7d4030062f6a32e3f8d85df19305",
+      "bytes": 6131
+    },
+    "g37_g12_crowdrag_proxy.json": {
+      "sha256": "9f424eb31c982f982acdb0153646c8a9ca385d427a8f5a9817928f2c743b9801",
+      "bytes": 8350
+    },
+    "g37_human_verified_meal_proxy.json": {
+      "sha256": "c2b4ec53f6e5403c76ff403912a561b499fe1919f8147f98a7d960f61d39e960",
+      "bytes": 4497
+    }
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "0d439bc76b6077d06c40cf9ae66df2134ddac686b95dc897e693c28ea39f6294",
+      "bytes": 22489
+    }
+  },
+  "upstream_reports": {
+    "g12_judge_calibration": {
+      "path": "eval/reports/g12/judge_calibration.json",
+      "sha256": "42efc13f05020d49c7076d9feb5c1836637f6e678d66fa8b11cc2df690fde4ce",
+      "bytes": 1261
+    },
+    "g26_summary": {
+      "path": "eval/reports/g26/summary.json",
+      "sha256": "5f123401c362a1ea0375383d9d2039102032ead2f79c7137636cb1fff78443b4",
+      "bytes": 98365
+    },
+    "g28_summary": {
+      "path": "eval/reports/g28/summary.json",
+      "sha256": "35d0d1e72923284d34cc27ed1387d7e84ed4122e3fb1c0fea06fc6622ac494b7",
+      "bytes": 112767
+    },
+    "g31_summary": {
+      "path": "eval/reports/g31/summary.json",
+      "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+      "bytes": 22942
+    },
+    "g33_summary": {
+      "path": "eval/reports/g33/summary.json",
+      "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+      "bytes": 18575
+    },
+    "g36_summary": {
+      "path": "eval/reports/g36/summary.json",
+      "sha256": "c73b10977433019053869fb3cd3ff51dc4181f5ba9848f3e5ba757dc4ac4b9e7",
+      "bytes": 22779
+    },
+    "g36_manifest": {
+      "path": "eval/reports/g36/manifest.json",
+      "sha256": "0a2876d6e7d4c28cfb02548283e17e6d860186d1bc92fcf3091d2d12c808b75b",
+      "bytes": 2579
+    }
+  },
+  "notes": [
+    "G37 adds raw public human-judgment and human-verified meal metadata proxies without changing earlier reports.",
+    "All real-data statuses remain pending; no enterprise savings, human correction rate, G12 Spearman, or household share event is invented."
+  ]
+}

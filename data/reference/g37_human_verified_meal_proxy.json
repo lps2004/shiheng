@@ -1,0 +1,80 @@
+{
+  "schema_version": "g37-human-verified-meal-proxy-v1",
+  "proxy_status": "temporary_proxy_in_use_until_human_review",
+  "real_data_status": "pending",
+  "scope_note": "G37 temporary public human-verified meal proxies for G26/G28. DFood-TJ provides Chinese hospital-meal photos with measured food weights and hospital nutrition-department verification plus manual segmentation; FoodBD provides double-annotated real meal photos with expert nutrition review. Neither dataset is a per-image human audit of Shiheng G26/G28 outputs, and neither exposes correction flags or a human correction rate.",
+  "sources": {
+    "dfood_tj_human_verified_chinese_meals_2026": {
+      "dataset_id": "dfood_tj_human_verified_chinese_meals_2026",
+      "title": "DFood-TJ: Chinese Food Images for Full-cycle Nutrition Analysis Towards Diabetes Management",
+      "paper_title": "Chinese Food Images for Full-cycle Nutrition Analysis Towards Diabetes Management",
+      "paper_url": "https://www.nature.com/articles/s41597-026-07334-9",
+      "paper_doi": "10.1038/s41597-026-07334-9",
+      "dataset_url": "https://doi.org/10.57760/sciencedb.28012",
+      "doi": "10.57760/sciencedb.28012",
+      "published": "2026-04-29",
+      "dataset_version": "3.0.0",
+      "license": "CC0 1.0",
+      "conditions_of_access": "PUBLIC",
+      "access_kind": "official_dataset_datasheet_metadata_only",
+      "dataset_size_bytes": 26203906804,
+      "reported": {
+        "hospital_meal_images": 3280,
+        "hospitalized_diabetic_patients": 91,
+        "food_types_in_nutrition_set": 101,
+        "manual_segmentation_images": 3932,
+        "food_weight_actually_measured": true,
+        "hospital_nutrition_department_verified": true,
+        "manual_polygon_annotations": true
+      },
+      "caveats": [
+        "Chinese hospital patient meals, not an enterprise canteen and not Shiheng G26/G28 inventory photos.",
+        "Human-measured weights and nutrition-department verification are ground-truth meal labels, not a human audit of Shiheng model outputs.",
+        "The 3,280 nutrition images and 3,932 manual-segmentation images are separate reported subsets and are not summed as unique images.",
+        "Dataset is about 26.2 GB; only the official datasheet and metadata were inspected, raw image files were not downloaded."
+      ]
+    },
+    "foodbd_double_annotated_meals_2025": {
+      "dataset_id": "foodbd_double_annotated_meals_2025",
+      "title": "FoodBD: A Polygon-Annotated Meal Image Dataset of Bangladeshi Cuisine with Visual and Nutritional Labels",
+      "paper_title": "FoodBD: a polygon-annotated meal image dataset of Bangladeshi cuisines with visual and nutritional labels",
+      "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12801922/",
+      "paper_doi": "10.1186/s13104-025-07583-8",
+      "dataset_url": "https://doi.org/10.17632/xh3ghf3jbg.2",
+      "doi": "10.17632/xh3ghf3jbg.2",
+      "published": "2025-08-18",
+      "dataset_version": "2",
+      "license": "CC BY 4.0",
+      "access_kind": "official_repository_api_metadata_only",
+      "repository_metadata": {
+        "total_files": 7054,
+        "jpg_files": 3523,
+        "annotation_txt_files": 3523,
+        "csv_files": 2,
+        "metadata_csv_filename": "FoodBD_Meta_data.csv",
+        "metadata_csv_bytes": 277480,
+        "nutrition_csv_filename": "MealNutrition1837_All.csv",
+        "nutrition_csv_bytes": 79610,
+        "total_bytes": 365112103,
+        "raw_file_download_blocked_by_cloudflare": true
+      },
+      "reported": {
+        "meal_images": 3523,
+        "food_classes": 67,
+        "polygon_annotations": 12575,
+        "expert_nutrition_reviewed_images": 1837,
+        "second_annotator_cross_check_percent_approx": 30.0,
+        "discrepancies_resolved_by_discussion_and_expert_input": true
+      },
+      "caveats": [
+        "Bangladeshi meal photos, not Chinese enterprise canteen photos and not Shiheng G26/G28 output audit.",
+        "About 30% cross-check is a reported approximate rate, not a per-image flag; exact cross-checked count is derived, not observed per image.",
+        "Human annotation review is acceptance/quality-control of annotations, not a reported model-output correction rate.",
+        "Direct file downloads returned a Cloudflare challenge; only official repository API metadata and the published paper were inspected."
+      ]
+    }
+  },
+  "human_correction_rate": null,
+  "correction_flags_available": false,
+  "is_per_image_audit_of_g26_g28_outputs": false
+}
