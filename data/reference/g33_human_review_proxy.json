@@ -1,0 +1,96 @@
+{
+  "schema_version": "g33-human-review-proxy-v1",
+  "dataset_kind": "published_vlm_expert_ewr_benchmark_proxy",
+  "proxy_status": "temporary_proxy_in_use_until_human_review",
+  "real_data_status": "pending",
+  "source_name": "FoodNExTDB: Are Vision-Language Models Ready for Dietary Assessment? (Romero-Tapiador et al., CVPR 2025 Workshops)",
+  "paper_url": "https://openaccess.thecvf.com/content/CVPR2025W/MTF/html/Romero-Tapiador_Are_Vision-Language_Models_Ready_for_Dietary_Assessment_Exploring_the_Next_CVPRW_2025_paper.html",
+  "pdf_url": "https://openaccess.thecvf.com/content/CVPR2025W/MTF/papers/Romero-Tapiador_Are_Vision-Language_Models_Ready_for_Dietary_Assessment_Exploring_the_Next_CVPRW_2025_paper.pdf",
+  "dataset_repo_url": "https://github.com/AI4Food/FoodNExtDB",
+  "evidence_kind": "published_benchmark_aggregate_only",
+  "license_note": "FoodNExTDB dataset access page states research-only, non-commercial use; full archive was not downloaded. Only the paper's published dataset scale and Expert-Weighted Recall (EWR) table are recorded here.",
+  "accessed_date": "2026-12-18",
+  "dataset_scale": {
+    "images": 9263,
+    "nutrition_experts": 7,
+    "expert_annotations": "50000+",
+    "categories": 10,
+    "subcategories": 62,
+    "cooking_styles": 9,
+    "source_participants": 100,
+    "days_per_participant": 14
+  },
+  "metrics": {
+    "models": {
+      "ChatGPT": {
+        "group": "closed_source",
+        "category": 80.67,
+        "category_subcategory": 69.87,
+        "category_subcategory_cooking_style": 42.41,
+        "average": 64.32
+      },
+      "Gemini": {
+        "group": "closed_source",
+        "category": 85.79,
+        "category_subcategory": 74.69,
+        "category_subcategory_cooking_style": 50.0,
+        "average": 70.16
+      },
+      "Claude": {
+        "group": "closed_source",
+        "category": 82.6,
+        "category_subcategory": 69.88,
+        "category_subcategory_cooking_style": 45.09,
+        "average": 65.86
+      },
+      "Moondream": {
+        "group": "open_source",
+        "category": 76.94,
+        "category_subcategory": 63.28,
+        "category_subcategory_cooking_style": 23.91,
+        "average": 54.71
+      },
+      "DeepSeek": {
+        "group": "open_source",
+        "category": 49.39,
+        "category_subcategory": 37.42,
+        "category_subcategory_cooking_style": 15.3,
+        "average": 34.04
+      },
+      "LLaVA": {
+        "group": "open_source",
+        "category": 63.67,
+        "category_subcategory": 48.84,
+        "category_subcategory_cooking_style": 28.48,
+        "average": 47.0
+      }
+    },
+    "best_model_by_average": {
+      "model": "Gemini",
+      "average_ewr": 70.16
+    },
+    "worst_model_by_average": {
+      "model": "DeepSeek",
+      "average_ewr": 34.04
+    },
+    "mean_average_ewr_all_models": 56.02,
+    "best_model_ewr_gap_percent": {
+      "category": 14.21,
+      "category_subcategory": 25.31,
+      "category_subcategory_cooking_style": 50.0,
+      "average": 29.84
+    },
+    "single_vs_multi_product_best_model": {
+      "model": "Gemini",
+      "single_product_ewr": 94.52,
+      "multi_product_ewr": 82.18,
+      "average_ewr": 88.35,
+      "single_product_gap_percent": 5.48,
+      "multi_product_gap_percent": 17.82,
+      "average_gap_percent": 11.65
+    },
+    "human_correction_rate": null,
+    "correction_flags_available": false
+  },
+  "usage_boundary": "EWR measures VLM agreement with seven nutrition experts' consensus on 9,263 expert-labeled food images; 100 - EWR is an expected expert-weighted gap/review-workload proxy, not a human correction rate on Shiheng outputs. G26/G28 human_correction_rate remains null/pending."
+}

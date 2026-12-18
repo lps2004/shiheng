@@ -1,0 +1,208 @@
+{
+  "schema_version": "g33-canteen-field-proxy-v1",
+  "dataset_kind": "raw_direct_weighing_field_experiment_plus_corporate_canteen_case_study_aggregate",
+  "proxy_status": "temporary_proxy_in_use_until_enterprise_data",
+  "real_data_status": "pending",
+  "source_name": "Latvian school canteen plate-waste field data (Zenodo) + Orr & Goossens 2024 corporate canteen case study",
+  "accessed_date": "2026-12-18",
+  "latvia_field_experiment": {
+    "source_name": "Filtered Plate Waste Measurement Data from Latvian Schools (Rezekne, Grades 1-7), December 2023",
+    "doi": "https://doi.org/10.5281/zenodo.18441715",
+    "url": "https://zenodo.org/records/18441715",
+    "license": "CC BY 4.0",
+    "associated_publication_doi": "https://doi.org/10.3390/foods14010126",
+    "evidence_kind": "raw_direct_weighing_field_experiment_microdata",
+    "location": "Rezekne, Latvia; four schools; Grades 1-7",
+    "measurement_period": "2023-12-11/2023-12-15",
+    "method": "direct weighing of served food and individual plate waste (g)",
+    "files": {
+      "workbook": {
+        "name": "Plate_waste_december_2023.xlsx",
+        "sha256": "e4f33baca814ac580dc25f9b2db513c610d0c6f730f0b8fb22e989a6d225b3b5",
+        "bytes": 124722
+      },
+      "readme": {
+        "name": "Read_me.txt",
+        "sha256": "2df23e50bb090c154e4dee4c75842f53c31387efe68cb792409cafe4f7bed241",
+        "bytes": 3840
+      }
+    },
+    "summary": {
+      "schools_count": 4,
+      "meal_observations": 5751,
+      "overall": {
+        "students": 5751,
+        "food_served_g": 1699820.5,
+        "plate_waste_g": 262308.5,
+        "food_served_kg": 1699.821,
+        "plate_waste_kg": 262.308,
+        "waste_percent": 15.43,
+        "waste_per_student_g": 45.61
+      },
+      "by_grade_group": {
+        "grades_1_4": {
+          "students": 3329,
+          "food_served_g": 981403.0,
+          "plate_waste_g": 164761.5,
+          "food_served_kg": 981.403,
+          "plate_waste_kg": 164.762,
+          "waste_percent": 16.79,
+          "waste_per_student_g": 49.49
+        },
+        "grades_5_7": {
+          "students": 2422,
+          "food_served_g": 718417.5,
+          "plate_waste_g": 97547.0,
+          "food_served_kg": 718.418,
+          "plate_waste_kg": 97.547,
+          "waste_percent": 13.58,
+          "waste_per_student_g": 40.28
+        }
+      },
+      "schools": [
+        {
+          "school_id": "School 1",
+          "groups": {
+            "grades_1_4": {
+              "students": 954,
+              "food_served_g": 276698.0,
+              "plate_waste_g": 48092.0,
+              "waste_percent": 17.38,
+              "waste_per_student_g": 50.41
+            },
+            "grades_5_7": {
+              "students": 687,
+              "food_served_g": 198968.0,
+              "plate_waste_g": 28336.0,
+              "waste_percent": 14.24,
+              "waste_per_student_g": 41.25
+            }
+          },
+          "total": {
+            "students": 1641,
+            "food_served_g": 475666.0,
+            "plate_waste_g": 76428.0,
+            "waste_percent": 16.07,
+            "waste_per_student_g": 46.57
+          }
+        },
+        {
+          "school_id": "School 2",
+          "groups": {
+            "grades_1_4": {
+              "students": 954,
+              "food_served_g": 287558.5,
+              "plate_waste_g": 55152.0,
+              "waste_percent": 19.18,
+              "waste_per_student_g": 57.81
+            },
+            "grades_5_7": {
+              "students": 552,
+              "food_served_g": 164997.5,
+              "plate_waste_g": 24315.0,
+              "waste_percent": 14.74,
+              "waste_per_student_g": 44.05
+            }
+          },
+          "total": {
+            "students": 1506,
+            "food_served_g": 452556.0,
+            "plate_waste_g": 79467.0,
+            "waste_percent": 17.56,
+            "waste_per_student_g": 52.77
+          }
+        },
+        {
+          "school_id": "School 3",
+          "groups": {
+            "grades_1_4": {
+              "students": 647,
+              "food_served_g": 188059.0,
+              "plate_waste_g": 28822.0,
+              "waste_percent": 15.33,
+              "waste_per_student_g": 44.55
+            },
+            "grades_5_7": {
+              "students": 598,
+              "food_served_g": 168454.5,
+              "plate_waste_g": 24822.0,
+              "waste_percent": 14.74,
+              "waste_per_student_g": 41.51
+            }
+          },
+          "total": {
+            "students": 1245,
+            "food_served_g": 356513.5,
+            "plate_waste_g": 53644.0,
+            "waste_percent": 15.05,
+            "waste_per_student_g": 43.09
+          }
+        },
+        {
+          "school_id": "School 4",
+          "groups": {
+            "grades_1_4": {
+              "students": 774,
+              "food_served_g": 229087.5,
+              "plate_waste_g": 32695.5,
+              "waste_percent": 14.27,
+              "waste_per_student_g": 42.24
+            },
+            "grades_5_7": {
+              "students": 585,
+              "food_served_g": 185997.5,
+              "plate_waste_g": 20074.0,
+              "waste_percent": 10.79,
+              "waste_per_student_g": 34.31
+            }
+          },
+          "total": {
+            "students": 1359,
+            "food_served_g": 415085.0,
+            "plate_waste_g": 52769.5,
+            "waste_percent": 12.71,
+            "waste_per_student_g": 38.83
+          }
+        }
+      ],
+      "school_ranges": {
+        "waste_percent_min": 12.71,
+        "waste_percent_max": 17.56,
+        "waste_per_student_g_min": 38.83,
+        "waste_per_student_g_max": 52.77
+      },
+      "source_validation_status": "computed_ratios_used_with_discrepancies_logged",
+      "source_validation_notes": [
+        "School 2.grades_1_4.waste_per_student_g given 80.40 != computed 57.81; computed value used",
+        "School 2.grades_5_7.waste_per_student_g given 36.84 != computed 44.05; computed value used"
+      ]
+    },
+    "usage_boundary": "Latvian school canteen field-experiment microdata with direct weighing; students Grades 1-7 and pre-served lunch model, not a Chinese enterprise canteen or Shiheng baseline/field experiment."
+  },
+  "corporate_canteen_case_study": {
+    "source_name": "Trimming the Plate: A Comprehensive Case Study on Effective Food Waste Reduction Strategies in Corporate Canteens (Orr & Goossens, 2024, Sustainability 16(2), 785)",
+    "doi": "https://doi.org/10.3390/su16020785",
+    "url": "https://www.mdpi.com/2071-1050/16/2/785",
+    "license": "CC BY 4.0 (MDPI open access; published abstract values cited)",
+    "evidence_kind": "published_corporate_canteen_case_study_aggregate",
+    "reported": {
+      "canteens": 2,
+      "people_served_per_day_up_to": 1800,
+      "duration_months": 6,
+      "actions_count": 7,
+      "food_waste_reduction_percent": 46.0,
+      "food_waste_preserved_kg_min": 343.0,
+      "nutrition_preserved_kcal_min": 450000.0,
+      "net_economic_savings_eur_min": 15500.0,
+      "co2eq_avoided_tonnes_min": 31.0,
+      "pef_savings_mpt": 213.0
+    },
+    "derived": {
+      "economic_savings_eur_per_kg_preserved_min": 45.19,
+      "kcal_preserved_per_kg_min": 1311.95
+    },
+    "usage_boundary": "Two corporate canteens serving up to 1,800 people/day over six months; published aggregate only, no raw ledger or causal control group; temporary enterprise-scale cost/waste-reduction proxy only."
+  },
+  "scope_note": "G33 adds a raw direct-weighing canteen field dataset and a corporate canteen case-study aggregate as stronger temporary proxies for canteen baseline/cost and field reduction; real Shiheng enterprise ledger and local field experiment remain pending.",
+  "usage_boundary": "Not Shiheng enterprise baseline, not a China field experiment, and not the real enterprise cost ledger; real_data_status remains pending."
+}

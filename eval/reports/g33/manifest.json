@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-18T04:12:18.514467+00:00",
+  "eval_version": "p1-public-proxy-expansion-v1",
+  "report_schema_version": "g33-public-proxy-expansion-v1",
+  "command": "python -m shiheng.evaluation.g33_public_proxy_expansion run",
+  "inputs": {
+    "g33_public_proxy_sources.json": {
+      "sha256": "6b0b005eb024105925971ccf9eacdc34dce8348acb30c7f17dd97e2d77a8d0e2",
+      "bytes": 8638
+    },
+    "g33_canteen_field_proxy.json": {
+      "sha256": "89ca0b04321bda3574a14069ef81d84a1c9030857113f6ea3cef72b6ecef6793",
+      "bytes": 8099
+    },
+    "g33_g12_human_rating_proxy.json": {
+      "sha256": "8cce333323a77b6f40628f17239e24574abacdb05de87387b376c6e2d0bf93c6",
+      "bytes": 6822
+    },
+    "g33_human_review_proxy.json": {
+      "sha256": "9e76792cbf4fe98957af66836765d9a32d46e159ddfdd3270b2ed4714fedc508",
+      "bytes": 3772
+    },
+    "g33_household_sharing_proxy.json": {
+      "sha256": "12daab16073cd03366bc8a7c69b6bbfc6c1cd20ddfcbe0cf87b8a29eb4050df0",
+      "bytes": 2381
+    }
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+      "bytes": 18575
+    }
+  },
+  "upstream_reports": {
+    "g12_judge_calibration": {
+      "path": "eval/reports/g12/judge_calibration.json",
+      "sha256": "42efc13f05020d49c7076d9feb5c1836637f6e678d66fa8b11cc2df690fde4ce",
+      "bytes": 1261
+    },
+    "g26_summary": {
+      "path": "eval/reports/g26/summary.json",
+      "sha256": "5f123401c362a1ea0375383d9d2039102032ead2f79c7137636cb1fff78443b4",
+      "bytes": 98365
+    },
+    "g28_summary": {
+      "path": "eval/reports/g28/summary.json",
+      "sha256": "35d0d1e72923284d34cc27ed1387d7e84ed4122e3fb1c0fea06fc6622ac494b7",
+      "bytes": 112767
+    },
+    "g31_summary": {
+      "path": "eval/reports/g31/summary.json",
+      "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+      "bytes": 22942
+    }
+  },
+  "notes": [
+    "G33 adds stronger temporary public proxies without changing G12/G26/G28/G31 reports.",
+    "FoodNExTDB full research-only archive was not downloaded; only published EWR aggregates are recorded.",
+    "All real-data statuses remain pending; no human correction rate, G12 Spearman, enterprise ledger, or link-share event is invented."
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "eval_version": "p1-public-proxy-expansion-v1",
+  "report_schema_version": "g33-public-proxy-expansion-v1",
+  "generated_at": "2026-12-18T04:12:18.514467+00:00",
+  "temporary_proxy_policy": {
+    "mode": "expand_public_proxies_first_then_real_enterprise_or_human_replacement",
+    "real_data_replacement_required": true,
+    "claims_boundary": "G33 仅扩充公开临时代理数据, 四类真实数据缺口仍保持 real_data_status=pending; 不改写 G12/G26/G28/G31 原报告, 不把公开代理写成真实验收结果, 不虚构人工修正率/G12 Spearman/企业台账/家庭分享事件。"
+  },
+  "public_proxy_sources": {
+    "manifest_path": "data/reference/g33_public_proxy_sources.json",
+    "proxy_datasets_count": 5,
+    "used_dataset_ids": [
+      "foodnextdb_ewr_2025",
+      "latvia_school_plate_waste_2023",
+      "olio_food_sharing_2020",
+      "orr_goossens_2024_corporate_canteen",
+      "summeval_human_annotations"
+    ],
+    "considered_not_used_ids": [
+      "flic_canteen_leftovers_dataset",
+      "foodnextdb_full_research_archive",
+      "mealrec_meal_interactions",
+      "uk_worksite_cafeteria_rct_858509"
+    ],
+    "gaps": {
+      "enterprise_canteen_history_cost_field_reduction": {
+        "proxy_status": "temporary_proxy_in_use_until_enterprise_data",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "principato_2023_industrial_canteen"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "latvia_school_plate_waste_2023",
+          "orr_goossens_2024_corporate_canteen"
+        ],
+        "note": "G31 Principato 2023 企业食堂纵向聚合值继续有效；G33 新增拉脱维亚 4 校 5 天 5,751 餐直接称重原始微数据（供餐 1,699.82 kg、浪费 262.31 kg、浪费率 15.43%）与企业食堂 6 个月案例聚合（浪费降 46%、节约 343 kg、净省 >15,500 欧元）。仍是公开外部代理；真实企业历史消耗/成本台账与现场降本对照实验仍 pending。"
+      },
+      "human_review_g26_g28": {
+        "proxy_status": "temporary_proxy_in_use_until_human_review",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "january_food_benchmark"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "foodnextdb_ewr_2025"
+        ],
+        "note": "G31 JFB 1,000 张人工校验最终标注继续有效；G33 新增 FoodNExTDB 已发表 9,263 图/7 位营养专家/50k+ 标注与 6 个 VLM EWR 表（最佳平均 EWR 70.16%、烹饪方式仅 50.00%），作为预期人工复核工作量代理；G26/G28 逐张人工修正率仍 pending/null。"
+      },
+      "g12_human_ratings": {
+        "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "ragtruth",
+          "healthclbench"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "summeval_human_annotations"
+        ],
+        "note": "G31 RAGTruth 幻觉标注 + HealthCLBench 医学 rubric 继续有效；G33 新增 SummEval 1,600 条摘要 ×8 位评分者（3 专家 + 5 众包）、4 维 1-5 分、共 51,200 个维度评分的真实人工评分分布与一致性代理；不是食衡 50 条回答的五维真实评分，G12 Spearman 仍 pending/null。"
+      },
+      "real_household_feedback_share": {
+        "proxy_status": "temporary_proxy_in_use_until_real_household_data",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "food_com_recipe_interactions"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "olio_food_sharing_2020"
+        ],
+        "note": "G31 Food.com 用户-菜谱交互继续作为家庭反馈/参与代理；G33 新增 OLIO 点对点食物分享平台 19 个月聚合（>17 万条食物 listing、>3 万活跃用户、约 60% 被领取、91 吨食物被分流），作为真实分享使用转化代理；仍不是家庭计划分享链接事件，share_link_events 仍 pending/null。"
+      }
+    },
+    "temporary_proxy_policy": "G33 在 G31 基础上继续联网检索并扩充四类剩余 P1 真实数据缺口的公开临时代理：拉脱维亚学校食堂称重现场实验原始微数据 + 企业食堂公开案例研究（历史消耗/成本与现场降本）、FoodNExTDB 已发表 VLM-营养专家 EWR 基准聚合表（G26/G28 人工逐张审核代理）、SummEval 人工 1-5 多维评分原始发布（G12 真实人工评分代理）、OLIO 点对点食物分享平台公开聚合值（真实家庭反馈/分享使用代理）。全部仅供临时外部代理与后续真实企业/人工/家庭数据替换，不伪造真实验收结果，不改写 G12/G26/G28/G31 原报告。"
+  },
+  "gaps": {
+    "enterprise_canteen_history_cost_field_reduction": {
+      "status": "temporary_proxy_in_use_until_enterprise_data",
+      "real_data_status": "pending",
+      "proxy_type": "raw_direct_weighing_field_experiment_plus_corporate_canteen_case_study_aggregate",
+      "source_name": "Latvian school canteen plate-waste field data (Zenodo) + Orr & Goossens 2024 corporate canteen case study",
+      "g31_existing_proxy_dataset_ids": [
+        "principato_2023_industrial_canteen"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "latvia_school_plate_waste_2023",
+        "orr_goossens_2024_corporate_canteen"
+      ],
+      "evidence": {
+        "latvia_field_experiment_overall": {
+          "students": 5751,
+          "food_served_g": 1699820.5,
+          "plate_waste_g": 262308.5,
+          "food_served_kg": 1699.821,
+          "plate_waste_kg": 262.308,
+          "waste_percent": 15.43,
+          "waste_per_student_g": 45.61
+        },
+        "latvia_by_grade_group": {
+          "grades_1_4": {
+            "students": 3329,
+            "food_served_g": 981403.0,
+            "plate_waste_g": 164761.5,
+            "food_served_kg": 981.403,
+            "plate_waste_kg": 164.762,
+            "waste_percent": 16.79,
+            "waste_per_student_g": 49.49
+          },
+          "grades_5_7": {
+            "students": 2422,
+            "food_served_g": 718417.5,
+            "plate_waste_g": 97547.0,
+            "food_served_kg": 718.418,
+            "plate_waste_kg": 97.547,
+            "waste_percent": 13.58,
+            "waste_per_student_g": 40.28
+          }
+        },
+        "latvia_school_ranges": {
+          "waste_percent_min": 12.71,
+          "waste_percent_max": 17.56,
+          "waste_per_student_g_min": 38.83,
+          "waste_per_student_g_max": 52.77
+        },
+        "latvia_source_validation_status": "computed_ratios_used_with_discrepancies_logged",
+        "latvia_source_validation_notes": [
+          "School 2.grades_1_4.waste_per_student_g given 80.40 != computed 57.81; computed value used",
+          "School 2.grades_5_7.waste_per_student_g given 36.84 != computed 44.05; computed value used"
+        ],
+        "corporate_case_study_reported": {
+          "canteens": 2,
+          "people_served_per_day_up_to": 1800,
+          "duration_months": 6,
+          "actions_count": 7,
+          "food_waste_reduction_percent": 46.0,
+          "food_waste_preserved_kg_min": 343.0,
+          "nutrition_preserved_kcal_min": 450000.0,
+          "net_economic_savings_eur_min": 15500.0,
+          "co2eq_avoided_tonnes_min": 31.0,
+          "pef_savings_mpt": 213.0
+        },
+        "corporate_case_study_derived": {
+          "economic_savings_eur_per_kg_preserved_min": 45.19,
+          "kcal_preserved_per_kg_min": 1311.95
+        }
+      },
+      "reference_file": "data/reference/g33_canteen_field_proxy.json",
+      "note": "G31 Principato 2023 企业食堂纵向聚合值继续有效；G33 新增拉脱维亚 4 校 5 天 5,751 餐直接称重原始微数据（供餐 1,699.82 kg、浪费 262.31 kg、浪费率 15.43%）与企业食堂 6 个月案例聚合（浪费降 46%、节约 343 kg、净省 >15,500 欧元）。仍是公开外部代理；真实企业历史消耗/成本台账与现场降本对照实验仍 pending。"
+    },
+    "human_review_g26_g28": {
+      "status": "temporary_proxy_in_use_until_human_review",
+      "real_data_status": "pending",
+      "proxy_type": "published_vlm_expert_ewr_benchmark_proxy",
+      "source_name": "FoodNExTDB: Are Vision-Language Models Ready for Dietary Assessment? (Romero-Tapiador et al., CVPR 2025 Workshops)",
+      "g31_existing_proxy_dataset_ids": [
+        "january_food_benchmark"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "foodnextdb_ewr_2025"
+      ],
+      "evidence": {
+        "dataset_scale": {
+          "images": 9263,
+          "nutrition_experts": 7,
+          "expert_annotations": "50000+",
+          "categories": 10,
+          "subcategories": 62,
+          "cooking_styles": 9,
+          "source_participants": 100,
+          "days_per_participant": 14
+        },
+        "best_model_by_average": {
+          "model": "Gemini",
+          "average_ewr": 70.16
+        },
+        "worst_model_by_average": {
+          "model": "DeepSeek",
+          "average_ewr": 34.04
+        },
+        "mean_average_ewr_all_models": 56.02,
+        "best_model_ewr_gap_percent": {
+          "category": 14.21,
+          "category_subcategory": 25.31,
+          "category_subcategory_cooking_style": 50.0,
+          "average": 29.84
+        },
+        "single_vs_multi_product_best_model": {
+          "model": "Gemini",
+          "single_product_ewr": 94.52,
+          "multi_product_ewr": 82.18,
+          "average_ewr": 88.35,
+          "single_product_gap_percent": 5.48,
+          "multi_product_gap_percent": 17.82,
+          "average_gap_percent": 11.65
+        },
+        "human_correction_rate": null,
+        "correction_flags_available": false
+      },
+      "reference_file": "data/reference/g33_human_review_proxy.json",
+      "note": "G31 JFB 1,000 张人工校验最终标注继续有效；G33 新增 FoodNExTDB 已发表 9,263 图/7 位营养专家/50k+ 标注与 6 个 VLM EWR 表（最佳平均 EWR 70.16%、烹饪方式仅 50.00%），作为预期人工复核工作量代理；G26/G28 逐张人工修正率仍 pending/null。"
+    },
+    "g12_human_ratings": {
+      "status": "temporary_proxy_in_use_until_human_ratings",
+      "real_data_status": "pending",
+      "proxy_type": "human_multi_dimension_1_to_5_summary_rating_proxy",
+      "source_name": "SummEval human annotations (Yale LILY / Salesforce Research)",
+      "g31_existing_proxy_dataset_ids": [
+        "ragtruth",
+        "healthclbench"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "summeval_human_annotations"
+      ],
+      "evidence": {
+        "counts": {
+          "examples": 1600,
+          "unique_articles": 100,
+          "models": [
+            "M0",
+            "M1",
+            "M10",
+            "M11",
+            "M12",
+            "M13",
+            "M14",
+            "M15",
+            "M17",
+            "M2",
+            "M20",
+            "M22",
+            "M23",
+            "M5",
+            "M8",
+            "M9"
+          ],
+          "model_count": 16,
+          "annotators_per_example": {
+            "expert": 3,
+            "turker": 5,
+            "total": 8
+          },
+          "dimensions": 4,
+          "dimension_ratings": {
+            "expert": 19200,
+            "turker": 32000,
+            "total": 51200
+          }
+        },
+        "overall": {
+          "expert_mean": 4.13,
+          "turker_mean": 3.83,
+          "crowd_minus_expert_mean": -0.31,
+          "total_dimension_ratings": 51200,
+          "mean_abs_example_group_mean_gap": 1.05,
+          "pairwise_agreement": {
+            "expert": {
+              "pairs": 19200,
+              "exact_rate_percent": 60.41,
+              "within_one_rate_percent": 88.41
+            },
+            "turker": {
+              "pairs": 64000,
+              "exact_rate_percent": 65.61,
+              "within_one_rate_percent": 87.93
+            }
+          }
+        },
+        "dimensions": {
+          "coherence": {
+            "expert_mean": 3.41,
+            "turker_mean": 3.81,
+            "crowd_minus_expert_mean": 0.4,
+            "mean_abs_example_group_mean_gap": 1.03,
+            "pairwise_agreement": {
+              "expert": {
+                "pairs": 4800,
+                "exact_rate_percent": 34.56,
+                "within_one_rate_percent": 77.1
+              },
+              "turker": {
+                "pairs": 16000,
+                "exact_rate_percent": 65.71,
+                "within_one_rate_percent": 88.06
+              }
+            }
+          },
+          "consistency": {
+            "expert_mean": 4.66,
+            "turker_mean": 3.82,
+            "crowd_minus_expert_mean": -0.84,
+            "mean_abs_example_group_mean_gap": 1.21,
+            "pairwise_agreement": {
+              "expert": {
+                "pairs": 4800,
+                "exact_rate_percent": 88.77,
+                "within_one_rate_percent": 97.69
+              },
+              "turker": {
+                "pairs": 16000,
+                "exact_rate_percent": 65.09,
+                "within_one_rate_percent": 86.91
+              }
+            }
+          },
+          "fluency": {
+            "expert_mean": 4.67,
+            "turker_mean": 3.72,
+            "crowd_minus_expert_mean": -0.96,
+            "mean_abs_example_group_mean_gap": 1.18,
+            "pairwise_agreement": {
+              "expert": {
+                "pairs": 4800,
+                "exact_rate_percent": 82.02,
+                "within_one_rate_percent": 94.17
+              },
+              "turker": {
+                "pairs": 16000,
+                "exact_rate_percent": 65.38,
+                "within_one_rate_percent": 87.86
+              }
+            }
+          },
+          "relevance": {
+            "expert_mean": 3.78,
+            "turker_mean": 3.95,
+            "crowd_minus_expert_mean": 0.18,
+            "mean_abs_example_group_mean_gap": 0.78,
+            "pairwise_agreement": {
+              "expert": {
+                "pairs": 4800,
+                "exact_rate_percent": 36.27,
+                "within_one_rate_percent": 84.69
+              },
+              "turker": {
+                "pairs": 16000,
+                "exact_rate_percent": 66.27,
+                "within_one_rate_percent": 88.91
+              }
+            }
+          }
+        },
+        "real_human_calibration": {
+          "status": "awaiting_human_ratings",
+          "overall_spearman": null,
+          "overall_passed": null
+        }
+      },
+      "reference_file": "data/reference/g33_g12_human_rating_proxy.json",
+      "note": "G31 RAGTruth 幻觉标注 + HealthCLBench 医学 rubric 继续有效；G33 新增 SummEval 1,600 条摘要 ×8 位评分者（3 专家 + 5 众包）、4 维 1-5 分、共 51,200 个维度评分的真实人工评分分布与一致性代理；不是食衡 50 条回答的五维真实评分，G12 Spearman 仍 pending/null。"
+    },
+    "real_household_feedback_share": {
+      "status": "temporary_proxy_in_use_until_real_household_data",
+      "real_data_status": "pending",
+      "proxy_type": "published_peer_to_peer_food_sharing_platform_aggregate",
+      "source_name": "Social and environmental analysis of food waste abatement via the peer-to-peer sharing economy (Makov et al., 2020, Nature Communications)",
+      "g31_existing_proxy_dataset_ids": [
+        "food_com_recipe_interactions"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "olio_food_sharing_2020"
+      ],
+      "evidence": {
+        "reported": {
+          "period": "2017-04/2018-10",
+          "months": 19,
+          "food_listings_min": 170000,
+          "active_users_min": 30000,
+          "collection_rate_percent": 60.0,
+          "food_diverted_tonnes": 91.0,
+          "food_diverted_tonnes_uncertainty": 1.0,
+          "retail_value_gbp_min": 720000.0,
+          "retail_value_gbp_max": 750000.0,
+          "co2eq_avoided_tonnes_min": 87.0,
+          "co2eq_avoided_tonnes_max": 156.0,
+          "co2eq_scope_note": "87-156 t CO2 eq avoided estimate focused on Greater London"
+        },
+        "derived": {
+          "months": 19,
+          "listings_per_month_min": 8947.37,
+          "listings_per_active_user_min": 5.67,
+          "estimated_collected_listings_min": 102000,
+          "kg_diverted_per_listing_approx": 0.535,
+          "retail_value_gbp_per_listing_low": 4.24,
+          "retail_value_gbp_per_listing_high": 4.41,
+          "kg_diverted_per_month_approx": 4789.47
+        },
+        "share_link_events_for_shiheng": null,
+        "household_feedback_metric_for_shiheng": null
+      },
+      "reference_file": "data/reference/g33_household_sharing_proxy.json",
+      "note": "G31 Food.com 用户-菜谱交互继续作为家庭反馈/参与代理；G33 新增 OLIO 点对点食物分享平台 19 个月聚合（>17 万条食物 listing、>3 万活跃用户、约 60% 被领取、91 吨食物被分流），作为真实分享使用转化代理；仍不是家庭计划分享链接事件，share_link_events 仍 pending/null。"
+    }
+  },
+  "upstream_reports": {
+    "g12_judge_calibration": {
+      "path": "eval/reports/g12/judge_calibration.json",
+      "sha256": "42efc13f05020d49c7076d9feb5c1836637f6e678d66fa8b11cc2df690fde4ce",
+      "bytes": 1261
+    },
+    "g26_summary": {
+      "path": "eval/reports/g26/summary.json",
+      "sha256": "5f123401c362a1ea0375383d9d2039102032ead2f79c7137636cb1fff78443b4",
+      "bytes": 98365
+    },
+    "g28_summary": {
+      "path": "eval/reports/g28/summary.json",
+      "sha256": "35d0d1e72923284d34cc27ed1387d7e84ed4122e3fb1c0fea06fc6622ac494b7",
+      "bytes": 112767
+    },
+    "g31_summary": {
+      "path": "eval/reports/g31/summary.json",
+      "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+      "bytes": 22942
+    }
+  },
+  "notes": [
+    "Independent G33 public-proxy expansion; G12/G26/G28/G31 reports remain unchanged.",
+    "All four gaps still require real enterprise, human reviewer/rater, or household data.",
+    "Latvian field data and SummEval aggregates are derived locally from public downloads; FoodNExTDB and OLIO use published aggregates only."
+  ]
+}

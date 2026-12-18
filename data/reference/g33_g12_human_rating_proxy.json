@@ -1,0 +1,244 @@
+{
+  "schema_version": "g33-g12-human-rating-proxy-v1",
+  "dataset_kind": "human_multi_dimension_1_to_5_summary_rating_proxy",
+  "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+  "real_data_status": "pending",
+  "source_name": "SummEval human annotations (Yale LILY / Salesforce Research)",
+  "source_url": "https://storage.googleapis.com/sfr-summarization-repo-research/model_annotations.aligned.jsonl",
+  "repo_url": "https://github.com/Yale-LILY/SummEval",
+  "paper_url": "https://arxiv.org/abs/2007.12626",
+  "license": "MIT (repository license; human annotation release from paper)",
+  "accessed_date": "2026-12-18",
+  "input_file": {
+    "name": "model_annotations.aligned.jsonl",
+    "sha256": "f0d4166e0cdeb439b387c4449634b067b7e9f721b9ef4c2b722f6b7550d3d6ab",
+    "bytes": 5839062
+  },
+  "scope_note": "SummEval provides 1,600 human-annotated summaries (100 news articles x 16 models) with 3 experts + 5 crowd workers per summary, scoring coherence, consistency, fluency, and relevance on 1-5 scales. It fills the public multi-dimension 1-5 human-rating distribution/agreement proxy gap for G12.",
+  "metrics": {
+    "counts": {
+      "examples": 1600,
+      "unique_articles": 100,
+      "models": [
+        "M0",
+        "M1",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M17",
+        "M2",
+        "M20",
+        "M22",
+        "M23",
+        "M5",
+        "M8",
+        "M9"
+      ],
+      "model_count": 16,
+      "annotators_per_example": {
+        "expert": 3,
+        "turker": 5,
+        "total": 8
+      },
+      "dimensions": 4,
+      "dimension_ratings": {
+        "expert": 19200,
+        "turker": 32000,
+        "total": 51200
+      }
+    },
+    "dimensions": {
+      "coherence": {
+        "expert": {
+          "n_ratings": 4800,
+          "mean": 3.41,
+          "distribution": {
+            "1": 340,
+            "2": 812,
+            "3": 1418,
+            "4": 988,
+            "5": 1242
+          }
+        },
+        "turker": {
+          "n_ratings": 8000,
+          "mean": 3.81,
+          "distribution": {
+            "1": 145,
+            "2": 486,
+            "3": 1998,
+            "4": 3475,
+            "5": 1896
+          }
+        },
+        "crowd_minus_expert_mean": 0.4,
+        "mean_abs_example_group_mean_gap": 1.03,
+        "pairwise_agreement": {
+          "expert": {
+            "pairs": 4800,
+            "exact_rate_percent": 34.56,
+            "within_one_rate_percent": 77.1
+          },
+          "turker": {
+            "pairs": 16000,
+            "exact_rate_percent": 65.71,
+            "within_one_rate_percent": 88.06
+          }
+        }
+      },
+      "consistency": {
+        "expert": {
+          "n_ratings": 4800,
+          "mean": 4.66,
+          "distribution": {
+            "1": 141,
+            "2": 206,
+            "3": 163,
+            "4": 122,
+            "5": 4168
+          }
+        },
+        "turker": {
+          "n_ratings": 8000,
+          "mean": 3.82,
+          "distribution": {
+            "1": 93,
+            "2": 563,
+            "3": 2250,
+            "4": 2862,
+            "5": 2232
+          }
+        },
+        "crowd_minus_expert_mean": -0.84,
+        "mean_abs_example_group_mean_gap": 1.21,
+        "pairwise_agreement": {
+          "expert": {
+            "pairs": 4800,
+            "exact_rate_percent": 88.77,
+            "within_one_rate_percent": 97.69
+          },
+          "turker": {
+            "pairs": 16000,
+            "exact_rate_percent": 65.09,
+            "within_one_rate_percent": 86.91
+          }
+        }
+      },
+      "fluency": {
+        "expert": {
+          "n_ratings": 4800,
+          "mean": 4.67,
+          "distribution": {
+            "1": 48,
+            "2": 126,
+            "3": 365,
+            "4": 270,
+            "5": 3991
+          }
+        },
+        "turker": {
+          "n_ratings": 8000,
+          "mean": 3.72,
+          "distribution": {
+            "1": 125,
+            "2": 631,
+            "3": 2243,
+            "4": 3396,
+            "5": 1605
+          }
+        },
+        "crowd_minus_expert_mean": -0.96,
+        "mean_abs_example_group_mean_gap": 1.18,
+        "pairwise_agreement": {
+          "expert": {
+            "pairs": 4800,
+            "exact_rate_percent": 82.02,
+            "within_one_rate_percent": 94.17
+          },
+          "turker": {
+            "pairs": 16000,
+            "exact_rate_percent": 65.38,
+            "within_one_rate_percent": 87.86
+          }
+        }
+      },
+      "relevance": {
+        "expert": {
+          "n_ratings": 4800,
+          "mean": 3.78,
+          "distribution": {
+            "1": 79,
+            "2": 461,
+            "3": 1201,
+            "4": 1769,
+            "5": 1290
+          }
+        },
+        "turker": {
+          "n_ratings": 8000,
+          "mean": 3.95,
+          "distribution": {
+            "1": 59,
+            "2": 452,
+            "3": 1568,
+            "4": 3645,
+            "5": 2276
+          }
+        },
+        "crowd_minus_expert_mean": 0.18,
+        "mean_abs_example_group_mean_gap": 0.78,
+        "pairwise_agreement": {
+          "expert": {
+            "pairs": 4800,
+            "exact_rate_percent": 36.27,
+            "within_one_rate_percent": 84.69
+          },
+          "turker": {
+            "pairs": 16000,
+            "exact_rate_percent": 66.27,
+            "within_one_rate_percent": 88.91
+          }
+        }
+      }
+    },
+    "overall": {
+      "expert_n_ratings": 19200,
+      "turker_n_ratings": 32000,
+      "total_dimension_ratings": 51200,
+      "expert_mean": 4.13,
+      "turker_mean": 3.83,
+      "crowd_minus_expert_mean": -0.31,
+      "expert_distribution": {
+        "1": 608,
+        "2": 1605,
+        "3": 3147,
+        "4": 3149,
+        "5": 10691
+      },
+      "turker_distribution": {
+        "1": 422,
+        "2": 2132,
+        "3": 8059,
+        "4": 13378,
+        "5": 8009
+      },
+      "mean_abs_example_group_mean_gap": 1.05,
+      "pairwise_agreement": {
+        "expert": {
+          "pairs": 19200,
+          "exact_rate_percent": 60.41,
+          "within_one_rate_percent": 88.41
+        },
+        "turker": {
+          "pairs": 64000,
+          "exact_rate_percent": 65.61,
+          "within_one_rate_percent": 87.93
+        }
+      }
+    }
+  },
+  "usage_boundary": "Summarization human ratings, not five-dimension 1-5 ratings of Shiheng's 50 RAG answers; G12 calibration remains awaiting_human_ratings with Spearman/passed null. Do not treat these proxy statistics as G12 human calibration."
+}
