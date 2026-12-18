@@ -1,0 +1,71 @@
+{
+  "schema_version": "g36-g12-human-rating-proxy-v1",
+  "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+  "real_data_status": "pending",
+  "scope_note": "G36 temporary public proxy for G12 human rating calibration. HelpSteer2 is a real multi-annotator five-attribute LLM-response rating dataset; it is not human ratings of the 50 Shiheng RAG answers and provides no paired Shiheng judge correlation.",
+  "source": {
+    "dataset_id": "helpsteer2_human_ratings_2024",
+    "title": "HelpSteer2: Open-source dataset for training top-performing reward models",
+    "url": "https://huggingface.co/datasets/nvidia/HelpSteer2",
+    "paper_url": "https://arxiv.org/abs/2406.08673",
+    "published": "2024-06",
+    "license": "CC BY 4.0",
+    "study_kind": "multi-annotator five-attribute 0-4 Likert human rating dataset for assistant responses",
+    "access_kind": "published_aggregate_only",
+    "reported": {
+      "prompts": 10681,
+      "samples": 21362,
+      "responses_per_prompt": 2,
+      "train_percent": 95.0,
+      "validation_percent": 5.0,
+      "annotators_min": 3,
+      "annotators_max": 5,
+      "mean_annotators_per_sample": 3.41,
+      "annotators_approx": 1000,
+      "annotator_vendor": "Scale AI",
+      "annotator_region": "US-based",
+      "attributes": [
+        "helpfulness",
+        "correctness",
+        "coherence",
+        "complexity",
+        "verbosity"
+      ],
+      "scale_min": 0,
+      "scale_max": 4,
+      "excluded_annotations_percent_approx": 50.0,
+      "kappa_quadratic_weighted_cohen": {
+        "initial_collection": {
+          "helpfulness": 0.465,
+          "correctness": 0.472,
+          "coherence": 0.169,
+          "complexity": 0.293,
+          "verbosity": 0.342
+        },
+        "after_improvements": {
+          "helpfulness": 0.706,
+          "correctness": 0.715,
+          "coherence": 0.387,
+          "complexity": 0.416,
+          "verbosity": 0.536
+        },
+        "post_processing": {
+          "helpfulness": 0.791,
+          "correctness": 0.793,
+          "coherence": 0.428,
+          "complexity": 0.427,
+          "verbosity": 0.548
+        }
+      }
+    },
+    "g12_calibration_status_preserved": "awaiting_human_ratings",
+    "g12_spearman_with_real_answers": null,
+    "caveats": [
+      "External assistant-response dataset, not Shiheng's 50 RAG answers.",
+      "Five attributes are helpfulness, correctness, coherence, complexity, and verbosity on a 0-4 Likert scale, not G12 judge dimensions clarity/actionability/evidence_support/conciseness/no_hallucination on 1-5.",
+      "No paired Shiheng judge scores exist, so a human-vs-judge Spearman correlation cannot be computed from this proxy.",
+      "Published aggregate statistics only; raw individual annotations were not downloaded.",
+      "Inter-annotator agreement varies strongly by attribute and does not establish G12 calibration."
+    ]
+  }
+}

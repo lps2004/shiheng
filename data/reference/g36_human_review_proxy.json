@@ -1,0 +1,44 @@
+{
+  "schema_version": "g36-human-review-proxy-v1",
+  "proxy_status": "temporary_proxy_in_use_until_human_review",
+  "real_data_status": "pending",
+  "scope_note": "G36 temporary public proxy for G26/G28 human per-image review. MyFoodRepo-273 is a human-annotated food recognition benchmark aggregate; it does not contain Shiheng G26/G28 predictions or a reported human correction rate.",
+  "source": {
+    "dataset_id": "myfoodrepo_273_human_corrections_2022",
+    "title": "The Food Recognition Benchmark: Using Deep Learning to Recognize Food in Images",
+    "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.875143/full",
+    "aicrowd_url": "https://www.aicrowd.com/challenges/food-recognition-challenge/dataset_files",
+    "doi": "10.3389/fnut.2022.875143",
+    "published": "2022-05-06",
+    "license": "CC BY 4.0 (open images and annotations); private test labels are not public",
+    "study_kind": "human-annotated food recognition benchmark with algorithm submissions reviewed and corrected by trained human annotators",
+    "access_kind": "published_aggregate_only",
+    "reported": {
+      "public_images": 24119,
+      "public_polygons": 39325,
+      "classes": 273,
+      "min_annotations_per_class": 35,
+      "private_test_images_round4": 5000,
+      "private_test_annotations_round4": 7865,
+      "benchmark_participants": 1065,
+      "benchmark_submissions": 2603,
+      "top_map_round4": 0.568,
+      "top_mar_round3": 0.885,
+      "human_annotators_per_image": 1,
+      "annotation_process": [
+        "trained human annotators manually evaluate algorithm submissions",
+        "redraw segmentation polygons for submitted food dishes",
+        "correct misclassified food classes and add missed food instances"
+      ]
+    },
+    "human_correction_rate": null,
+    "correction_flags_available": false,
+    "caveats": [
+      "Reported aggregate only; no per-image human correction rate, original-vs-corrected class diff, or correction flag is reported.",
+      "One human annotator handles each image; this is not an independent multi-reviewer audit.",
+      "The benchmark reviews challenge submissions, not Shiheng G26/G28 model outputs.",
+      "Public training set is CC BY 4.0; private test labels are not public.",
+      "Not an enterprise canteen audit and not a real human reviewer assessment of Shiheng's 100-image evaluation set."
+    ]
+  }
+}

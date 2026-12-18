@@ -1,0 +1,92 @@
+{
+  "schema_version": "g36-public-proxy-sources-v1",
+  "pack_version": "g36-public-proxy-followup-v1",
+  "scope_note": "G36 follow-up public temporary proxy pack for the four still-pending P1 real-data gaps. All values are published public aggregates only; no real enterprise ledger, human per-image audit, G12 human rating of Shiheng answers, or household share event is fabricated.",
+  "proxy_datasets_count": 5,
+  "used_dataset_ids": [
+    "foodsharing_de_platform_2025",
+    "google_corporate_dining_social_norms_2025",
+    "helpsteer2_human_ratings_2024",
+    "myfoodrepo_273_human_corrections_2022",
+    "uk_worksite_cafeteria_vegetarian_rct_2026"
+  ],
+  "considered_not_used": [
+    {
+      "id": "flic_canteen_leftovers_dataset",
+      "reason": "FLIC 2026 provides 401 paired full/leftover tray images with weighed mass, but is a children's summer-camp canteen leftover-mass dataset rather than an enterprise historical cost ledger or G26/G28 human correction audit."
+    },
+    {
+      "id": "foodsharing_district_live_pages",
+      "reason": "District pages expose changing 30-day counters; the static CHI 2026 paper aggregate is used instead to keep the report reproducible."
+    },
+    {
+      "id": "helpsteer2_raw_annotation_download",
+      "reason": "Only published aggregate statistics from the paper and dataset card are recorded; raw individual annotations were not downloaded or redistributed."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "enterprise_canteen_history_cost_field_reduction",
+      "proxy_status": "temporary_proxy_in_use_until_enterprise_data",
+      "real_data_status": "pending",
+      "g31_existing_proxy_dataset_ids": [
+        "principato_2023_industrial_canteen"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "latvia_school_plate_waste_2023",
+        "orr_goossens_2024_corporate_canteen"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "google_corporate_dining_social_norms_2025",
+        "uk_worksite_cafeteria_vegetarian_rct_2026"
+      ],
+      "note": "New temporary public proxies are workplace/corporate dining field studies with measured plate waste and business outcomes; they are not Shiheng's own canteen historical consumption/cost ledger, not a Chinese enterprise canteen baseline, and do not prove field cost reduction."
+    },
+    {
+      "id": "human_review_g26_g28",
+      "proxy_status": "temporary_proxy_in_use_until_human_review",
+      "real_data_status": "pending",
+      "g31_existing_proxy_dataset_ids": [
+        "january_food_benchmark"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "foodnextdb_ewr_2025"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "myfoodrepo_273_human_corrections_2022"
+      ],
+      "note": "MyFoodRepo-273 records trained human reviewers correcting algorithm-produced food segmentation/classification submissions with one annotator per image; it is not a per-image manual audit of Shiheng G26/G28 outputs, and no human correction rate is reported."
+    },
+    {
+      "id": "g12_human_ratings",
+      "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+      "real_data_status": "pending",
+      "g31_existing_proxy_dataset_ids": [
+        "ragtruth",
+        "healthclbench"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "summeval_human_annotations"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "helpsteer2_human_ratings_2024"
+      ],
+      "note": "HelpSteer2 supplies real multi-annotator five-attribute 0-4 Likert ratings and inter-annotator agreement for general assistant responses; it is not human scoring of the 50 Shiheng RAG answers and is not paired with Shiheng judge scores, so G12 judge calibration stays awaiting_human_ratings with Spearman=null."
+    },
+    {
+      "id": "real_household_feedback_share",
+      "proxy_status": "temporary_proxy_in_use_until_real_household_data",
+      "real_data_status": "pending",
+      "g31_existing_proxy_dataset_ids": [
+        "food_com_recipe_interactions"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "olio_food_sharing_2020"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "foodsharing_de_platform_2025"
+      ],
+      "note": "Foodsharing.de CHI 2026 aggregates describe a real peer-to-peer food-rescue platform and qualitative interviews, but not Shiheng family read-only share-link visits, household plan adoption, or private family feedback; share_usage_events_for_shiheng stays null."
+    }
+  ]
+}

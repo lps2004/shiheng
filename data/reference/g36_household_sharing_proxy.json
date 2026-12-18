@@ -1,0 +1,42 @@
+{
+  "schema_version": "g36-household-sharing-proxy-v1",
+  "proxy_status": "temporary_proxy_in_use_until_real_household_data",
+  "real_data_status": "pending",
+  "scope_note": "G36 temporary public proxy for real household feedback and sharing usage. Foodsharing.de CHI 2026 aggregates describe a real peer-to-peer surplus-food sharing platform, not Shiheng family share-link events or family feedback.",
+  "source": {
+    "dataset_id": "foodsharing_de_platform_2025",
+    "title": "From Distribution to Contribution: Negotiating Justice Policies in Grassroots FOSS Communities",
+    "url": "https://dl.acm.org/doi/full/10.1145/3772318.3791722",
+    "doi": "10.1145/3772318.3791722",
+    "published": "2026-04-13",
+    "venue": "CHI 2026",
+    "license": "ACM DL page states Copyright held by the owner/author(s); no open license verified; aggregate citation only",
+    "study_kind": "peer-to-peer food-sharing platform usage aggregate plus qualitative interviews",
+    "access_kind": "published_aggregate_only",
+    "reported": {
+      "platform": "foodsharing.de",
+      "countries": [
+        "Germany",
+        "Austria",
+        "Switzerland"
+      ],
+      "as_of": "2025-08",
+      "members_reported": 185000,
+      "districts_approx": 1000,
+      "cumulative_food_saved_kg_min": 254000000,
+      "completed_pickups_min": 14000000,
+      "average_rescue_missions_per_day": 8800,
+      "interviews": 25,
+      "interview_period": "2023-02/2025-08"
+    },
+    "share_usage_events_for_shiheng": null,
+    "household_feedback_events_for_shiheng": null,
+    "caveats": [
+      "Platform-level cumulative aggregates combine Germany, Austria, and Switzerland; these are not household-level metrics.",
+      "Cumulative completed pick-ups and food saved date from the platform's history while member count is reported as of 2025-08; per-member ratios are rough derived order-of-magnitude indicators, not cohort retention.",
+      "The platform enables peer-to-peer food sharing and organized surplus-food rescue, not Shiheng read-only family plan link sharing.",
+      "Qualitative interviews are not a representative household survey and do not measure Shiheng plan adoption or household feedback.",
+      "No private family feedback events or share-link visits from Shiheng exist; both stay null."
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": "g36-canteen-field-proxy-v1",
+  "proxy_status": "temporary_proxy_in_use_until_enterprise_data",
+  "real_data_status": "pending",
+  "scope_note": "G36 temporary public proxies for enterprise canteen history/cost and field reduction. Both sources are published field-study aggregates from workplace/corporate dining; neither is Shiheng's own canteen ledger or a real enterprise cost-reduction experiment.",
+  "sources": {
+    "google_corporate_dining_2025": {
+      "dataset_id": "google_corporate_dining_social_norms_2025",
+      "title": "Using social norms to reduce plate waste in corporate dining",
+      "url": "https://www.nature.com/articles/s41598-025-28175-3",
+      "doi": "10.1038/s41598-025-28175-3",
+      "published": "2025-12-24",
+      "license": "Article: CC BY-NC-ND 4.0; underlying scan dataset not publicly available due to data security and employee privacy",
+      "study_kind": "multi-site corporate-dining difference-in-differences RCT aggregate with Orbi plate-waste scans",
+      "access_kind": "published_aggregate_only",
+      "reported": {
+        "user_meals_scanned": 13150,
+        "workplace_cafes": 6,
+        "countries": 5,
+        "average_waste_prevented_g_per_person": 11.8,
+        "baseline_waste_per_person_g": 38.2,
+        "reported_relative_prevention_percent": 31.0
+      },
+      "caveats": [
+        "Aggregates describe corporate/workplace cafes in a multi-country study, not a Chinese enterprise canteen or Shiheng.",
+        "The paper reports prevented plate waste versus expected baseline; it does not report an audited ingredient procurement ledger or net cost savings.",
+        "Raw user-level scans are not publicly available; only published aggregates are recorded.",
+        "Social-norms and portion-prompting intervention differs from Shiheng menu optimization and field cost-reduction trials."
+      ]
+    },
+    "uk_worksite_cafeteria_2026": {
+      "dataset_id": "uk_worksite_cafeteria_vegetarian_rct_2026",
+      "title": "The effect of increasing availability of vegetarian meals on their sales in worksite cafeterias: a stepped-wedge cluster randomised controlled trial",
+      "url": "https://ijbnpa.biomedcentral.com/articles/10.1186/s12966-026-01889-x",
+      "doi": "10.1186/s12966-026-01889-x",
+      "published": "2026-04-15",
+      "license": "Article: CC BY 4.0 (CC0 for data made available in the article); trial data cannot be shared because the catering provider did not grant permission",
+      "study_kind": "stepped-wedge cluster RCT in English worksite cafeterias with sales, food-waste, and revenue outcomes",
+      "access_kind": "published_aggregate_only",
+      "reported": {
+        "sites": 6,
+        "country": "England",
+        "trial_start": "2023-09-18",
+        "trial_end": "2023-11-03",
+        "duration_weeks": 7,
+        "meal_sales": 26170,
+        "site_weeks": 42,
+        "protocol_fidelity_percent": 81.0,
+        "intervention_fidelity_breach_days": 15,
+        "intervention_eligible_days": 78,
+        "vegetarian_selection_odds_increase_percent": 41.0,
+        "vegetarian_selection_ci_low_percent": 28.0,
+        "vegetarian_selection_ci_high_percent": 55.0,
+        "per_meal_kcal_change": -26.1,
+        "per_meal_kcal_ci_low": -34.4,
+        "per_meal_kcal_ci_high": -17.7,
+        "per_portion_ghg_change_kg_co2eq": -0.16,
+        "per_portion_ghg_ci_low": -0.22,
+        "per_portion_ghg_ci_high": -0.11,
+        "revenue_change_gbp": -98.43,
+        "revenue_ci_low_gbp": -436.03,
+        "revenue_ci_high_gbp": 239.17,
+        "food_waste_change_kg": -8.25,
+        "food_waste_ci_low_kg": -48.38,
+        "food_waste_ci_high_kg": 31.87,
+        "food_waste_cost_change_gbp": -61.64,
+        "food_waste_cost_ci_low_gbp": -306.8,
+        "food_waste_cost_ci_high_gbp": 183.53
+      },
+      "caveats": [
+        "Confidence intervals for revenue, food waste, and food waste cost cross zero; the trial reports no significant negative business impact, not demonstrated cost savings.",
+        "Published aggregate only; underlying catering data cannot be shared.",
+        "Intervention replaced one meat-based lunch meal with a vegetarian option in English worksite cafeterias; it is not a Shiheng enterprise canteen baseline or historical consumption ledger.",
+        "Business and waste outcomes are trial-period estimates as reported in the paper, not a longitudinal enterprise accounting record."
+      ]
+    }
+  },
+  "unavailable_raw_sources": [
+    {
+      "id": "google_orbiscan_user_level_scans",
+      "reason": "Authors state the dataset is not publicly available due to data security and employee privacy."
+    },
+    {
+      "id": "uk_worksite_trial_records",
+      "reason": "Authors state the catering provider has not granted permission for data sharing."
+    }
+  ],
+  "claims_boundary": [
+    "Temporary public proxy only; real_data_status remains pending.",
+    "Do not claim Shiheng enterprise baseline, historical cost ledger, or field cost-reduction validation from these sources.",
+    "Do not claim statistically significant food-waste reduction or cost savings for the UK trial; its reported CIs cross zero."
+  ]
+}

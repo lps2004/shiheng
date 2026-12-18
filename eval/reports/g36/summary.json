@@ -1,0 +1,447 @@
+{
+  "eval_version": "p1-public-proxy-followup-v1",
+  "report_schema_version": "g36-public-proxy-followup-v1",
+  "generated_at": "2026-12-18T07:01:59.665837+00:00",
+  "temporary_proxy_policy": {
+    "mode": "followup_public_proxies_first_then_real_enterprise_or_human_replacement",
+    "real_data_replacement_required": true,
+    "claims_boundary": "G36 仅新增公开临时代理数据, 四类真实数据缺口仍保持 real_data_status=pending; 不改写 G12/G26/G28/G31/G33 原报告, 不把公开代理写成真实验收结果, 不虚构人工修正率/G12 Spearman/企业台账/家庭分享事件。"
+  },
+  "public_proxy_sources": {
+    "schema_version": "g36-public-proxy-sources-v1",
+    "pack_version": "g36-public-proxy-followup-v1",
+    "scope_note": "G36 follow-up public temporary proxy pack for the four still-pending P1 real-data gaps. All values are published public aggregates only; no real enterprise ledger, human per-image audit, G12 human rating of Shiheng answers, or household share event is fabricated.",
+    "proxy_datasets_count": 5,
+    "used_dataset_ids": [
+      "foodsharing_de_platform_2025",
+      "google_corporate_dining_social_norms_2025",
+      "helpsteer2_human_ratings_2024",
+      "myfoodrepo_273_human_corrections_2022",
+      "uk_worksite_cafeteria_vegetarian_rct_2026"
+    ],
+    "considered_not_used": [
+      {
+        "id": "flic_canteen_leftovers_dataset",
+        "reason": "FLIC 2026 provides 401 paired full/leftover tray images with weighed mass, but is a children's summer-camp canteen leftover-mass dataset rather than an enterprise historical cost ledger or G26/G28 human correction audit."
+      },
+      {
+        "id": "foodsharing_district_live_pages",
+        "reason": "District pages expose changing 30-day counters; the static CHI 2026 paper aggregate is used instead to keep the report reproducible."
+      },
+      {
+        "id": "helpsteer2_raw_annotation_download",
+        "reason": "Only published aggregate statistics from the paper and dataset card are recorded; raw individual annotations were not downloaded or redistributed."
+      }
+    ],
+    "considered_not_used_ids": [
+      "flic_canteen_leftovers_dataset",
+      "foodsharing_district_live_pages",
+      "helpsteer2_raw_annotation_download"
+    ],
+    "gaps": {
+      "enterprise_canteen_history_cost_field_reduction": {
+        "proxy_status": "temporary_proxy_in_use_until_enterprise_data",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "principato_2023_industrial_canteen"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "latvia_school_plate_waste_2023",
+          "orr_goossens_2024_corporate_canteen"
+        ],
+        "g36_added_proxy_dataset_ids": [
+          "google_corporate_dining_social_norms_2025",
+          "uk_worksite_cafeteria_vegetarian_rct_2026"
+        ],
+        "note": "New temporary public proxies are workplace/corporate dining field studies with measured plate waste and business outcomes; they are not Shiheng's own canteen historical consumption/cost ledger, not a Chinese enterprise canteen baseline, and do not prove field cost reduction."
+      },
+      "human_review_g26_g28": {
+        "proxy_status": "temporary_proxy_in_use_until_human_review",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "january_food_benchmark"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "foodnextdb_ewr_2025"
+        ],
+        "g36_added_proxy_dataset_ids": [
+          "myfoodrepo_273_human_corrections_2022"
+        ],
+        "note": "MyFoodRepo-273 records trained human reviewers correcting algorithm-produced food segmentation/classification submissions with one annotator per image; it is not a per-image manual audit of Shiheng G26/G28 outputs, and no human correction rate is reported."
+      },
+      "g12_human_ratings": {
+        "proxy_status": "temporary_proxy_in_use_until_human_ratings",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "ragtruth",
+          "healthclbench"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "summeval_human_annotations"
+        ],
+        "g36_added_proxy_dataset_ids": [
+          "helpsteer2_human_ratings_2024"
+        ],
+        "note": "HelpSteer2 supplies real multi-annotator five-attribute 0-4 Likert ratings and inter-annotator agreement for general assistant responses; it is not human scoring of the 50 Shiheng RAG answers and is not paired with Shiheng judge scores, so G12 judge calibration stays awaiting_human_ratings with Spearman=null."
+      },
+      "real_household_feedback_share": {
+        "proxy_status": "temporary_proxy_in_use_until_real_household_data",
+        "real_data_status": "pending",
+        "g31_existing_proxy_dataset_ids": [
+          "food_com_recipe_interactions"
+        ],
+        "g33_added_proxy_dataset_ids": [
+          "olio_food_sharing_2020"
+        ],
+        "g36_added_proxy_dataset_ids": [
+          "foodsharing_de_platform_2025"
+        ],
+        "note": "Foodsharing.de CHI 2026 aggregates describe a real peer-to-peer food-rescue platform and qualitative interviews, but not Shiheng family read-only share-link visits, household plan adoption, or private family feedback; share_usage_events_for_shiheng stays null."
+      }
+    }
+  },
+  "gaps": {
+    "enterprise_canteen_history_cost_field_reduction": {
+      "status": "temporary_proxy_in_use_until_enterprise_data",
+      "real_data_status": "pending",
+      "proxy_type": "corporate_worksite_field_study_aggregates",
+      "source_ids": [
+        "google_corporate_dining_social_norms_2025",
+        "uk_worksite_cafeteria_vegetarian_rct_2026"
+      ],
+      "g31_existing_proxy_dataset_ids": [
+        "principato_2023_industrial_canteen"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "latvia_school_plate_waste_2023",
+        "orr_goossens_2024_corporate_canteen"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "google_corporate_dining_social_norms_2025",
+        "uk_worksite_cafeteria_vegetarian_rct_2026"
+      ],
+      "evidence": {
+        "google_corporate_dining_2025": {
+          "source_id": "google_corporate_dining_social_norms_2025",
+          "title": "Using social norms to reduce plate waste in corporate dining",
+          "url": "https://www.nature.com/articles/s41598-025-28175-3",
+          "doi": "10.1038/s41598-025-28175-3",
+          "license": "Article: CC BY-NC-ND 4.0; underlying scan dataset not publicly available due to data security and employee privacy",
+          "study_kind": "multi-site corporate-dining difference-in-differences RCT aggregate with Orbi plate-waste scans",
+          "access_kind": "published_aggregate_only",
+          "reported": {
+            "user_meals_scanned": 13150,
+            "workplace_cafes": 6,
+            "countries": 5,
+            "average_waste_prevented_g_per_person": 11.8,
+            "baseline_waste_per_person_g": 38.2,
+            "reported_relative_prevention_percent": 31.0
+          },
+          "derived": {
+            "waste_prevented_kg_total_approx": 155.17,
+            "baseline_waste_kg_total_approx": 502.33,
+            "ratio_based_prevention_percent": 30.89,
+            "reported_prevention_percent": 31.0
+          },
+          "caveats": [
+            "Aggregates describe corporate/workplace cafes in a multi-country study, not a Chinese enterprise canteen or Shiheng.",
+            "The paper reports prevented plate waste versus expected baseline; it does not report an audited ingredient procurement ledger or net cost savings.",
+            "Raw user-level scans are not publicly available; only published aggregates are recorded.",
+            "Social-norms and portion-prompting intervention differs from Shiheng menu optimization and field cost-reduction trials."
+          ]
+        },
+        "uk_worksite_cafeteria_2026": {
+          "source_id": "uk_worksite_cafeteria_vegetarian_rct_2026",
+          "title": "The effect of increasing availability of vegetarian meals on their sales in worksite cafeterias: a stepped-wedge cluster randomised controlled trial",
+          "url": "https://ijbnpa.biomedcentral.com/articles/10.1186/s12966-026-01889-x",
+          "doi": "10.1186/s12966-026-01889-x",
+          "license": "Article: CC BY 4.0 (CC0 for data made available in the article); trial data cannot be shared because the catering provider did not grant permission",
+          "study_kind": "stepped-wedge cluster RCT in English worksite cafeterias with sales, food-waste, and revenue outcomes",
+          "access_kind": "published_aggregate_only",
+          "reported": {
+            "sites": 6,
+            "country": "England",
+            "trial_start": "2023-09-18",
+            "trial_end": "2023-11-03",
+            "duration_weeks": 7,
+            "meal_sales": 26170,
+            "site_weeks": 42,
+            "protocol_fidelity_percent": 81.0,
+            "intervention_fidelity_breach_days": 15,
+            "intervention_eligible_days": 78,
+            "vegetarian_selection_odds_increase_percent": 41.0,
+            "vegetarian_selection_ci_low_percent": 28.0,
+            "vegetarian_selection_ci_high_percent": 55.0,
+            "per_meal_kcal_change": -26.1,
+            "per_meal_kcal_ci_low": -34.4,
+            "per_meal_kcal_ci_high": -17.7,
+            "per_portion_ghg_change_kg_co2eq": -0.16,
+            "per_portion_ghg_ci_low": -0.22,
+            "per_portion_ghg_ci_high": -0.11,
+            "revenue_change_gbp": -98.43,
+            "revenue_ci_low_gbp": -436.03,
+            "revenue_ci_high_gbp": 239.17,
+            "food_waste_change_kg": -8.25,
+            "food_waste_ci_low_kg": -48.38,
+            "food_waste_ci_high_kg": 31.87,
+            "food_waste_cost_change_gbp": -61.64,
+            "food_waste_cost_ci_low_gbp": -306.8,
+            "food_waste_cost_ci_high_gbp": 183.53
+          },
+          "derived": {
+            "meals_per_site_week": 623.1,
+            "revenue_ci_crosses_zero": true,
+            "food_waste_ci_crosses_zero": true,
+            "food_waste_cost_ci_crosses_zero": true
+          },
+          "caveats": [
+            "Confidence intervals for revenue, food waste, and food waste cost cross zero; the trial reports no significant negative business impact, not demonstrated cost savings.",
+            "Published aggregate only; underlying catering data cannot be shared.",
+            "Intervention replaced one meat-based lunch meal with a vegetarian option in English worksite cafeterias; it is not a Shiheng enterprise canteen baseline or historical consumption ledger.",
+            "Business and waste outcomes are trial-period estimates as reported in the paper, not a longitudinal enterprise accounting record."
+          ]
+        }
+      },
+      "reference_file": "data/reference/g36_canteen_field_proxy.json",
+      "note": "New temporary public proxies are workplace/corporate dining field studies with measured plate waste and business outcomes; they are not Shiheng's own canteen historical consumption/cost ledger, not a Chinese enterprise canteen baseline, and do not prove field cost reduction."
+    },
+    "human_review_g26_g28": {
+      "status": "temporary_proxy_in_use_until_human_review",
+      "real_data_status": "pending",
+      "proxy_type": "human_annotated_food_recognition_benchmark_aggregate",
+      "source_ids": [
+        "myfoodrepo_273_human_corrections_2022"
+      ],
+      "g31_existing_proxy_dataset_ids": [
+        "january_food_benchmark"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "foodnextdb_ewr_2025"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "myfoodrepo_273_human_corrections_2022"
+      ],
+      "evidence": {
+        "source_id": "myfoodrepo_273_human_corrections_2022",
+        "title": "The Food Recognition Benchmark: Using Deep Learning to Recognize Food in Images",
+        "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.875143/full",
+        "aicrowd_url": "https://www.aicrowd.com/challenges/food-recognition-challenge/dataset_files",
+        "doi": "10.3389/fnut.2022.875143",
+        "license": "CC BY 4.0 (open images and annotations); private test labels are not public",
+        "access_kind": "published_aggregate_only",
+        "reported": {
+          "public_images": 24119,
+          "public_polygons": 39325,
+          "classes": 273,
+          "min_annotations_per_class": 35,
+          "private_test_images_round4": 5000,
+          "private_test_annotations_round4": 7865,
+          "benchmark_participants": 1065,
+          "benchmark_submissions": 2603,
+          "top_map_round4": 0.568,
+          "top_mar_round3": 0.885,
+          "human_annotators_per_image": 1,
+          "annotation_process": [
+            "trained human annotators manually evaluate algorithm submissions",
+            "redraw segmentation polygons for submitted food dishes",
+            "correct misclassified food classes and add missed food instances"
+          ]
+        },
+        "derived": {
+          "polygons_per_image": 1.63,
+          "private_test_annotations_per_image": 1.57,
+          "top_map_round4": 0.568,
+          "top_mar_round3": 0.885,
+          "human_correction_rate": null,
+          "correction_flags_available": false
+        },
+        "human_correction_rate": null,
+        "correction_flags_available": false,
+        "caveats": [
+          "Reported aggregate only; no per-image human correction rate, original-vs-corrected class diff, or correction flag is reported.",
+          "One human annotator handles each image; this is not an independent multi-reviewer audit.",
+          "The benchmark reviews challenge submissions, not Shiheng G26/G28 model outputs.",
+          "Public training set is CC BY 4.0; private test labels are not public.",
+          "Not an enterprise canteen audit and not a real human reviewer assessment of Shiheng's 100-image evaluation set."
+        ]
+      },
+      "reference_file": "data/reference/g36_human_review_proxy.json",
+      "note": "MyFoodRepo-273 records trained human reviewers correcting algorithm-produced food segmentation/classification submissions with one annotator per image; it is not a per-image manual audit of Shiheng G26/G28 outputs, and no human correction rate is reported."
+    },
+    "g12_human_ratings": {
+      "status": "temporary_proxy_in_use_until_human_ratings",
+      "real_data_status": "pending",
+      "proxy_type": "multi_annotator_five_attribute_llm_rating_aggregate",
+      "source_ids": [
+        "helpsteer2_human_ratings_2024"
+      ],
+      "g31_existing_proxy_dataset_ids": [
+        "ragtruth",
+        "healthclbench"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "summeval_human_annotations"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "helpsteer2_human_ratings_2024"
+      ],
+      "evidence": {
+        "source_id": "helpsteer2_human_ratings_2024",
+        "title": "HelpSteer2: Open-source dataset for training top-performing reward models",
+        "url": "https://huggingface.co/datasets/nvidia/HelpSteer2",
+        "paper_url": "https://arxiv.org/abs/2406.08673",
+        "license": "CC BY 4.0",
+        "access_kind": "published_aggregate_only",
+        "counts": {
+          "prompts": 10681,
+          "samples": 21362,
+          "responses_per_prompt": 2,
+          "annotators_min": 3,
+          "annotators_max": 5,
+          "mean_annotators_per_sample": 3.41,
+          "annotators_approx": 1000,
+          "attribute_count": 5,
+          "scale_min": 0,
+          "scale_max": 4
+        },
+        "attributes": [
+          "helpfulness",
+          "correctness",
+          "coherence",
+          "complexity",
+          "verbosity"
+        ],
+        "kappa_initial": {
+          "helpfulness": 0.465,
+          "correctness": 0.472,
+          "coherence": 0.169,
+          "complexity": 0.293,
+          "verbosity": 0.342
+        },
+        "kappa_after_improvements": {
+          "helpfulness": 0.706,
+          "correctness": 0.715,
+          "coherence": 0.387,
+          "complexity": 0.416,
+          "verbosity": 0.536
+        },
+        "kappa_final": {
+          "helpfulness": 0.791,
+          "correctness": 0.793,
+          "coherence": 0.428,
+          "complexity": 0.427,
+          "verbosity": 0.548
+        },
+        "derived": {
+          "estimated_total_response_judgments_approx": 72844,
+          "kappa_initial_mean": 0.348,
+          "kappa_after_improvements_mean": 0.552,
+          "kappa_post_processing_mean": 0.597,
+          "kappa_post_processing_min": 0.427,
+          "kappa_post_processing_max": 0.793,
+          "g12_spearman_with_real_answers": null,
+          "g12_calibration_status_preserved": "awaiting_human_ratings"
+        },
+        "caveats": [
+          "External assistant-response dataset, not Shiheng's 50 RAG answers.",
+          "Five attributes are helpfulness, correctness, coherence, complexity, and verbosity on a 0-4 Likert scale, not G12 judge dimensions clarity/actionability/evidence_support/conciseness/no_hallucination on 1-5.",
+          "No paired Shiheng judge scores exist, so a human-vs-judge Spearman correlation cannot be computed from this proxy.",
+          "Published aggregate statistics only; raw individual annotations were not downloaded.",
+          "Inter-annotator agreement varies strongly by attribute and does not establish G12 calibration."
+        ]
+      },
+      "reference_file": "data/reference/g36_g12_human_rating_proxy.json",
+      "note": "HelpSteer2 supplies real multi-annotator five-attribute 0-4 Likert ratings and inter-annotator agreement for general assistant responses; it is not human scoring of the 50 Shiheng RAG answers and is not paired with Shiheng judge scores, so G12 judge calibration stays awaiting_human_ratings with Spearman=null."
+    },
+    "real_household_feedback_share": {
+      "status": "temporary_proxy_in_use_until_real_household_data",
+      "real_data_status": "pending",
+      "proxy_type": "peer_to_peer_food_sharing_platform_aggregate",
+      "source_ids": [
+        "foodsharing_de_platform_2025"
+      ],
+      "g31_existing_proxy_dataset_ids": [
+        "food_com_recipe_interactions"
+      ],
+      "g33_added_proxy_dataset_ids": [
+        "olio_food_sharing_2020"
+      ],
+      "g36_added_proxy_dataset_ids": [
+        "foodsharing_de_platform_2025"
+      ],
+      "evidence": {
+        "source_id": "foodsharing_de_platform_2025",
+        "title": "From Distribution to Contribution: Negotiating Justice Policies in Grassroots FOSS Communities",
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3791722",
+        "doi": "10.1145/3772318.3791722",
+        "venue": "CHI 2026",
+        "license": "ACM DL page states Copyright held by the owner/author(s); no open license verified; aggregate citation only",
+        "access_kind": "published_aggregate_only",
+        "reported": {
+          "platform": "foodsharing.de",
+          "countries": [
+            "Germany",
+            "Austria",
+            "Switzerland"
+          ],
+          "as_of": "2025-08",
+          "members_reported": 185000,
+          "districts_approx": 1000,
+          "cumulative_food_saved_kg_min": 254000000,
+          "completed_pickups_min": 14000000,
+          "average_rescue_missions_per_day": 8800,
+          "interviews": 25,
+          "interview_period": "2023-02/2025-08"
+        },
+        "derived": {
+          "kg_saved_per_completed_pickup_approx": 18.14,
+          "annualized_pickups_at_daily_average_approx": 3212000,
+          "completed_pickups_per_member_approx": 75.68,
+          "share_usage_events_for_shiheng": null,
+          "household_feedback_events_for_shiheng": null
+        },
+        "caveats": [
+          "Platform-level cumulative aggregates combine Germany, Austria, and Switzerland; these are not household-level metrics.",
+          "Cumulative completed pick-ups and food saved date from the platform's history while member count is reported as of 2025-08; per-member ratios are rough derived order-of-magnitude indicators, not cohort retention.",
+          "The platform enables peer-to-peer food sharing and organized surplus-food rescue, not Shiheng read-only family plan link sharing.",
+          "Qualitative interviews are not a representative household survey and do not measure Shiheng plan adoption or household feedback.",
+          "No private family feedback events or share-link visits from Shiheng exist; both stay null."
+        ]
+      },
+      "reference_file": "data/reference/g36_household_sharing_proxy.json",
+      "note": "Foodsharing.de CHI 2026 aggregates describe a real peer-to-peer food-rescue platform and qualitative interviews, but not Shiheng family read-only share-link visits, household plan adoption, or private family feedback; share_usage_events_for_shiheng stays null."
+    }
+  },
+  "upstream_reports": {
+    "g12_judge_calibration": {
+      "path": "eval/reports/g12/judge_calibration.json",
+      "sha256": "42efc13f05020d49c7076d9feb5c1836637f6e678d66fa8b11cc2df690fde4ce",
+      "bytes": 1261
+    },
+    "g26_summary": {
+      "path": "eval/reports/g26/summary.json",
+      "sha256": "5f123401c362a1ea0375383d9d2039102032ead2f79c7137636cb1fff78443b4",
+      "bytes": 98365
+    },
+    "g28_summary": {
+      "path": "eval/reports/g28/summary.json",
+      "sha256": "35d0d1e72923284d34cc27ed1387d7e84ed4122e3fb1c0fea06fc6622ac494b7",
+      "bytes": 112767
+    },
+    "g31_summary": {
+      "path": "eval/reports/g31/summary.json",
+      "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+      "bytes": 22942
+    },
+    "g33_summary": {
+      "path": "eval/reports/g33/summary.json",
+      "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+      "bytes": 18575
+    }
+  },
+  "notes": [
+    "Independent G36 follow-up public-proxy pack; G12/G26/G28/G31/G33 reports remain unchanged.",
+    "All four gaps still require real enterprise, human reviewer/rater, or household data.",
+    "All values are published aggregates only; raw HelpSteer2 annotations, Google scans, UK trial records, and MyFoodRepo per-image correction flags were not downloaded; no cost-reduction, correction-rate, Spearman, or share-event metric is invented."
+  ]
+}
