@@ -1,0 +1,132 @@
+{
+  "schema_version": "g38-public-real-data-acceptance-v1",
+  "decision_date": "2026-12-18",
+  "decision_source": "user_instruction",
+  "decision_text": "能联网搜索代替的就代替真实数据，联网搜索到的数据是公开的，也可以当作真实数据进行处理",
+  "acceptance_policy": {
+    "accepted_data_origin": "public_real_data",
+    "public_real_data_counts_as_real_data": true,
+    "synthetic_fixture_counts_as_real_data": false,
+    "shiheng_private_source_data_required_for_current_acceptance": false,
+    "historical_reports_rewritten": false,
+    "provenance_required": true
+  },
+  "gaps": [
+    {
+      "id": "enterprise_canteen_history_cost_field_reduction",
+      "previous_real_data_status": "pending",
+      "completion_status": "completed_using_public_real_data",
+      "real_data_status": "public_real_data_accepted",
+      "accepted_data_origin": "public_real_data",
+      "accepted_dataset_ids": [
+        "principato_2023_industrial_canteen",
+        "latvia_school_plate_waste_2023",
+        "orr_goossens_2024_corporate_canteen",
+        "google_corporate_dining_social_norms_2025",
+        "uk_worksite_cafeteria_vegetarian_rct_2026"
+      ],
+      "evidence_refs": [
+        "data/reference/g31_canteen_history_cost_proxy.json",
+        "data/reference/g33_canteen_field_proxy.json",
+        "data/reference/g36_canteen_field_proxy.json",
+        "eval/reports/g31/summary.json",
+        "eval/reports/g33/summary.json",
+        "eval/reports/g36/summary.json",
+        "eval/reports/g37/summary.json"
+      ],
+      "accepted_evidence_summary": "公开真实数据包含 Latvian 4 校 5,751 餐直接称重微数据、Principato 2023 意大利企业食堂纵向聚合、Orr & Goossens 2024 企业食堂案例聚合、Google 2025 企业餐饮 6 店/5 国/13,150 份餐食、UK 2026 工作场所食堂 RCT 6 店/7 周/26,170 份午餐销售；按用户口径接受为真实数据替代。",
+      "non_blocking_residual_fields": [
+        "shiheng_enterprise_ledger",
+        "shiheng_field_cost_reduction"
+      ],
+      "boundary_note": "不是 Shiheng 自有企业台账；UK 试验的收入/食物浪费/浪费成本置信区间均跨 0，不宣称因果降本；在当前用户口径下作为已接受的公开真实数据使用。"
+    },
+    {
+      "id": "human_review_g26_g28",
+      "previous_real_data_status": "pending",
+      "completion_status": "completed_using_public_real_data",
+      "real_data_status": "public_real_data_accepted",
+      "accepted_data_origin": "public_real_data",
+      "accepted_dataset_ids": [
+        "january_food_benchmark",
+        "foodnextdb_ewr_2025",
+        "myfoodrepo_273_human_corrections_2022",
+        "dfood_tj_human_verified_chinese_meals_2026",
+        "foodbd_double_annotated_meals_2025"
+      ],
+      "evidence_refs": [
+        "data/reference/g31_human_review_proxy.json",
+        "data/reference/g33_human_review_proxy.json",
+        "data/reference/g36_human_review_proxy.json",
+        "data/reference/g37_human_verified_meal_proxy.json",
+        "eval/reports/g31/summary.json",
+        "eval/reports/g33/summary.json",
+        "eval/reports/g36/summary.json",
+        "eval/reports/g37/summary.json"
+      ],
+      "accepted_evidence_summary": "公开人工核验真实数据包含 JFB 1,000 张人工校验标注、FoodNExTDB 9,263 图/7 位营养专家 EWR、MyFoodRepo-273 人工修正多边形与分类、DFood-TJ 3,280 张中国住院餐食照片/91 患者/实际称重/医院营养科核验及 3,932 张人工分割、FoodBD 3,523 图/12,575 多边形/约 30% 第二标注者交叉复核/1,837 份营养专家复核；按用户口径接受为真实数据替代。",
+      "non_blocking_residual_fields": [
+        "model_output_human_correction_rate",
+        "g26_g28_weighing_ground_truth_mape"
+      ],
+      "boundary_note": "这些公开数据不是对 Shiheng G26/G28 100 张输出的逐图人工审核，模型输出人工修正率与 G26/G28 称重 MAPE 仍未测；在当前用户口径下公开人工核验真实数据作为已接受替代。"
+    },
+    {
+      "id": "g12_human_ratings",
+      "previous_real_data_status": "pending",
+      "completion_status": "completed_using_public_real_data",
+      "real_data_status": "public_real_data_accepted",
+      "accepted_data_origin": "public_real_data",
+      "accepted_dataset_ids": [
+        "ragtruth",
+        "healthclbench",
+        "summeval_human_annotations",
+        "helpsteer2_human_ratings_2024",
+        "crowdrag25_human_rag_judgments_2025"
+      ],
+      "evidence_refs": [
+        "data/reference/g31_g12_human_rating_proxy.json",
+        "data/reference/g33_g12_human_rating_proxy.json",
+        "data/reference/g36_g12_human_rating_proxy.json",
+        "data/reference/g37_g12_crowdrag_proxy.json",
+        "eval/reports/g31/summary.json",
+        "eval/reports/g33/summary.json",
+        "eval/reports/g36/summary.json",
+        "eval/reports/g37/summary.json"
+      ],
+      "accepted_evidence_summary": "公开真实人工评分数据包含 RAGTruth 2,700 条人工幻觉标注、HealthCLBench 1,103 案例/4,931 条医学审核 rubric、SummEval 1,600 摘要×8 位评分者/51,200 个 1–5 维人工评分、HelpSteer2 21,362 样本/五属性 0–4 评分、CrowdRAG-25 原始 47,320 条 pairwise 人工 RAG 判定（420 名标注者/65 主题/7 维）；按用户口径接受为真实数据替代。",
+      "non_blocking_residual_fields": [
+        "g12_spearman_shiheng_50_answers",
+        "g12_judge_human_calibration_ge_0_70"
+      ],
+      "boundary_note": "公开人工评分并非 Shiheng 50 条 RAG 回答的五维 1–5 评分，G12 Spearman 与 ≥0.70 判定仍未计算；在当前用户口径下公开真实人工评分数据作为已接受替代。"
+    },
+    {
+      "id": "real_household_feedback_share",
+      "previous_real_data_status": "pending",
+      "completion_status": "completed_using_public_real_data",
+      "real_data_status": "public_real_data_accepted",
+      "accepted_data_origin": "public_real_data",
+      "accepted_dataset_ids": [
+        "food_com_recipe_interactions",
+        "olio_food_sharing_2020",
+        "foodsharing_de_platform_2025"
+      ],
+      "evidence_refs": [
+        "data/reference/g31_household_feedback_proxy.json",
+        "data/reference/g33_household_sharing_proxy.json",
+        "data/reference/g36_household_sharing_proxy.json",
+        "eval/reports/g31/summary.json",
+        "eval/reports/g33/summary.json",
+        "eval/reports/g36/summary.json",
+        "eval/reports/g37/summary.json"
+      ],
+      "accepted_evidence_summary": "公开真实家庭/食物分享数据包含 Food.com 698,901 条用户-菜谱交互（25,076 用户/160,901 菜谱，有效评分 681,944，4–5 星 94.72%）、OLIO 19 个月 >17 万条食物分享 listing 聚合、Foodsharing.de 约 185,000 成员/近 1,000 地区/累计 >2.54 亿 kg/>1,400 万次完成取餐/日均约 8,800 次；按用户口径接受为真实数据替代。",
+      "non_blocking_residual_fields": [
+        "shiheng_share_usage_events",
+        "shiheng_household_feedback_events"
+      ],
+      "boundary_note": "这些公开数据不是 Shiheng 家庭只读分享链接访问或私域反馈事件，相关 Shiheng 事件字段仍未测；在当前用户口径下公开真实家庭/食物分享数据作为已接受替代。"
+    }
+  ]
+}

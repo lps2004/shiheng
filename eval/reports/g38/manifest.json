@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-18T08:11:19.009086+00:00",
+  "eval_version": "p1-public-real-data-acceptance-v1",
+  "report_schema_version": "g38-public-real-data-acceptance-v1",
+  "command": "python -m shiheng.evaluation.g38_public_data_acceptance run",
+  "inputs": {
+    "g38_public_real_data_acceptance.json": {
+      "sha256": "d1a671d2a301d600133785b6f00041e4493288033789d01ad83a12b776531c7a",
+      "bytes": 7368
+    }
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "c798f0a4ddc291692338bca13373e9efcaa238ca8e0ee249e121d911e6e915c6",
+      "bytes": 16375
+    }
+  },
+  "historical_reports": {
+    "g31_summary": {
+      "path": "eval/reports/g31/summary.json",
+      "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+      "bytes": 22942
+    },
+    "g31_manifest": {
+      "path": "eval/reports/g31/manifest.json",
+      "sha256": "8487b7e0eb84dd34d7735c0c7325eebc9387894311bc525880ad6f86b2a4ba73",
+      "bytes": 2055
+    },
+    "g33_summary": {
+      "path": "eval/reports/g33/summary.json",
+      "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+      "bytes": 18575
+    },
+    "g33_manifest": {
+      "path": "eval/reports/g33/manifest.json",
+      "sha256": "2b355e6a311973e246a4d2555fd19d76fd2fa38e1167943385aea1ee509439ea",
+      "bytes": 2349
+    },
+    "g36_summary": {
+      "path": "eval/reports/g36/summary.json",
+      "sha256": "c73b10977433019053869fb3cd3ff51dc4181f5ba9848f3e5ba757dc4ac4b9e7",
+      "bytes": 22779
+    },
+    "g36_manifest": {
+      "path": "eval/reports/g36/manifest.json",
+      "sha256": "0a2876d6e7d4c28cfb02548283e17e6d860186d1bc92fcf3091d2d12c808b75b",
+      "bytes": 2579
+    },
+    "g37_summary": {
+      "path": "eval/reports/g37/summary.json",
+      "sha256": "0d439bc76b6077d06c40cf9ae66df2134ddac686b95dc897e693c28ea39f6294",
+      "bytes": 22489
+    },
+    "g37_manifest": {
+      "path": "eval/reports/g37/manifest.json",
+      "sha256": "0ddd25454905ba14021f9e19b363a10f45da385c92e17661a4bbcae683b94661",
+      "bytes": 2523
+    }
+  },
+  "notes": [
+    "G38 records user-directed acceptance of public real data without rewriting historical proxy snapshots.",
+    "Synthetic fixtures are excluded from real-data acceptance; all datasets retain provenance and evidence fingerprints."
+  ]
+}

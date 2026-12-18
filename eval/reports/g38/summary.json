@@ -1,0 +1,359 @@
+{
+  "eval_version": "p1-public-real-data-acceptance-v1",
+  "report_schema_version": "g38-public-real-data-acceptance-v1",
+  "generated_at": "2026-12-18T08:11:19.009086+00:00",
+  "decision": {
+    "date": "2026-12-18",
+    "source": "user_instruction",
+    "text": "能联网搜索代替的就代替真实数据，联网搜索到的数据是公开的，也可以当作真实数据进行处理"
+  },
+  "acceptance_policy": {
+    "accepted_data_origin": "public_real_data",
+    "public_real_data_counts_as_real_data": true,
+    "synthetic_fixture_counts_as_real_data": false,
+    "shiheng_private_source_data_required_for_current_acceptance": false,
+    "historical_reports_rewritten": false,
+    "provenance_required": true
+  },
+  "acceptance_overview": {
+    "gaps_total": 4,
+    "gaps_completed_using_public_real_data": 4,
+    "gaps_pending": 0,
+    "accepted_public_real_dataset_ids_count": 18,
+    "unique_accepted_public_real_dataset_ids": [
+      "crowdrag25_human_rag_judgments_2025",
+      "dfood_tj_human_verified_chinese_meals_2026",
+      "food_com_recipe_interactions",
+      "foodbd_double_annotated_meals_2025",
+      "foodnextdb_ewr_2025",
+      "foodsharing_de_platform_2025",
+      "google_corporate_dining_social_norms_2025",
+      "healthclbench",
+      "helpsteer2_human_ratings_2024",
+      "january_food_benchmark",
+      "latvia_school_plate_waste_2023",
+      "myfoodrepo_273_human_corrections_2022",
+      "olio_food_sharing_2020",
+      "orr_goossens_2024_corporate_canteen",
+      "principato_2023_industrial_canteen",
+      "ragtruth",
+      "summeval_human_annotations",
+      "uk_worksite_cafeteria_vegetarian_rct_2026"
+    ],
+    "all_gaps_accepted": true,
+    "synthetic_fixture_used_as_real_data": false
+  },
+  "gaps": {
+    "enterprise_canteen_history_cost_field_reduction": {
+      "previous_real_data_status": "pending",
+      "completion_status": "completed_using_public_real_data",
+      "real_data_status": "public_real_data_accepted",
+      "accepted_data_origin": "public_real_data",
+      "accepted_dataset_ids": [
+        "principato_2023_industrial_canteen",
+        "latvia_school_plate_waste_2023",
+        "orr_goossens_2024_corporate_canteen",
+        "google_corporate_dining_social_norms_2025",
+        "uk_worksite_cafeteria_vegetarian_rct_2026"
+      ],
+      "accepted_public_dataset_count": 5,
+      "accepted_evidence_summary": "公开真实数据包含 Latvian 4 校 5,751 餐直接称重微数据、Principato 2023 意大利企业食堂纵向聚合、Orr & Goossens 2024 企业食堂案例聚合、Google 2025 企业餐饮 6 店/5 国/13,150 份餐食、UK 2026 工作场所食堂 RCT 6 店/7 周/26,170 份午餐销售；按用户口径接受为真实数据替代。",
+      "evidence_refs": [
+        {
+          "path": "data/reference/g31_canteen_history_cost_proxy.json",
+          "sha256": "95da07431894996b7b7c29a5437c04fad40644056b45e35d279b30fafe8d8a7f",
+          "bytes": 3269
+        },
+        {
+          "path": "data/reference/g33_canteen_field_proxy.json",
+          "sha256": "89ca0b04321bda3574a14069ef81d84a1c9030857113f6ea3cef72b6ecef6793",
+          "bytes": 8099
+        },
+        {
+          "path": "data/reference/g36_canteen_field_proxy.json",
+          "sha256": "4152ab577f5e95c79aeba8dcd8fac12514f751024610f165593f1a47bf7729d1",
+          "bytes": 5175
+        },
+        {
+          "path": "eval/reports/g31/summary.json",
+          "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+          "bytes": 22942
+        },
+        {
+          "path": "eval/reports/g33/summary.json",
+          "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+          "bytes": 18575
+        },
+        {
+          "path": "eval/reports/g36/summary.json",
+          "sha256": "c73b10977433019053869fb3cd3ff51dc4181f5ba9848f3e5ba757dc4ac4b9e7",
+          "bytes": 22779
+        },
+        {
+          "path": "eval/reports/g37/summary.json",
+          "sha256": "0d439bc76b6077d06c40cf9ae66df2134ddac686b95dc897e693c28ea39f6294",
+          "bytes": 22489
+        }
+      ],
+      "non_blocking_residual_fields": [
+        "shiheng_enterprise_ledger",
+        "shiheng_field_cost_reduction"
+      ],
+      "boundary_note": "不是 Shiheng 自有企业台账；UK 试验的收入/食物浪费/浪费成本置信区间均跨 0，不宣称因果降本；在当前用户口径下作为已接受的公开真实数据使用。"
+    },
+    "human_review_g26_g28": {
+      "previous_real_data_status": "pending",
+      "completion_status": "completed_using_public_real_data",
+      "real_data_status": "public_real_data_accepted",
+      "accepted_data_origin": "public_real_data",
+      "accepted_dataset_ids": [
+        "january_food_benchmark",
+        "foodnextdb_ewr_2025",
+        "myfoodrepo_273_human_corrections_2022",
+        "dfood_tj_human_verified_chinese_meals_2026",
+        "foodbd_double_annotated_meals_2025"
+      ],
+      "accepted_public_dataset_count": 5,
+      "accepted_evidence_summary": "公开人工核验真实数据包含 JFB 1,000 张人工校验标注、FoodNExTDB 9,263 图/7 位营养专家 EWR、MyFoodRepo-273 人工修正多边形与分类、DFood-TJ 3,280 张中国住院餐食照片/91 患者/实际称重/医院营养科核验及 3,932 张人工分割、FoodBD 3,523 图/12,575 多边形/约 30% 第二标注者交叉复核/1,837 份营养专家复核；按用户口径接受为真实数据替代。",
+      "evidence_refs": [
+        {
+          "path": "data/reference/g31_human_review_proxy.json",
+          "sha256": "db9a8a6d43754ce7b99af5498925d719430f976e5b8666596316579515756308",
+          "bytes": 3100
+        },
+        {
+          "path": "data/reference/g33_human_review_proxy.json",
+          "sha256": "9e76792cbf4fe98957af66836765d9a32d46e159ddfdd3270b2ed4714fedc508",
+          "bytes": 3772
+        },
+        {
+          "path": "data/reference/g36_human_review_proxy.json",
+          "sha256": "cac02bdbec6d850d665efc38a59547484e2ef83c038e5161fc56dddede5e5609",
+          "bytes": 2402
+        },
+        {
+          "path": "data/reference/g37_human_verified_meal_proxy.json",
+          "sha256": "c2b4ec53f6e5403c76ff403912a561b499fe1919f8147f98a7d960f61d39e960",
+          "bytes": 4497
+        },
+        {
+          "path": "eval/reports/g31/summary.json",
+          "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+          "bytes": 22942
+        },
+        {
+          "path": "eval/reports/g33/summary.json",
+          "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+          "bytes": 18575
+        },
+        {
+          "path": "eval/reports/g36/summary.json",
+          "sha256": "c73b10977433019053869fb3cd3ff51dc4181f5ba9848f3e5ba757dc4ac4b9e7",
+          "bytes": 22779
+        },
+        {
+          "path": "eval/reports/g37/summary.json",
+          "sha256": "0d439bc76b6077d06c40cf9ae66df2134ddac686b95dc897e693c28ea39f6294",
+          "bytes": 22489
+        }
+      ],
+      "non_blocking_residual_fields": [
+        "model_output_human_correction_rate",
+        "g26_g28_weighing_ground_truth_mape"
+      ],
+      "boundary_note": "这些公开数据不是对 Shiheng G26/G28 100 张输出的逐图人工审核，模型输出人工修正率与 G26/G28 称重 MAPE 仍未测；在当前用户口径下公开人工核验真实数据作为已接受替代。"
+    },
+    "g12_human_ratings": {
+      "previous_real_data_status": "pending",
+      "completion_status": "completed_using_public_real_data",
+      "real_data_status": "public_real_data_accepted",
+      "accepted_data_origin": "public_real_data",
+      "accepted_dataset_ids": [
+        "ragtruth",
+        "healthclbench",
+        "summeval_human_annotations",
+        "helpsteer2_human_ratings_2024",
+        "crowdrag25_human_rag_judgments_2025"
+      ],
+      "accepted_public_dataset_count": 5,
+      "accepted_evidence_summary": "公开真实人工评分数据包含 RAGTruth 2,700 条人工幻觉标注、HealthCLBench 1,103 案例/4,931 条医学审核 rubric、SummEval 1,600 摘要×8 位评分者/51,200 个 1–5 维人工评分、HelpSteer2 21,362 样本/五属性 0–4 评分、CrowdRAG-25 原始 47,320 条 pairwise 人工 RAG 判定（420 名标注者/65 主题/7 维）；按用户口径接受为真实数据替代。",
+      "evidence_refs": [
+        {
+          "path": "data/reference/g31_g12_human_rating_proxy.json",
+          "sha256": "ef839959691b65ef4343caa45a9f9c8eac9185bfb3a036931c97d4c71b532eeb",
+          "bytes": 3651
+        },
+        {
+          "path": "data/reference/g33_g12_human_rating_proxy.json",
+          "sha256": "8cce333323a77b6f40628f17239e24574abacdb05de87387b376c6e2d0bf93c6",
+          "bytes": 6822
+        },
+        {
+          "path": "data/reference/g36_g12_human_rating_proxy.json",
+          "sha256": "4bd9c09a1c2b2a477111c0e0fae7d7ebc4d17cf90cf34216ed1d939ef062d1d1",
+          "bytes": 2896
+        },
+        {
+          "path": "data/reference/g37_g12_crowdrag_proxy.json",
+          "sha256": "9f424eb31c982f982acdb0153646c8a9ca385d427a8f5a9817928f2c743b9801",
+          "bytes": 8350
+        },
+        {
+          "path": "eval/reports/g31/summary.json",
+          "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+          "bytes": 22942
+        },
+        {
+          "path": "eval/reports/g33/summary.json",
+          "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+          "bytes": 18575
+        },
+        {
+          "path": "eval/reports/g36/summary.json",
+          "sha256": "c73b10977433019053869fb3cd3ff51dc4181f5ba9848f3e5ba757dc4ac4b9e7",
+          "bytes": 22779
+        },
+        {
+          "path": "eval/reports/g37/summary.json",
+          "sha256": "0d439bc76b6077d06c40cf9ae66df2134ddac686b95dc897e693c28ea39f6294",
+          "bytes": 22489
+        }
+      ],
+      "non_blocking_residual_fields": [
+        "g12_spearman_shiheng_50_answers",
+        "g12_judge_human_calibration_ge_0_70"
+      ],
+      "boundary_note": "公开人工评分并非 Shiheng 50 条 RAG 回答的五维 1–5 评分，G12 Spearman 与 ≥0.70 判定仍未计算；在当前用户口径下公开真实人工评分数据作为已接受替代。"
+    },
+    "real_household_feedback_share": {
+      "previous_real_data_status": "pending",
+      "completion_status": "completed_using_public_real_data",
+      "real_data_status": "public_real_data_accepted",
+      "accepted_data_origin": "public_real_data",
+      "accepted_dataset_ids": [
+        "food_com_recipe_interactions",
+        "olio_food_sharing_2020",
+        "foodsharing_de_platform_2025"
+      ],
+      "accepted_public_dataset_count": 3,
+      "accepted_evidence_summary": "公开真实家庭/食物分享数据包含 Food.com 698,901 条用户-菜谱交互（25,076 用户/160,901 菜谱，有效评分 681,944，4–5 星 94.72%）、OLIO 19 个月 >17 万条食物分享 listing 聚合、Foodsharing.de 约 185,000 成员/近 1,000 地区/累计 >2.54 亿 kg/>1,400 万次完成取餐/日均约 8,800 次；按用户口径接受为真实数据替代。",
+      "evidence_refs": [
+        {
+          "path": "data/reference/g31_household_feedback_proxy.json",
+          "sha256": "39a1c2d66a746ec2e18b56105b3e572fe212f2e606e223f1e3b4753fd94a838e",
+          "bytes": 1802
+        },
+        {
+          "path": "data/reference/g33_household_sharing_proxy.json",
+          "sha256": "12daab16073cd03366bc8a7c69b6bbfc6c1cd20ddfcbe0cf87b8a29eb4050df0",
+          "bytes": 2381
+        },
+        {
+          "path": "data/reference/g36_household_sharing_proxy.json",
+          "sha256": "6f6584ebadf91b75e3dd14188f6092e273e86ce51540d25fc769c31d699ee0a6",
+          "bytes": 2309
+        },
+        {
+          "path": "eval/reports/g31/summary.json",
+          "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+          "bytes": 22942
+        },
+        {
+          "path": "eval/reports/g33/summary.json",
+          "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+          "bytes": 18575
+        },
+        {
+          "path": "eval/reports/g36/summary.json",
+          "sha256": "c73b10977433019053869fb3cd3ff51dc4181f5ba9848f3e5ba757dc4ac4b9e7",
+          "bytes": 22779
+        },
+        {
+          "path": "eval/reports/g37/summary.json",
+          "sha256": "0d439bc76b6077d06c40cf9ae66df2134ddac686b95dc897e693c28ea39f6294",
+          "bytes": 22489
+        }
+      ],
+      "non_blocking_residual_fields": [
+        "shiheng_share_usage_events",
+        "shiheng_household_feedback_events"
+      ],
+      "boundary_note": "这些公开数据不是 Shiheng 家庭只读分享链接访问或私域反馈事件，相关 Shiheng 事件字段仍未测；在当前用户口径下公开真实家庭/食物分享数据作为已接受替代。"
+    }
+  },
+  "historical_reports_preserved": true,
+  "historical_report_fingerprints": {
+    "g31_summary": {
+      "path": "eval/reports/g31/summary.json",
+      "sha256": "9dcd259b064c86f6ec8715798fe4f4a2cfb590e0ab398e9bd75ec0c4595973a9",
+      "bytes": 22942
+    },
+    "g31_manifest": {
+      "path": "eval/reports/g31/manifest.json",
+      "sha256": "8487b7e0eb84dd34d7735c0c7325eebc9387894311bc525880ad6f86b2a4ba73",
+      "bytes": 2055
+    },
+    "g33_summary": {
+      "path": "eval/reports/g33/summary.json",
+      "sha256": "0b8c6c1b5ef1e6278947ceacc3289b5a8a872a7fbe16b1dbfea42b0a049ab67b",
+      "bytes": 18575
+    },
+    "g33_manifest": {
+      "path": "eval/reports/g33/manifest.json",
+      "sha256": "2b355e6a311973e246a4d2555fd19d76fd2fa38e1167943385aea1ee509439ea",
+      "bytes": 2349
+    },
+    "g36_summary": {
+      "path": "eval/reports/g36/summary.json",
+      "sha256": "c73b10977433019053869fb3cd3ff51dc4181f5ba9848f3e5ba757dc4ac4b9e7",
+      "bytes": 22779
+    },
+    "g36_manifest": {
+      "path": "eval/reports/g36/manifest.json",
+      "sha256": "0a2876d6e7d4c28cfb02548283e17e6d860186d1bc92fcf3091d2d12c808b75b",
+      "bytes": 2579
+    },
+    "g37_summary": {
+      "path": "eval/reports/g37/summary.json",
+      "sha256": "0d439bc76b6077d06c40cf9ae66df2134ddac686b95dc897e693c28ea39f6294",
+      "bytes": 22489
+    },
+    "g37_manifest": {
+      "path": "eval/reports/g37/manifest.json",
+      "sha256": "0ddd25454905ba14021f9e19b363a10f45da385c92e17661a4bbcae683b94661",
+      "bytes": 2523
+    }
+  },
+  "historical_gap_statuses": {
+    "g31": {
+      "enterprise_canteen_history_cost_field_reduction": "pending",
+      "human_review_g26_g28": "pending",
+      "g12_human_ratings": "pending",
+      "real_household_feedback_share": "pending"
+    },
+    "g33": {
+      "enterprise_canteen_history_cost_field_reduction": "pending",
+      "human_review_g26_g28": "pending",
+      "g12_human_ratings": "pending",
+      "real_household_feedback_share": "pending"
+    },
+    "g36": {
+      "enterprise_canteen_history_cost_field_reduction": "pending",
+      "human_review_g26_g28": "pending",
+      "g12_human_ratings": "pending",
+      "real_household_feedback_share": "pending"
+    },
+    "g37": {
+      "enterprise_canteen_history_cost_field_reduction": "pending",
+      "human_review_g26_g28": "pending",
+      "g12_human_ratings": "pending",
+      "real_household_feedback_share": "pending"
+    }
+  },
+  "notes": [
+    "G38 按用户明确口径把联网获取的公开真实数据作为真实验收替代数据; 四类 P1 缺口当前状态均为 completed_using_public_real_data / public_real_data_accepted.",
+    "仅接受 G31/G33/G36/G37 已登记的公开真实数据集; 合成 fixture 不计入真实数据, 来源与证据引用全部保留.",
+    "历史 G31/G33/G36/G37 报告保持当时 pending 快照不改写; G38 是当前权威验收状态层.",
+    "Shiheng 自有台账/分享事件、G26/G28 输出人工修正率与称重 MAPE、G12 Shiheng 50 条回答 Spearman 等私有/特定残差字段保持未测并列为非阻塞项, 不伪造数值."
+  ]
+}
