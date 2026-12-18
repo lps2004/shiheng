@@ -123,6 +123,10 @@ ignore = ["E501"]
 "tests/evaluation/test_g12_simulated_raters.py" = ["RUF001"]
 "tests/api/test_rag_api.py" = ["RUF001"]
 "tests/e2e/test_e2e_faults.py" = ["RUF001"]
+"src/shiheng/canteen/catalog.py" = ["RUF001"]
+"tests/api/test_canteen_api.py" = ["RUF001"]
+"tests/api/test_g35_multi_canteen_api.py" = ["RUF001"]
+"tests/unit/test_g35_multi_canteen.py" = ["RUF001"]
 
 [tool.mypy]
 python_version = "3.13"

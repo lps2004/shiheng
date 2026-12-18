@@ -74,6 +74,23 @@ class Canteen(BaseModel):
         return self.meal_rules[meal]
 
 
+class RegionPricePolicy(BaseModel):
+    """Synthetic regional price multiplier for a canteen profile.
+
+    ``price_index`` scales the shared fixture food prices so multi-region
+    scenarios can be evaluated deterministically. It is an explicit synthetic
+    fixture, not observed regional market pricing.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    region: str = Field(min_length=1)
+    label: str = Field(min_length=1)
+    price_index: Decimal = Field(gt=0, le=10)
+    synthetic: bool = True
+    data_version: str = "v0.1"
+
+
 class Dish(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 

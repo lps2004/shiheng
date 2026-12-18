@@ -1,0 +1,104 @@
+[
+  {
+    "id": "canteen-500-east",
+    "name": "示例企业食堂·华东（合成 500 人）",
+    "diner_count": 500,
+    "region": "CN-SH",
+    "currency": "CNY",
+    "days": 28,
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "budget_per_meal_cny": {
+      "breakfast": "5.50",
+      "lunch": "8.00",
+      "dinner": "6.00"
+    },
+    "total_budget_cny": "280000.00",
+    "max_dish_per_week": 3,
+    "max_cuisine_streak_days": 3,
+    "max_lead_time_days": 3,
+    "meal_rules": {
+      "breakfast": {
+        "min_dishes": 3,
+        "max_dishes": 4,
+        "required_slots": {
+          "staple": 1
+        }
+      },
+      "lunch": {
+        "min_dishes": 4,
+        "max_dishes": 5,
+        "required_slots": {
+          "main": 1,
+          "side": 1,
+          "staple": 1
+        }
+      },
+      "dinner": {
+        "min_dishes": 3,
+        "max_dishes": 4,
+        "required_slots": {
+          "main": 1,
+          "side": 1,
+          "staple": 1
+        }
+      }
+    },
+    "synthetic": true,
+    "data_version": "canteen-region-fixture-2026.12"
+  },
+  {
+    "id": "canteen-320-south",
+    "name": "示例企业食堂·华南（合成 320 人）",
+    "diner_count": 320,
+    "region": "CN-GD",
+    "currency": "CNY",
+    "days": 28,
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "budget_per_meal_cny": {
+      "breakfast": "4.80",
+      "lunch": "6.80",
+      "dinner": "5.30"
+    },
+    "total_budget_cny": "150000.00",
+    "max_dish_per_week": 3,
+    "max_cuisine_streak_days": 3,
+    "max_lead_time_days": 3,
+    "meal_rules": {
+      "breakfast": {
+        "min_dishes": 3,
+        "max_dishes": 4,
+        "required_slots": {
+          "staple": 1
+        }
+      },
+      "lunch": {
+        "min_dishes": 4,
+        "max_dishes": 5,
+        "required_slots": {
+          "main": 1,
+          "side": 1,
+          "staple": 1
+        }
+      },
+      "dinner": {
+        "min_dishes": 3,
+        "max_dishes": 4,
+        "required_slots": {
+          "main": 1,
+          "side": 1,
+          "staple": 1
+        }
+      }
+    },
+    "synthetic": true,
+    "data_version": "canteen-region-fixture-2026.12"
+  }
+]

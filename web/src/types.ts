@@ -343,6 +343,9 @@ export interface CanteenSummary {
   id: string;
   name: string;
   diner_count: number;
+  region: string;
+  region_label: string;
+  currency: string;
   days: number;
   meals: string[];
   budget_per_meal_cny: Record<string, number>;

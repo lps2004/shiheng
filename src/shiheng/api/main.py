@@ -55,7 +55,7 @@ from shiheng.application.plan_export import PlanExportService
 from shiheng.application.planning_service import PlanningService
 from shiheng.application.ports import ObjectStorage
 from shiheng.application.share_service import PlanShareService
-from shiheng.canteen.catalog import load_canteen_catalog
+from shiheng.canteen.catalog import load_canteen_catalogs
 from shiheng.catalog.repository import Catalog
 from shiheng.infrastructure.ai_run_repository import SqlAlchemyAIRunRepository
 from shiheng.infrastructure.canteen_report_repository import (
@@ -174,17 +174,24 @@ def create_app(
             object_storage=_resolve_object_storage(resolved, object_storage),
         )
         inventory_photo_service.load_persisted_inventory()
-        canteen_catalog = load_canteen_catalog(
+        canteen_catalogs = load_canteen_catalogs(
             resolved.canteen_dir, resolved.catalog_dir
         )
-        canteen_service = CanteenReportService(
-            canteen_catalog,
-            SqlAlchemyCanteenReportRepository(database),
-            default_time_limit_s=resolved.default_time_limit_s,
-            solver_workers=resolved.solver_workers,
-        )
-        canteen_tasks = CanteenTaskManager(canteen_service)
-        canteen_export = CanteenReportExportService(canteen_service)
+        canteen_repository = SqlAlchemyCanteenReportRepository(database)
+        canteen_services = {
+            canteen_id: CanteenReportService(
+                catalog,
+                canteen_repository,
+                default_time_limit_s=resolved.default_time_limit_s,
+                solver_workers=resolved.solver_workers,
+            )
+            for canteen_id, catalog in canteen_catalogs.items()
+        }
+        canteen_tasks = CanteenTaskManager(services=canteen_services)
+        canteen_exports = {
+            canteen_id: CanteenReportExportService(service)
+            for canteen_id, service in canteen_services.items()
+        }
         if embedder is not None:
             resolved_embedder = embedder
         elif llm is not None:
@@ -220,9 +227,9 @@ def create_app(
             preference=preference_service,
             share=share_service,
             export=export_service,
-            canteen_catalog=canteen_catalog,
-            canteen_service=canteen_service,
-            canteen_export=canteen_export,
+            canteen_catalogs=canteen_catalogs,
+            canteen_services=canteen_services,
+            canteen_exports=canteen_exports,
             canteen_tasks=canteen_tasks,
             rag=rag_service,
             inventory_photos=inventory_photo_service,

@@ -696,6 +696,10 @@ button {
   align-items: flex-start;
 }
 
+.canteen-selector-bar {
+  max-width: 36rem;
+}
+
 .canteen-actions {
   display: flex;
   align-items: center;

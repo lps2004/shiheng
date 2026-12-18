@@ -36,9 +36,9 @@ class ApiState:
     preference: PreferenceService
     share: PlanShareService
     export: PlanExportService
-    canteen_catalog: CanteenCatalog
-    canteen_service: CanteenReportService
-    canteen_export: CanteenReportExportService
+    canteen_catalogs: dict[str, CanteenCatalog]
+    canteen_services: dict[str, CanteenReportService]
+    canteen_exports: dict[str, CanteenReportExportService]
     canteen_tasks: CanteenTaskManager
     rag: RagService
     inventory_photos: InventoryPhotoService

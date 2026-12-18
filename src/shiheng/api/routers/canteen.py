@@ -9,8 +9,10 @@ from pydantic import BaseModel
 
 from shiheng.api.deps import ApiState, get_state
 from shiheng.api.pdf_response import export_response
+from shiheng.application.canteen_report_service import CanteenReportService
 from shiheng.application.export_contracts import PDF_MEDIA_TYPE
 from shiheng.canteen.adjustments import CanteenRecalculationRequest
+from shiheng.canteen.catalog import CanteenCatalog
 from shiheng.canteen.comparison import CanteenBaselineComparison
 from shiheng.canteen.models import (
     CanteenReport,
@@ -18,6 +20,7 @@ from shiheng.canteen.models import (
     CanteenTaskView,
 )
 from shiheng.canteen.release import CanteenPublishRequest
+from shiheng.shared.errors import NotFoundError
 
 router = APIRouter(prefix="/api/v1", tags=["canteen"])
 
@@ -26,6 +29,9 @@ class CanteenSummary(BaseModel):
     id: str
     name: str
     diner_count: int
+    region: str
+    region_label: str
+    currency: str
     days: int
     meals: list[str]
     budget_per_meal_cny: dict[str, float]
@@ -56,12 +62,15 @@ class CanteenDetail(CanteenSummary):
     standards_count: int
 
 
-def _summary(state: ApiState) -> CanteenSummary:
-    c = state.canteen_catalog.canteen
+def _summary(catalog: CanteenCatalog) -> CanteenSummary:
+    c = catalog.canteen
     return CanteenSummary(
         id=c.id,
         name=c.name,
         diner_count=c.diner_count,
+        region=c.region,
+        region_label=catalog.region_label,
+        currency=c.currency,
         days=c.days,
         meals=list(c.meals),
         budget_per_meal_cny={k: float(v) for k, v in c.budget_per_meal_cny.items()},
@@ -73,11 +82,39 @@ def _summary(state: ApiState) -> CanteenSummary:
     )
 
 
+def _catalog_for(state: ApiState, canteen_id: str) -> CanteenCatalog:
+    catalog = state.canteen_catalogs.get(canteen_id)
+    if catalog is None:
+        raise NotFoundError(f"unknown canteen: {canteen_id}")
+    return catalog
+
+
+def _service_for_canteen(state: ApiState, canteen_id: str) -> CanteenReportService:
+    service = state.canteen_services.get(canteen_id)
+    if service is None:
+        raise NotFoundError(f"unknown canteen: {canteen_id}")
+    return service
+
+
+def _service_for_report(state: ApiState, report_id: str) -> CanteenReportService:
+    for service in state.canteen_services.values():
+        try:
+            service.get(report_id)
+        except NotFoundError:
+            continue
+        return service
+    raise NotFoundError(f"unknown canteen report: {report_id}")
+
+
 @router.get("/canteens", response_model=list[CanteenSummary])
 def list_canteens(
     state: Annotated[ApiState, Depends(get_state)],
+    region: str | None = None,
 ) -> list[CanteenSummary]:
-    return [_summary(state)]
+    catalogs: list[CanteenCatalog] = list(state.canteen_catalogs.values())
+    if region is not None:
+        catalogs = [catalog for catalog in catalogs if catalog.canteen.region == region]
+    return [_summary(catalog) for catalog in catalogs]
 
 
 @router.get("/canteens/{canteen_id}", response_model=CanteenDetail)
@@ -85,10 +122,9 @@ def get_canteen(
     canteen_id: str,
     state: Annotated[ApiState, Depends(get_state)],
 ) -> CanteenDetail:
-    state.canteen_service.ensure_canteen(canteen_id)
-    catalog = state.canteen_catalog
+    catalog = _catalog_for(state, canteen_id)
     c = catalog.canteen
-    base = _summary(state).model_dump()
+    base = _summary(catalog).model_dump()
     return CanteenDetail(
         **base,
         meal_rules={
@@ -134,7 +170,7 @@ def list_canteen_reports(
     canteen_id: str,
     state: Annotated[ApiState, Depends(get_state)],
 ) -> list[CanteenReportSummary]:
-    return state.canteen_service.list_reports(canteen_id)
+    return _service_for_canteen(state, canteen_id).list_reports(canteen_id)
 
 
 @router.get("/canteen-reports/{report_id}", response_model=CanteenReport)
@@ -142,7 +178,7 @@ def get_canteen_report(
     report_id: str,
     state: Annotated[ApiState, Depends(get_state)],
 ) -> CanteenReport:
-    return state.canteen_service.get(report_id)
+    return _service_for_report(state, report_id).get(report_id)
 
 
 @router.get(
@@ -154,7 +190,7 @@ def compare_canteen_report_with_baseline(
     state: Annotated[ApiState, Depends(get_state)],
 ) -> CanteenBaselineComparison:
     """Read-only FR-C-14/FR-E-12 comparison of a report against the rule baseline."""
-    return state.canteen_service.compare_with_baseline(report_id)
+    return _service_for_report(state, report_id).compare_with_baseline(report_id)
 
 
 @router.post(
@@ -179,7 +215,7 @@ def publish_canteen_report(
     state: Annotated[ApiState, Depends(get_state)],
     request: CanteenPublishRequest | None = None,
 ) -> CanteenReport:
-    return state.canteen_service.publish(report_id, request)
+    return _service_for_report(state, report_id).publish(report_id, request)
 
 
 @router.post(
@@ -191,7 +227,7 @@ def clone_canteen_report(
     report_id: str,
     state: Annotated[ApiState, Depends(get_state)],
 ) -> CanteenReport:
-    return state.canteen_service.clone_report(report_id)
+    return _service_for_report(state, report_id).clone_report(report_id)
 
 
 @router.get(
@@ -208,7 +244,12 @@ def export_canteen_report_pdf(
     report_id: str,
     state: Annotated[ApiState, Depends(get_state)],
 ) -> Response:
-    return export_response(state.canteen_export.export_report(report_id), public=False)
+    service = _service_for_report(state, report_id)
+    canteen_id = service.catalog.canteen.id
+    return export_response(
+        state.canteen_exports[canteen_id].export_report(report_id),
+        public=False,
+    )
 
 
 @router.get("/canteen-tasks/{task_id}", response_model=CanteenTaskView)

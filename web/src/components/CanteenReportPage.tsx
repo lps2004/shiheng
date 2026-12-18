@@ -11,7 +11,7 @@ import type {
   MenuCostProfile,
 } from "../types";
 
-const CANTEEN_ID = "canteen-800";
+const DEFAULT_CANTEEN_ID = "canteen-800";
 const MEAL_LABEL: Record<string, string> = {
   breakfast: "早餐",
   lunch: "午餐",
@@ -72,17 +72,20 @@ type TaskKind = "generate" | "recalculate";
 
 interface TaskContext {
   taskId: string;
+  canteenId: string;
   originReportId: string | null;
   kind: TaskKind;
   objective?: CanteenObjectiveMode;
 }
 
 interface Notice {
+  canteenId: string;
   reportId: string;
   text: string;
 }
 
 interface ActionError {
+  canteenId: string;
   reportId: string | null;
   message: string;
 }
@@ -175,30 +178,47 @@ function profileSummary(profile: MenuCostProfile): string {
 
 export default function CanteenReportPage() {
   const queryClient = useQueryClient();
+  const [canteenId, setCanteenId] = useState(DEFAULT_CANTEEN_ID);
   const [taskContext, setTaskContext] = useState<TaskContext | null>(null);
   const [reportId, setReportId] = useState<string | null>(null);
   const [section, setSection] = useState<Section>("menu");
   const [notice, setNotice] = useState<Notice | null>(null);
   const [actionError, setActionError] = useState<ActionError | null>(null);
+  const activeCanteenRef = useRef(canteenId);
   const selectedReportIdRef = useRef<string | null>(null);
   useEffect(() => {
     selectedReportIdRef.current = reportId;
   }, [reportId]);
 
   const clearActionError = () => setActionError(null);
-  const showActionError = (targetId: string | null, error: unknown) => {
-    if (selectedReportIdRef.current === targetId) {
-      setActionError({ reportId: targetId, message: errorMessage(error) });
+  const showActionError = (
+    targetCanteenId: string,
+    targetReportId: string | null,
+    error: unknown,
+  ) => {
+    if (
+      activeCanteenRef.current === targetCanteenId &&
+      selectedReportIdRef.current === targetReportId
+    ) {
+      setActionError({
+        canteenId: targetCanteenId,
+        reportId: targetReportId,
+        message: errorMessage(error),
+      });
     }
   };
 
+  const canteens = useQuery({
+    queryKey: ["canteens"],
+    queryFn: () => api.canteens(),
+  });
   const canteen = useQuery({
-    queryKey: ["canteen", CANTEEN_ID],
-    queryFn: () => api.canteen(CANTEEN_ID),
+    queryKey: ["canteen", canteenId],
+    queryFn: () => api.canteen(canteenId),
   });
   const history = useQuery({
-    queryKey: ["canteen-reports", CANTEEN_ID],
-    queryFn: () => api.canteenReports(CANTEEN_ID),
+    queryKey: ["canteen-reports", canteenId],
+    queryFn: () => api.canteenReports(canteenId),
   });
   const task = useQuery({
     queryKey: ["canteen-task", taskContext?.taskId],
@@ -218,54 +238,81 @@ export default function CanteenReportPage() {
   });
 
   const start = useMutation({
-    mutationFn: (objective: CanteenObjectiveMode) =>
-      api.startCanteenReport(CANTEEN_ID, objective),
+    mutationFn: ({
+      canteenId: targetCanteenId,
+      objective,
+    }: {
+      canteenId: string;
+      objective: CanteenObjectiveMode;
+    }) => api.startCanteenReport(targetCanteenId, objective),
     onMutate: () => {
       clearActionError();
       setNotice(null);
     },
-    onSuccess: (created, objective) => {
+    onSuccess: (created, variables) => {
+      if (activeCanteenRef.current !== variables.canteenId) return;
       setTaskContext({
         taskId: created.id,
+        canteenId: variables.canteenId,
         originReportId: selectedReportIdRef.current,
         kind: "generate",
-        objective,
+        objective: variables.objective,
       });
     },
-    onError: (error) => {
-      showActionError(selectedReportIdRef.current, error);
+    onError: (error, variables) => {
+      showActionError(
+        variables.canteenId,
+        selectedReportIdRef.current,
+        error,
+      );
     },
   });
 
   const cancel = useMutation({
-    mutationFn: (id: string) => api.cancelCanteenTask(id),
+    mutationFn: ({ taskId }: { taskId: string; canteenId: string }) =>
+      api.cancelCanteenTask(taskId),
     onMutate: () => {
       clearActionError();
     },
-    onSuccess: (updated, id) => {
-      queryClient.setQueryData(["canteen-task", id], updated);
+    onSuccess: (updated, variables) => {
+      queryClient.setQueryData(["canteen-task", variables.taskId], updated);
     },
-    onError: (error) => {
-      showActionError(selectedReportIdRef.current, error);
+    onError: (error, variables) => {
+      showActionError(
+        variables.canteenId,
+        selectedReportIdRef.current,
+        error,
+      );
     },
   });
 
   const pdf = useMutation({
-    mutationFn: (targetId: string) => api.downloadCanteenReportPdf(targetId),
+    mutationFn: ({
+      reportId: targetId,
+    }: {
+      reportId: string;
+      canteenId: string;
+    }) => api.downloadCanteenReportPdf(targetId),
     onMutate: () => {
       clearActionError();
     },
     onSuccess: ({ blob, filename }) => {
       triggerDownload(blob, filename);
     },
-    onError: (error, targetId) => {
-      showActionError(targetId, error);
+    onError: (error, variables) => {
+      showActionError(variables.canteenId, variables.reportId, error);
     },
   });
 
   const publish = useMutation({
-    mutationFn: ({ reportId: targetId, note }: { reportId: string; note: string }) =>
-      api.publishCanteenReport(targetId, note),
+    mutationFn: ({
+      reportId: targetId,
+      note,
+    }: {
+      reportId: string;
+      note: string;
+      canteenId: string;
+    }) => api.publishCanteenReport(targetId, note),
     onMutate: () => {
       clearActionError();
       setNotice(null);
@@ -273,41 +320,50 @@ export default function CanteenReportPage() {
     onSuccess: (updated, variables) => {
       queryClient.setQueryData(["canteen-report", variables.reportId], updated);
       void queryClient.invalidateQueries({
-        queryKey: ["canteen-reports", CANTEEN_ID],
+        queryKey: ["canteen-reports", variables.canteenId],
       });
-      if (selectedReportIdRef.current === variables.reportId) {
+      if (
+        activeCanteenRef.current === variables.canteenId &&
+        selectedReportIdRef.current === variables.reportId
+      ) {
         setNotice({
+          canteenId: variables.canteenId,
           reportId: variables.reportId,
           text: "已发布并锁定；后续修改请先克隆为新版本。",
         });
       }
     },
     onError: (error, variables) => {
-      showActionError(variables.reportId, error);
+      showActionError(variables.canteenId, variables.reportId, error);
     },
   });
 
   const clone = useMutation({
-    mutationFn: (targetId: string) => api.cloneCanteenReport(targetId),
+    mutationFn: ({ reportId: targetId }: { reportId: string; canteenId: string }) =>
+      api.cloneCanteenReport(targetId),
     onMutate: () => {
       clearActionError();
       setNotice(null);
     },
-    onSuccess: (created, targetId) => {
+    onSuccess: (created, variables) => {
       queryClient.setQueryData(["canteen-report", created.id], created);
       void queryClient.invalidateQueries({
-        queryKey: ["canteen-reports", CANTEEN_ID],
+        queryKey: ["canteen-reports", variables.canteenId],
       });
-      if (selectedReportIdRef.current === targetId) {
+      if (
+        activeCanteenRef.current === variables.canteenId &&
+        selectedReportIdRef.current === variables.reportId
+      ) {
         setReportId(created.id);
         setNotice({
+          canteenId: variables.canteenId,
           reportId: created.id,
           text: `已克隆为 v${created.version}（未锁定）；可继续调整重算或发布。`,
         });
       }
     },
-    onError: (error, targetId) => {
-      showActionError(targetId, error);
+    onError: (error, variables) => {
+      showActionError(variables.canteenId, variables.reportId, error);
     },
   });
 
@@ -318,37 +374,48 @@ export default function CanteenReportPage() {
     }: {
       reportId: string;
       payload: CanteenRecalculationRequest;
+      canteenId: string;
     }) => api.recalculateCanteenReport(targetId, payload),
     onMutate: () => {
       clearActionError();
       setNotice(null);
     },
     onSuccess: (created, variables) => {
+      if (activeCanteenRef.current !== variables.canteenId) return;
       setTaskContext({
         taskId: created.id,
+        canteenId: variables.canteenId,
         originReportId: variables.reportId,
         kind: "recalculate",
       });
     },
     onError: (error, variables) => {
-      showActionError(variables.reportId, error);
+      showActionError(variables.canteenId, variables.reportId, error);
     },
   });
 
   const currentTask: CanteenTaskView | undefined =
-    task.data?.id === taskContext?.taskId ? task.data : undefined;
+    task.data?.id === taskContext?.taskId &&
+    taskContext?.canteenId === canteenId &&
+    task.data?.canteen_id === canteenId
+      ? task.data
+      : undefined;
 
   useEffect(() => {
     const finished = task.data;
     if (!finished || !taskContext || finished.id !== taskContext.taskId) return;
+    if (taskContext.canteenId !== activeCanteenRef.current) return;
+    if (finished.canteen_id !== taskContext.canteenId) return;
     if (finished.status === "succeeded" && finished.report_id) {
       const nextReportId = finished.report_id;
+      const finishedCanteenId = taskContext.canteenId;
       void queryClient.invalidateQueries({
-        queryKey: ["canteen-reports", CANTEEN_ID],
+        queryKey: ["canteen-reports", finishedCanteenId],
       });
       if (selectedReportIdRef.current === taskContext.originReportId) {
         setReportId(nextReportId);
         setNotice({
+          canteenId: finishedCanteenId,
           reportId: nextReportId,
           text:
             taskContext.kind === "recalculate"
@@ -363,6 +430,7 @@ export default function CanteenReportPage() {
 
   const running =
     Boolean(taskContext) &&
+    taskContext?.canteenId === canteenId &&
     (!currentTask ||
       currentTask.status === "queued" ||
       currentTask.status === "running");
@@ -373,17 +441,38 @@ export default function CanteenReportPage() {
   const reportActionPending =
     publish.isPending || clone.isPending || recalculate.isPending;
   const actionsLocked = running || reportActionPending || start.isPending;
-  const currentReport: CanteenReport | undefined = report.data;
+  const currentReport: CanteenReport | undefined =
+    report.data?.canteen_id === canteenId ? report.data : undefined;
   const errorText =
+    canteens.error?.message ??
     canteen.error?.message ??
     history.error?.message ??
     report.error?.message ??
-    (actionError && actionError.reportId === reportId
+    (actionError &&
+    actionError.canteenId === canteenId &&
+    actionError.reportId === reportId
       ? actionError.message
       : null) ??
     currentTask?.error;
   const currentNotice =
-    notice && notice.reportId === reportId ? notice.text : null;
+    notice &&
+    notice.canteenId === canteenId &&
+    notice.reportId === reportId
+      ? notice.text
+      : null;
+  const canteenOptions = canteens.data ?? (canteen.data ? [canteen.data] : []);
+
+  const selectCanteen = (nextCanteenId: string) => {
+    if (nextCanteenId === canteenId) return;
+    activeCanteenRef.current = nextCanteenId;
+    selectedReportIdRef.current = null;
+    setCanteenId(nextCanteenId);
+    setTaskContext(null);
+    setReportId(null);
+    setSection("menu");
+    setNotice(null);
+    setActionError(null);
+  };
 
   const selectReport = (id: string) => {
     setReportId(id);
@@ -394,22 +483,22 @@ export default function CanteenReportPage() {
   const handleGenerate = (objective: CanteenObjectiveMode) => {
     clearActionError();
     setNotice(null);
-    start.mutate(objective);
+    start.mutate({ canteenId, objective });
   };
 
   const handlePublish = (targetId: string, note: string) => {
-    publish.mutate({ reportId: targetId, note });
+    publish.mutate({ reportId: targetId, note, canteenId });
   };
 
   const handleClone = (targetId: string) => {
-    clone.mutate(targetId);
+    clone.mutate({ reportId: targetId, canteenId });
   };
 
   const handleRecalculate = (
     targetId: string,
     payload: CanteenRecalculationRequest,
   ) => {
-    recalculate.mutate({ reportId: targetId, payload });
+    recalculate.mutate({ reportId: targetId, payload, canteenId });
   };
 
   return (
@@ -428,6 +517,10 @@ export default function CanteenReportPage() {
           </div>
           <div className="chip-row" style={{ marginTop: 0 }}>
             <span className="chip">合成数据</span>
+            <span className="chip">
+              {canteen.data?.region_label ?? "全国基准（合成）"} ·{" "}
+              {canteen.data?.region ?? "CN"}
+            </span>
             <span className="chip">CP-SAT + 独立 Verifier</span>
             <span className="chip">
               {start.isPending
@@ -439,6 +532,31 @@ export default function CanteenReportPage() {
                     : "待生成"}
             </span>
           </div>
+        </div>
+
+        <div className="canteen-selector-bar">
+          <label className="canteen-field">
+            <span className="field-label">食堂配置（合成）</span>
+            <select
+              aria-label="选择食堂"
+              className="text-input"
+              value={canteenId}
+              onChange={(event) => selectCanteen(event.target.value)}
+              disabled={canteenOptions.length <= 1}
+            >
+              {canteenOptions.length === 0 ? (
+                <option value={canteenId}>正在加载食堂列表…</option>
+              ) : null}
+              {canteenOptions.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name} · {item.region_label}（{item.region}）
+                </option>
+              ))}
+            </select>
+            <span className="field-hint">
+              切换食堂会清空当前报告、任务与提示；区域价格为合成示例系数，非真实地区市场价。
+            </span>
+          </label>
         </div>
 
         <div className="canteen-actions">
@@ -465,7 +583,13 @@ export default function CanteenReportPage() {
           {running ? (
             <button
               className="ghost-button"
-              onClick={() => taskContext && cancel.mutate(taskContext.taskId)}
+              onClick={() =>
+                taskContext &&
+                cancel.mutate({
+                  taskId: taskContext.taskId,
+                  canteenId: taskContext.canteenId,
+                })
+              }
               disabled={cancel.isPending}
             >
               取消任务
@@ -544,7 +668,9 @@ export default function CanteenReportPage() {
             clonePending={clone.isPending}
             recalcPending={recalculate.isPending}
             notice={currentNotice}
-            onDownloadPdf={() => pdf.mutate(currentReport.id)}
+            onDownloadPdf={() =>
+              pdf.mutate({ reportId: currentReport.id, canteenId })
+            }
             onPrint={() => window.print()}
             onPublish={(note) => handlePublish(currentReport.id, note)}
             onClone={() => handleClone(currentReport.id)}
@@ -1311,7 +1437,7 @@ function BaselineComparisonPanel({ report }: { report: CanteenReport }) {
         <h4>口径与边界</h4>
         <ul className="comparison-caveat-list">
           <li>
-            合成 canteen-800 fixture 规则基线实验：7 天循环模板启发式，不是真实食堂、人工菜单或现场实验。
+            合成 {report.canteen_id} fixture 规则基线实验：7 天循环模板启发式，不是真实食堂、人工菜单或现场实验。
           </li>
           <li>
             营养等价指双方通过同一套每餐营养窗口检查（当前双方{" "}

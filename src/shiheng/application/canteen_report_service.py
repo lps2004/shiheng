@@ -412,7 +412,7 @@ class CanteenReportService:
 
     def get(self, report_id: str) -> CanteenReport:
         report = self._repository.get(report_id)
-        if report is None:
+        if report is None or report.canteen_id != self._catalog.canteen.id:
             raise NotFoundError(f"unknown canteen report: {report_id}")
         return report
 
@@ -465,16 +465,57 @@ class CanteenTaskManager:
     this class behind the same HTTP contract.
     """
 
-    def __init__(self, service: CanteenReportService, *, max_workers: int = 1) -> None:
-        self._service = service
+    def __init__(
+        self,
+        service: CanteenReportService | None = None,
+        *,
+        services: dict[str, CanteenReportService] | None = None,
+        max_workers: int = 1,
+    ) -> None:
+        if service is not None and services is not None:
+            raise ValueError("pass either service or services, not both")
+        if services is not None:
+            if not services:
+                raise ValueError("services must not be empty")
+            self._service: CanteenReportService | None = None
+            self._services: dict[str, CanteenReportService] | None = dict(services)
+        elif service is not None:
+            self._service = service
+            self._services = None
+        else:
+            raise ValueError("service or services is required")
         self._executor = ThreadPoolExecutor(
             max_workers=max_workers, thread_name_prefix="canteen-report"
         )
         self._tasks: dict[str, _TaskRecord] = {}
         self._lock = threading.Lock()
 
+    def _service_for_canteen(self, canteen_id: str) -> CanteenReportService:
+        if self._services is None:
+            if self._service is None:
+                raise NotFoundError(f"unknown canteen: {canteen_id}")
+            self._service.ensure_canteen(canteen_id)
+            return self._service
+        service = self._services.get(canteen_id)
+        if service is None:
+            raise NotFoundError(f"unknown canteen: {canteen_id}")
+        return service
+
+    def _service_for_report(self, report_id: str) -> CanteenReportService:
+        if self._services is None:
+            if self._service is None:
+                raise NotFoundError(f"unknown canteen report: {report_id}")
+            return self._service
+        for service in self._services.values():
+            try:
+                service.get(report_id)
+            except NotFoundError:
+                continue
+            return service
+        raise NotFoundError(f"unknown canteen report: {report_id}")
+
     def start(self, canteen_id: str, *, minimize_cost: bool = False) -> CanteenTaskView:
-        self._service.ensure_canteen(canteen_id)
+        self._service_for_canteen(canteen_id)
         task = _TaskRecord(
             id=f"ctask-{uuid.uuid4().hex[:8]}",
             canteen_id=canteen_id,
@@ -497,7 +538,8 @@ class CanteenTaskManager:
         Validation errors and unknown reports are raised before any task is
         recorded or submitted, so rejected requests leave no state behind.
         """
-        prepared = self._service.prepare_recalculation(report_id, request)
+        service = self._service_for_report(report_id)
+        prepared = service.prepare_recalculation(report_id, request)
         task = _TaskRecord(
             id=f"ctask-{uuid.uuid4().hex[:8]}",
             canteen_id=prepared.base_report.canteen_id,
@@ -516,10 +558,11 @@ class CanteenTaskManager:
         record = self._tasks[task_id]
         canteen_id = record.canteen_id
         minimize_cost = record.minimize_cost
+        service = self._service_for_canteen(canteen_id)
         if minimize_cost:
 
             def run_cost_optimized(should_cancel: Callable[[], bool]) -> CanteenReport:
-                return self._service.generate(
+                return service.generate(
                     canteen_id,
                     should_cancel=should_cancel,
                     minimize_cost=True,
@@ -529,7 +572,7 @@ class CanteenTaskManager:
             return
 
         def run_default(should_cancel: Callable[[], bool]) -> CanteenReport:
-            return self._service.generate(canteen_id, should_cancel=should_cancel)
+            return service.generate(canteen_id, should_cancel=should_cancel)
 
         self._run_task(task_id, run_default)
 
@@ -538,9 +581,10 @@ class CanteenTaskManager:
         task_id: str,
         prepared: PreparedCanteenRecalculation,
     ) -> None:
+        service = self._service_for_canteen(prepared.base_report.canteen_id)
         self._run_task(
             task_id,
-            lambda should_cancel: self._service.recalculate(
+            lambda should_cancel: service.recalculate(
                 prepared.base_report.id,
                 prepared.request,
                 prepared=prepared,
@@ -590,7 +634,7 @@ class CanteenTaskManager:
         return task.view()
 
     def list_for_canteen(self, canteen_id: str) -> list[CanteenTaskView]:
-        self._service.ensure_canteen(canteen_id)
+        self._service_for_canteen(canteen_id)
         tasks = [t for t in self._tasks.values() if t.canteen_id == canteen_id]
         tasks.sort(key=lambda t: t.created_at, reverse=True)
         return [t.view() for t in tasks]

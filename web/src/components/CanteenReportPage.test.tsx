@@ -20,6 +20,9 @@ const canteen = {
   id: "canteen-800",
   name: "食堂 800 人",
   diner_count: 800,
+  region: "CN",
+  region_label: "全国基准（合成）",
+  currency: "CNY",
   days: 28,
   meals: ["breakfast", "lunch", "dinner"],
   budget_per_meal_cny: { breakfast: 5, lunch: 7, dinner: 5.5 },
@@ -326,6 +329,12 @@ function renderPage() {
 }
 
 function baseFetch(url: string, init?: RequestInit): Response | null {
+  if (
+    url.endsWith("/canteens") &&
+    (!init?.method || init.method === "GET")
+  ) {
+    return jsonResponse([canteen]);
+  }
   if (
     url.endsWith("/canteens/canteen-800") &&
     (!init?.method || init.method === "GET")
@@ -1205,5 +1214,143 @@ describe("CanteenReportPage", () => {
       expect.stringContaining("/canteen-reports/creport-a/baseline-comparison"),
       expect.stringContaining("/canteen-reports/creport-b/baseline-comparison"),
     ]);
+  });
+
+  it("switches canteen profile, clears the old report/task context and starts the next canteen explicitly", async () => {
+    const eastCanteen = {
+      ...canteen,
+      id: "canteen-500-east",
+      name: "食堂 500 人（华东）",
+      diner_count: 500,
+      region: "CN-SH",
+      region_label: "华东示例区（合成）",
+    };
+    const eastReport = makeReport({
+      id: "creport-east",
+      canteen_id: "canteen-500-east",
+      canteen_name: "食堂 500 人（华东）",
+      summary: { ...okReport.summary!, diner_count: 500 },
+    });
+    let resolveOldTask: ((response: Response) => void) | null = null;
+    const pendingOldTask = new Promise<Response>((resolve) => {
+      resolveOldTask = resolve;
+    });
+    const startUrls: string[] = [];
+    let eastStarted = false;
+
+    const fetchMock = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.endsWith("/canteens") && (!init?.method || init.method === "GET")) {
+          return jsonResponse([canteen, eastCanteen]);
+        }
+        if (url.endsWith("/canteens/canteen-800") && !init?.method) {
+          return jsonResponse(canteen);
+        }
+        if (url.endsWith("/canteens/canteen-500-east") && !init?.method) {
+          return jsonResponse(eastCanteen);
+        }
+        if (url.endsWith("/canteens/canteen-800/reports") && !init?.method) {
+          return jsonResponse([makeSummary(okReport)]);
+        }
+        if (url.endsWith("/canteens/canteen-500-east/reports") && !init?.method) {
+          return jsonResponse(eastStarted ? [makeSummary(eastReport)] : []);
+        }
+        if (url.endsWith("/canteens/canteen-800/reports") && init?.method === "POST") {
+          startUrls.push(url);
+          return jsonResponse(makeTask({ id: "ctask-old" }), 202);
+        }
+        if (url.endsWith("/canteens/canteen-500-east/reports") && init?.method === "POST") {
+          startUrls.push(url);
+          eastStarted = true;
+          return jsonResponse(makeTask({ id: "ctask-new", canteen_id: "canteen-500-east" }), 202);
+        }
+        if (url.endsWith("/canteen-tasks/ctask-old")) {
+          return pendingOldTask;
+        }
+        if (url.endsWith("/canteen-tasks/ctask-new")) {
+          return jsonResponse(
+            makeTask({
+              id: "ctask-new",
+              canteen_id: "canteen-500-east",
+              status: "succeeded",
+              report_id: "creport-east",
+            }),
+          );
+        }
+        if (url.endsWith("/canteen-reports/creport-1")) {
+          return jsonResponse(okReport);
+        }
+        if (url.endsWith("/canteen-reports/creport-east")) {
+          return jsonResponse(eastReport);
+        }
+        throw new Error(`unexpected url ${url}`);
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    renderPage();
+
+    fireEvent.click(
+      await screen.findByRole("button", { name: /creport-1 · 通过 · v1/ }),
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", { name: "creport-1" }),
+      ).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "生成 28 天报告" }));
+    await waitFor(() => expect(resolveOldTask).not.toBeNull());
+
+    const select = screen.getByRole("combobox", { name: "选择食堂" }) as HTMLSelectElement;
+    expect(select.value).toBe("canteen-800");
+    fireEvent.change(select, { target: { value: "canteen-500-east" } });
+
+    await waitFor(() =>
+      expect(
+        screen.getByText("食堂 500 人（华东） · 500 人 × 28 天"),
+      ).toBeInTheDocument(),
+    );
+    expect(select.value).toBe("canteen-500-east");
+    expect(
+      screen.getByText("华东示例区（合成） · CN-SH"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "creport-1" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText(/还没有报告/)).toBeInTheDocument();
+
+    resolveOldTask!(
+      jsonResponse(
+        makeTask({
+          id: "ctask-old",
+          canteen_id: "canteen-800",
+          status: "succeeded",
+          report_id: "creport-1",
+        }),
+      ),
+    );
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("heading", { name: "creport-1" }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByText("生成完成，已载入新报告。"),
+      ).not.toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "生成 28 天报告" }));
+    await waitFor(() =>
+      expect(
+        screen.getByText("生成完成，已载入新报告。"),
+      ).toBeInTheDocument(),
+    );
+    expect(
+      screen.getByRole("heading", { name: "creport-east" }),
+    ).toBeInTheDocument();
+    expect(startUrls).toEqual([
+      expect.stringContaining("/canteens/canteen-800/reports"),
+      expect.stringContaining("/canteens/canteen-500-east/reports"),
+    ]);
+    expect(screen.getByText(/华东示例区（合成） · CN-SH/)).toBeInTheDocument();
   });
 });

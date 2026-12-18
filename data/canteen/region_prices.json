@@ -1,0 +1,23 @@
+[
+  {
+    "region": "CN",
+    "label": "全国基准（合成）",
+    "price_index": "1.00",
+    "synthetic": true,
+    "data_version": "canteen-region-fixture-2026.12"
+  },
+  {
+    "region": "CN-SH",
+    "label": "华东示例区（合成）",
+    "price_index": "1.08",
+    "synthetic": true,
+    "data_version": "canteen-region-fixture-2026.12"
+  },
+  {
+    "region": "CN-GD",
+    "label": "华南示例区（合成）",
+    "price_index": "0.95",
+    "synthetic": true,
+    "data_version": "canteen-region-fixture-2026.12"
+  }
+]

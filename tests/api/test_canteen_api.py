@@ -47,8 +47,15 @@ def test_canteen_catalog_endpoints(client: TestClient) -> None:
     listing = client.get("/api/v1/canteens")
     assert listing.status_code == 200
     rows = listing.json()
-    assert [row["id"] for row in rows] == ["canteen-800"]
+    assert [row["id"] for row in rows] == [
+        "canteen-800",
+        "canteen-500-east",
+        "canteen-320-south",
+    ]
     assert rows[0]["diner_count"] == 800
+    assert rows[0]["region"] == "CN"
+    assert rows[0]["region_label"] == "全国基准（合成）"
+    assert rows[0]["currency"] == "CNY"
     assert rows[0]["days"] == 28
 
     detail = client.get("/api/v1/canteens/canteen-800")
