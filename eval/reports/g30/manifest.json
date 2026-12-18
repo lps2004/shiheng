@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-18T01:46:31.066126+00:00",
+  "eval_version": "p1-external-proxy-eval-v1",
+  "report_schema_version": "g30-external-proxy-v1",
+  "command": "python -m shiheng.evaluation.g30_external_proxy_eval run --fpb-manifest C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g30_fpb_weighed_subset.json --proxy-sources C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g30_external_proxy_sources.json --mt-bench-proxy C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g30_mt_bench_proxy.json --food-waste-baseline C:/Users/lps/Desktop/项目/食衡/shiheng/data/reference/g30_food_waste_baseline.json --images-dir C:/Users/lps/Desktop/项目/食衡/shiheng/eval/cache/g30_external/fpb/images --out-dir eval/reports/g30",
+  "client": {
+    "provider": "openai_compatible",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "confidence_threshold": 0.75
+  },
+  "inputs": {
+    "g30_fpb_weighed_subset.json": {
+      "sha256": "8a2fb23cb8aa7c494c4b4e019dc7e27d0c0b7aeda0fed53a23f037a73883d4b6",
+      "bytes": 12870
+    },
+    "g30_external_proxy_sources.json": {
+      "sha256": "711050ba805c5fefafaa4e2fe4c2f9ee8b642242377daa86329895c750d49909",
+      "bytes": 5806
+    },
+    "g30_mt_bench_proxy.json": {
+      "sha256": "19d1f6ff07f1dc863b340afb90a4a06d4917a09ad5b622cd5f3350f9fccc775d",
+      "bytes": 2519
+    },
+    "g30_food_waste_baseline.json": {
+      "sha256": "4dc7e6b09d5cd66fda8a1f398a6cb5d3388a9444f1ee9b562a63bf95af1fd18d",
+      "bytes": 7352
+    },
+    "images/g30-f-001-broccoli-small.jpg": {
+      "sha256": "73bacfba54119c7ca1ec1aeb3f9d6f8ae9eb282c03edcab8bbfe9af61b36fbe6",
+      "bytes": 2508705
+    },
+    "images/g30-f-002-broccoli-average.jpg": {
+      "sha256": "0b499dcfa3c8a35ce868f6d600bf80b15e7927d83e0dfb08817e611737858252",
+      "bytes": 2512907
+    },
+    "images/g30-f-003-broccoli-big.jpg": {
+      "sha256": "4fb80247ad54c580c44b3f2a7e7945f6ff12bd1af57f9bc2a93fec51ad709f26",
+      "bytes": 2549824
+    },
+    "images/g30-f-004-egg-small.jpg": {
+      "sha256": "4d80de092b9d81239f018801908115e9d1735e499d5379563bf57610917a9af5",
+      "bytes": 109591
+    },
+    "images/g30-f-005-egg-average.jpg": {
+      "sha256": "1616c75116611db575fbe0711095ca94f2562713dc866cf7f9be70b914626b66",
+      "bytes": 103685
+    },
+    "images/g30-f-006-egg-big.jpg": {
+      "sha256": "0d4de897790e5293a0f112e39055a11f455c68a4d0d61e9724ec667c8732331a",
+      "bytes": 103197
+    },
+    "images/g30-f-007-rice-small.jpg": {
+      "sha256": "b12720a8afcb2b8c8296e7f27089da4dd460a858ea69c674465f60b2ebf88597",
+      "bytes": 1119723
+    },
+    "images/g30-f-008-rice-average.jpg": {
+      "sha256": "15e778f611d82bfa691317dc66b102de12c7cc671e904ed1c63d6aaaaa8b598f",
+      "bytes": 947715
+    },
+    "images/g30-f-009-rice-big.jpg": {
+      "sha256": "3e609d36ec474b497b69e3d41d69617bd5f14cea63f608c3912c96e4196f221e",
+      "bytes": 925653
+    }
+  },
+  "files": {
+    "summary.json": {
+      "sha256": "e3c30d21178acc13d30f1aa8ee66ddcd4d3fb5f2ed7516f838d351986f06fede",
+      "bytes": 26648
+    },
+    "predictions.csv": {
+      "sha256": "11705dbd307be12e2b3926705fa5c833f2c77726145de1aac9509bc949917938",
+      "bytes": 3872
+    }
+  },
+  "notes": [
+    "Independent G30 external proxy package; G26/G28/G29 reports remain unchanged.",
+    "FPB weighed proxy: 9 independent train-split weighed portions (broccoli/egg/rice × small/average/big) with production prompt/parser via NVIDIA free API.",
+    "MT-Bench and Food Waste are derived public proxy references, not Shiheng RAG evaluation, enterprise baseline, or human review.",
+    "Single NVIDIA free API call per FPB image; no retries.",
+    "Images live only in gitignored eval/cache/g30_external/fpb/images; summary.json and predictions.csv are evidence."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "g30-external-proxy-sources-v1",
+  "accessed_date": "2026-12-18",
+  "scope_note": "G30 联网补充公开数据仅用于 external proxy 评测/基线：区分可直接真实 API 评测的 FPB 称重子集、仅派生一致性代理的 MT-Bench 人类判断、仅派生剩餐量级基线的 AI-ServicesBB Food Waste；不修改 G26/G28/G29，不伪造真实企业基线或真实人工审核。",
+  "proxy_datasets": [
+    {
+      "id": "fpb_food_portion_benchmark",
+      "name": "Food Portion Benchmark (FPB)",
+      "source_url": "https://huggingface.co/datasets/issai/Food_Portion_Benchmark",
+      "mirror_url": "https://hf-mirror.com/datasets/issai/Food_Portion_Benchmark",
+      "paper_url": "https://doi.org/10.1109/ACCESS.2025.3603287",
+      "license": "CC BY-NC 4.0",
+      "scale": "14,083 张图、138 类；train/val/test 9,521/2,365/2,197（镜像 tree 实测 train 9,518 labels/images）；每图含 bbox + 克重；受控实验室中亚菜场景，多角度拍摄",
+      "real_weighing_ground_truth": true,
+      "catalog_overlap": "精确同名 broccoli(17)、egg(44)、rice(107)；potato(102) train 标签 weight=-1 不可用，spinach 在 train 缺失，salmon 标签多行且仅一条正克重（其余 -1），beef(6) 与 catalog 牛里脊口径不完全一致，未纳入。",
+      "used_by_g30": true,
+      "usage_note": "G30 按确定性规则抽取 3 类 × 3 个份量（small/average/big）= 9 张独立份量真实照片做 NVIDIA 免费 API 外部称重代理评测；test 标签隐藏未用；broccoli 图内可见菜花，为混合蔬菜混淆项。",
+      "limitations": "CC BY-NC 4.0 非商用；受控实验室采集、中亚菜且仅 9 个独立份量单次采样；broccoli 混合蔬菜、egg 为煎蛋、rice 为白米饭，与真实企业库存/食堂拍照域差异明显；只作 external proxy，不替代 G26/G28/G29。"
+    },
+    {
+      "id": "mt_bench_human_judgments",
+      "name": "MT-Bench Human Judgments",
+      "source_url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments",
+      "mirror_url": "https://hf-mirror.com/datasets/lmsys/mt_bench_human_judgments",
+      "paper_url": "https://arxiv.org/abs/2306.05685",
+      "license": "CC BY 4.0",
+      "scale": "human 3,355 行 / 2,396 个唯一 pair（65 名 judge，expert 2,668 行 / 非 expert 687 行）；gpt4_pair 2,400 行；覆盖 80 道题、双轮对话",
+      "real_weighing_ground_truth": false,
+      "used_by_g30": true,
+      "usage_note": "G30 按精确同向配对键 (question_id, model_a, model_b, turn) 派生人类多数投票 vs GPT-4 pair judge 一致性代理：共同 pair 1,232，all majority exact 68.43%、非平局 87.05%；expert-only 1,049 pair exact 67.40%、非平局 85.82%；raw human votes matched 1,751 exact 67.33%、非平局 85.60%。",
+      "limitations": "MT-Bench 是一般聊天模型的回答质量偏好，不是食衡 RAG 回答、不是 G12 真实人工评分、更不是 G26/G28 人工逐张审核；仅作 LLM-as-a-judge 与人类一致性校准的外部代理参考。"
+    },
+    {
+      "id": "ai_servicesbb_food_waste",
+      "name": "AI-ServicesBB Food Waste Dataset",
+      "source_url": "https://huggingface.co/datasets/AI-ServicesBB/food-waste-dataset",
+      "mirror_url": "https://hf-mirror.com/datasets/AI-ServicesBB/food-waste-dataset",
+      "paper_url": "https://github.com/aihpi/pilotproject-food-waste",
+      "license": "CC BY 4.0",
+      "scale": "375 张餐后餐盘照片（train 215 / test 160）、16 个 receipt（12 / 4）、75 个唯一食材行；每 receipt 12–40 张照片；标签含每食材 Gewicht_Teller（计划供餐克重）与 Menge_Rückläufer（退回克重）",
+      "real_weighing_ground_truth": true,
+      "catalog_overlap": "德式养老餐饮测试厨房菜品（如 Hähnchen、Kartoffelpüree、Fleischbällchen、Wirsing 等），与当前 25 类中文 catalog 不是同一菜式/标签空间；G30 只做 receipt 级结构化重量基线，不做视觉类别/克重预测。",
+      "used_by_g30": true,
+      "usage_note": "G30 按 bonid 去重派生 16 个 receipt 的供餐/退回克重与退回率基线：供餐均值 351.875g、退回均值 103.125g、退回率均值 29.30%（6.18%–54.76%，中位 29.95%）；仅作餐后剩餐量级/退回率代理参考。",
+      "limitations": "德国养老餐饮 test kitchen，只有餐后照片、无餐前图；test 仅 4 个 receipt 且 Gewicht_nachher 全为 0（未记录进食量）；未调用视觉模型评测图片；不能替代真实企业历史消耗/成本台账或现场降本实验。"
+    }
+  ],
+  "not_substitutable": [
+    {
+      "id": "enterprise_canteen_baseline",
+      "status": "not_replaced_by_g30",
+      "note": "公开 Food Waste 数据集仅提供德国养老测试厨房 16 个 receipt 的剩餐量级参考，无法替代某家真实企业食堂历史采购台账、实际消耗/浪费与同期现场降本对照；G22/G24 仍保持合成 fixture + 公开量级参考口径。"
+    },
+    {
+      "id": "human_review_g26_g28",
+      "status": "requires_human_reviewer",
+      "note": "G26/G28 逐张人工审核与人工修正率必须由真实 reviewer 完成；FPB 称重真值、MT-Bench 人类多数投票一致率均不是人工修正率，G26/G28 保持 pending/null。"
+    },
+    {
+      "id": "g12_human_ratings",
+      "status": "requires_human_ratings",
+      "note": "MT-Bench 只是公开人类偏好与 GPT-4 judge 的一致性代理，不是食衡 RAG 回答的真实人工评分，G12 人工校准状态不因此改变。"
+    },
+    {
+      "id": "real_household_feedback_share",
+      "status": "requires_real_users",
+      "note": "真实家庭口味反馈、偏好与分享链接使用数据仍需真实用户；公开数据集不能替代。"
+    }
+  ]
+}

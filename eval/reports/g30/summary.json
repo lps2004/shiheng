@@ -1,0 +1,739 @@
+{
+  "eval_version": "p1-external-proxy-eval-v1",
+  "report_schema_version": "g30-external-proxy-v1",
+  "external_proxy_registry": {
+    "manifest_path": "data/reference/g30_external_proxy_sources.json",
+    "proxy_datasets_count": 3,
+    "proxy_dataset_ids": [
+      "ai_servicesbb_food_waste",
+      "fpb_food_portion_benchmark",
+      "mt_bench_human_judgments"
+    ],
+    "used_dataset_ids": [
+      "ai_servicesbb_food_waste",
+      "fpb_food_portion_benchmark",
+      "mt_bench_human_judgments"
+    ],
+    "not_substitutable_ids": [
+      "enterprise_canteen_baseline",
+      "g12_human_ratings",
+      "human_review_g26_g28",
+      "real_household_feedback_share"
+    ],
+    "note": "G30 仅把公开数据作为 external proxy 评测/基线；真实企业食堂基线、现场降本实验、G26/G28 人工审核、G12 真实人工评分与真实家庭反馈仍未被替代。"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "prompt_version": "vision-inventory-v1",
+    "vision_schema_version": "p1-vision-v1",
+    "confidence_threshold": 0.75,
+    "call_policy": "single_call_per_image_no_retry"
+  },
+  "fpb_weighed_proxy": {
+    "manifest_path": "data/reference/g30_fpb_weighed_subset.json",
+    "source_name": "Food Portion Benchmark (FPB)",
+    "source_url": "https://huggingface.co/datasets/issai/Food_Portion_Benchmark",
+    "mirror_url": "https://hf-mirror.com/datasets/issai/Food_Portion_Benchmark",
+    "paper_url": "https://doi.org/10.1109/ACCESS.2025.3603287",
+    "license": "CC BY-NC 4.0",
+    "dataset_kind": "public_weighed_single_ingredient_subset",
+    "asset_origin": "public_real_photo_with_measured_mass",
+    "ai_generated": false,
+    "accessed_date": "2026-12-18",
+    "cases_count": 9,
+    "scope_note": "G30 外部称重代理评测：从 FPB train 分割按确定性规则选取 broccoli/egg/rice 三类与 catalog 精确同名食材 × small/average/big 独立份量各 1 张（共 9 张真实照片，带 FPB 单行 YOLO 标签中的称重克重）；仅作 external proxy，不修改 G26/G28/G29，不等同企业食堂或库存拍照现场。",
+    "selection_rule": "仅 train 分割（test 标签隐藏）；目标为与 catalog 精确同名的 broccoli(class_id 17)、egg(44)、rice(107)；每个类别 × 小/中/大份量按标签文件名升序选首个单行 6 列标签且 weight>0、class_id 匹配、对应图像存在的样本；每个份量只取 1 张独立份量（同份量多角度照片不重复取样）；potato 标签 weight=-1 不可用、spinach 在 train 缺失、salmon 多行标签含 -1 均未纳入；人工查看确认 broccoli 图内混有菜花。",
+    "license_note": "FPB 在 CC BY-NC 4.0 许可下发布（非商用）；仓库仅登记来源 URL、标签/图像指纹、预测与汇总证据，图片缓存于 gitignored eval/cache/g30_external，不随仓库分发；G30 仅用于非商业评测代理。",
+    "images_redistributed_in_repo": false,
+    "case_status": {
+      "total_cases": 9,
+      "ok_cases": 9,
+      "api_error_cases": 0,
+      "schema_error_cases": 0,
+      "unknown_food_cases": 0,
+      "api_failure_rate": 0.0,
+      "schema_failure_rate": 0.0,
+      "unknown_food_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "ignored_unknown_food_cases": 0,
+      "ignored_unknown_food_ids_total": 0
+    },
+    "food_metrics": {
+      "micro": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "tp": 9,
+        "fp": 3,
+        "fn": 0
+      },
+      "macro_f1_expected_foods": 1.0,
+      "exact_set_match_count": 6,
+      "exact_set_match_rate": 0.6667,
+      "per_food": [
+        {
+          "food_id": "broccoli",
+          "expected_count": 3,
+          "predicted_count": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "food_id": "cabbage",
+          "expected_count": 0,
+          "predicted_count": 3,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "food_id": "egg",
+          "expected_count": 3,
+          "predicted_count": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "food_id": "rice",
+          "expected_count": 3,
+          "predicted_count": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ]
+    },
+    "quantity_metrics": {
+      "status": "evaluated_matched_only",
+      "labeled_cases": 9,
+      "matched_cases": 9,
+      "unmatched_cases": 0,
+      "coverage_rate": 1.0,
+      "mape_percent_matched_only": 207.96,
+      "mae_grams_matched_only": 168.678,
+      "median_ape_percent_matched_only": 74.36,
+      "max_ape_percent_matched_only": 972.96,
+      "note": "MAPE/MAE only over cases where the expected single food_id appears in predicted items; missing/wrong-food cases are reported via unmatched_cases and coverage_rate instead of being hidden or assigned an arbitrary imputed error"
+    },
+    "confidence_metrics": {
+      "threshold": 0.75,
+      "predicted_items": 12,
+      "low_confidence_items": 0,
+      "low_confidence_rate": 0.0
+    },
+    "latency_ms": {
+      "mean": 6274.2,
+      "median": 5103,
+      "p95": 15046,
+      "max": 15046,
+      "samples": 9
+    },
+    "cases": [
+      {
+        "subset": "fpb_train_weighed",
+        "case_id": "G30-F-001",
+        "image_file": "g30-f-001-broccoli-small.jpg",
+        "scene": "controlled_lab_fpb_train_broccoli_small",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "73bacfba54119c7ca1ec1aeb3f9d6f8ae9eb282c03edcab8bbfe9af61b36fbe6",
+        "image_bytes": 2508705,
+        "expected_items": [
+          {
+            "food_id": "broccoli",
+            "grams": 78.0
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "broccoli",
+            "name": "西兰花",
+            "grams": 20.0,
+            "confidence": 0.9,
+            "requires_confirmation": false
+          },
+          {
+            "food_id": "cabbage",
+            "name": "圆白菜",
+            "grams": 20.0,
+            "confidence": 0.9,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "broccoli"
+        ],
+        "fp": [
+          "cabbage"
+        ],
+        "fn": [],
+        "exact_set_match": false,
+        "grams_check": {
+          "food_id": "broccoli",
+          "expected_grams": 78.0,
+          "predicted_grams": 20.0,
+          "absolute_error_grams": 58.0,
+          "ape_percent": 74.36
+        },
+        "latency_ms": 7734,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      },
+      {
+        "subset": "fpb_train_weighed",
+        "case_id": "G30-F-002",
+        "image_file": "g30-f-002-broccoli-average.jpg",
+        "scene": "controlled_lab_fpb_train_broccoli_average",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "0b499dcfa3c8a35ce868f6d600bf80b15e7927d83e0dfb08817e611737858252",
+        "image_bytes": 2512907,
+        "expected_items": [
+          {
+            "food_id": "broccoli",
+            "grams": 137.0
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "broccoli",
+            "name": "西兰花",
+            "grams": 100.0,
+            "confidence": 0.9,
+            "requires_confirmation": false
+          },
+          {
+            "food_id": "cabbage",
+            "name": "圆白菜",
+            "grams": 100.0,
+            "confidence": 0.9,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "broccoli"
+        ],
+        "fp": [
+          "cabbage"
+        ],
+        "fn": [],
+        "exact_set_match": false,
+        "grams_check": {
+          "food_id": "broccoli",
+          "expected_grams": 137.0,
+          "predicted_grams": 100.0,
+          "absolute_error_grams": 37.0,
+          "ape_percent": 27.01
+        },
+        "latency_ms": 6252,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      },
+      {
+        "subset": "fpb_train_weighed",
+        "case_id": "G30-F-003",
+        "image_file": "g30-f-003-broccoli-big.jpg",
+        "scene": "controlled_lab_fpb_train_broccoli_big",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "4fb80247ad54c580c44b3f2a7e7945f6ff12bd1af57f9bc2a93fec51ad709f26",
+        "image_bytes": 2549824,
+        "expected_items": [
+          {
+            "food_id": "broccoli",
+            "grams": 208.0
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "broccoli",
+            "name": "西兰花",
+            "grams": 50.0,
+            "confidence": 0.9,
+            "requires_confirmation": false
+          },
+          {
+            "food_id": "cabbage",
+            "name": "圆白菜",
+            "grams": 50.0,
+            "confidence": 0.9,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "broccoli"
+        ],
+        "fp": [
+          "cabbage"
+        ],
+        "fn": [],
+        "exact_set_match": false,
+        "grams_check": {
+          "food_id": "broccoli",
+          "expected_grams": 208.0,
+          "predicted_grams": 50.0,
+          "absolute_error_grams": 158.0,
+          "ape_percent": 75.96
+        },
+        "latency_ms": 6842,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      },
+      {
+        "subset": "fpb_train_weighed",
+        "case_id": "G30-F-004",
+        "image_file": "g30-f-004-egg-small.jpg",
+        "scene": "controlled_lab_fpb_train_egg_small",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "4d80de092b9d81239f018801908115e9d1735e499d5379563bf57610917a9af5",
+        "image_bytes": 109591,
+        "expected_items": [
+          {
+            "food_id": "egg",
+            "grams": 45.8
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "egg",
+            "name": "鸡蛋",
+            "grams": 50.0,
+            "confidence": 0.95,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "egg"
+        ],
+        "fp": [],
+        "fn": [],
+        "exact_set_match": true,
+        "grams_check": {
+          "food_id": "egg",
+          "expected_grams": 45.8,
+          "predicted_grams": 50.0,
+          "absolute_error_grams": 4.2,
+          "ape_percent": 9.17
+        },
+        "latency_ms": 2519,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      },
+      {
+        "subset": "fpb_train_weighed",
+        "case_id": "G30-F-005",
+        "image_file": "g30-f-005-egg-average.jpg",
+        "scene": "controlled_lab_fpb_train_egg_average",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "1616c75116611db575fbe0711095ca94f2562713dc866cf7f9be70b914626b66",
+        "image_bytes": 103685,
+        "expected_items": [
+          {
+            "food_id": "egg",
+            "grams": 89.4
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "egg",
+            "name": "鸡蛋",
+            "grams": 100.0,
+            "confidence": 0.95,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "egg"
+        ],
+        "fp": [],
+        "fn": [],
+        "exact_set_match": true,
+        "grams_check": {
+          "food_id": "egg",
+          "expected_grams": 89.4,
+          "predicted_grams": 100.0,
+          "absolute_error_grams": 10.6,
+          "ape_percent": 11.86
+        },
+        "latency_ms": 3406,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      },
+      {
+        "subset": "fpb_train_weighed",
+        "case_id": "G30-F-006",
+        "image_file": "g30-f-006-egg-big.jpg",
+        "scene": "controlled_lab_fpb_train_egg_big",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "0d4de897790e5293a0f112e39055a11f455c68a4d0d61e9724ec667c8732331a",
+        "image_bytes": 103197,
+        "expected_items": [
+          {
+            "food_id": "egg",
+            "grams": 135.2
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "egg",
+            "name": "鸡蛋",
+            "grams": 100.0,
+            "confidence": 0.95,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "egg"
+        ],
+        "fp": [],
+        "fn": [],
+        "exact_set_match": true,
+        "grams_check": {
+          "food_id": "egg",
+          "expected_grams": 135.2,
+          "predicted_grams": 100.0,
+          "absolute_error_grams": 35.2,
+          "ape_percent": 26.04
+        },
+        "latency_ms": 4512,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      },
+      {
+        "subset": "fpb_train_weighed",
+        "case_id": "G30-F-007",
+        "image_file": "g30-f-007-rice-small.jpg",
+        "scene": "controlled_lab_fpb_train_rice_small",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "b12720a8afcb2b8c8296e7f27089da4dd460a858ea69c674465f60b2ebf88597",
+        "image_bytes": 1119723,
+        "expected_items": [
+          {
+            "food_id": "rice",
+            "grams": 46.6
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "rice",
+            "name": "大米",
+            "grams": 500.0,
+            "confidence": 0.9,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "rice"
+        ],
+        "fp": [],
+        "fn": [],
+        "exact_set_match": true,
+        "grams_check": {
+          "food_id": "rice",
+          "expected_grams": 46.6,
+          "predicted_grams": 500.0,
+          "absolute_error_grams": 453.4,
+          "ape_percent": 972.96
+        },
+        "latency_ms": 5103,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      },
+      {
+        "subset": "fpb_train_weighed",
+        "case_id": "G30-F-008",
+        "image_file": "g30-f-008-rice-average.jpg",
+        "scene": "controlled_lab_fpb_train_rice_average",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "15e778f611d82bfa691317dc66b102de12c7cc671e904ed1c63d6aaaaa8b598f",
+        "image_bytes": 947715,
+        "expected_items": [
+          {
+            "food_id": "rice",
+            "grams": 95.3
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "rice",
+            "name": "大米",
+            "grams": 500.0,
+            "confidence": 0.9,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "rice"
+        ],
+        "fp": [],
+        "fn": [],
+        "exact_set_match": true,
+        "grams_check": {
+          "food_id": "rice",
+          "expected_grams": 95.3,
+          "predicted_grams": 500.0,
+          "absolute_error_grams": 404.7,
+          "ape_percent": 424.66
+        },
+        "latency_ms": 15046,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      },
+      {
+        "subset": "fpb_train_weighed",
+        "case_id": "G30-F-009",
+        "image_file": "g30-f-009-rice-big.jpg",
+        "scene": "controlled_lab_fpb_train_rice_big",
+        "status": "ok",
+        "error": null,
+        "image_sha256": "3e609d36ec474b497b69e3d41d69617bd5f14cea63f608c3912c96e4196f221e",
+        "image_bytes": 925653,
+        "expected_items": [
+          {
+            "food_id": "rice",
+            "grams": 143.0
+          }
+        ],
+        "predicted_items": [
+          {
+            "food_id": "rice",
+            "name": "大米",
+            "grams": 500.0,
+            "confidence": 0.9,
+            "requires_confirmation": false
+          }
+        ],
+        "unknown_food_ids": [],
+        "tp": [
+          "rice"
+        ],
+        "fp": [],
+        "fn": [],
+        "exact_set_match": true,
+        "grams_check": {
+          "food_id": "rice",
+          "expected_grams": 143.0,
+          "predicted_grams": 500.0,
+          "absolute_error_grams": 357.0,
+          "ape_percent": 249.65
+        },
+        "latency_ms": 5054,
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "provider": "openai_compatible"
+      }
+    ]
+  },
+  "mt_bench_judge_agreement_proxy": {
+    "schema_version": "g30-mt-bench-human-agreement-v1",
+    "source_name": "MT-Bench Human Judgments",
+    "source_url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments",
+    "license": "CC BY 4.0",
+    "accessed_date": "2026-12-18",
+    "scope_note": "G30 用 MT-Bench 公开人类判断与 GPT-4 pair 标签派生'人类多数投票 vs LLM judge'一致性代理指标，仅用于 LLM-as-a-judge 校准问题的外部代理参考；不是食衡 RAG 回答评测，也不是 G12 真实人工评分或 G26/G28 人工逐张审核。",
+    "input_files": {
+      "human.parquet": {
+        "sha256": "4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769",
+        "bytes": 738612,
+        "rows": 3355
+      },
+      "gpt4_pair.parquet": {
+        "sha256": "57068327ffb5f8fddb15fedbbfe40b26fe862da2326331e5cf64a42320a00e71",
+        "bytes": 649996,
+        "rows": 2400
+      }
+    },
+    "metrics": {
+      "input": {
+        "human_votes": 3355,
+        "human_unique_pairs": 2396,
+        "expert_votes": 2668,
+        "non_expert_votes": 687,
+        "gpt4_pairs": 2400,
+        "human_winner_distribution": {
+          "model_a": 1293,
+          "model_b": 1282,
+          "tie": 780
+        },
+        "gpt4_raw_winner_distribution": {
+          "model_a": 190,
+          "model_b": 1610,
+          "tie": 220,
+          "tie (inconsistent)": 380
+        },
+        "gpt4_normalized_tie_count": 600
+      },
+      "all_human_majority_vs_gpt4": {
+        "pairs": 1232,
+        "exact_agree": 843,
+        "exact_agreement_rate": 0.6843,
+        "non_tie_pairs": 757,
+        "non_tie_agree": 659,
+        "non_tie_agreement_rate": 0.8705
+      },
+      "expert_human_majority_vs_gpt4": {
+        "pairs": 1049,
+        "exact_agree": 707,
+        "exact_agreement_rate": 0.674,
+        "non_tie_pairs": 649,
+        "non_tie_agree": 557,
+        "non_tie_agreement_rate": 0.8582
+      },
+      "raw_human_votes_vs_gpt4": {
+        "matched_votes": 1751,
+        "exact_agree": 1179,
+        "exact_agreement_rate": 0.6733,
+        "non_tie_votes": 1118,
+        "non_tie_agree": 957,
+        "non_tie_agreement_rate": 0.856
+      },
+      "rules": {
+        "pair_key": "(question_id, model_a, model_b, turn) exact orientation; no swapping",
+        "human_majority": "tie if tie votes >= max(model_a votes, model_b votes); otherwise the model with more votes",
+        "gpt4_tie_normalization": "any winner starting with 'tie' is treated as tie"
+      }
+    },
+    "usage_boundary": "仅代理人类多数投票与 LLM judge 的一致性；不是食衡 RAG 回答质量评测，不能替代 G12 真实人工评分或 G26/G28 人工逐张审核。"
+  },
+  "food_waste_magnitude_proxy": {
+    "schema_version": "g30-food-waste-baseline-v1",
+    "source_name": "AI-ServicesBB food-waste-dataset",
+    "source_url": "https://huggingface.co/datasets/AI-ServicesBB/food-waste-dataset",
+    "license": "CC BY 4.0",
+    "accessed_date": "2026-12-18",
+    "scope_note": "G30 从公开餐后剩餐数据集的结构化标签派生每 receipt 的供餐克重、退回克重与退回率基线，仅作食堂剩餐量级/退回率外部代理参考；未调用视觉模型做图片预测，不是真实企业历史消耗/成本基线，也不是现场降本对照实验。",
+    "extraction_rule": "按 bonid 去重（同一 receipt 多张照片共享同一标签）；served_grams=sum(Gewicht_Teller)，returned_grams=sum(Menge_Rückläufer)，return_rate=returned/served*100；不把 test 中全为 0 的 Gewicht_nachher 当作退回量。",
+    "input_files": {
+      "train.parquet": {
+        "sha256": "1e7d20a1378cecc42090044d8760dd97155cdfd689940b4a8ab080bf75d71460",
+        "bytes": 51069023,
+        "rows": 215,
+        "receipts": 12
+      },
+      "test.parquet": {
+        "sha256": "a558b5e8eaf5c89d8dbed5c4120be20b4d4bae2c9a2afab37a1b174d7e7eaff0",
+        "bytes": 76713640,
+        "rows": 160,
+        "receipts": 4
+      }
+    },
+    "verified_known_issues": {
+      "test_gewicht_nachher_all_zero": true,
+      "test_split_receipts": 4,
+      "train_split_receipts": 12,
+      "after_meal_photos_only": true
+    },
+    "summary": {
+      "receipt_count": 16,
+      "photo_count": 375,
+      "ingredient_row_count": 75,
+      "total_served_grams": 5630.0,
+      "total_returned_grams": 1650.0,
+      "weighted_return_rate_percent": 29.31,
+      "mean_served_grams": 351.875,
+      "mean_returned_grams": 103.125,
+      "mean_return_rate_percent": 29.3,
+      "median_return_rate_percent": 29.95,
+      "min_return_rate_percent": 6.18,
+      "max_return_rate_percent": 54.76,
+      "split_breakdown": {
+        "test": {
+          "receipt_count": 4,
+          "photo_count": 160,
+          "mean_served_grams": 336.25,
+          "mean_returned_grams": 87.0,
+          "mean_return_rate_percent": 25.36,
+          "min_return_rate_percent": 16.43,
+          "max_return_rate_percent": 31.67
+        },
+        "train": {
+          "receipt_count": 12,
+          "photo_count": 215,
+          "mean_served_grams": 357.083,
+          "mean_returned_grams": 108.5,
+          "mean_return_rate_percent": 30.61,
+          "min_return_rate_percent": 6.18,
+          "max_return_rate_percent": 54.76
+        }
+      }
+    },
+    "usage_boundary": "仅公开餐后剩餐称重结构化基线；未做视觉模型图片预测，不是真实企业历史消耗/成本基线，不能替代现场降本对照实验。"
+  },
+  "human_correction": {
+    "status": "not_claimed",
+    "reviewed_cases": 0,
+    "total_cases": 9,
+    "human_correction_rate": null,
+    "note": "G30 使用 FPB 公开称重真值做外部代理评测，未进行人工逐张审核，不计算人工修正率；G26/G28 的人工审核仍为 pending/null。"
+  },
+  "real_data_gaps": {
+    "enterprise_canteen_baseline": {
+      "status": "not_replaced_by_g30",
+      "note": "公开 Food Waste 结构化基线仅作量级参考，不能替代真实企业历史台账/消耗与现场降本。"
+    },
+    "human_review_g26_g28": {
+      "status": "pending",
+      "human_correction_rate": null,
+      "note": "仍需真实人工 reviewer 逐张审核；G30 公开称重/代理一致性不回填。"
+    },
+    "g12_human_ratings": {
+      "status": "pending",
+      "note": "MT-Bench 一致率只是 LLM judge 代理参考，不是 G12 真实人工评分。"
+    },
+    "real_household_feedback_share": {
+      "status": "pending",
+      "note": "仍需真实家庭用户反馈与分享使用数据，公开数据集不能替代。"
+    },
+    "g26_g28_reports": {
+      "status": "unchanged",
+      "note": "G26/G28 的 MAPE 仍 not_evaluated/null，人工修正率仍 pending/null；G29 报告原样保留。"
+    }
+  },
+  "invariants": {
+    "fpb_manifest_is_real_measured_data": true,
+    "mt_bench_proxy_is_public_human_judgment_data": true,
+    "food_waste_baseline_is_public_measured_data": true,
+    "all_images_hash_verified": true,
+    "all_cases_processed": true,
+    "single_call_per_image": true,
+    "no_human_review_claimed": true,
+    "g26_g28_g29_not_modified": true,
+    "passed": true
+  },
+  "comparison_note": "G30 是独立 external proxy 包，不修改 G26/G28/G29。FPB 为受控实验室中亚菜照片、9 个独立份量样本且仅覆盖 broccoli/egg/rice 三类 catalog 食材（broccoli 图内可见菜花，属混合蔬菜混淆项），与真实企业库存拍照差异明显；MT-Bench 不是食衡 RAG 回答；Food Waste 不是企业基线或现场实验。所有公开代理均不得写进企业现场结论或冒充人工审核。",
+  "caveats": [
+    "FPB 数据许可 CC BY-NC 4.0（非商用），受控实验室采集、中亚菜场景；仅 9 张独立称重份量（3 类 × small/average/big），单次采样无置信区间。",
+    "FPB 仅覆盖 catalog 中 broccoli、egg、rice 三类精确同名食材；potato 公开标签 weight=-1 不可用，spinach 在 train 缺失，salmon 标签多行且含 -1，未纳入；broccoli 图内混有菜花，标签克重仅对应标注类别。",
+    "MT-Bench 仅作人类多数投票 vs GPT-4 judge 一致性代理参考，配对键按原方向精确匹配（未交换 model_a/model_b），不是食衡 RAG 回答评测或 G12 真实人工评分。",
+    "Food Waste 仅 16 个 receipt（train 12 / test 4）、德国养老餐饮测试厨房餐后照片，无餐前图，test 的 Gewicht_nachher 全为 0；未跑视觉模型，只是结构化称重基线。",
+    "G30 仍不能替代真实企业食堂历史消耗/成本与现场降本、G26/G28 人工逐张审核、G12 真实人工评分与真实家庭反馈/分享使用。",
+    "图片仅缓存在本地 gitignored eval/cache/g30_external，仓库只提交来源清单、输入指纹、派生摘要、预测与汇总证据。"
+  ]
+}

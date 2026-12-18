@@ -1,0 +1,243 @@
+{
+  "schema_version": "g30-food-waste-baseline-v1",
+  "dataset_kind": "public_plate_waste_structured_baseline",
+  "ai_generated": false,
+  "accessed_date": "2026-12-18",
+  "source_name": "AI-ServicesBB food-waste-dataset",
+  "source_url": "https://huggingface.co/datasets/AI-ServicesBB/food-waste-dataset",
+  "license": "CC BY 4.0",
+  "scope_note": "G30 从公开餐后剩餐数据集的结构化标签派生每 receipt 的供餐克重、退回克重与退回率基线，仅作食堂剩餐量级/退回率外部代理参考；未调用视觉模型做图片预测，不是真实企业历史消耗/成本基线，也不是现场降本对照实验。",
+  "extraction_rule": "按 bonid 去重（同一 receipt 多张照片共享同一标签）；served_grams=sum(Gewicht_Teller)，returned_grams=sum(Menge_Rückläufer)，return_rate=returned/served*100；不把 test 中全为 0 的 Gewicht_nachher 当作退回量。",
+  "input_files": {
+    "train.parquet": {
+      "sha256": "1e7d20a1378cecc42090044d8760dd97155cdfd689940b4a8ab080bf75d71460",
+      "bytes": 51069023,
+      "rows": 215,
+      "receipts": 12
+    },
+    "test.parquet": {
+      "sha256": "a558b5e8eaf5c89d8dbed5c4120be20b4d4bae2c9a2afab37a1b174d7e7eaff0",
+      "bytes": 76713640,
+      "rows": 160,
+      "receipts": 4
+    }
+  },
+  "verified_known_issues": {
+    "test_gewicht_nachher_all_zero": true,
+    "test_split_receipts": 4,
+    "train_split_receipts": 12,
+    "after_meal_photos_only": true
+  },
+  "summary": {
+    "receipt_count": 16,
+    "photo_count": 375,
+    "ingredient_row_count": 75,
+    "total_served_grams": 5630.0,
+    "total_returned_grams": 1650.0,
+    "weighted_return_rate_percent": 29.31,
+    "mean_served_grams": 351.875,
+    "mean_returned_grams": 103.125,
+    "mean_return_rate_percent": 29.3,
+    "median_return_rate_percent": 29.95,
+    "min_return_rate_percent": 6.18,
+    "max_return_rate_percent": 54.76,
+    "split_breakdown": {
+      "test": {
+        "receipt_count": 4,
+        "photo_count": 160,
+        "mean_served_grams": 336.25,
+        "mean_returned_grams": 87.0,
+        "mean_return_rate_percent": 25.36,
+        "min_return_rate_percent": 16.43,
+        "max_return_rate_percent": 31.67
+      },
+      "train": {
+        "receipt_count": 12,
+        "photo_count": 215,
+        "mean_served_grams": 357.083,
+        "mean_returned_grams": 108.5,
+        "mean_return_rate_percent": 30.61,
+        "min_return_rate_percent": 6.18,
+        "max_return_rate_percent": 54.76
+      }
+    }
+  },
+  "receipts": [
+    {
+      "bonid": 480654,
+      "split": "train",
+      "photos": 18,
+      "ingredient_count": 5,
+      "portion_size": "Normale Portion",
+      "served_grams": 341.0,
+      "returned_grams": 160.0,
+      "return_rate_percent": 46.9208,
+      "plate_eaten_grams_recorded": 197
+    },
+    {
+      "bonid": 480656,
+      "split": "train",
+      "photos": 18,
+      "ingredient_count": 5,
+      "portion_size": "Normale Portion",
+      "served_grams": 336.0,
+      "returned_grams": 184.0,
+      "return_rate_percent": 54.7619,
+      "plate_eaten_grams_recorded": 166
+    },
+    {
+      "bonid": 480657,
+      "split": "train",
+      "photos": 23,
+      "ingredient_count": 4,
+      "portion_size": "Normale Portion",
+      "served_grams": 325.0,
+      "returned_grams": 136.0,
+      "return_rate_percent": 41.8462,
+      "plate_eaten_grams_recorded": 195
+    },
+    {
+      "bonid": 480658,
+      "split": "train",
+      "photos": 18,
+      "ingredient_count": 4,
+      "portion_size": "Normale Portion",
+      "served_grams": 300.0,
+      "returned_grams": 94.0,
+      "return_rate_percent": 31.3333,
+      "plate_eaten_grams_recorded": 214
+    },
+    {
+      "bonid": 480659,
+      "split": "train",
+      "photos": 19,
+      "ingredient_count": 7,
+      "portion_size": "Normale Portion",
+      "served_grams": 365.0,
+      "returned_grams": 138.0,
+      "return_rate_percent": 37.8082,
+      "plate_eaten_grams_recorded": 237
+    },
+    {
+      "bonid": 480660,
+      "split": "train",
+      "photos": 23,
+      "ingredient_count": 4,
+      "portion_size": "Normale Portion",
+      "served_grams": 315.0,
+      "returned_grams": 140.0,
+      "return_rate_percent": 44.4444,
+      "plate_eaten_grams_recorded": 185
+    },
+    {
+      "bonid": 497808,
+      "split": "train",
+      "photos": 23,
+      "ingredient_count": 4,
+      "portion_size": "Normale Portion",
+      "served_grams": 341.0,
+      "returned_grams": 80.0,
+      "return_rate_percent": 23.4604,
+      "plate_eaten_grams_recorded": 271
+    },
+    {
+      "bonid": 497810,
+      "split": "train",
+      "photos": 17,
+      "ingredient_count": 5,
+      "portion_size": "Normale Portion",
+      "served_grams": 318.0,
+      "returned_grams": 48.0,
+      "return_rate_percent": 15.0943,
+      "plate_eaten_grams_recorded": 282
+    },
+    {
+      "bonid": 497812,
+      "split": "train",
+      "photos": 14,
+      "ingredient_count": 4,
+      "portion_size": "Normale Portion",
+      "served_grams": 370.0,
+      "returned_grams": 44.0,
+      "return_rate_percent": 11.8919,
+      "plate_eaten_grams_recorded": 334
+    },
+    {
+      "bonid": 497814,
+      "split": "train",
+      "photos": 12,
+      "ingredient_count": 6,
+      "portion_size": "Normale Portion",
+      "served_grams": 358.0,
+      "returned_grams": 34.0,
+      "return_rate_percent": 9.4972,
+      "plate_eaten_grams_recorded": 334
+    },
+    {
+      "bonid": 497816,
+      "split": "train",
+      "photos": 12,
+      "ingredient_count": 8,
+      "portion_size": "Große Portion",
+      "served_grams": 421.0,
+      "returned_grams": 26.0,
+      "return_rate_percent": 6.1758,
+      "plate_eaten_grams_recorded": 395
+    },
+    {
+      "bonid": 497821,
+      "split": "train",
+      "photos": 18,
+      "ingredient_count": 6,
+      "portion_size": "Normale Portion",
+      "served_grams": 495.0,
+      "returned_grams": 218.0,
+      "return_rate_percent": 44.0404,
+      "plate_eaten_grams_recorded": 277
+    },
+    {
+      "bonid": 538369,
+      "split": "test",
+      "photos": 40,
+      "ingredient_count": 5,
+      "portion_size": "Normale Portion",
+      "served_grams": 350.0,
+      "returned_grams": 100.0,
+      "return_rate_percent": 28.5714,
+      "plate_eaten_grams_recorded": 0
+    },
+    {
+      "bonid": 538642,
+      "split": "test",
+      "photos": 40,
+      "ingredient_count": 2,
+      "portion_size": "Normale Portion",
+      "served_grams": 360.0,
+      "returned_grams": 114.0,
+      "return_rate_percent": 31.6667,
+      "plate_eaten_grams_recorded": 0
+    },
+    {
+      "bonid": 539002,
+      "split": "test",
+      "photos": 40,
+      "ingredient_count": 4,
+      "portion_size": "Normale Portion",
+      "served_grams": 355.0,
+      "returned_grams": 88.0,
+      "return_rate_percent": 24.7887,
+      "plate_eaten_grams_recorded": 0
+    },
+    {
+      "bonid": 539006,
+      "split": "test",
+      "photos": 40,
+      "ingredient_count": 2,
+      "portion_size": "Normale Portion",
+      "served_grams": 280.0,
+      "returned_grams": 46.0,
+      "return_rate_percent": 16.4286,
+      "plate_eaten_grams_recorded": 0
+    }
+  ]
+}

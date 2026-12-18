@@ -1,0 +1,72 @@
+{
+  "schema_version": "g30-mt-bench-human-agreement-v1",
+  "dataset_kind": "public_human_judgment_agreement_proxy",
+  "ai_generated": false,
+  "accessed_date": "2026-12-18",
+  "source_name": "MT-Bench Human Judgments",
+  "source_url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments",
+  "license": "CC BY 4.0",
+  "scope_note": "G30 用 MT-Bench 公开人类判断与 GPT-4 pair 标签派生'人类多数投票 vs LLM judge'一致性代理指标，仅用于 LLM-as-a-judge 校准问题的外部代理参考；不是食衡 RAG 回答评测，也不是 G12 真实人工评分或 G26/G28 人工逐张审核。",
+  "input_files": {
+    "human.parquet": {
+      "sha256": "4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769",
+      "bytes": 738612,
+      "rows": 3355
+    },
+    "gpt4_pair.parquet": {
+      "sha256": "57068327ffb5f8fddb15fedbbfe40b26fe862da2326331e5cf64a42320a00e71",
+      "bytes": 649996,
+      "rows": 2400
+    }
+  },
+  "metrics": {
+    "input": {
+      "human_votes": 3355,
+      "human_unique_pairs": 2396,
+      "expert_votes": 2668,
+      "non_expert_votes": 687,
+      "gpt4_pairs": 2400,
+      "human_winner_distribution": {
+        "model_a": 1293,
+        "model_b": 1282,
+        "tie": 780
+      },
+      "gpt4_raw_winner_distribution": {
+        "model_a": 190,
+        "model_b": 1610,
+        "tie": 220,
+        "tie (inconsistent)": 380
+      },
+      "gpt4_normalized_tie_count": 600
+    },
+    "all_human_majority_vs_gpt4": {
+      "pairs": 1232,
+      "exact_agree": 843,
+      "exact_agreement_rate": 0.6843,
+      "non_tie_pairs": 757,
+      "non_tie_agree": 659,
+      "non_tie_agreement_rate": 0.8705
+    },
+    "expert_human_majority_vs_gpt4": {
+      "pairs": 1049,
+      "exact_agree": 707,
+      "exact_agreement_rate": 0.674,
+      "non_tie_pairs": 649,
+      "non_tie_agree": 557,
+      "non_tie_agreement_rate": 0.8582
+    },
+    "raw_human_votes_vs_gpt4": {
+      "matched_votes": 1751,
+      "exact_agree": 1179,
+      "exact_agreement_rate": 0.6733,
+      "non_tie_votes": 1118,
+      "non_tie_agree": 957,
+      "non_tie_agreement_rate": 0.856
+    },
+    "rules": {
+      "pair_key": "(question_id, model_a, model_b, turn) exact orientation; no swapping",
+      "human_majority": "tie if tie votes >= max(model_a votes, model_b votes); otherwise the model with more votes",
+      "gpt4_tie_normalization": "any winner starting with 'tie' is treated as tie"
+    }
+  }
+}
