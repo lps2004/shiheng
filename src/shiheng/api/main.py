@@ -33,6 +33,7 @@ from shiheng.ai.vision import InventoryPhotoService
 from shiheng.api.config import Settings
 from shiheng.api.deps import ApiState
 from shiheng.api.errors import install_exception_handlers
+from shiheng.api.observability import init_sentry
 from shiheng.api.routers import (
     ai,
     canteen,
@@ -102,6 +103,7 @@ def create_app(
     object_storage: ObjectStorage | None = None,
 ) -> FastAPI:
     resolved = settings or Settings.from_env()
+    init_sentry(resolved)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:

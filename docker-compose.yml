@@ -46,6 +46,10 @@ services:
       SHIHENG_MINIO_SECRET_KEY: shiheng-minio-secret
       SHIHENG_MINIO_BUCKET: shiheng
       SHIHENG_MINIO_SECURE: "false"
+      SHIHENG_SENTRY_DSN: ${SHIHENG_SENTRY_DSN:-}
+      SHIHENG_SENTRY_ENVIRONMENT: ${SHIHENG_SENTRY_ENVIRONMENT:-development}
+      SHIHENG_SENTRY_RELEASE: ${SHIHENG_SENTRY_RELEASE:-}
+      SHIHENG_SENTRY_TRACES_SAMPLE_RATE: ${SHIHENG_SENTRY_TRACES_SAMPLE_RATE:-0.0}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
@@ -71,7 +75,12 @@ services:
       retries: 20
 
   web:
-    build: ./web
+    build:
+      context: ./web
+      args:
+        VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
+        VITE_SENTRY_ENVIRONMENT: ${VITE_SENTRY_ENVIRONMENT:-}
+        VITE_SENTRY_RELEASE: ${VITE_SENTRY_RELEASE:-}
     ports:
       - "5174:80"
     depends_on:

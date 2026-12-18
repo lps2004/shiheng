@@ -49,6 +49,10 @@ class Settings:
     minio_secret_key: str = "shiheng-minio-secret"
     minio_bucket: str = "shiheng"
     minio_secure: bool = False
+    sentry_dsn: str = ""
+    sentry_environment: str = "development"
+    sentry_release: str | None = None
+    sentry_traces_sample_rate: float = 0.0
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -104,4 +108,13 @@ class Settings:
             ),
             minio_bucket=os.getenv("SHIHENG_MINIO_BUCKET", "shiheng"),
             minio_secure=_env_bool("SHIHENG_MINIO_SECURE", False),
+            sentry_dsn=os.getenv("SHIHENG_SENTRY_DSN", "").strip(),
+            sentry_environment=(
+                os.getenv("SHIHENG_SENTRY_ENVIRONMENT", "development").strip()
+                or "development"
+            ),
+            sentry_release=os.getenv("SHIHENG_SENTRY_RELEASE", "").strip() or None,
+            sentry_traces_sample_rate=float(
+                os.getenv("SHIHENG_SENTRY_TRACES_SAMPLE_RATE", "0.0")
+            ),
         )
